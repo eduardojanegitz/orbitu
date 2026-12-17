@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 01, entrega 1.1 (base). O projeto roda localmente, com design system, banco e testes. **Ainda não dá para criar conta nem votar.** Nada foi publicado.
+> **Estado atual:** Fase 01, entrega 1.2 (conta). Já dá para criar conta, entrar, recuperar a senha e ativar duas etapas no ambiente local. **Ainda não dá para formar órbitas nem votar.** Nada foi publicado.
 
 ## Rodar o projeto
 
@@ -22,17 +22,29 @@ npm ci
 Copy-Item .env.example .env.local
 ```
 
-3. Suba o PostgreSQL local, na porta 5433:
+3. Gere um segredo e cole em `BETTER_AUTH_SECRET`, dentro do `.env.local`:
+
+```powershell
+node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
+```
+
+4. Suba o PostgreSQL local, na porta 5433, e crie as tabelas:
 
 ```powershell
 npm run db:up
 ```
 
-4. Abra o app em http://localhost:3000:
+```powershell
+npm run db:migrate
+```
+
+5. Abra o app em http://localhost:3000:
 
 ```powershell
 npm run dev
 ```
+
+Nenhum e-mail é enviado localmente: as mensagens aparecem em http://localhost:3000/dev/emails.
 
 O catálogo do design system fica em http://localhost:3000/design-system e não existe em produção. Para desligar o banco sem apagar os dados, use `npm run db:down`.
 
@@ -71,9 +83,17 @@ python -m http.server 4173 --bind 127.0.0.1 --directory docs
 
 Next.js, React, TypeScript, Neon PostgreSQL, Prisma, Better Auth, Ably, Tailwind, Motion, GSAP, Cloudflare R2, Resend, TMDB, Sentry, Vercel e GitHub Actions. As versões estão no [ADR 0002](docs/adr/0002-versoes-e-bibliotecas.md).
 
+## Login com Google
+
+Opcional. Sem as credenciais, o botão não aparece.
+
+1. No [Google Cloud](https://console.cloud.google.com/auth/clients), crie um cliente OAuth do tipo aplicativo da Web.
+2. Em URIs de redirecionamento autorizados, adicione `http://localhost:3000/api/auth/callback/google`.
+3. Preencha `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` no `.env.local` e reinicie o app. Não cole os valores em chats nem no código.
+
 ## Migrations, seeds e deploy
 
-Ainda não há tabelas. As migrations e os seeds entram na entrega 1.2, e o deploy só será configurado com aprovação.
+`npm run db:migrate` aplica as migrations de `prisma/migrations`. Os testes criam e usam um banco separado, `orbitu_test`. Ainda não há seeds. O deploy só será configurado com aprovação.
 
 ## Problemas comuns
 

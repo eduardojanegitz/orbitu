@@ -1,13 +1,29 @@
 import { expect, it } from 'vitest'
 import { readEnv } from '@/platform/env'
 
-it('aceita um endereço de PostgreSQL', () => {
-  const DATABASE_URL = 'postgresql://user:pass@localhost:5433/db'
-  expect(readEnv({ DATABASE_URL })).toEqual({ DATABASE_URL })
+const base = {
+  APP_URL: 'http://localhost:3000',
+  DATABASE_URL: 'postgresql://user:pass@localhost:5433/db',
+  BETTER_AUTH_SECRET: 'x'.repeat(32),
+}
+
+it('aceita o mínimo e trata vazio como ausente', () => {
+  const env = readEnv({ ...base, GOOGLE_CLIENT_ID: '', EMAIL_TRANSPORT: '' })
+  expect(env.GOOGLE_CLIENT_ID).toBeUndefined()
+  expect(env.EMAIL_TRANSPORT).toBeUndefined()
 })
 
 it('cita a variável inválida sem revelar o valor', () => {
-  const read = () => readEnv({ DATABASE_URL: 'https://segredo.example' })
+  const read = () => readEnv({ ...base, DATABASE_URL: 'https://segredo.example' })
   expect(read).toThrow('DATABASE_URL')
   expect(read).not.toThrow(/segredo/)
+})
+
+it.each([
+  ['BETTER_AUTH_SECRET', { BETTER_AUTH_SECRET: 'curto' }],
+  ['GOOGLE_CLIENT_SECRET', { GOOGLE_CLIENT_ID: 'id' }],
+  ['RESEND_API_KEY, EMAIL_FROM', { EMAIL_TRANSPORT: 'resend' }],
+  ['EMAIL_TRANSPORT, APP_URL', { EMAIL_TRANSPORT: 'capture', VERCEL: '1' }],
+])('recusa configuração insegura ou incompleta: %s', (names, extra) => {
+  expect(() => readEnv({ ...base, ...extra })).toThrow(names)
 })

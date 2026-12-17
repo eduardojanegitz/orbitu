@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 01, entrega 1.1 (base) pronta, aguardando aprovação. Não inicie a 1.2 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 01, entrega 1.2 (conta) pronta, aguardando aprovação. Não inicie a 1.3 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -67,6 +67,10 @@ npm run check
 
 `check` repete o CI: formatação, lint, tipos, unidade, integração, build e navegador. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
 
+- Testes usam o banco `orbitu_test` e gravam e-mails em `.mail-test/`. Localmente, os e-mails ficam em `.mail/` e em http://localhost:3000/dev/emails.
+- Rota do Better Auth só existe se estiver na lista de `src/modules/identity/auth-routes.ts`, com os campos que pode devolver. Ao atualizar a biblioteca, releia o ADR 0013.
+- Páginas usam `requirePageUser`; a API usa `requireApiUser`. Escrita própria passa por `readJson` ou `assertSameOrigin`.
+- Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
 - A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.
 - O `overrides` de `effect` corrige um alerta do CLI do Prisma; remova quando o Prisma atualizar.

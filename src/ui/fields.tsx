@@ -1,16 +1,25 @@
-import { useId, type ComponentProps } from 'react'
+import { useId, type ComponentProps, type ReactNode } from 'react'
 
 type TextFieldProps = Omit<ComponentProps<'input'>, 'id'> & {
   label: string
   hint?: string
   error?: string
+  /** Ação ao lado do rótulo, como mostrar a senha. */
+  action?: ReactNode
 }
 
-export function TextField({ label, hint, error, ...props }: TextFieldProps) {
+export function TextField({ label, hint, error, action, ...props }: TextFieldProps) {
   const id = useId()
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      {action ? (
+        <div className="flex items-center justify-between gap-3">
+          <label htmlFor={id}>{label}</label>
+          {action}
+        </div>
+      ) : (
+        <label htmlFor={id}>{label}</label>
+      )}
       <input
         id={id}
         aria-invalid={error ? true : undefined}
@@ -23,6 +32,32 @@ export function TextField({ label, hint, error, ...props }: TextFieldProps) {
         </span>
       )}
       {/* Sempre presente: leitores de tela só anunciam mudanças em regiões que já existem. */}
+      <span id={`${id}-error`} className={error ? 'error' : undefined} aria-live="polite">
+        {error}
+      </span>
+    </div>
+  )
+}
+
+type CheckboxProps = Omit<ComponentProps<'input'>, 'id' | 'type'> & {
+  children: ReactNode
+  error?: string
+}
+
+export function Checkbox({ children, error, ...props }: CheckboxProps) {
+  const id = useId()
+  return (
+    <div>
+      <label className="choice">
+        <input
+          className="check"
+          type="checkbox"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={`${id}-error`}
+          {...props}
+        />
+        <span>{children}</span>
+      </label>
       <span id={`${id}-error`} className={error ? 'error' : undefined} aria-live="polite">
         {error}
       </span>

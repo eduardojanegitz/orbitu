@@ -11,5 +11,7 @@ test-results/
 .claude/settings.local.json
 .DS_Store
 
+.mail/
+.mail-test/
 src/generated/
 next-env.d.ts

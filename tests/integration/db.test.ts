@@ -1,9 +1,7 @@
-import { existsSync } from 'node:fs'
 import { afterAll, expect, it } from 'vitest'
 import { GET } from '@/app/api/health/route'
 import { getDb } from '@/platform/db'
 
-if (existsSync('.env.local')) process.loadEnvFile('.env.local')
 afterAll(() => getDb().$disconnect())
 
 it('usa PostgreSQL 17', async () => {

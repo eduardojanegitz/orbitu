@@ -188,6 +188,38 @@
     translate: 24px;
     background: var(--color-on-vivid);
   }
+  .check {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: var(--stroke) solid var(--color-line);
+    border-radius: var(--radius-tag);
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+  .check::before {
+    content: '';
+    width: 8px;
+    height: 14px;
+    margin-top: -3px;
+    border: solid var(--color-on-vivid);
+    border-width: 0 3.5px 3.5px 0;
+    rotate: 42deg;
+    scale: 0;
+    transition: scale var(--motion-touch);
+  }
+  .check:checked {
+    background: var(--color-accent);
+  }
+  .check:checked::before {
+    scale: 1;
+  }
+  .check[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
   .segmented {
     border: var(--stroke) solid var(--color-line);
     border-radius: var(--radius-round);

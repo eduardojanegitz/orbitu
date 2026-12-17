@@ -20,6 +20,8 @@ export default defineConfig({
           name: 'integration',
           include: ['tests/integration/**/*.test.ts'],
           environment: 'node',
+          globalSetup: ['tests/support/test-database.ts'],
+          setupFiles: ['tests/support/test-env.ts'],
         },
       },
     ],

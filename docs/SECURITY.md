@@ -1,6 +1,8 @@
 # Orbitu: segurança e privacidade
 
-> Aprovado em 17/12/2026. Descreve controles planejados. **Implementados na entrega 1.1:** cabeçalhos de segurança, CSP com nonce, `no-store` na rota de saúde, versões fixas, auditoria de dependências e varredura de segredos no CI. O restante ainda não existe. Não é declaração de conformidade legal.
+> Aprovado em 17/12/2026. Descreve controles planejados. Não é declaração de conformidade legal.
+>
+> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel ou no Neon. O restante ainda não existe.
 
 ## O que protegemos, em ordem
 
@@ -34,7 +36,8 @@ O último ponto deve aparecer na política de privacidade. Nenhum texto pode diz
 | Link de convite vaza | Uso único, 7 dias, cancelável; quem convidou vê quem aceitou e pode encerrar | 01 |
 | Duas pessoas aceitam juntas | Trava na órbita e vagas A e B no banco | 01 |
 | Roubo de conta por senha fraca ou repetida | Mínimo de 12 caracteres, limites de tentativa, verificação de e-mail, segundo fator opcional | 01 |
-| Conta tomada por vínculo com Google | Vínculo automático só com e-mail verificado pelo provedor | 01 |
+| Conta tomada por vínculo com Google | Vínculo automático só com e-mail verificado pelo Google e já confirmado aqui | 01 |
+| Alguém cadastra o e-mail de outra pessoa e espera ela confirmar | Confirmar exige a senha do cadastro; recuperar a senha expulsa o invasor e pede idade e termos de novo | 01 |
 | Descobrir quem tem conta | Mesma resposta em login, cadastro e recuperação | 01 |
 | Requisição forjada por outro site | Cookies `SameSite`, checagem de origem e corpo JSON | 01 |
 | Script injetado por mensagem ou universo personalizado | Texto nunca vira HTML; CSP com nonce | 01 |

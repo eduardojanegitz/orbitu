@@ -1,13 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { expectAccessible, watchErrors } from './checks'
 
-// Qualquer erro no console, inclusive violação de CSP, reprova o teste.
-const watchErrors = (page: Page) => {
-  const errors: string[] = []
-  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
-  page.on('pageerror', (error) => errors.push(error.message))
-  return errors
-}
 const theme = (page: Page) => page.locator('html').getAttribute('data-theme')
 
 for (const path of ['/', '/design-system'])
@@ -25,14 +18,7 @@ for (const path of ['/', '/design-system'])
           .first()
           .locator('svg'),
       ).toBeVisible()
-      const results = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze()
-      expect(results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([])
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      )
-      expect(overflow).toBe(0)
+      await expectAccessible(page)
       expect(errors).toEqual([])
     })
 

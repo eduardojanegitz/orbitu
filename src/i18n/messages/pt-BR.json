@@ -1,13 +1,23 @@
 {
-  "common": { "close": "Fechar" },
+  "common": {
+    "close": "Fechar"
+  },
   "meta": {
     "title": "Orbitu",
     "description": "Dois mundos. Infinitas descobertas."
   },
-  "theme": { "label": "Tema", "auto": "Auto", "day": "Day", "night": "Night" },
+  "theme": {
+    "label": "Tema",
+    "auto": "Auto",
+    "day": "Day",
+    "night": "Night"
+  },
   "mascots": {
     "label": "{name}, {mood}",
-    "names": { "planet": "Planeta", "star": "Estrela" },
+    "names": {
+      "planet": "Planeta",
+      "star": "Estrela"
+    },
     "moods": {
       "idle": "à espera",
       "like": "animação",
@@ -22,7 +32,11 @@
   },
   "home": {
     "title": "Dois mundos. Infinitas descobertas.",
-    "status": "O Orbitu ainda está em construção. Por enquanto, não dá para criar conta nem votar."
+    "status": "O Orbitu está em construção. Já dá para criar sua conta; formar órbitas e votar ainda não.",
+    "signUp": "Criar conta",
+    "signIn": "Entrar",
+    "account": "Ir para sua conta",
+    "privacy": "Privacidade e termos"
   },
   "notFound": {
     "title": "Esta página saiu de órbita",
@@ -33,5 +47,246 @@
     "title": "Não conseguimos carregar esta página",
     "body": "Confira sua conexão e tente de novo.",
     "action": "Tentar de novo"
+  },
+  "account": {
+    "home": "Orbitu, início",
+    "or": "ou",
+    "google": "Continuar com Google",
+    "emailOff": {
+      "title": "O envio de e-mails está desligado",
+      "body": "Por isso, criar conta com senha e recuperar a senha não funcionam agora."
+    },
+    "fields": {
+      "name": "Nome de exibição",
+      "nameHint": "É o nome que a outra pessoa da órbita verá.",
+      "email": "E-mail",
+      "password": "Senha",
+      "newPassword": "Nova senha",
+      "currentPassword": "Senha atual",
+      "passwordHint": "Use pelo menos 12 caracteres. Uma frase funciona bem.",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "showLabel": "Mostrar {field}",
+      "age": "Tenho 18 anos ou mais",
+      "terms": "Li e aceito os <link>termos e a política de privacidade</link>",
+      "code": "Código de 6 dígitos",
+      "backupCode": "Código reserva"
+    },
+    "invalid": {
+      "name": "Escreva um nome com até 40 caracteres.",
+      "email": "Confira o e-mail. Exemplo: nome@exemplo.com.",
+      "password": "Digite sua senha.",
+      "newPassword": "A senha precisa ter entre 12 e 128 caracteres.",
+      "age": "O Orbitu é só para maiores de 18 anos.",
+      "terms": "Aceite os termos para continuar.",
+      "code": "Digite os 6 números do aplicativo.",
+      "backupCode": "Digite um dos códigos que você guardou."
+    },
+    "errorTitle": "Não deu certo",
+    "errors": {
+      "INVALID_EMAIL_OR_PASSWORD": "E-mail ou senha incorretos.",
+      "INVALID_PASSWORD": "A senha está incorreta.",
+      "INVALID_TOKEN": "Este link expirou ou já foi usado. Peça um novo.",
+      "TOO_MANY_ATTEMPTS": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",
+      "INVALID_CODE": "O código não confere. Use o que aparece agora no aplicativo.",
+      "INVALID_BACKUP_CODE": "Esse código não confere ou já foi usado.",
+      "INVALID_TWO_FACTOR_COOKIE": "O tempo para digitar o código acabou. Entre de novo com sua senha.",
+      "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "Foram muitos códigos errados. Entre de novo com sua senha.",
+      "UNAUTHORIZED": "Sua sessão terminou. Entre de novo.",
+      "account_not_linked": "Já existe um cadastro com esse e-mail que não foi confirmado. Use \"Esqueci minha senha\" para assumir a conta e depois entre com Google.",
+      "access_denied": "A entrada com Google foi cancelada.",
+      "email_not_verified": "O Google ainda não confirmou esse e-mail. Confirme no Google ou crie uma senha.",
+      "OFFLINE": "Não conseguimos falar com o servidor. Confira sua conexão e tente de novo.",
+      "UNEXPECTED": "Algo falhou do nosso lado. Tente de novo em instantes."
+    },
+    "signUp": {
+      "title": "Criar sua conta",
+      "submit": "Criar conta",
+      "busy": "Criando conta…",
+      "haveAccount": "Já tenho conta",
+      "sentTitle": "Confira seu e-mail",
+      "sentBody": "Enviamos uma mensagem para {email}. Abra o link e digite a senha que você acabou de criar.",
+      "sentHelp": "Pode levar alguns minutos. Olhe também a caixa de spam.",
+      "resend": "Enviar de novo",
+      "resending": "Enviando…",
+      "resent": "Pedido feito. Se o cadastro ainda precisar de confirmação, o e-mail chega em instantes.",
+      "fix": "Corrigir o e-mail"
+    },
+    "signIn": {
+      "title": "Entrar",
+      "submit": "Entrar",
+      "busy": "Entrando…",
+      "forgot": "Esqueci minha senha",
+      "create": "Criar conta",
+      "unverifiedTitle": "Falta confirmar seu e-mail",
+      "unverifiedBody": "Abra o link que enviamos para {email} e digite sua senha. Se ele expirou, peça outro.",
+      "codeTitle": "Verificação em duas etapas",
+      "codeBody": "Abra seu aplicativo autenticador e digite o código do Orbitu.",
+      "backupBody": "Digite um dos códigos reserva que você guardou. Cada um funciona uma vez.",
+      "useBackup": "Usar código reserva",
+      "useApp": "Usar o aplicativo",
+      "back": "Voltar para a senha"
+    },
+    "confirm": {
+      "title": "Confirme seu e-mail",
+      "body": "Digite a senha que você criou no cadastro. Assim, só quem criou a conta consegue ativá-la.",
+      "submit": "Confirmar e entrar",
+      "busy": "Confirmando…",
+      "notMine": "Não criei essa conta ou esqueci a senha"
+    },
+    "recover": {
+      "title": "Recuperar senha",
+      "body": "Enviaremos um link para criar uma senha nova. Também serve para quem entra com Google e quer ter uma senha.",
+      "submit": "Enviar link",
+      "busy": "Enviando…",
+      "sentTitle": "Confira seu e-mail",
+      "sentBody": "Se houver uma conta com {email}, você receberá um link que vale por 1 hora.",
+      "back": "Voltar para a entrada"
+    },
+    "reset": {
+      "title": "Criar senha nova",
+      "body": "Ao salvar, todas as sessões abertas serão encerradas.",
+      "submit": "Salvar senha",
+      "busy": "Salvando…",
+      "doneTitle": "Senha salva",
+      "doneBody": "Entre com sua senha nova.",
+      "enter": "Entrar",
+      "again": "Pedir outro link"
+    },
+    "complete": {
+      "title": "Falta pouco",
+      "body": "Confirme seu nome e os dois itens abaixo para usar o Orbitu.",
+      "submit": "Concluir cadastro",
+      "busy": "Concluindo…"
+    },
+    "signOut": "Sair da conta",
+    "signingOut": "Saindo…"
+  },
+  "you": {
+    "title": "Você",
+    "security": "Segurança",
+    "securityBody": "Senha, duas etapas e sessões abertas",
+    "orbits": "Criar e convidar para uma órbita ainda não está disponível."
+  },
+  "security": {
+    "title": "Segurança",
+    "back": "Voltar para Você",
+    "password": {
+      "title": "Senha",
+      "body": "Trocar a senha encerra as outras sessões.",
+      "change": "Alterar senha",
+      "submit": "Salvar senha",
+      "busy": "Salvando…",
+      "done": "Senha alterada. As outras sessões foram encerradas.",
+      "none": "Você entra com Google e ainda não tem senha.",
+      "create": "Criar senha por e-mail",
+      "cancel": "Cancelar"
+    },
+    "twoFactor": {
+      "title": "Verificação em duas etapas",
+      "off": "Além da senha, pede um código do seu aplicativo autenticador.",
+      "on": "Ativada. Pedimos um código depois da senha.",
+      "google": "Ao entrar com Google, vale a proteção da sua conta Google. Ative as duas etapas lá também.",
+      "needsPassword": "Crie uma senha antes de ativar.",
+      "enable": "Ativar duas etapas",
+      "continue": "Continuar",
+      "busy": "Conferindo…",
+      "scan": "Leia este código com seu aplicativo autenticador.",
+      "qr": "Código QR para o aplicativo autenticador",
+      "open": "Abrir no aplicativo deste aparelho",
+      "manual": "Ou digite esta chave no aplicativo:",
+      "confirm": "Confirmar código",
+      "codesTitle": "Guarde seus códigos reserva",
+      "codesBody": "Se perder o aparelho, use um deles para entrar. Cada um funciona uma vez e eles não aparecem de novo.",
+      "copy": "Copiar códigos",
+      "copied": "Códigos copiados.",
+      "copyFailed": "Não foi possível copiar. Selecione os códigos e copie.",
+      "saved": "Já guardei",
+      "newCodes": "Gerar novos códigos reserva",
+      "newCodesBody": "Os códigos anteriores deixam de funcionar.",
+      "disable": "Desativar duas etapas",
+      "disableBody": "Sua conta voltará a pedir só a senha."
+    },
+    "sessions": {
+      "title": "Sessões abertas",
+      "body": "Cada sessão dura até 30 dias. Encerre as que você não reconhece.",
+      "device": "{browser} em {system}",
+      "unknownBrowser": "Navegador desconhecido",
+      "unknownSystem": "aparelho desconhecido",
+      "since": "Aberta em {date}",
+      "current": "Esta sessão",
+      "end": "Encerrar",
+      "endLabel": "Encerrar {device}, {since}",
+      "endOthers": "Encerrar todas as outras",
+      "ending": "Encerrando…",
+      "ended": "Sessão encerrada.",
+      "endedOthers": "As outras sessões foram encerradas."
+    }
+  },
+  "privacy": {
+    "title": "Privacidade e termos",
+    "draftTitle": "Versão provisória",
+    "draft": "O Orbitu está em desenvolvimento. Este resumo descreve como ele funciona e será trocado pelo texto jurídico revisado antes da abertura ao público. Quando isso acontecer, pediremos seu aceite de novo.",
+    "sections": {
+      "sees": {
+        "title": "O que a outra pessoa vê",
+        "body": "Seu nome, seu avatar, os matches, as mensagens e os planos da órbita que vocês dividem."
+      },
+      "hidden": {
+        "title": "O que a outra pessoa não vê",
+        "body": "Seus votos, sua lista de Talvez, seu progresso e suas outras órbitas."
+      },
+      "limits": {
+        "title": "Bom saber",
+        "body": "Um match mostra que os dois curtiram. Se alguém mudar o voto, o match fica inativo e os dois percebem. Quem administra o banco de dados tem acesso técnico às informações, porque o servidor precisa comparar os votos."
+      },
+      "data": {
+        "title": "O que guardamos da sua conta",
+        "body": "E-mail, nome, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+      },
+      "rules": {
+        "title": "Regras de uso",
+        "body": "O Orbitu é para maiores de 18 anos e para pessoas que já se conhecem. Não use o app para pressionar, ameaçar ou vigiar alguém."
+      }
+    }
+  },
+  "inbox": {
+    "title": "E-mails capturados",
+    "body": "Só existe no ambiente local. Nenhuma destas mensagens foi enviada.",
+    "empty": "Nenhum e-mail ainda. Crie uma conta para ver o primeiro.",
+    "to": "Para {to}",
+    "open": "Abrir o link"
+  },
+  "emails": {
+    "verify": {
+      "subject": "Confirme seu e-mail no Orbitu",
+      "body": "Abra o link e digite a senha que você criou no cadastro. O link vale por 24 horas.",
+      "action": "Confirmar e-mail",
+      "footer": "Se você não criou uma conta, ignore este e-mail. Sem a senha, ela não será ativada."
+    },
+    "existing": {
+      "subject": "Você já tem um cadastro no Orbitu",
+      "body": "Alguém tentou criar uma conta com este e-mail, que já está cadastrado. Se foi você, entre na sua conta ou crie uma senha nova.",
+      "action": "Criar senha nova",
+      "footer": "Se não foi você, ignore este e-mail. Nada muda sem a sua ação."
+    },
+    "reset": {
+      "subject": "Crie uma senha nova no Orbitu",
+      "body": "O link vale por 1 hora e só funciona uma vez. Ao concluir, todas as sessões abertas serão encerradas.",
+      "action": "Criar senha nova",
+      "footer": "Se não foi você, ignore este e-mail. Nada muda sem a sua ação."
+    },
+    "passwordChanged": {
+      "subject": "Sua senha do Orbitu mudou",
+      "body": "A senha da sua conta foi alterada e as outras sessões foram encerradas. Se foi você, não precisa fazer nada.",
+      "action": "Não fui eu, criar outra senha",
+      "footer": "Enviamos este aviso sempre que a senha muda."
+    },
+    "twoFactorOff": {
+      "subject": "Verificação em duas etapas desativada",
+      "body": "Sua conta no Orbitu agora pede só a senha para entrar. Se foi você, não precisa fazer nada.",
+      "action": "Ver segurança da conta",
+      "footer": "Se não foi você, crie uma senha nova e ative a verificação de novo."
+    }
   }
 }

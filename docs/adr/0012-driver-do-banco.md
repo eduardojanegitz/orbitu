@@ -1,6 +1,6 @@
 # ADR 0012: Driver do banco
 
-- **Status:** Proposta
+- **Status:** Aceita em 17/12/2026
 - **Data:** 2026-12-17
 - **Altera:** [ADR 0002](0002-versoes-e-bibliotecas.md), só no adaptador do Prisma
 

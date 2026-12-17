@@ -1,9 +1,39 @@
 import { z } from 'zod'
 
+// .env usa "CHAVE=" para o que ainda não foi preenchido.
+const optional = z
+  .string()
+  .optional()
+  .transform((value) => value || undefined)
+
 // As variáveis entram aqui na entrega que as usa.
-const schema = z.object({
-  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
-})
+const schema = z
+  .object({
+    APP_URL: z.url({ protocol: /^https?$/ }).transform((url) => new URL(url).origin),
+    DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+    BETTER_AUTH_SECRET: z.string().min(32),
+    GOOGLE_CLIENT_ID: optional,
+    GOOGLE_CLIENT_SECRET: optional,
+    // capture grava os e-mails em .mail/, só fora da Vercel. Vazio desliga o cadastro por senha.
+    EMAIL_TRANSPORT: optional.pipe(z.enum(['capture', 'resend']).optional()),
+    MAIL_DIR: optional.transform((dir) => dir ?? '.mail'),
+    RESEND_API_KEY: optional,
+    EMAIL_FROM: optional,
+    VERCEL: optional,
+  })
+  .superRefine((env, ctx) => {
+    const fail = (name: string) => ctx.addIssue({ code: 'custom', path: [name], message: name })
+    if (env.GOOGLE_CLIENT_ID && !env.GOOGLE_CLIENT_SECRET) fail('GOOGLE_CLIENT_SECRET')
+    if (env.GOOGLE_CLIENT_SECRET && !env.GOOGLE_CLIENT_ID) fail('GOOGLE_CLIENT_ID')
+    if (env.EMAIL_TRANSPORT === 'resend') {
+      if (!env.RESEND_API_KEY) fail('RESEND_API_KEY')
+      if (!env.EMAIL_FROM) fail('EMAIL_FROM')
+    }
+    if (env.VERCEL) {
+      if (env.EMAIL_TRANSPORT === 'capture') fail('EMAIL_TRANSPORT')
+      if (!env.APP_URL.startsWith('https://')) fail('APP_URL')
+    }
+  })
 
 export type Env = z.infer<typeof schema>
 
