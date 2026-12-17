@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>
+html{scroll-padding-top:72px}
+.in{width:min(1160px,100% - 40px);margin:auto}
+.top{position:sticky;top:0;z-index:5;background:var(--color-bg);border-bottom:4px solid var(--color-line)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 0}
+.top .logo{height:32px;width:auto}.top nav{display:flex;gap:18px;margin-right:auto;font-weight:500}
+.top nav a{min-height:44px;display:grid;place-items:center}
+.hero{padding:64px 0 72px}.hero .in{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:end}
+.hero h1{font-size:var(--text-hero);line-height:.92}.hero p{margin-top:22px;max-width:48ch;font-size:var(--text-lg)}
+.hero .duo{display:flex}.hero .duo>*{width:50%}
+section{border-top:4px solid var(--color-line);padding:64px 0}
+section h2{font-size:var(--text-heading);margin-bottom:14px}
+.lead{max-width:62ch;margin-bottom:36px}
+.colors{display:grid;grid-template-columns:2fr 1.4fr 1.4fr 1.2fr 1.6fr;border:4px solid var(--color-line);border-radius:26px;overflow:hidden;margin-bottom:36px}
+.colors div{min-height:190px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--color-on-vivid)}
+.colors div:last-child{color:var(--palette-cosmic-cream)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-top:2px solid var(--color-line)}thead th{border:0}
+.chip{display:inline-block;min-width:104px;padding:4px 12px;border:2px solid var(--color-line);border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.type{display:grid;gap:22px}.type div{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:baseline}
+.type p:first-child{font-family:var(--font-display);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.parts{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 40px}
+.parts>div{grid-column:span 6;min-width:0}.parts>.w7{grid-column:span 7}.parts>.w5{grid-column:span 5}
+.parts h3{font-size:1.45rem;margin-bottom:6px}.parts h3+p{margin-bottom:18px;max-width:54ch}
+.flow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.stack{display:grid;gap:16px}
+.rhythms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rhythm{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--color-surface);border:var(--stroke-strong) solid var(--color-line);border-radius:var(--radius-card);padding:22px;display:flex;flex-direction:column}
+.rhythm .room{height:120px;display:grid;place-items:center}.rhythm b{font:800 1.5rem var(--font-display);letter-spacing:-.03em;margin:12px 0 4px}
+.ball{width:58px;height:58px;border-radius:50%;background:var(--color-accent);border:var(--stroke-strong) solid var(--color-line)}
+.copy{display:grid;gap:0}.copy>div{display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;padding:18px 0;border-top:2px solid var(--color-line)}
+.copy h3{font-size:1.15rem}.copy .no{color:var(--color-text-muted)}
+#toasts{position:fixed;left:50%;bottom:20px;translate:-50%;width:min(440px,100% - 32px);z-index:9}
+@media(max-width:820px){
+ .hero .in,.type div,.rhythms{grid-template-columns:minmax(0,1fr)}.hero .duo{max-width:300px}
+ .parts{grid-template-columns:minmax(0,1fr)}.parts>div,.parts>.w7,.parts>.w5{grid-column:1/-1}.colors{grid-template-columns:1fr 1fr}.colors div{min-height:120px}
+ .colors div:last-child{grid-column:1/-1}.copy>div{grid-template-columns:minmax(0,1fr);gap:6px}
+ .top nav{order:3;width:100%;overflow-x:auto}section{padding:48px 0}.type div{gap:4px}html{scroll-padding-top:130px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div id="logo"></div>
+<nav aria-label="Seções"><a href="#cor">Cor</a><a href="#tipo">Tipo</a><a href="#pecas">Peças</a><a href="#ritmo">Ritmo</a><a href="#voz">Voz</a></nav>
+<div class="segmented" role="radiogroup" aria-label="Tema" id="theme"><label><input type="radio" name="t" value="auto" checked><span>Auto</span></label><label><input type="radio" name="t" value="day"><span>Day</span></label><label><input type="radio" name="t" value="night"><span>Night</span></label></div></div></header>
+<main>
+<div class="hero"><div class="in"><div><h1>As peças do universo</h1><p>Tudo o que as telas do Orbitu vão usar, nos dois temas. Os componentes desta página respondem de verdade; os dados são de exemplo.</p></div><div class="duo"><div id="hp"></div><div id="hs"></div></div></div></div>
+
+<section id="cor"><div class="in"><h2>Cor é superfície, tinta é leitura</h2><p class="lead">As cores vivas preenchem formas. Textos e contornos usam sempre a tinta do tema. Coral chama para a ação, amarelo marca, lavanda acompanha.</p>
+<div class="colors"><div style="background:var(--palette-cosmic-cream)"><b>Cosmic Cream</b>#F8EFDC</div><div style="background:var(--palette-meteor-coral)"><b>Meteor Coral</b>#FF7656</div><div style="background:var(--palette-orbit-lavender)"><b>Orbit Lavender</b>#B7A1ED</div><div style="background:var(--palette-stellar-yellow)"><b>Stellar Yellow</b>#FBCB48</div><div style="background:var(--palette-deep-cosmos)"><b>Deep Cosmos</b>#282139</div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela de contraste"><table><thead><tr><th scope="col">Uso</th><th scope="col">Mínimo</th><th scope="col">Cosmic Day</th><th scope="col">Cosmic Night</th></tr></thead><tbody id="audit"></tbody></table></div></div></section>
+
+<section id="tipo"><div class="in"><h2>Um fala alto, outro explica</h2><p class="lead">Bricolage Grotesque, peso 800, para títulos. DM Sans para todo o resto. Texto de leitura nunca fica abaixo de 14 px.</p>
+<div class="type"><div><p style="font-size:var(--text-hero)">Deu match</p><p>Abertura, até 102 px</p></div><div><p style="font-size:var(--text-heading)">O universo é de vocês</p><p>Seção, 32 a 54 px</p></div><div><p style="font-size:var(--text-title)">O da mala trocada</p><p>Card, 26 px</p></div><div><p style="font:400 var(--text-md)/1.5 var(--font-text);letter-spacing:0">A viagem dos sonhos começa com a bagagem de um mágico profissional.</p><p>Texto, 17 px</p></div><div><p style="font:400 var(--text-sm)/1.5 var(--font-text);letter-spacing:0;color:var(--color-text-muted)">O código expira em 24 horas.</p><p>Apoio, 14 px</p></div></div></div></section>
+
+<section id="pecas"><div class="in"><h2>Peças para montar telas</h2><p class="lead">Contorno grosso indica que algo é um objeto. Sombra sólida fica para o que é mais importante tocar. Se tudo tem sombra, nada se destaca.</p>
+<div class="parts">
+<div class="w7"><h3>Botões</h3><p>Uma ação principal por tela. O nome do botão diz o que acontece.</p><div class="stack"><div class="flow"><button class="btn btn-primary" type="button" id="invite">Criar convite</button><button class="btn" type="button" id="copy">Copiar código</button><button class="btn btn-quiet" type="button" id="later">Agora não</button></div><div class="flow"><button class="btn btn-danger" type="button" id="endBtn">Encerrar órbita</button><button class="btn btn-primary" type="button" disabled>Indisponível</button></div></div></div>
+<div class="w5"><h3>Votos</h3><p>Forma, ícone e posição diferem, então a cor não trabalha sozinha.</p><div class="flow" id="votes"></div></div>
+<div><h3>Campos</h3><p>O erro aparece ao sair do campo e diz como resolver.</p><div class="field"><label for="code">Código do convite</label><input id="code" autocomplete="off" aria-describedby="codeHint codeErr" placeholder="ORB-4821"><span class="hint" id="codeHint">Três letras e quatro números, como ORB-4821.</span><span id="codeErr" aria-live="polite"></span></div></div>
+<div><h3>Preferências</h3><p>Mudam na hora, sem botão de salvar.</p><label class="choice"><input class="switch" type="checkbox" role="switch" checked><span>Avisar quando der match</span></label><label class="choice"><input class="switch" type="checkbox" role="switch" id="spoiler"><span>Esconder possíveis spoilers</span></label></div>
+<div><h3>Card de conteúdo</h3><p>Ligue "Esconder possíveis spoilers" para ver a versão coberta.</p><article class="card"><div class="card-art" id="art"></div><div class="card-copy"><span class="tag">Temporada 1, episódio 3</span><h3 id="cardT"></h3><p id="cardP"></p></div></article></div>
+<div><h3>Matches e seus estados</h3><p>Cada estado tem um desenho próprio. O inativo nunca explica de quem partiu a mudança.</p><div id="rows"></div></div>
+<div><h3>Avisos</h3><p>Dizem o que houve e o que fazer.</p><div class="stack"><div class="notice notice-danger"><b>Não conseguimos registrar seu voto.</b><br>Confira sua conexão e vote de novo.</div><div class="notice notice-success"><b>E-mail confirmado.</b><br>Agora você já pode criar sua primeira órbita.</div></div></div>
+<div><h3>Conversa</h3><p>A própria mensagem muda de lado e de cor. Falhas oferecem nova tentativa.</p><div class="chat"><div class="bubble">A gente precisa falar daquela mala</div><div class="bubble mine">Sexta, com pipoca?</div><span class="hint">Enviada às 20h14</span></div></div>
+<div><h3>Tela vazia</h3><p>Convida para a próxima ação.</p><div class="empty"><div class="duo"><div id="ep"></div><div id="es"></div></div><h4 style="font-size:1.5rem">Ainda não rolou uma conexão cósmica</h4><p>Os matches da órbita aparecem aqui.</p><a class="btn" href="../brand/rodada-2/index.html">Descobrir episódios</a></div></div>
+<div><h3>Carregando</h3><p>Guarda o lugar do conteúdo e evita saltos na tela.</p><div class="skeleton" role="status" aria-label="Carregando episódios"><i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 7"/><circle cx="24" cy="7" r="6" fill="currentColor"/></svg></i><i style="width:80%"></i><i style="width:55%"></i></div></div>
+<div class="w7"><h3>Navegação</h3><p>Quatro destinos no celular. No desktop, a mesma lista vira lateral.</p><nav class="nav" aria-label="Exemplo de navegação" id="nav"></nav></div>
+<div class="w5"><h3>Órbita ativa</h3><p>Sempre visível ao votar, para ninguém votar na órbita errada.</p><div class="orbit-chip"><span class="bodies" aria-hidden="true"><i>V</i><i>L</i></span>Você e Lia</div></div>
+</div></div></section>
+
+<section id="ritmo"><div class="in"><h2>Três ritmos, uma física</h2><p class="lead">Toque em cada um. Com movimento reduzido no sistema, as mudanças são imediatas e nenhuma informação se perde.</p><div class="rhythms">
+<button class="rhythm" type="button" data-r="touch"><span class="room"><span class="ball"></span></span><b>Toque</b><span>160 ms. Botões, votos e chaves. Responde antes de a pessoa pensar.</span></button>
+<button class="rhythm" type="button" data-r="orbit"><span class="room"><span class="ball"></span></span><b>Órbita</b><span>420 ms. Cards, telas e painéis. Chega, passa um pouco e volta.</span></button>
+<button class="rhythm" type="button" data-r="bigbang"><span class="room"><span class="ball"></span></span><b>Big bang</b><span>640 ms. Só para match e conquista. Se aparecer todo dia, perde a graça.</span></button></div></div></section>
+
+<section id="voz"><div class="in"><h2>Humor tem hora</h2><p class="lead">O Planeta se empolga, a Estrela ironiza e a interface informa. Quando há perda, segurança ou privacidade em jogo, só a interface fala.</p><div class="copy" id="copyTable"></div></div></section>
+</main>
+<div id="toasts" role="status"></div>
+<dialog class="sheet" id="endDlg" aria-labelledby="endT"><h3 id="endT">Encerrar a órbita com Lia?</h3><p>O chat, os matches e os planos deixam de ficar acessíveis para vocês dois. Novos votos e mensagens ficam bloqueados.</p><div class="actions"><button class="btn" type="button" value="keep" autofocus>Manter órbita</button><button class="btn btn-danger" type="button" value="end">Encerrar órbita</button></div></dialog>
+
+<script src="../brand/rodada-2/brand.js"></script>
+<script src="contrast.js"></script>
+<script>
+const $ = id => document.getElementById(id), root = document.documentElement;
+const dark = matchMedia('(prefers-color-scheme:dark)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+let choice = 'auto';
+const applyTheme = () => root.dataset.theme = choice === 'auto' ? (dark.matches ? 'night' : 'day') : choice;
+$('theme').onchange = e => { choice = e.target.value; applyTheme(); }; dark.onchange = applyTheme; applyTheme();
+Mascot.setStill(calm.matches); calm.onchange = e => Mascot.setStill(e.matches);
+$('logo').innerHTML = logo();
+const hero = [new Mascot($('hp'), 'planet'), new Mascot($('hs'), 'star')]; new Mascot($('ep'), 'planet', 'maybe'); new Mascot($('es'), 'star', 'maybe');
+
+fetch('tokens.css').then(r => r.text()).then(css => {
+  const cell = x => `<td><span class="chip" style="color:${x.fg};background:${x.bg}">${x.ratio.toFixed(1).replace('.', ',')}:1</span> ${x.ok ? 'passa' : '<b>reprova</b>'}</td>`;
+  $('audit').innerHTML = audit(css).map(r => `<tr><th scope="row" style="font-weight:500">${r.use}</th><td>${String(r.min).replace('.', ',')}:1</td>${cell(r.day)}${cell(r.night)}</tr>`).join('');
+}).catch(() => $('audit').innerHTML = '<tr><td colspan="4">Abra esta página pelo servidor local para ver a tabela.</td></tr>');
+
+let toastTimer;
+function toast(text, action, run) {
+  clearTimeout(toastTimer);
+  $('toasts').innerHTML = `<div class="toast"><span>${text}</span><button class="btn" type="button">${action}</button></div>`;
+  $('toasts').querySelector('button').onclick = () => { $('toasts').innerHTML = ''; run?.(); };
+  toastTimer = setTimeout(() => $('toasts').innerHTML = '', 8000);
+}
+$('invite').onclick = e => {
+  const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true'); b.setAttribute('aria-disabled', 'true'); b.textContent = 'Criando convite…';
+  setTimeout(() => { b.removeAttribute('aria-busy'); b.removeAttribute('aria-disabled'); b.textContent = 'Criar convite'; toast('Convite de exemplo criado.', 'Fechar'); }, 1400);
+};
+$('copy').onclick = () => navigator.clipboard.writeText('ORB-4821').then(() => toast('Código copiado.', 'Fechar'), () => toast('O navegador não permitiu copiar. O código é ORB-4821.', 'Fechar'));
+$('later').onclick = () => toast('Tudo bem. O convite continua em Órbitas.', 'Fechar');
+$('endBtn').onclick = () => $('endDlg').showModal();
+$('endDlg').onclick = e => { const v = e.target.value; if (!v) return; $('endDlg').close(); if (v === 'end') toast('Órbita de exemplo encerrada.', 'Fechar'); };
+
+const VOTE = { no: ['Não curtir', '<path d="M7 8Q15 14 25 25M25 7Q17 15 7 25" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>'], maybe: ['Talvez', '<path d="M9 11C9 3 23 3 23 11C23 17 16 16 16 21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="28" r="3" fill="currentColor"/>'], like: ['Curtir', '<path d="M16 28C4 19 2 12 6 7C10 3 15 5 16 10C18 4 24 3 27 8C30 13 26 20 16 28Z" fill="currentColor"/>'] };
+$('votes').innerHTML = Object.entries(VOTE).map(([k, [l, i]]) => `<button class="vote vote-${k}" type="button" data-v="${k}" aria-label="${l}"><svg viewBox="0 0 32 32" aria-hidden="true">${i}</svg></button>`).join('');
+$('votes').onclick = e => { const b = e.target.closest('button'); if (!b) return; hero.forEach(m => m.pose(b.dataset.v)); toast(`Você tocou em ${b.getAttribute('aria-label')}.`, 'Fechar'); };
+
+const code = $('code');
+const check = () => { const v = code.value.trim(), bad = v && !/^[a-z]{3}-?\d{4}$/i.test(v); code.toggleAttribute('aria-invalid', !!bad); if (bad) code.setAttribute('aria-invalid', 'true'); $('codeErr').className = bad ? 'error' : ''; $('codeErr').textContent = bad ? 'Esse código não está completo. Use três letras e quatro números.' : ''; };
+code.onblur = check; code.oninput = () => code.hasAttribute('aria-invalid') && check();
+
+const ep = EPISODES[2];
+function cover(on) {
+  $('art').innerHTML = on ? `<div class="veil"><svg viewBox="0 0 220 220" width="150" role="img" aria-label="Imagem escondida"><circle cx="110" cy="110" r="92" fill="currentColor"/><path d="${sparkle(110, 110, 58, 42)}" transform="rotate(14 110 110)" fill="${YEL}"/><path d="M6 140Q110 196 214 78" fill="none" stroke="${CREAM}" stroke-width="13" stroke-linecap="round"/></svg></div>` : ep.art;
+  $('cardT').textContent = ep.title; $('cardP').textContent = on ? 'Sinopse escondida para evitar spoilers.' : ep.text;
+}
+$('spoiler').onchange = e => cover(e.target.checked); cover(false);
+
+const S = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const STATUS = [['Pendente', `<circle cx="12" cy="12" r="9" ${S} stroke-dasharray="4 5"/>`, 1], ['Planejado para sexta, 20h', `<path d="M4 6h16v14H4ZM4 11h16M8 3v4M16 3v4" ${S}/>`, 3], ['Realizado', `<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.500l3.500 3.500L17 9" fill="none" stroke="var(--color-bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`, 4], ['Inativo', `<path d="M5 12h14" ${S}/>`, 5]];
+$('rows').innerHTML = STATUS.map(([t, i, n]) => `<div class="match-row ${t === 'Inativo' ? 'inactive' : ''}"><div class="thumb">${EPISODES[n].art}</div><div><h4>${EPISODES[n].title}</h4><span class="status"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${t}</span></div></div>`).join('');
+
+const NAV = [['Descobrir', `<path d="M8 2.500h13v14H8Z" ${S}/><path d="M3 8v13.500h12" ${S}/>`], ['Nossos', `<path d="${sparkle(12, 12, 10.5)}" fill="currentColor"/>`], ['Chat', `<path d="M4 5h16v11h-9l-5 4v-4H4Z" ${S}/>`], ['Você', `<circle cx="12" cy="7.500" r="4.500" ${S}/><path d="M3 21Q4 15 12 15T21 21" ${S}/>`]];
+$('nav').innerHTML = NAV.map(([t, i], n) => `<button type="button" ${n ? '' : 'aria-current="page"'}><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${t}</button>`).join('');
+$('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('nav').querySelector('[aria-current]').removeAttribute('aria-current'); b.setAttribute('aria-current', 'page'); };
+
+const R = { touch: [[{ transform: 'scale(1)' }, { transform: 'scale(.78)' }, { transform: 'scale(1)' }], 160], orbit: [[{ transform: 'translateX(-190px)' }, { transform: 'none' }], 420], bigbang: [[{ transform: 'scale(0) rotate(-60deg)' }, { transform: 'scale(1.700,1.300)', offset: .55 }, { transform: 'none' }], 640] };
+document.querySelectorAll('.rhythm').forEach(b => b.onclick = () => { if (calm.matches) return; const [k, duration] = R[b.dataset.r]; b.querySelector('.ball').animate(k, { duration, easing: 'cubic-bezier(.3,1.5,.5,1)' }); if (b.dataset.r === 'bigbang') { hero.forEach(m => m.pose('match')); setTimeout(() => hero.forEach(m => m.pose('idle')), 1800); } });
+
+const COPY = [['Primeiro acesso', 'Bora descobrir algo juntos?', 'Bem-vindo(a) à nossa plataforma!'], ['Dúvida no voto', 'Houston, temos uma indecisão.', 'Voto "Talvez" registrado com sucesso.'], ['Match desativado', 'Este match não está mais ativo.', 'Lia mudou de ideia.'], ['Notificação na tela bloqueada', 'Tem novidade na sua órbita.', 'Deu match: O da mala trocada, com Lia'], ['Convite expirado', 'Este convite expirou. Peça um novo para quem convidou você.', 'Ops! Esse cometa já passou.'], ['Excluir conta', 'Excluir sua conta apaga seus dados. Essa ação não pode ser desfeita.', 'Vai mesmo abandonar a galáxia?']];
+$('copyTable').innerHTML = COPY.map(([s, y, n]) => `<div><h3>${s}</h3><p><b>Assim</b><br>${y}</p><p class="no"><b>Assim não</b><br>${n}</p></div>`).join('');
+</script>
+</body>
+</html>

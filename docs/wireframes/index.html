@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-system/tokens.css"><link rel="stylesheet" href="../design-system/components.css">
+<style>
+/* Visualizador */
+body{min-height:100dvh}
+.view{display:grid;grid-template-columns:230px minmax(0,1fr) 270px;height:100dvh}
+.list{border-right:3px solid var(--color-line);overflow:auto;padding:18px 14px}
+.list h2{font-size:1rem;letter-spacing:-.01em;margin:18px 0 4px 8px}.list h2:first-of-type{margin-top:14px}
+.list button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:.92rem;min-height:32px}
+.list button[aria-current]{background:var(--color-highlight);font-weight:700}
+.list .logo{height:30px;width:auto}
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 18px;border-bottom:3px solid var(--color-line)}
+.ctl .btn{min-height:44px;padding:6px 16px}.ctl .segmented span{min-height:38px;padding:0 14px}
+.steps{font-weight:700;margin-right:auto}
+.room{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:var(--color-halo)}
+.notes{border-left:3px solid var(--color-line);padding:22px 18px;overflow:auto}
+.notes h1{font-size:1.6rem;margin-bottom:10px}.notes h2{font-size:1.05rem;margin:20px 0 4px}
+.who{display:inline-block;margin-bottom:14px}
+#pick{display:none}
+#say{position:absolute;left:12px;right:12px;bottom:70px;z-index:4}
+
+/* Baixa fidelidade: só cinza e tinta, para avaliar estrutura */
+.frame{--g1:#fff;--g2:#ECEAF0;--g3:#C9C5D2;position:relative;flex:none;background:var(--g1);border:3px solid var(--color-line);border-radius:22px;overflow:hidden;transform-origin:center;container-type:inline-size;font:400 16px/1.45 var(--font-text)}
+.scroll{height:100%;overflow:auto}
+.frame h1,.frame h2{font-family:var(--font-text);letter-spacing:-.01em}.frame h1{font-size:1.5rem;outline:0}.frame h2{font-size:1.1rem}
+.w-page{max-width:440px;margin:auto;padding:24px 20px 32px;display:grid;gap:14px}
+.w-btn{min-height:46px;padding:9px 18px;border:2px solid var(--color-line);border-radius:10px;background:var(--g1);font-weight:700;cursor:pointer}
+.w-btn.main{background:var(--color-line);color:#fff}.w-btn.link{border-color:transparent;text-decoration:underline;justify-self:start;padding-inline:4px;font-weight:500}
+.w-btn[aria-pressed=true]{background:var(--g3)}
+.w-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.w-row:has([aria-pressed]){justify-content:flex-start}
+.w-img{display:grid;place-items:center;text-align:center;padding:12px;border-radius:10px;border:2px dashed #8b849b;background:repeating-linear-gradient(135deg,var(--g2) 0 10px,#F5F4F7 10px 20px)}
+.w-img span{background:var(--g1);padding:2px 10px;border-radius:6px;font-size:.9rem}
+.w-box{background:var(--g2);border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.w-field{display:grid;gap:4px;font-weight:700}.w-field input{min-height:46px;border:2px solid var(--color-line);border-radius:10px;padding:8px 12px;background:var(--g1);width:100%;font-weight:400}.w-field small,.w-line small{display:block;font-weight:400;color:#5E5573;font-size:.88rem}
+.w-check{display:flex;gap:10px;align-items:center;min-height:44px}.w-check input{width:22px;height:22px;flex:none;accent-color:var(--color-line)}
+.w-line{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;text-align:left;border:0;border-bottom:2px solid var(--g3);background:none;padding:8px 4px;cursor:pointer;font-weight:500}.w-line i{font-style:normal;font-size:1.4rem}
+.w-sw{width:46px;height:26px;border:2px solid var(--color-line);border-radius:99px;position:relative;flex:none}.w-sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--color-line);left:3px;top:3px}.w-sw.on{background:var(--g3)}.w-sw.on::after{left:23px}
+.w-votes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.w-votes .w-btn{padding-inline:6px}
+.w-grid{display:grid;gap:10px}
+.w-land>header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:2px solid var(--color-line);position:sticky;top:0;background:var(--g1);z-index:2}
+.w-land section{padding:36px 20px;border-bottom:2px solid var(--g3);display:grid;gap:14px;max-width:960px;margin:auto}.w-land .hero{justify-items:center;text-align:center}.w-land .hero .w-img{width:100%}
+.w-app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.w-app>header{padding:10px 16px;border-bottom:2px solid var(--g3)}.w-chip{min-height:44px;border:2px solid var(--color-line);border-radius:99px;background:var(--g1);padding:4px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.w-app>nav{grid-row:3;position:sticky;bottom:0;display:flex;background:var(--g1);border-top:2px solid var(--color-line);z-index:2}
+.w-app>nav button{flex:1;min-height:54px;border:0;background:none;cursor:pointer;font-size:.92rem;padding:4px}.w-app>nav [aria-current]{background:var(--g3);font-weight:700}
+.w-main{grid-row:2;padding:16px 18px 26px;display:grid;gap:12px;align-content:start;min-width:0}
+.w-bar{display:flex;justify-content:space-between;align-items:center;gap:10px}.w-disc{display:grid;gap:14px}.w-disc h2{margin:10px 0 4px}
+.w-chat{display:grid;gap:8px}.w-msg{background:var(--g2);border:0;border-radius:12px;padding:10px 14px;width:fit-content;max-width:85%;text-align:left}.w-msg.mine{justify-self:end;background:var(--g3)}.w-msg.card{border:2px solid var(--color-line);background:var(--g1);cursor:pointer}.w-send{display:flex;gap:8px;align-items:end}.w-send .w-field{flex:1}
+@container (min-width:800px){
+ .w-land section{padding:56px 32px}.w-land .two{grid-template-columns:1fr 1fr}.w-grid{grid-template-columns:repeat(3,1fr)}
+ .w-app{grid-template:auto 1fr/200px 1fr}.w-app>header{grid-column:1/3}.w-app>nav{grid-area:2/1;flex-direction:column;border-top:0;border-right:2px solid var(--g3);padding:14px 10px;position:static;justify-content:start}.w-app>nav button{flex:none;text-align:left;padding:8px 14px;border-radius:10px;font-size:1rem}
+ .w-main{grid-area:2/2;width:100%;max-width:760px;margin:0 auto;padding:28px 32px}.w-disc{grid-template-columns:1.6fr 1fr;gap:32px}
+ .w-page{padding-top:48px}
+}
+@media(max-width:1000px){
+ .view{display:block;height:auto}.list,.notes{border:0}.list{padding:14px 16px 0}.list>:not(#brand,#pick){display:none}
+ #pick{display:block;width:100%;min-height:48px;margin-top:10px;border:3px solid var(--color-line);border-radius:14px;background:var(--color-surface);padding:8px 12px;font:inherit;color:inherit}
+ .ctl{padding:12px 16px}.room{height:min(760px,86dvh)}
+}
+</style>
+</head>
+<body>
+<div class="view">
+  <nav class="list" id="list" aria-label="Telas"><div id="brand"></div><select id="pick" aria-label="Escolher tela"></select></nav>
+  <div class="center">
+    <div class="ctl"><button class="btn" type="button" id="prev">Anterior</button><button class="btn btn-primary" type="button" id="next">Próximo passo</button><span class="steps" id="steps" aria-live="polite"></span>
+      <div class="segmented" role="radiogroup" aria-label="Formato"><label><input type="radio" name="f" value="m" checked><span>Celular</span></label><label><input type="radio" name="f" value="d"><span>Desktop</span></label></div></div>
+    <div class="room" id="room"><div class="frame" id="frame"><div class="scroll" id="scroll"></div><div id="say" role="status"></div></div></div>
+  </div>
+  <aside class="notes" id="notes"></aside>
+</div>
+<script src="../brand/rodada-2/brand.js"></script>
+<script src="screens.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let state = initialState(), here = 'landing', step = 0, size = [375, 740], timer;
+$('brand').innerHTML = logo();
+const groups = [...new Set(Object.values(SCREENS).map(x => x.group))];
+$('list').insertAdjacentHTML('beforeend', groups.map(g => `<h2>${g}</h2>` + Object.entries(SCREENS).filter(([, x]) => x.group === g).map(([id, x]) => `<button type="button" data-id="${id}">${x.name}</button>`).join('')).join(''));
+$('pick').innerHTML = groups.map(g => `<optgroup label="${g}">${Object.entries(SCREENS).filter(([, x]) => x.group === g).map(([id, x]) => `<option value="${id}">${x.name}</option>`).join('')}</optgroup>`).join('');
+
+function draw(moved) {
+  const x = SCREENS[here], top = $('scroll').scrollTop;
+  $('scroll').innerHTML = x.view(state);
+  $('scroll').scrollTop = moved ? 0 : top;
+  $('list').querySelectorAll('[data-id]').forEach(b => b.dataset.id === here ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  $('pick').value = here;
+  $('steps').textContent = step < 0 ? 'Fora da jornada principal' : `Passo ${step + 1} de ${JOURNEY.length}`;
+  $('prev').disabled = step === 0; $('next').disabled = step === JOURNEY.length - 1; $('next').textContent = step < 0 ? 'Retomar jornada' : 'Próximo passo';
+  $('notes').innerHTML = `<span class="tag who">${state.guest ? 'Visão da Lia, convidada' : 'Visão do Téo, quem convida'}</span><h1>${x.name}</h1><p>${x.why}</p>${x.open ? `<h2>Em aberto</h2><p>${x.open}</p>` : ''}`;
+}
+let resume = 0;
+function go(id) {
+  here = id;
+  // Reconhece quando a navegação livre continua na jornada.
+  const ahead = JOURNEY.findIndex(([j, g, a], i) => i >= resume && i <= resume + 1 && j === id && !!g === state.guest && !!a === state.accepted);
+  step = ahead; if (ahead >= 0) resume = ahead;
+  draw(true);
+}
+function jump(i) {
+  const [id, g, a] = JOURNEY[i];
+  if (i === 0) state = initialState();
+  state.guest = !!g; state.accepted = !!a; state.plan = i >= JOURNEY.findIndex(j => j[0] === 'chat');
+  if (id === 'treino') state.train = 0;
+  step = resume = i; here = id; draw(true);
+}
+$('next').onclick = () => jump(step < 0 ? resume : Math.min(step + 1, JOURNEY.length - 1));
+$('prev').onclick = () => jump(step < 0 ? resume : Math.max(step - 1, 0));
+$('list').onclick = e => e.target.dataset.id && go(e.target.dataset.id);
+$('pick').onchange = e => go(e.target.value);
+$('frame').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const same = b.dataset.act || '', r = b.dataset.act ? act(b.dataset.act, state, $('msg')?.value) : {};
+  if (r.say) { clearTimeout(timer); $('say').innerHTML = `<div class="toast">${r.say}</div>`; timer = setTimeout(() => $('say').innerHTML = '', 3500); }
+  const to = r.go || b.dataset.go;
+  if (to) { go(to); $('scroll').querySelector('h1')?.focus({ preventScroll: true }); }
+  else { draw(false); [...$('scroll').querySelectorAll('[data-act]')].find(x => x.dataset.act === same)?.focus({ preventScroll: true }); }
+};
+function fit() {
+  const f = $('frame'), r = $('room'), k = Math.min(1, (r.clientWidth - 28) / size[0], (r.clientHeight - 28) / size[1]);
+  f.style.width = size[0] + 'px'; f.style.height = size[1] + 'px'; f.style.transform = `scale(${k})`;
+  f.style.margin = `${-(size[1] * (1 - k)) / 2}px ${-(size[0] * (1 - k)) / 2}px`;
+}
+document.querySelectorAll('[name=f]').forEach(r => r.onchange = () => { size = r.value === 'm' ? [375, 740] : [1180, 760]; fit(); });
+new ResizeObserver(fit).observe($('room')); fit(); jump(0);
+</script>
+</body>
+</html>

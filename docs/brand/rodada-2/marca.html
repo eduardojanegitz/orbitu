@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, folha da marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.in{width:min(1180px,100% - 40px);margin:auto}
+section{padding:64px 0;border-bottom:4px solid var(--deep)}
+h1{font-size:clamp(2.6rem,6.500vw,5rem);margin-bottom:34px;max-width:13ch}
+h2{font-size:clamp(2.1rem,4.500vw,3.600rem);margin-bottom:14px;max-width:16ch}
+.lead{max-width:60ch;font-size:1.1rem;margin-bottom:34px}
+.hero{background:var(--lav)}
+.hero .logo{width:100%}
+.uses{display:grid;grid-template-columns:repeat(4,1fr);border:4px solid var(--deep);border-radius:26px;overflow:hidden;margin-top:40px}
+.uses div{padding:34px 24px;display:grid;place-items:center;min-height:170px}
+.uses .logo{width:100%;max-height:100px}
+.sizes{display:flex;flex-wrap:wrap;gap:34px;align-items:end;margin-top:30px;font-size:.9rem}
+.sizes .logo{width:auto;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.mood{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:18px 12px 14px;background:var(--surface);color:var(--ink);border:4px solid var(--line);border-radius:22px;cursor:pointer}
+.mood span{grid-column:1/3;font-weight:700;font-size:1.05rem}
+.night{background:var(--bg);color:var(--ink)}
+.night .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+ul{padding-left:1.1em;max-width:64ch;display:grid;gap:10px}
+@media(max-width:760px){.uses{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div class="in"><h1>Almanaque, agora com ginga</h1><div id="big"></div></div></section>
+<section><div class="in"><h2>O lettering refinado</h2><ul><li>Cada letra ganhou uma inclinação própria. Na Rodada 1, todas estavam alinhadas à régua.</li><li>A perna do R chuta para fora, o T tem ombros caídos e o U é mais alto de um lado.</li><li>A estrela dentro do O gira 14 graus. Reta, ela lembrava um ícone de bússola.</li></ul>
+<div class="uses" id="uses"></div><div class="sizes" id="sizes"></div></div></section>
+<section style="background:var(--yel)"><div class="in"><h2>Oito estados, um esqueleto</h2><p class="lead">Nada aqui é desenho pronto. Cada pose é um conjunto de números que braços, pernas, boca e anel perseguem com molas. Clique em uma pose para repetir o movimento.</p><div class="grid" id="moods"></div></div></section>
+<section class="night" data-theme="night"><div class="in"><h2>De noite, o traço acende</h2><p class="lead">No Cosmic Night, contornos, braços e pernas passam para creme. Os rostos continuam com tinta escura, porque vivem sobre a pele colorida.</p><div class="grid" id="dark"></div></div></section>
+<section><div class="in"><h2>O que torna a dupla nossa</h2><ul><li>O brilho dos olhos é a mesma estrela de quatro pontas do O.</li><li>As luvas brancas saíram. Mãos e botas usam a cor do outro universo: lavanda no Planeta, coral na Estrela.</li><li>O anel do Planeta se comporta como um bambolê: atrasa, balança e denuncia o que ele sente.</li><li>A Estrela tem um topete torto e quase nunca abre os olhos por completo. Só perde a pose no match.</li></ul><p style="margin-top:34px"><a href="index.html">Abrir o protótipo</a></p></div></section>
+</main>
+<script src="brand.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('big').innerHTML = logo();
+$('uses').innerHTML = [['#F8EFDC', '#282139', {}], ['#282139', '#F8EFDC', { color: true }], ['#FF7656', '#282139', {}], ['#282139', '#FBCB48', { symbol: true }]].map(([b, c, o]) => `<div style="background:${b};color:${c}">${logo(o)}</div>`).join('');
+$('sizes').innerHTML = [[48, {}], [24, {}], [48, { symbol: true }], [24, { symbol: true }], [16, { symbol: true }]].map(([h, o]) => `<div>${logo(o).replace('<svg', `<svg style="height:${h}px"`)}${h} px</div>`).join('');
+const NAMES = { idle: 'À espera', like: 'Curtiu', maybe: 'Na dúvida', no: 'Passou', wait: 'Expectativa', match: 'Deu match', oops: 'Algo deu errado', sleep: 'Nada por aqui' };
+const calm = matchMedia('(prefers-reduced-motion:reduce)'); Mascot.setStill(calm.matches); calm.onchange = e => Mascot.setStill(e.matches);
+function sheet(host, list) {
+  list.forEach(m => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mood'; b.innerHTML = `<div></div><div></div><span>${NAMES[m]}</span>`; host.append(b);
+    const pair = [new Mascot(b.children[0], 'planet', m), new Mascot(b.children[1], 'star', m)];
+    b.onclick = () => { if (Mascot.still) return; pair.forEach(p => p.pose(m === 'idle' ? 'no' : 'idle')); setTimeout(() => pair.forEach(p => p.pose(m)), 380); };
+  });
+}
+sheet($('moods'), Object.keys(NAMES)); sheet($('dark'), ['like', 'maybe', 'match']);
+</script>
+</body>
+</html>

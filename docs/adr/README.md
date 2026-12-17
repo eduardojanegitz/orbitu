@@ -1,0 +1,17 @@
+# Registros de decisão
+
+Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
+
+| Nº | Decisão | Status |
+|---|---|---|
+| 0001 | [Monólito modular em Next.js](0001-monolito-modular.md) | Aceita (stack aprovada no prompt mestre) |
+| 0002 | [Versões e bibliotecas](0002-versoes-e-bibliotecas.md) | Aceita em 17/12/2026 |
+| 0003 | [Trava por órbita no voto](0003-trava-por-orbita.md) | Aceita em 17/12/2026 |
+| 0004 | [Outbox e Ably apenas como aviso](0004-outbox-e-ably-como-aviso.md) | Aceita em 17/12/2026 |
+| 0005 | [Autenticação com Better Auth](0005-autenticacao.md) | Aceita em 17/12/2026 |
+| 0006 | [Autorização no domínio, sem RLS por ora](0006-autorizacao-no-dominio.md) | Aceita em 17/12/2026 |
+| 0007 | [Agendamento](0007-agendamento.md) | Aceita em 17/12/2026 |
+| 0008 | [Limites de tentativas no PostgreSQL](0008-limites-de-tentativas.md) | Aceita em 17/12/2026 |
+| 0009 | [Ferramentas de animação](0009-animacao.md) | Aceita em 17/12/2026 |
+| 0010 | [Confirmação de idade](0010-idade.md) | Aceita em 17/12/2026, com validação jurídica obrigatória antes do lançamento |
+| 0011 | [Retenção e exclusão de dados](0011-retencao.md) | Aceita em 17/12/2026, com validação jurídica antes do lançamento |

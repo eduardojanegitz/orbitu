@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, Rodada 1 da identidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caprasimo&family=DM+Sans:wght@400;500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8EFDC;--lav:#B7A1ED;--coral:#FF7656;--yel:#FBCB48;--deep:#282139;--paper:#FFF9EC}
+.setA{--display:"Bricolage Grotesque",sans-serif;--text:"DM Sans",sans-serif;--dw:800;--dt:-.035em}
+.setB{--display:"Caprasimo",serif;--text:"Onest",sans-serif;--dw:400;--dt:-.015em}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--deep);font:400 17px/1.55 "DM Sans",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.5vw,4.4rem);max-width:14ch}
+h3{font-size:1.7rem}
+p{max-width:62ch}
+button,input{font:inherit}
+:focus-visible{outline:4px solid var(--deep);outline-offset:3px}
+svg{display:block;max-width:100%}
+.in{width:min(1180px,100% - 40px);margin:auto}
+.top{padding:56px 0 64px;border-bottom:4px solid var(--deep)}
+.top .in{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+h1{font-size:clamp(3rem,8vw,6.4rem);line-height:.9}
+section{padding:80px 0;border-bottom:4px solid var(--deep)}
+.lead{font-size:1.15rem;margin:18px 0 44px}
+
+.route{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);border:4px solid var(--deep);border-radius:26px;overflow:hidden;background:var(--paper)}
+.route+.route{margin-top:32px}
+.show,.color{display:grid;place-items:center;grid-column:1;padding:44px clamp(18px,4vw,56px)}
+.show{min-height:270px}.show svg{width:100%;max-height:230px}
+.color{border-top:4px solid var(--deep);padding-block:28px}.color svg{width:72%;max-height:150px}
+.notes{grid-column:2;grid-row:1/3;border-left:4px solid var(--deep);padding:30px;display:flex;flex-direction:column;gap:12px}
+.small{margin-top:auto;display:flex;flex-wrap:wrap;gap:22px;align-items:end;padding-top:18px;font-size:.85rem}
+.small svg{margin-bottom:8px;width:auto;max-width:none}
+.s16 svg{height:16px}.s24 svg{height:24px}.s48 svg{height:48px}
+
+#mascotes{background:var(--lav)}
+.duo{background:var(--paper);border:4px solid var(--deep);border-radius:26px;padding:28px}
+.duo+.duo{margin-top:32px}
+.duo h3{margin-bottom:8px}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:22px 0}
+.faces figure{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.faces figcaption{grid-column:1/3;font-weight:700;text-align:center;margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+
+.pair{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;padding:38px 0;border-top:4px solid var(--deep);align-items:end;font-family:var(--text)}
+.pair h3{margin-bottom:8px}
+.disp{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dt)}
+.big{font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:.95;text-wrap:balance}
+
+#tela{background:var(--yel)}
+.mix{display:flex;flex-wrap:wrap;gap:18px 34px;margin-bottom:40px}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.opts span{display:block;min-height:44px;padding:7px 18px;border:3px solid var(--deep);border-radius:99px;background:var(--cream);font-weight:500}
+.opts input:checked+span{background:var(--deep);color:var(--cream)}
+.opts input:focus-visible+span{outline:4px solid var(--deep);outline-offset:3px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:44px;justify-items:center}
+.phones>div{width:100%;max-width:372px}
+.name{font-size:1.3rem;margin-bottom:14px;text-align:center}
+.phone{--bg:var(--cream);--ink:var(--deep);--card:var(--paper);--shade:var(--deep);--under:var(--lav);background:var(--bg);color:var(--ink);border:5px solid var(--deep);border-radius:42px;padding:22px 20px 16px;font-family:var(--text);overflow:hidden}
+.phone.night{--bg:#1D172B;--ink:var(--cream);--card:#382F50;--shade:var(--lav);--under:#5A4A86}
+.bar{display:flex;justify-content:space-between;align-items:center;height:42px}
+.logo svg{height:34px;width:auto}
+.orbit{font-size:.88rem;font-weight:700;border:2.5px solid var(--ink);border-radius:99px;padding:5px 13px}
+.night .balloon,.night .mascot{filter:drop-shadow(1.5px 0 var(--cream)) drop-shadow(-1.5px 0 var(--cream)) drop-shadow(0 1.5px var(--cream)) drop-shadow(0 -1.5px var(--cream))}
+.deck{position:relative;margin:104px 4px 0}
+.deck::before{content:"";position:absolute;inset:0;background:var(--under);border:3.5px solid var(--ink);border-radius:26px;transform:rotate(4deg)}
+.card{position:relative;background:var(--card);border:3.5px solid var(--ink);border-radius:26px;box-shadow:6px 7px 0 var(--shade);transform:rotate(-1.5deg);transition:transform .28s cubic-bezier(.4,0,.8,.4),opacity .28s}
+.pic{border-radius:22px 22px 0 0;overflow:hidden;border-bottom:3.5px solid var(--ink)}
+.pic svg{width:100%;height:190px}
+.body{padding:26px 18px 20px;min-height:196px;position:relative}
+.tag{position:absolute;top:-17px;left:14px;background:var(--yel);color:var(--deep);border:3px solid var(--deep);border-radius:8px;padding:3px 10px;font-size:.84rem;font-weight:700;transform:rotate(-2deg)}
+.card h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dt);font-size:1.62rem;line-height:1.04;margin-bottom:10px}
+.card p{font-size:.95rem;line-height:1.45}
+.card.like{transform:translateX(120%) rotate(18deg);opacity:0}
+.card.no{transform:translateX(-120%) rotate(-18deg);opacity:0}
+.card.maybe{transform:translateY(-60%) scale(.8);opacity:0}
+.peek{position:absolute;right:2px;top:-96px;display:flex;width:184px}
+.peek svg{width:50%;min-width:0}
+.says{position:absolute;left:0;top:-90px;width:calc(100% - 190px);max-width:138px;height:76px;display:flex;align-items:center;font-weight:700;font-size:.95rem;line-height:1.2}
+.votes{display:flex;justify-content:center;align-items:center;gap:20px;margin:30px 0 20px}
+.votes button{width:66px;height:66px;border-radius:50%;border:3.5px solid var(--ink);box-shadow:3px 4px 0 var(--shade);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--deep)}
+.votes button:active{transform:translate(3px,4px);box-shadow:none}
+.votes svg{width:32px;height:32px}
+.votes .no{background:var(--cream)}.votes .like{background:var(--coral)}
+.votes .maybe{background:var(--yel);width:56px;height:56px}
+.phone :focus-visible{outline-color:var(--ink)}
+.tabs{display:flex;justify-content:space-between;border-top:3px solid var(--ink);padding:12px 8px 4px;font-size:.88rem;font-weight:500}
+.tabs b{border-bottom:4px solid var(--coral)}
+.pick{margin-top:40px;font-size:1.1rem}
+@media(max-width:820px){
+ .top .in,.route,.cols,.pair{grid-template-columns:minmax(0,1fr)}
+ .notes{grid-column:1;grid-row:auto;border-left:0;border-top:4px solid var(--deep)}
+ .faces{grid-template-columns:1fr}section{padding:56px 0}.show{min-height:0}
+}
+@media(max-width:420px){.peek{width:160px;top:-84px}.says{width:calc(100% - 166px);font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><h1>Três letreiros, duas duplas, um universo</h1><p>Esta prancha compara caminhos para a identidade do Orbitu. São estudos para escolher uma direção. O acabamento vem depois da escolha.</p></div></header>
+<main>
+<section id="lettering"><div class="in"><h2>Como o nome se escreve</h2><p class="lead">Cada rota aparece em preto, em cor e nos tamanhos pequenos. Um logotipo que só funciona grande não resolve.</p><div id="routes"></div></div></section>
+<section id="mascotes"><div class="in"><h2>Quem mora nesse universo</h2><p class="lead">O Planeta se joga e a Estrela comenta. As mesmas três situações, nas duas propostas.</p><div id="duos"></div></div></section>
+<section id="tipos"><div class="in"><h2>Com que voz ele fala</h2><p class="lead">As fontes acompanham o lettering e nunca o substituem.</p>
+<div class="pair setA"><p class="big disp">Houston, temos uma indecisão.</p><div><h3 class="disp">Bricolage Grotesque e DM Sans</h3><p>Minha recomendação. Contemporânea, com cortes estranhos que dão personalidade. Tem vários pesos e deixa o lettering ser a peça mais retrô.</p></div></div>
+<div class="pair setB"><p class="big disp">Houston, temos uma indecisão.</p><div><h3 class="disp">Caprasimo e Onest</h3><p>Gorda, macia e nostálgica, como capa de almanaque antigo. Tem mais charme imediato, mas só um peso, e disputa atenção com o lettering.</p></div></div>
+</div></section>
+<section id="tela"><div class="in"><h2>Tudo junto, de dia e de noite</h2><p class="lead">Troque as peças e compare. Os botões de voto funcionam. A série e os episódios são fictícios, e nenhum voto é salvo.</p>
+<form class="mix" id="mix"></form><div class="phones" id="phones"></div><p class="pick" id="pick" aria-live="polite"></p></div></section>
+</main>
+<script src="art.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const routes = [
+ ['balao', 'Balão', '#B7A1ED', 'Letras infladas, contorno de gibi e um anel em volta do O.', 'A mais divertida e a mais próxima dos mascotes.', 'O contorno pesa em tamanhos pequenos, e letras-balão são um território comum.', o => balloon({ ...o, mono: !o.color })],
+ ['almanaque', 'Almanaque', '#282139', 'Blocos maciços com recortes finos. O vazio do O é uma estrela dentro de um planeta.', 'Minha recomendação: tem o símbolo mais forte, que reúne os dois mascotes em uma única forma.', 'É a menos espontânea. O humor precisa vir da cor e do movimento.', almanac],
+ ['trajetoria', 'Trajetória', '#B7A1ED', 'Uma linha só, do primeiro O até a estrela, como o rastro de um cometa.', 'Nasce pronta para animar: o logo pode se desenhar na tela.', 'É a menos legível em tamanho reduzido, e o símbolo isolado é mais fraco.', script]];
+$('#routes').innerHTML = routes.map(([, n, bg, a, b, c, f]) => `<article class="route"><div class="show">${f({})}</div><div class="color" style="background:${bg}">${f({ color: true })}</div><div class="notes"><h3>${n}</h3><p>${a}</p><p><strong>A favor.</strong> ${b}</p><p><strong>Contra.</strong> ${c}</p><div class="small"><div class="s24">${f({})}24 px</div><div class="s48">${f({ symbol: true })}48 px</div><div class="s24">${f({ symbol: true })}24 px</div><div class="s16">${f({ symbol: true })}16 px</div></div></div></article>`).join('');
+
+const moods = [['like', 'Curtiu'], ['maybe', 'Na dúvida'], ['match', 'Deu match']];
+const duos = [
+ ['borracha', 'Dupla Borracha', 'Braços de mangueira, luvas e olhos recortados, na tradição dos primeiros desenhos animados.', 'Minha recomendação: mãos e pernas rendem muito mais atuação, em poses, gestos e tropeços.', 'Exige mais trabalho de animação e um traço próprio, para não parecer homenagem a um desenho antigo.'],
+ ['recorte', 'Dupla Recorte', 'Sem braços. O anel do Planeta faz o papel das mãos e voa quando dá match. A Estrela se estica inteira.', 'Silhuetas mais originais, leves para animar e boas em tamanho pequeno.', 'Menos recursos para contar histórias em onboarding, erros e conquistas.']];
+$('#duos').innerHTML = duos.map(([id, n, a, b, c]) => `<article class="duo"><h3>${n}</h3><p>${a}</p><div class="faces">${moods.map(([e, l]) => `<figure>${DUO[id].map(f => f(e)).join('')}<figcaption>${l}</figcaption></figure>`).join('')}</div><div class="cols"><p><strong>A favor.</strong> ${b}</p><p><strong>Contra.</strong> ${c}</p></div></article>`).join('');
+
+const state = { l: 'almanaque', d: 'borracha', t: 'setA' };
+const groups = [['l', 'Lettering', routes.map(r => [r[0], r[1]])], ['d', 'Mascotes', [['borracha', 'Borracha'], ['recorte', 'Recorte']]], ['t', 'Tipografia', [['setA', 'Bricolage'], ['setB', 'Caprasimo']]]];
+$('#mix').innerHTML = groups.map(([k, n, o]) => `<fieldset><legend>${n}</legend><div class="opts">${o.map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}" ${state[k] === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('');
+
+const episodes = [
+ ['Temporada 2, episódio 7', 'O da lasanha que ninguém assumiu', 'Uma travessa aparece na porta do apartamento. Todo mundo comeu, mas ninguém sabe quem mandou.'],
+ ['Temporada 4, episódio 12', 'O do karaokê às três da manhã', 'O vizinho de baixo reclama do barulho. Meia hora depois, ele está segurando o microfone.'],
+ ['Temporada 1, episódio 3', 'O da mala trocada', 'A viagem dos sonhos começa com a bagagem de um mágico profissional.']];
+const says = { start: 'Bora descobrir?', like: 'Essa tem órbita!', maybe: 'Houston, temos uma indecisão.', no: 'Nem toda estrela brilha pra você.' };
+const votes = [
+ ['no', 'Não curtir', '<path d="M7 8Q15 14 25 25M25 7Q17 15 7 25" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>'],
+ ['maybe', 'Talvez', '<path d="M9 11C9 3 23 3 23 11C23 17 16 16 16 21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="28" r="3" fill="currentColor"/>'],
+ ['like', 'Curtir', '<path d="M16 28C4 19 2 12 6 7C10 3 15 5 16 10C18 4 24 3 27 8C30 13 26 20 16 28Z" fill="currentColor"/>']];
+const phones = { day: { i: 0, e: 'start' }, night: { i: 1, e: 'start' } };
+$('#phones').innerHTML = [['day', 'Cosmic Day'], ['night', 'Cosmic Night']].map(([k, n]) => `<div><h3 class="name">${n}</h3><div class="phone ${k}" data-k="${k}"><div class="bar"><div class="logo"></div><div class="orbit">Você e Lia</div></div><div class="deck"><div class="says" aria-live="polite"></div><div class="peek"></div><article class="card"><div class="pic"></div><div class="body"><span class="tag"></span><h3></h3><p></p></div></article></div><div class="votes">${votes.map(([v, l, i]) => `<button type="button" class="${v}" data-v="${v}" aria-label="${l}"><svg viewBox="0 0 32 32" aria-hidden="true">${i}</svg></button>`).join('')}</div><div class="tabs" aria-hidden="true"><b>Descobrir</b><span>Nossos</span><span>Chat</span><span>Você</span></div></div></div>`).join('');
+
+function draw() {
+  document.querySelectorAll('.phone').forEach(p => {
+    const s = phones[p.dataset.k], q = x => p.querySelector(x), ep = episodes[s.i];
+    p.classList.remove('setA', 'setB'); p.classList.add(state.t);
+    q('.logo').innerHTML = { balao: balloon, almanaque: almanac, trajetoria: script }[state.l]();
+    const mood = { start: 'like', no: 'maybe' }[s.e] || s.e;
+    q('.peek').innerHTML = DUO[state.d].map(f => f(mood)).join('');
+    q('.says').textContent = says[s.e];
+    q('.pic').innerHTML = SCENES[s.i];
+    q('.tag').textContent = ep[0]; q('.card h3').textContent = ep[1]; q('.card p').textContent = ep[2];
+  });
+  const label = k => groups.find(g => g[0] === k)[2].find(o => o[0] === state[k])[1];
+  $('#pick').innerHTML = `Combinação na tela: <strong>${label('l')}, ${label('d')} e ${label('t')}</strong>.`;
+}
+$('#mix').addEventListener('change', e => { state[e.target.name] = e.target.value; draw(); });
+$('#phones').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = b.closest('.phone'), c = p.querySelector('.card'), s = phones[p.dataset.k], v = b.dataset.v;
+  if (s.busy) return;
+  s.busy = true; c.classList.add(v);
+  setTimeout(() => {
+    s.i = (s.i + 1) % episodes.length; s.e = v;
+    c.style.transition = 'none'; c.classList.remove(v); draw(); c.offsetWidth; c.style.transition = '';
+    s.busy = false;
+  }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 300);
+});
+draw();
+</script>
+</body>
+</html>

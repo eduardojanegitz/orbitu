@@ -1,0 +1,17 @@
+:root{
+  --cream:#F8EFDC;--lav:#B7A1ED;--coral:#FF7656;--yel:#FBCB48;--deep:#282139;
+  /* Cosmic Day */
+  --bg:var(--cream);--ink:var(--deep);--line:var(--deep);--surface:#FFF9EC;--shade:var(--deep);--under:var(--lav);--halo:#F3DFA9;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--text:"DM Sans",system-ui,sans-serif;
+  --bounce:cubic-bezier(.3,1.6,.5,1);
+}
+[data-theme=night]{--bg:#1D172B;--ink:var(--cream);--line:var(--cream);--surface:#382F50;--shade:var(--lav);--under:#5A4A86;--halo:#33294D}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--text);transition:background-color .35s}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.pill{min-height:44px;padding:8px 18px;border:3px solid var(--line);border-radius:99px;background:var(--surface);font-weight:700;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -1,0 +1,79 @@
+/* Orbitu design tokens. Componentes usam só os tokens semânticos, nunca os da paleta. */
+:root {
+  /* Paleta oficial: não alterar */
+  --palette-cosmic-cream: #F8EFDC;
+  --palette-orbit-lavender: #B7A1ED;
+  --palette-meteor-coral: #FF7656;
+  --palette-stellar-yellow: #FBCB48;
+  --palette-deep-cosmos: #282139;
+
+  /* Semânticos que não mudam com o tema */
+  --color-accent: var(--palette-meteor-coral);
+  --color-highlight: var(--palette-stellar-yellow);
+  --color-companion: var(--palette-orbit-lavender);
+  --color-on-vivid: var(--palette-deep-cosmos);
+  --color-vote-no: var(--palette-cosmic-cream);
+  --color-danger-fill: #A92A17; /* fixo: no Night, o vermelho claro se confundia com o coral */
+  --color-on-danger: #FFF9EC;
+
+  /* Cosmic Day */
+  --color-bg: var(--palette-cosmic-cream);
+  --color-surface: #FFF9EC;
+  --color-under: var(--palette-orbit-lavender);
+  --color-halo: #F3DFA9;
+  --color-text: var(--palette-deep-cosmos);
+  --color-text-muted: #5E5573;
+  --color-line: var(--palette-deep-cosmos);
+  --color-shade: var(--palette-deep-cosmos);
+  --color-danger: #A92A17;
+  --color-danger-surface: #FFDCD2;
+  --color-success: #1E6549;
+  --color-success-surface: #D3EBD5;
+
+  /* Tipografia */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "DM Sans", system-ui, sans-serif;
+  --text-sm: .875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-title: 1.65rem;
+  --text-heading: clamp(2rem, 4.5vw, 3.4rem);
+  --text-hero: clamp(3rem, 8vw, 6.4rem);
+
+  /* Espaço: múltiplos de 4 */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  /* Forma */
+  --radius-tag: 8px; --radius-field: 14px; --radius-card: 26px; --radius-round: 999px;
+  --stroke: 3px; --stroke-strong: 3.5px;
+  --shadow-control: 3px 4px 0 var(--color-shade);
+  --shadow-card: 6px 7px 0 var(--color-shade);
+  --target: 48px;
+
+  /* Movimento: três ritmos */
+  --motion-touch: 160ms cubic-bezier(.3, 1.6, .5, 1);
+  --motion-orbit: 420ms cubic-bezier(.3, 1.4, .5, 1);
+  --motion-bigbang: 640ms cubic-bezier(.3, 1.6, .5, 1);
+
+  --line: var(--color-line); /* contorno usado pelos mascotes em SVG */
+  color-scheme: light;
+}
+
+/* Cosmic Night: superfícies próprias, contorno creme e sombra lavanda */
+[data-theme="night"] {
+  --color-bg: #1D172B;
+  --color-surface: #382F50;
+  --color-under: #5A4A86;
+  --color-halo: #33294D;
+  --color-text: var(--palette-cosmic-cream);
+  --color-text-muted: #CBBFE0;
+  --color-line: var(--palette-cosmic-cream);
+  --color-shade: var(--palette-orbit-lavender);
+  --color-danger: #FFA38D;
+  --color-danger-surface: #57263A;
+  --color-success: #95DDB6;
+  --color-success-surface: #1F4A46;
+  --line: var(--color-line);
+  color-scheme: dark;
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbitu, protótipo da descoberta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+html,body{overflow-x:clip}
+.app{min-height:100dvh;display:flex;flex-direction:column;max-width:1240px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 20px max(12px,env(safe-area-inset-bottom));position:relative}
+.bar{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.bar .brand{margin-right:auto}.bar .logo{height:34px;width:auto}
+.orbit{font-weight:700;font-size:.92rem}
+.round{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;padding:0}
+.round svg{width:24px;height:24px}
+
+.stage{flex:1;display:grid;grid-template-columns:1fr 92px 92px;grid-template-rows:98px auto auto;max-width:400px;width:100%;margin:0 auto;align-content:center;position:relative}
+.says{grid-area:1/1;align-self:center;font-weight:700;line-height:1.2;padding-right:8px;z-index:2}
+.mp{grid-area:1/2}.ms{grid-area:1/3}
+.mp,.ms{z-index:1;align-self:end;margin-bottom:-7px;pointer-events:none}
+.mp svg,.ms svg{overflow:visible;width:100%}
+.halo{grid-area:2/1/3/4;place-self:center;width:118%;aspect-ratio:1;border-radius:50%;background:var(--halo);transition:background-color .2s;pointer-events:none;margin:-60px}
+.halo[data-v=like]{background:var(--coral)}.halo[data-v=maybe]{background:var(--yel)}.halo[data-v=no]{background:var(--under)}
+.deck{grid-area:2/1/3/4;position:relative;height:clamp(330px,100dvh - 396px,470px);z-index:2}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface);border:3.5px solid var(--line);border-radius:26px;box-shadow:6px 7px 0 var(--shade);touch-action:none;user-select:none;cursor:grab;transition:transform .42s var(--bounce);will-change:transform}
+.card:active{cursor:grabbing}
+.card[data-pos="0"]{transform:rotate(-1.5deg);z-index:3}
+.card[data-pos="1"]{transform:translateY(4px) rotate(3.5deg);z-index:2;box-shadow:none;background:var(--under)}
+.card[data-pos="2"]{transform:translateY(6px) rotate(-5deg);z-index:1;box-shadow:none;background:var(--yel)}
+.card:not([data-pos="0"])>*{visibility:hidden}
+.card.held{transition:none}
+.pic{flex:1;min-height:0;border-radius:22px 22px 0 0;overflow:hidden;border-bottom:3.5px solid var(--line)}
+.pic svg{width:100%;height:100%;pointer-events:none}
+.copy{padding:25px 18px 18px;position:relative}
+.tag{position:absolute;top:-17px;left:14px;background:var(--yel);color:var(--deep);border:3px solid var(--deep);border-radius:8px;padding:3px 10px;font-size:.88rem;font-weight:700;transform:rotate(-2deg)}
+.copy h2{font-size:1.65rem;margin-bottom:9px}.copy p{font-size:.98rem;line-height:1.42}
+.stamp{position:absolute;top:26px;padding:6px 16px;border:5px solid var(--deep);border-radius:14px;color:var(--deep);font:800 2rem/1.1 var(--display);letter-spacing:-.03em;opacity:0;z-index:4;pointer-events:none}
+.stamp.like{left:18px;background:var(--coral);rotate:-12deg}.stamp.no{right:18px;background:var(--cream);rotate:12deg}.stamp.maybe{left:50%;translate:-50%;top:38%;background:var(--yel);rotate:-4deg}
+
+.votes{grid-area:3/1/4/4;display:flex;justify-content:center;gap:24px;margin:26px 0 10px;z-index:2}
+.votes div{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px;justify-content:flex-end}
+.votes button{width:68px;height:68px;border-radius:50%;border:3.5px solid var(--line);box-shadow:3px 4px 0 var(--shade);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--deep);transition:transform .25s var(--bounce)}
+.votes button:active{transform:translate(3px,4px) scale(.94);box-shadow:none}
+.votes button:disabled{opacity:.4;cursor:default}
+.votes svg{width:33px;height:33px}.votes .no{background:var(--cream)}.votes .like{background:var(--coral)}
+.votes .maybe{background:var(--yel);width:58px;height:58px;margin:5px 0}
+kbd{display:none;font:500 .85rem var(--text)}
+@media(hover:hover) and (min-width:900px){kbd{display:block}.votes button:hover:enabled{transform:translateY(-4px) rotate(-4deg)}}
+.end{position:absolute;inset:0;border:3.5px dashed var(--line);border-radius:26px;background:var(--bg);padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.end h2{font-size:2.2rem;outline:0}.end .pill:first-of-type{background:var(--coral);color:var(--deep)}
+
+.demo{font-size:.9rem;max-width:400px;width:100%;margin:0 auto;z-index:3;position:relative}
+.demo summary{cursor:pointer;min-height:32px;padding:5px 0}
+.demo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
+.demo label{display:flex;gap:8px;align-items:center;min-height:44px}.demo input{width:22px;height:22px;accent-color:var(--coral)}
+
+@media(min-width:900px){
+ .stage{max-width:none;grid-template-columns:1fr 400px 1fr;grid-template-rows:auto auto;column-gap:36px}
+ .deck,.halo{grid-area:1/2}.votes{grid-area:2/2}
+ .halo{width:640px;margin:-120px}
+ .mp{grid-area:1/1}.ms{grid-area:1/3}
+ .mp,.ms{width:min(100%,290px);margin:0;align-self:end;justify-self:end}.ms{justify-self:start}
+ .says{grid-area:1/1;align-self:start;justify-self:end;width:min(100%,270px);margin-top:26px;padding:16px 20px;font-size:1.2rem;background:var(--surface);border:3.5px solid var(--line);border-radius:22px 22px 4px 22px;rotate:-2deg}
+ .says[data-who=star]{grid-area:1/3;justify-self:start;border-radius:22px 22px 22px 4px;rotate:2deg}
+ .bar .logo{height:44px}
+}
+
+dialog{border:0;padding:0;max-width:none;max-height:none;inset:0;width:100%;height:100%;background:none;color:var(--deep);overflow:hidden auto}
+dialog::backdrop{background:none}
+.boom{--line:var(--deep);min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;background-color:var(--coral);background-image:repeating-conic-gradient(from 4deg at 50% 46%,transparent 0 9deg,#FF8E72 9deg 18deg);position:relative;overflow:hidden}
+[data-theme=night] .boom{background-color:#9A80DC;background-image:repeating-conic-gradient(from 4deg at 50% 46%,transparent 0 9deg,var(--lav) 9deg 18deg)}
+.boom .in{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(100%,860px);position:relative;z-index:2}
+.boom h2{width:100%}.shout{width:min(100%,78dvh);margin:auto;overflow:visible}
+.glyph{transform-box:fill-box;transform-origin:50% 100%}
+.pair{display:grid;grid-template-columns:1fr minmax(170px,1.15fr) 1fr;align-items:end;width:min(100%,100dvh)}
+.pair svg.mascot{overflow:visible;width:112%;max-width:none}.pair>div:first-child svg{margin-left:-6%}
+.pair>div:nth-child(1),.pair>div:nth-child(3){z-index:2;min-width:0}
+.won{background:#FFF9EC;border:4px solid var(--deep);border-radius:20px;box-shadow:5px 6px 0 var(--deep);overflow:hidden;rotate:-3deg}
+.won svg{width:100%;height:clamp(90px,21dvh,210px)}.won h3{padding:11px 13px 13px;font-size:clamp(1.12rem,2.6dvh,1.5rem);border-top:4px solid var(--deep)}
+.boom p{font-weight:700;font-size:1.15rem;text-align:center;text-wrap:balance}
+.boom .pill{background:var(--yel);border-color:var(--deep);box-shadow:4px 5px 0 var(--deep);font-size:1.1rem;padding:12px 26px;color:var(--deep)}
+.boom :focus-visible{outline-color:var(--deep)}
+.bit{position:absolute;left:50%;top:46%;width:34px;height:34px;margin:-17px;z-index:1}
+.still *,.still *::before{transition:none!important}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <h1 class="brand" id="brand"></h1><span class="orbit">Você e Lia</span>
+    <button class="round" id="theme" type="button"></button>
+  </header>
+  <main class="stage">
+    <div class="halo" id="halo"></div>
+    <p class="says" id="says" data-who="planet"></p>
+    <div class="mp" id="planet"></div><div class="ms" id="star"></div>
+    <div class="deck" id="deck"></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <div class="votes" id="votes"></div>
+  </main>
+  <details class="demo"><summary>Protótipo: série fictícia e votos da Lia simulados</summary>
+    <div class="row"><button class="pill" type="button" id="see">Ver um match</button><button class="pill" type="button" id="reset">Recomeçar</button><label><input type="checkbox" id="calm">Reduzir movimento</label><a href="marca.html">Folha da marca</a></div>
+  </details>
+</div>
+<dialog id="match" aria-labelledby="mt"><div class="boom" id="boom"><div class="in"><h2 id="mt"></h2><div class="pair"><div id="mp"></div><div class="won"><div id="wonPic"></div><h3 id="wonTitle"></h3></div><div id="ms"></div></div><p>Você e Lia querem ver este episódio.</p><button class="pill" type="button" id="go">Continuar descobrindo</button></div></div></dialog>
+<script src="brand.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
