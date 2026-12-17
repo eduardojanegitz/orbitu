@@ -1,0 +1,37 @@
+{
+  "common": { "close": "Fechar" },
+  "meta": {
+    "title": "Orbitu",
+    "description": "Dois mundos. Infinitas descobertas."
+  },
+  "theme": { "label": "Tema", "auto": "Auto", "day": "Day", "night": "Night" },
+  "mascots": {
+    "label": "{name}, {mood}",
+    "names": { "planet": "Planeta", "star": "Estrela" },
+    "moods": {
+      "idle": "à espera",
+      "like": "animação",
+      "maybe": "dúvida",
+      "no": "recusa",
+      "wait": "expectativa",
+      "match": "comemoração",
+      "five": "toca aqui",
+      "oops": "tropeço",
+      "sleep": "soneca"
+    }
+  },
+  "home": {
+    "title": "Dois mundos. Infinitas descobertas.",
+    "status": "O Orbitu ainda está em construção. Por enquanto, não dá para criar conta nem votar."
+  },
+  "notFound": {
+    "title": "Esta página saiu de órbita",
+    "body": "O endereço não existe ou mudou.",
+    "action": "Ir para o início"
+  },
+  "error": {
+    "title": "Não conseguimos carregar esta página",
+    "body": "Confira sua conexão e tente de novo.",
+    "action": "Tentar de novo"
+  }
+}

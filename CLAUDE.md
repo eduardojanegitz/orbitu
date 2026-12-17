@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 00 concluída, aguardando aprovação final. Não inicie a Fase 01 sem um "aprovo" do responsável. Atualize esta linha a cada fase.
+**Estado:** Fase 01, entrega 1.1 (base) pronta, aguardando aprovação. Não inicie a 1.2 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -54,15 +54,22 @@ A regra mais importante do produto.
 - Mascotes: Planeta e Estrela, sem nomes aprovados. Emoji não os substitui.
 - Respeite `prefers-reduced-motion`; todo gesto tem botão e teclado. Sem mascote nem humor em segurança, exclusão, bloqueio e denúncia.
 
+- Fonte única do design system: `src/ui`, com tokens em `src/ui/styles/tokens.css`. `docs/design-system` é o registro aprovado na Fase 00 e não muda mais.
+- Textos de interface em `src/i18n/messages/pt-BR.json`. O catálogo interno é exceção.
+
 ## Comandos
 
 ```powershell
-node docs/design-system/contrast.js
-node docs/wireframes/check.js
-bash docs/experimentos/voto-concorrente/rodar.sh
+npm run db:up
+npm run dev
+npm run check
 ```
 
-Os protótipos abrem pelo servidor `brand-board` de `.claude/launch.json`. Ainda não há `package.json`; acrescente aqui os comandos de build e teste na entrega 1.1.
+`check` repete o CI: formatação, lint, tipos, unidade, integração, build e navegador. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
+
+- Variável nova entra em `src/platform/env.ts` e em `.env.example`.
+- A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.
+- O `overrides` de `effect` corrige um alerta do CLI do Prisma; remova quando o Prisma atualizar.
 
 ## Pronto significa
 

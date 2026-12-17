@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Nada aqui foi instalado ou configurado ainda. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base da entrega 1.1 (`src/app`, `src/platform`, `src/ui` e `src/i18n`). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -32,6 +32,8 @@ src/
     planning/ chat/ notifications/ moderation/    a partir da Fase 03
   platform/            banco, outbox, limites, logs, e-mail, tempo real
   ui/                  design system e mascotes
+  i18n/                textos da interface
+  proxy.ts             política de segurança de conteúdo, com nonce por requisição
 ```
 
 - Só o módulo dono escreve nas próprias tabelas. Os outros usam suas funções públicas.

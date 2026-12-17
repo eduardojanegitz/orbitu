@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lasanha",
+    "season": 2,
+    "number": 7,
+    "title": "O da lasanha que ninguém assumiu",
+    "text": "Uma travessa aparece na porta do apartamento. Todo mundo comeu, mas ninguém sabe quem mandou.",
+    "art": "<svg viewBox=\"0 0 320 230\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"-200\" y=\"-200\" width=\"720\" height=\"640\" fill=\"#B7A1ED\"/><circle cx=\"250\" cy=\"70\" r=\"90\" fill=\"#C9B8F4\"/><path d=\"M-200 172H520V440H-200Z\" fill=\"#FF7656\" stroke=\"#282139\" stroke-width=\"5\"/><ellipse cx=\"156\" cy=\"180\" rx=\"112\" ry=\"18\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\"/><path d=\"M76 172V124L178 104L240 124V172Z\" fill=\"#FBCB48\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M79 142H237M79 158H237\" stroke=\"#FF7656\" stroke-width=\"8\"/><path d=\"M76 124L178 104L240 124C228 142 212 124 200 130S184 152 172 130S128 140 112 128S88 142 76 124Z\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M120 86q-12 -14 0 -26t0 -26M160 78q-12 -14 0 -26t0 -22M200 86q-12 -14 0 -26t0 -26\" fill=\"none\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "id": "karaoke",
+    "season": 4,
+    "number": 12,
+    "title": "O do karaokê às três da manhã",
+    "text": "O vizinho de baixo reclama do barulho. Meia hora depois, ele está segurando o microfone.",
+    "art": "<svg viewBox=\"0 0 320 230\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"-200\" y=\"-200\" width=\"720\" height=\"640\" fill=\"#FF7656\"/><path d=\"M160 -60L-10 440H330Z\" fill=\"#FBCB48\"/><g transform=\"rotate(24 160 110)\"><path d=\"M142 106H178L168 260H152Z\" fill=\"#282139\"/><circle cx=\"160\" cy=\"80\" r=\"40\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"6\"/><path d=\"M126 64H194M122 84H198M138 48V112M160 41V119M182 48V112\" fill=\"none\" stroke=\"#282139\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"132\" y=\"108\" width=\"56\" height=\"16\" rx=\"8\" fill=\"#B7A1ED\" stroke=\"#282139\" stroke-width=\"5\"/></g><path d=\"M60 42Q62.88 57.12 78 60Q62.88 62.88 60 78Q57.12 62.88 42 60Q57.12 57.12 60 42Z\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M262 84Q265.52 102.48 284 106Q265.52 109.52 262 128Q258.48 109.52 240 106Q258.48 102.48 262 84Z\" fill=\"#B7A1ED\" stroke=\"#282139\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M246 23Q247.76 32.24 257 34Q247.76 35.76 246 45Q244.24 35.76 235 34Q244.24 32.24 246 23Z\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "id": "mala",
+    "season": 1,
+    "number": 3,
+    "title": "O da mala trocada",
+    "text": "A viagem dos sonhos começa com a bagagem de um mágico profissional.",
+    "art": "<svg viewBox=\"0 0 320 230\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"-200\" y=\"-200\" width=\"720\" height=\"640\" fill=\"#FBCB48\"/><path d=\"M-200 178Q160 148 520 178V440H-200Z\" fill=\"#B7A1ED\" stroke=\"#282139\" stroke-width=\"5\"/><g transform=\"translate(0 10) rotate(-6 160 120)\"><path d=\"M130 70V48Q130 38 140 38H182Q192 38 192 48V70\" fill=\"none\" stroke=\"#282139\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"66\" y=\"68\" width=\"190\" height=\"108\" rx=\"16\" fill=\"#FF7656\" stroke=\"#282139\" stroke-width=\"6\"/><path d=\"M100 70V174M222 70V174\" fill=\"none\" stroke=\"#282139\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"160\" cy=\"122\" r=\"24\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\"/><path d=\"M152 117C152 107 169 107 169 117C169 124 160 123 160 129M160 137V137.5\" fill=\"none\" stroke=\"#282139\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"
+  },
+  {
+    "id": "planta",
+    "season": 3,
+    "number": 9,
+    "title": "O da planta que se recusa a morrer",
+    "text": "Ninguém rega, ninguém cuida, e ela já ocupa metade da sala. Alguém precisa conversar com ela.",
+    "art": "<svg viewBox=\"0 0 320 230\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"-200\" y=\"-200\" width=\"720\" height=\"640\" fill=\"#F8EFDC\"/><circle cx=\"160\" cy=\"110\" r=\"104\" fill=\"#FBCB48\"/><path d=\"M-200 196H520V440H-200Z\" fill=\"#B7A1ED\" stroke=\"#282139\" stroke-width=\"5\"/><path d=\"M160 150C150 110 168 80 156 30M158 120C120 118 96 96 92 66M160 104C196 104 224 84 230 52\" fill=\"none\" stroke=\"#282139\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M156 34C134 20 138 -4 156 -10C176 -2 176 22 156 34Z\" fill=\"#FF7656\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94 70C66 76 48 58 50 38C74 32 94 46 94 70ZM228 56C228 30 248 18 270 24C272 48 252 62 228 56ZM136 118C112 130 92 120 86 104C104 92 128 98 136 118ZM186 100C200 78 222 84 232 98C220 114 198 116 186 100Z\" fill=\"#FF7656\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M112 146H208L196 212H124Z\" fill=\"#282139\" stroke=\"#282139\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"146\" cy=\"176\" r=\"5\" fill=\"#F8EFDC\"/><circle cx=\"174\" cy=\"176\" r=\"5\" fill=\"#F8EFDC\"/><path d=\"M150 190Q160 198 170 190\" fill=\"none\" stroke=\"#F8EFDC\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+  },
+  {
+    "id": "elevador",
+    "season": 5,
+    "number": 1,
+    "title": "O do elevador entre dois andares",
+    "text": "Duas horas presos, um bolo de aniversário e nenhuma faca. A festa acontece ali mesmo.",
+    "art": "<svg viewBox=\"0 0 320 230\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"-200\" y=\"-200\" width=\"720\" height=\"640\" fill=\"#B7A1ED\"/><rect x=\"76\" y=\"-60\" width=\"168\" height=\"270\" fill=\"#282139\"/><rect x=\"88\" y=\"26\" width=\"144\" height=\"172\" fill=\"#FBCB48\" stroke=\"#282139\" stroke-width=\"5\"/><path d=\"M160 26V-60\" fill=\"none\" stroke=\"#282139\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M108 150H212V198H108Z\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\"/><path d=\"M108 150H212V168C200 180 190 160 178 170S152 180 142 168S118 180 108 168Z\" fill=\"#FF7656\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M136 150V122M160 150V118M184 150V122\" fill=\"none\" stroke=\"#282139\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M136 112q-7 -8 0 -18q7 10 0 18ZM160 108q-7 -8 0 -18q7 10 0 18ZM184 112q-7 -8 0 -18q7 10 0 18Z\" fill=\"#FF7656\" stroke=\"#282139\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 90L46 70L62 90ZM30 112L46 132L62 112Z\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "id": "despertador",
+    "season": 2,
+    "number": 15,
+    "title": "O do despertador de outra pessoa",
+    "text": "Toca todo dia às cinco, em algum lugar do prédio. A investigação sai do controle.",
+    "art": "<svg viewBox=\"0 0 320 230\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"-200\" y=\"-200\" width=\"720\" height=\"640\" fill=\"#FF7656\"/><path d=\"M-200 184H520V440H-200Z\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\"/><g transform=\"rotate(-9 160 120)\"><path d=\"M112 178L98 200M208 178L222 200\" fill=\"none\" stroke=\"#282139\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M92 78C76 52 108 30 130 46ZM228 78C244 52 212 30 190 46Z\" fill=\"#FBCB48\" stroke=\"#282139\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"160\" cy=\"122\" r=\"68\" fill=\"#B7A1ED\" stroke=\"#282139\" stroke-width=\"6\"/><circle cx=\"160\" cy=\"122\" r=\"50\" fill=\"#F8EFDC\" stroke=\"#282139\" stroke-width=\"5\"/><path d=\"M160 122L178 152M160 122V86\" fill=\"none\" stroke=\"#282139\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M44 70Q30 92 44 114M24 60Q4 92 24 124M276 60Q290 82 276 104M296 50Q316 82 296 114\" fill=\"none\" stroke=\"#282139\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  }
+]

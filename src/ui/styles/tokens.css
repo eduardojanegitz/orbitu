@@ -1,0 +1,89 @@
+/* Orbitu design tokens. Componentes usam só os tokens semânticos, nunca os da paleta. */
+:root {
+  /* Paleta oficial: não alterar */
+  --palette-cosmic-cream: #f8efdc;
+  --palette-orbit-lavender: #b7a1ed;
+  --palette-meteor-coral: #ff7656;
+  --palette-stellar-yellow: #fbcb48;
+  --palette-deep-cosmos: #282139;
+
+  /* Semânticos que não mudam com o tema */
+  --color-accent: var(--palette-meteor-coral);
+  --color-highlight: var(--palette-stellar-yellow);
+  --color-companion: var(--palette-orbit-lavender);
+  --color-on-vivid: var(--palette-deep-cosmos);
+  --color-vote-no: var(--palette-cosmic-cream);
+  --color-danger-fill: #a92a17; /* fixo: no Night, o vermelho claro se confundia com o coral */
+  --color-on-danger: #fff9ec;
+
+  /* Cosmic Day */
+  --color-bg: var(--palette-cosmic-cream);
+  --color-surface: #fff9ec;
+  --color-under: var(--palette-orbit-lavender);
+  --color-halo: #f3dfa9;
+  --color-text: var(--palette-deep-cosmos);
+  --color-text-muted: #5e5573;
+  --color-line: var(--palette-deep-cosmos);
+  --color-shade: var(--palette-deep-cosmos);
+  --color-danger: #a92a17;
+  --color-danger-surface: #ffdcd2;
+  --color-success: #1e6549;
+  --color-success-surface: #d3ebd5;
+
+  /* Tipografia */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-text: var(--font-dm-sans), system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-title: 1.65rem;
+  --text-heading: clamp(2rem, 4.5vw, 3.4rem);
+  --text-hero: clamp(3rem, 8vw, 6.4rem);
+
+  /* Espaço: múltiplos de 4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Forma */
+  --radius-tag: 8px;
+  --radius-field: 14px;
+  --radius-card: 26px;
+  --radius-round: 999px;
+  --stroke: 3px;
+  --stroke-strong: 3.5px;
+  --shadow-control: 3px 4px 0 var(--color-shade);
+  --shadow-card: 6px 7px 0 var(--color-shade);
+  --target: 48px;
+
+  /* Movimento: três ritmos */
+  --motion-touch: 160ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  --motion-orbit: 420ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  --motion-bigbang: 640ms cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  --line: var(--color-line); /* contorno usado pelos mascotes em SVG */
+  color-scheme: light;
+}
+
+/* Cosmic Night: superfícies próprias, contorno creme e sombra lavanda */
+[data-theme='night'] {
+  --color-bg: #1d172b;
+  --color-surface: #382f50;
+  --color-under: #5a4a86;
+  --color-halo: #33294d;
+  --color-text: var(--palette-cosmic-cream);
+  --color-text-muted: #cbbfe0;
+  --color-line: var(--palette-cosmic-cream);
+  --color-shade: var(--palette-orbit-lavender);
+  --color-danger: #ffa38d;
+  --color-danger-surface: #57263a;
+  --color-success: #95ddb6;
+  --color-success-surface: #1f4a46;
+  --line: var(--color-line);
+  color-scheme: dark;
+}

@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+@import '../ui/styles/tokens.css';
+@import '../ui/styles/components.css';
+
+/* Utilitários do Tailwind ligados aos tokens: mudam junto com o tema. */
+@theme inline reference {
+  --color-*: initial;
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-under: var(--color-under);
+  --color-halo: var(--color-halo);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-text-muted);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+  --color-highlight: var(--color-highlight);
+  --color-companion: var(--color-companion);
+  --color-on-vivid: var(--color-on-vivid);
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: 400 var(--text-md) / 1.5 var(--font-text);
+  }
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    text-decoration-line: underline;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-line);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

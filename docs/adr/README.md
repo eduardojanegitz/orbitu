@@ -15,3 +15,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0009 | [Ferramentas de animação](0009-animacao.md) | Aceita em 17/12/2026 |
 | 0010 | [Confirmação de idade](0010-idade.md) | Aceita em 17/12/2026, com validação jurídica obrigatória antes do lançamento |
 | 0011 | [Retenção e exclusão de dados](0011-retencao.md) | Aceita em 17/12/2026, com validação jurídica antes do lançamento |
+| 0012 | [Driver do banco](0012-driver-do-banco.md) | Proposta |

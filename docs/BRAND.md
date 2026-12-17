@@ -13,7 +13,7 @@
 
 Referências vivas, abertas pelo servidor local `brand-board`:
 
-- [Catálogo do design system](design-system/index.html)
+- Catálogo do design system: `npm run dev` e http://localhost:3000/design-system ([versão aprovada na Fase 00](design-system/index.html))
 - [Protótipo da descoberta](brand/rodada-2/index.html)
 - [Folha da marca](brand/rodada-2/marca.html)
 - [Estudos da Rodada 1](brand/rodada-1/index.html)
@@ -32,7 +32,7 @@ Evitar: gradiente decorativo, neon, glassmorphism, emoji no lugar dos mascotes, 
 
 ## Cor
 
-Fonte única: [tokens.css](design-system/tokens.css). Componentes usam tokens semânticos, nunca a paleta nem hexadecimais.
+Fonte única: [tokens.css](../src/ui/styles/tokens.css). Componentes usam tokens semânticos, nunca a paleta nem hexadecimais.
 
 | Token | Hexadecimal | Papel |
 |---|---|---|
@@ -56,10 +56,10 @@ O Night não é inversão. Fundo e superfícies têm roxos próprios, o contorno
 Meta: WCAG 2.2 AA. Após qualquer mudança em tokens, rodar:
 
 ```powershell
-node docs/design-system/contrast.js
+npm test
 ```
 
-O script verifica 18 pares nos dois temas e falha se algum reprovar. Pares novos entram em `PAIRS`. Ele não cobre texto sobre ilustrações nem elementos desabilitados.
+Os testes verificam 18 pares nos dois temas e falham se algum reprovar. Pares novos entram em `CONTRAST_PAIRS`. Ele não cobre texto sobre ilustrações nem elementos desabilitados.
 
 ## Tipografia
 
@@ -105,9 +105,7 @@ O script verifica 18 pares nos dois temas e falha se algum reprovar. Pares novos
 
 ## Componentes
 
-Botão, voto, campo, chave, seleção segmentada, etiqueta, estado, card de conteúdo (com versão sem spoiler), linha de match, aviso, toast, diálogo, tela vazia, carregamento, navegação, órbita ativa e balão de chat. Estilos em [components.css](design-system/components.css).
-
-Os arquivos são referência visual. Na Fase 01, viram componentes React com Tailwind, e Radix onde houver comportamento complexo.
+Botão, voto, campo, chave, seleção segmentada, etiqueta, estado, card de conteúdo (com versão sem spoiler), linha de match, aviso, toast, diálogo, tela vazia, carregamento, navegação, órbita ativa e balão de chat. Componentes React em [src/ui](../src/ui), com estilos em [components.css](../src/ui/styles/components.css). O Tailwind cuida do layout das telas e usa os mesmos tokens. Radix entra só quando o elemento nativo não bastar.
 
 ## Voz e microcopy
 

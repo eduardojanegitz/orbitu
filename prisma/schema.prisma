@@ -1,0 +1,9 @@
+// Sem modelos ainda: cada tabela nasce na entrega que precisa dela (docs/ARCHITECTURE.md).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

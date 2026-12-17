@@ -10,3 +10,6 @@ test-results/
 !.env.example
 .claude/settings.local.json
 .DS_Store
+
+src/generated/
+next-env.d.ts

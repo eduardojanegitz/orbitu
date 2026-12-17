@@ -1,6 +1,6 @@
 # Orbitu: segurança e privacidade
 
-> Aprovado em 17/12/2026. Descreve controles planejados: **nenhum foi implementado ainda**. Não é declaração de conformidade legal.
+> Aprovado em 17/12/2026. Descreve controles planejados. **Implementados na entrega 1.1:** cabeçalhos de segurança, CSP com nonce, `no-store` na rota de saúde, versões fixas, auditoria de dependências e varredura de segredos no CI. O restante ainda não existe. Não é declaração de conformidade legal.
 
 ## O que protegemos, em ordem
 
