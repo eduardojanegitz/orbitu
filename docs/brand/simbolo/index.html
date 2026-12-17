@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, opções de símbolo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8EFDC;--ink:#282139;--coral:#FF7656;--yel:#FBCB48;--lav:#B7A1ED}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.5 "DM Sans",system-ui,sans-serif}
+main{width:min(1160px,100% - 40px);margin:auto;padding:36px 0 60px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
+h1{font-size:2.6rem}h2{font-size:1.8rem}p{margin:8px 0 0;max-width:62ch}
+section{display:grid;align-items:start;grid-template-columns:230px 1fr;gap:20px 36px;padding:34px 0;border-top:4px solid var(--ink);margin-top:34px}
+section+section{margin-top:0}svg{display:block}
+.tile{border-radius:23%;overflow:hidden}.big{width:230px}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:end;margin-top:20px}.row figure{margin:0;font-size:14px}.row figcaption{margin-top:6px}
+.tab{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:10px 10px 0 0;font:500 13px system-ui;width:190px}
+.mono{display:flex;border-radius:12px;overflow:hidden}.mono div{padding:12px}
+@media(max-width:700px){section{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Três símbolos para o Orbitu</h1>
+<p>Cada um aparece como ícone do app, em tamanhos reais de aba do navegador e em uma só cor.</p>
+<div id="list"></div>
+</main>
+<script>
+const C = { ink: '#282139', cream: '#F8EFDC', coral: '#FF7656', yel: '#FBCB48', lav: '#B7A1ED' };
+let uid = 0;
+const star = (x, y, h, w = h, k = .16) => `M${x} ${y-h}Q${x+w*k} ${y-h*k} ${x+w} ${y}Q${x+w*k} ${y+h*k} ${x} ${y+h}Q${x-w*k} ${y+h*k} ${x-w} ${y}Q${x-w*k} ${y-h*k} ${x} ${y-h}Z`;
+const A1 = [35, 55, 29], A2 = [64, 45, 26]; // dois mundos de tamanhos diferentes
+const disc = ([x, y, r], extra) => `<circle cx="${x}" cy="${y}" r="${r}" ${extra}/>`;
+const MARKS = {
+  // small: versão para 16 e 32 px. mono: uma cor só.
+  o: { bg: C.coral, draw: ({ small, mono }) => { const id = 'o' + ++uid, ink = mono || C.ink;
+    return `<mask id="${id}"><rect width="100" height="100" fill="#fff"/><path d="${star(50, 50, small ? 29 : 26, small ? 22 : 19)}" transform="rotate(14 50 50)"/></mask><circle cx="50" cy="50" r="${small ? 43 : 37}" fill="${ink}" mask="url(#${id})"/>`; } },
+  par: { bg: C.yel, draw: ({ small, mono }) => { const id = 'p' + ++uid, t = `translate(50 50) scale(${small ? 1.03 : .92}) translate(-48 -51.5)`, w = small ? 7 : 5;
+    const clip = `<clipPath id="${id}">${disc(A1, '')}</clipPath>`;
+    if (mono) return `<g transform="${t}">${clip}<mask id="${id}m"><rect width="100" height="100" fill="#fff"/><g clip-path="url(#${id})">${disc(A2, '')}</g></mask><g fill="${mono}" mask="url(#${id}m)">${disc(A1, '')}${disc(A2, '')}</g><path d="${star(50.5, 49.6, 15, 10)}" fill="${mono}" transform="rotate(14 50.5 49.6)"/></g>`;
+    const st = `stroke="${C.ink}" stroke-width="${w}"`;
+    return `<g transform="${t}">${clip}${disc(A1, `fill="${C.coral}"`)}${disc(A2, `fill="${C.lav}"`)}<g clip-path="url(#${id})">${disc(A2, `fill="${C.cream}"`)}</g>${disc(A1, `fill="none" ${st}`)}${disc(A2, `fill="none" ${st}`)}${small ? '' : `<path d="${star(50.5, 49.6, 14, 9)}" fill="${C.ink}" transform="rotate(14 50.5 49.6)"/>`}</g>`; } },
+  anel: { bg: C.lav, draw: ({ small, mono }) => { const ink = mono || C.ink, w = small ? 11 : 8, id = 'a' + ++uid;
+    const arc = s => `M10 50A40 13 0 0 ${s} 90 50`;
+    if (mono) return `<g transform="rotate(-18 50 50)"><mask id="${id}"><rect width="100" height="100" fill="#fff"/><path d="${arc(0)}" fill="none" stroke="#000" stroke-width="${w + 8}"/></mask><circle cx="50" cy="50" r="29" fill="${ink}" mask="url(#${id})"/><path d="${arc(0)}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/></g>`;
+    const path = (d, color, width, cap) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="${cap}"/>`;
+    return `<g transform="translate(50 50) scale(${small ? 1 : .9}) rotate(-18) translate(-50 -50)">${path(arc(1), C.ink, w + 8, 'round')}${path(arc(1), C.yel, w, 'round')}<circle cx="50" cy="50" r="29" fill="${C.ink}"/>${path(arc(0), C.ink, w + 8, 'butt')}${path(arc(0), C.yel, w, 'round')}</g>${small ? '' : `<path d="${star(53, 35, 8, 6)}" fill="${C.cream}"/>`}`; } },
+};
+const svg = (k, px, o = {}) => `<svg width="${px}" height="${px}" viewBox="0 0 100 100" aria-hidden="true">${o.mono || o.bare ? '' : `<rect width="100" height="100" fill="${MARKS[k].bg}"/>`}${MARKS[k].draw(o)}</svg>`;
+const TEXT = {
+  par: ['1. O encontro', 'Dois mundos diferentes se cruzam, e a descoberta brilha no que eles têm em comum. É a mecânica do produto em um desenho. Em tamanho pequeno, a estrela sai e a interseção clara segura o sentido. O risco: círculos sobrepostos são uma forma conhecida, e a Mastercard é o exemplo mais famoso.'],
+  o: ['2. O "O" do lettering', 'A primeira letra do logotipo, sozinha. É a opção mais simples e a mais coesa com o nome. O risco é lembrar os ícones de brilho que muitos produtos de inteligência artificial usam.'],
+  anel: ['3. O mundo com anel', 'Um planeta visto de longe, com o anel amarelo do mascote. Fala de espaço na hora. O risco é ser genérico, e ele mostra um mundo só.'],
+};
+list.innerHTML = Object.entries(TEXT).map(([k, [h, p]]) => `<section><div class="tile big">${svg(k, 230)}</div><div><h2>${h}</h2><p>${p}</p><div class="row">
+<figure><div class="tile" style="width:60px">${svg(k, 60)}</div><figcaption>60 px</figcaption></figure>
+<figure>${svg(k, 32, { small: 1, bare: 1 })}<figcaption>32 px</figcaption></figure>
+<figure>${svg(k, 16, { small: 1, bare: 1 })}<figcaption>16 px</figcaption></figure>
+<figure><div class="tab" style="background:#fff;color:#222">${svg(k, 16, { small: 1, bare: 1 })}Orbitu</div><figcaption>Aba clara</figcaption></figure>
+<figure><div class="tab" style="background:#35363a;color:#eee">${svg(k, 16, { small: 1, ...(k === 'par' ? { bare: 1 } : {}) })}Orbitu</div><figcaption>Aba escura</figcaption></figure>
+<figure><div class="mono"><div style="background:#fff">${svg(k, 48, { mono: C.ink })}</div><div style="background:${C.ink}">${svg(k, 48, { mono: C.cream })}</div></div><figcaption>Uma cor</figcaption></figure>
+</div></div></section>`).join('');
+</script>
+</body>
+</html>

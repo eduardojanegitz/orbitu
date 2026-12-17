@@ -18,4 +18,5 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0012 | [Driver do banco](0012-driver-do-banco.md) | Aceita em 17/12/2026 |
 | 0013 | [Regras da conta](0013-regras-da-conta.md) | Aceita em 17/12/2026 |
 | 0014 | [Regras dos convites e do par](0014-regras-dos-convites.md) | Aceita em 17/12/2026 |
-| 0015 | [Treino e preferências](0015-treino-e-preferencias.md) | Proposta |
+| 0015 | [Treino e preferências](0015-treino-e-preferencias.md) | Aceita em 17/12/2026 |
+| 0016 | [Landing sem GSAP](0016-landing-sem-gsap.md) | Proposta |

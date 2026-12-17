@@ -9,7 +9,9 @@
 | Protótipo da descoberta e do match | Aprovado em 17/12/2026 |
 | Tokens, componentes e microcopy deste documento | Aprovados em 17/12/2026 |
 | Nomes dos mascotes | **Em aberto.** Sugestão: Giro (Planeta) e Pisca (Estrela) |
-| Símbolo, favicon, ícones PWA e área de proteção finais | Pendente |
+| Símbolo "o encontro" | Aprovado em 17/12/2026 |
+| Favicon, ícone do iOS e imagem de compartilhamento | Aplicados na entrega 1.5 |
+| Ícones PWA | Pendente, Fase 06 |
 
 Referências vivas, abertas pelo servidor local `brand-board`:
 
@@ -68,6 +70,18 @@ Os testes verificam 18 pares nos dois temas e falham se algum reprovar. Pares no
 - Mínimo de 14 px. Texto de leitura em 17 px.
 - Sem rótulos em caixa alta e sem destacar uma palavra isolada do título com cor.
 - O lettering nunca é digitado com fonte. Em produção, as fontes serão servidas pelo próprio site.
+
+## Símbolo
+
+Dois mundos de tamanhos diferentes se cruzam, e a estrela do lettering brilha no que têm em comum. O estudo está em [brand/simbolo](brand/simbolo/index.html).
+
+- Coral à esquerda, lavanda à direita, interseção creme. Contorno sempre em Deep Cosmos.
+- Como ícone de app, vai sobre Stellar Yellow até a borda; o sistema arredonda.
+- Abaixo de 48 px, sem a estrela e com traço mais grosso.
+- Em uma cor, a interseção fica vazada.
+- Área de proteção: um quarto da largura do símbolo em cada lado.
+- Não girar, inverter as cores, igualar os círculos nem usar como mascote.
+- Falta pesquisar marcas registradas antes do lançamento: círculos sobrepostos são uma forma comum.
 
 ## Forma e espaço
 

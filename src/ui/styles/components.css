@@ -623,6 +623,18 @@
     transition: transform var(--motion-orbit);
     z-index: 3;
   }
+  .stage-inline .deck-card {
+    touch-action: pan-y;
+  }
+  .deck-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: var(--stroke-strong) dashed var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
   .deck-card:active {
     cursor: grabbing;
   }

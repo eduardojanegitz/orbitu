@@ -395,6 +395,14 @@ export class MascotRig {
   private readonly el: Record<string, SVGElement> = {}
   private readonly svg: SVGSVGElement
   private t = Math.random() * 9
+  /** Só quem está na tela gasta processamento. */
+  visible = true
+  private readonly watcher =
+    typeof IntersectionObserver === 'undefined'
+      ? null
+      : new IntersectionObserver((entries) => {
+          this.visible = entries.at(-1)!.isIntersecting
+        })
   private readonly blink = 2 + Math.random() * 3
 
   constructor(
@@ -431,11 +439,12 @@ export class MascotRig {
     })
     this.svg = host.firstElementChild as SVGSVGElement
     this.pose(pose, true)
+    this.watcher?.observe(this.svg)
     join(this)
   }
   pose(name: MascotPose, instant = false) {
     this.goal = { ...BASE, ...POSES[this.kind][name] }
-    if (instant || isStill()) {
+    if (instant || isStill() || !this.visible) {
       this.settle()
     } else {
       this.vel.sq -= 1.6
@@ -447,9 +456,6 @@ export class MascotRig {
     this.cur = { ...this.goal }
     for (const p of PARAMS) this.vel[p] = 0
     this.render(0)
-  }
-  get visible() {
-    return this.svg.getClientRects().length > 0
   }
   step(dt: number) {
     this.t += dt
@@ -563,6 +569,7 @@ export class MascotRig {
       e[p]?.setAttribute('transform', `rotate(${n1(c.ring)} 150 180)`)
   }
   destroy() {
+    this.watcher?.disconnect()
     leave(this)
   }
 }

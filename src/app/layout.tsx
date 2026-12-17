@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { readEnv } from '@/platform/env'
 import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { ToastProvider } from '@/ui/feedback'
@@ -21,6 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t('title'), template: `%s | ${t('title')}` },
     description: t('description'),
+    metadataBase: new URL(readEnv().APP_URL),
+    openGraph: {
+      type: 'website',
+      locale: 'pt_BR',
+      siteName: t('title'),
+      title: t('home'),
+      description: t('shareDescription'),
+    },
+    twitter: { card: 'summary_large_image' },
     // Fora dos buscadores até o lançamento.
     robots: { index: false, follow: false },
   }

@@ -147,8 +147,8 @@ Apenas registradas, sem implementação antecipada: Será que você me conhece?,
 
 | Decisão | Prazo |
 |---|---|
-| Nomes dos mascotes (sugestão: Giro e Pisca) | Antes da entrega 1.4 |
-| Símbolo, favicon e ícones finais | Antes da entrega 1.5 |
+| Nomes dos mascotes (sugestão: Giro e Pisca) | Antes do lançamento |
+| Pesquisa de marca registrada do nome e do símbolo | Antes do lançamento |
 | Domínio próprio para e-mails | Antes de outra pessoa se cadastrar por senha |
 | Destino dos backups | Antes de usuários reais |
 | Avisos e comemoração na reativação de um match | Antes da Fase 02 |

@@ -1,0 +1,205 @@
+/* Seções da landing: cor chapada de ponta a ponta. */
+@layer components {
+  .land {
+    overflow-x: clip;
+  }
+  .land-section {
+    padding: clamp(56px, 9vw, 120px) max(20px, 50vw - 576px);
+  }
+  /* Sem peso extra: o título do card do baralho mantém o próprio tamanho. */
+  :where(.land) h2 {
+    font-size: clamp(2.2rem, 5.6vw, 4.4rem);
+  }
+  /* Sobre cor viva, texto e contorno são sempre escuros, nos dois temas. */
+  .land-vivid {
+    --line: var(--color-on-vivid);
+    --color-line: var(--color-on-vivid);
+    --color-shade: var(--color-on-vivid);
+    color: var(--color-on-vivid);
+  }
+
+  .hero {
+    padding: 20px max(20px, 50vw - 620px) 0;
+    background: var(--color-under);
+    border-bottom: var(--stroke-strong) solid var(--color-line);
+  }
+  .hero-logo {
+    /* Em telas baixas o lettering encolhe, para o botão principal caber na primeira tela. */
+    width: min(100%, 150dvh);
+    height: auto;
+    margin: 24px auto 0;
+  }
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    margin-top: 28px;
+  }
+  .hero-text {
+    grid-column: 1 / 3;
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+    padding-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 4.6vw, 3.9rem);
+  }
+  .hero-planet,
+  .hero-star {
+    width: min(150px, 100%);
+  }
+  .hero-star {
+    justify-self: end;
+  }
+  @media (min-width: 56rem) {
+    .hero-body {
+      grid-template-columns: 1fr minmax(0, 36rem) 1fr;
+      gap: 32px;
+    }
+    .hero-text {
+      grid-area: 1 / 2;
+      padding-bottom: 64px;
+    }
+    .hero-planet,
+    .hero-star {
+      width: min(300px, 100%);
+    }
+  }
+
+  .sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--stroke-strong) solid var(--color-on-vivid);
+  }
+  .sides > div {
+    display: grid;
+    align-content: space-between;
+    gap: 32px;
+    padding: clamp(32px, 6vw, 88px) clamp(16px, 5vw, 80px) 0;
+  }
+  .sides > div + div {
+    border-left: var(--stroke-strong) solid var(--color-on-vivid);
+  }
+  .sides h2 {
+    font-size: clamp(1.65rem, 4.2vw, 3.4rem);
+    overflow-wrap: normal;
+  }
+  .sides p {
+    margin-top: 14px;
+    max-width: 30ch;
+  }
+  .sides .side-mascot {
+    width: min(260px, 100%);
+  }
+  .sides > div:first-child .side-mascot {
+    justify-self: end;
+  }
+
+  .meeting {
+    view-timeline: --meeting block;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 560px) 1fr;
+    align-items: end;
+    margin-top: 40px;
+  }
+  .meeting svg {
+    overflow: visible;
+  }
+  .meeting > svg {
+    width: 100%;
+  }
+  @media (max-width: 47.99rem) {
+    .meeting {
+      grid-template-columns: 1fr 1fr;
+    }
+    .meeting > svg {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+    .meeting > div {
+      width: min(150px, 100%);
+      margin-top: -20px;
+      z-index: 1;
+    }
+    .meeting > div.meeting-right {
+      justify-self: end;
+    }
+  }
+
+  .universes {
+    display: grid;
+    list-style: none;
+    padding: 0;
+    margin-top: 32px;
+  }
+  .universes li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    padding: 14px 0;
+    border-top: var(--stroke) solid var(--color-line);
+    font: 800 clamp(2.6rem, 9vw, 7rem) / 1 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  .universes .tag {
+    font-family: var(--font-text);
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .farewell {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    padding-bottom: 0;
+    background: var(--color-under);
+    border-top: var(--stroke-strong) solid var(--color-line);
+    text-align: center;
+  }
+
+  /* A rolagem é normal: ela só serve de relógio para os mundos se aproximarem. */
+  @supports (animation-timeline: view()) {
+    .hero-planet,
+    .hero-star {
+      animation: hero-drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+    .hero-star {
+      --drift: -9vw;
+    }
+    .meeting-left,
+    .meeting-right {
+      animation: worlds-meet linear both;
+      animation-timeline: --meeting;
+      animation-range: entry 10% cover 46%;
+    }
+    .meeting-left {
+      --from: -45%;
+    }
+    .meeting-right {
+      --from: 45%;
+    }
+    .meeting-lens {
+      animation: lens-open linear both;
+      animation-timeline: --meeting;
+      animation-range: cover 44% cover 52%;
+    }
+  }
+  @keyframes hero-drift {
+    to {
+      transform: translateX(var(--drift, 9vw));
+    }
+  }
+  @keyframes worlds-meet {
+    from {
+      transform: translateX(var(--from));
+    }
+  }
+  @keyframes lens-open {
+    from {
+      opacity: 0;
+    }
+  }
+}

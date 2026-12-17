@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 01, entrega 1.4 (onboarding) pronta, aguardando aprovação. Não inicie a 1.5 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 01, entrega 1.5 (landing) pronta, aguardando aprovação. Não inicie a 1.6 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -51,6 +51,8 @@ A regra mais importante do produto.
 
 - Cosmic Pop: "O Almanaque organiza, o Gibi comemora". Raios e explosões só em match e conquista.
 - Componentes usam tokens semânticos, nunca hexadecimais.
+- Símbolo: "o encontro". Os arquivos de ícone saem de `docs/brand/simbolo/gerar.mjs`; não edite à mão.
+- Landing em `src/app/page.tsx` e `src/app/_landing`. Fica fora dos buscadores (`robots` em `layout.tsx`) até o lançamento.
 - Mascotes: Planeta e Estrela, sem nomes aprovados. Emoji não os substitui.
 - Respeite `prefers-reduced-motion`; todo gesto tem botão e teclado. Sem mascote nem humor em segurança, exclusão, bloqueio e denúncia.
 

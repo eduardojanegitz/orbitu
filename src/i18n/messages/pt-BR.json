@@ -27,7 +27,9 @@
   },
   "meta": {
     "title": "Orbitu",
-    "description": "Dois mundos. Infinitas descobertas."
+    "home": "Orbitu: descubra o que vocês dois querem ver",
+    "description": "Duas pessoas votam em segredo no que gostariam de ver ou fazer. Quando as duas curtem, dá match. Crie uma órbita com alguém que você já conhece.",
+    "shareDescription": "Votem em segredo. Quando os dois curtem, dá match."
   },
   "theme": {
     "label": "Tema",
@@ -55,10 +57,49 @@
   },
   "home": {
     "title": "Dois mundos. Infinitas descobertas.",
-    "status": "O Orbitu está em construção. Já dá para criar sua conta e formar órbitas; votar ainda não.",
-    "signUp": "Criar conta",
+    "lead": "Descubra o que vocês dois querem fazer, sem ninguém precisar sugerir primeiro.",
+    "start": "Criar minha órbita",
     "signIn": "Entrar",
     "account": "Ver minhas órbitas",
+    "status": "Em construção: já dá para criar a conta e formar órbitas. Votar, ainda não.",
+    "pokePlanet": "Cutucar o Planeta",
+    "pokeStar": "Cutucar a Estrela",
+    "you": {
+      "title": "Você vota do seu lado",
+      "body": "Curtir, Talvez ou não curtir. Sem explicar nada."
+    },
+    "other": {
+      "title": "A outra pessoa, do dela",
+      "body": "No tempo dela, sem pressa e sem cobrança."
+    },
+    "try": {
+      "title": "Sua vez",
+      "body": "Experimente com uma série que não existe.",
+      "hint": "Arraste para os lados ou use os botões.",
+      "like": "Se a outra pessoa também curtir, dá match. Se não, o app não conta a ela.",
+      "maybe": "Fica na sua lista de Talvez, para decidir depois. Só você vê.",
+      "no": "Próximo. O app não conta a ninguém.",
+      "again": "Votar de novo"
+    },
+    "match": {
+      "title": "Quando os dois curtem, dá match",
+      "body": "Vocês dois ficam sabendo, e a pergunta \"o que a gente faz hoje?\" já tem resposta."
+    },
+    "secret": {
+      "title": "Seu voto é só seu",
+      "body": "Vocês só descobrem o que os dois curtiram. O resto não aparece para ninguém da órbita.",
+      "link": "Entender a privacidade"
+    },
+    "universes": {
+      "title": "Universos para explorar",
+      "body": "Cada universo é um baralho de coisas para vocês votarem.",
+      "friends": "Friends",
+      "movies": "Filmes",
+      "trips": "Viagens",
+      "soon": "Em breve",
+      "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios."
+    },
+    "end": "O universo é de vocês",
     "privacy": "Privacidade e termos"
   },
   "notFound": {

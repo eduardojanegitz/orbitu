@@ -1,6 +1,6 @@
 # ADR 0015: Treino e preferências
 
-- **Status:** Proposta
+- **Status:** Aceita em 17/12/2026
 - **Data:** 2026-12-17
 - **Complementa:** [ADR 0009](0009-animacao.md)
 

@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { VoteButton, type VoteChoice } from './button'
 import { Tag } from './content'
+import { cx } from './cx'
 import { Mascot } from './mascots/mascot'
 import type { MascotPose } from './mascots/rig'
 import { isStill } from './motion'
@@ -51,6 +52,10 @@ type VoteStageProps = {
   onVote: (choice: VoteChoice) => void
   /** Pose de cada mascote enquanto nada acontece. */
   rest?: { planet: MascotPose; star: MascotPose }
+  /** No meio de uma página: teclas só com o foco no palco, e arrastar na vertical rola a tela. */
+  inline?: boolean
+  /** O que aparece no lugar dos cards quando eles acabam. */
+  empty?: ReactNode
 }
 
 /** Cards, gesto, botões, teclado e a reação da dupla. Não guarda nem envia voto. */
@@ -58,8 +63,11 @@ export function VoteStage({
   cards,
   onVote,
   rest = { planet: 'idle', star: 'idle' },
+  inline = false,
+  empty,
 }: VoteStageProps) {
   const t = useTranslations('voting')
+  const stage = useRef<HTMLDivElement>(null)
   const deck = useRef<HTMLDivElement>(null)
   const voted = useRef<string>(undefined)
   const [leaving, setLeaving] = useState<StageCard[]>([])
@@ -114,8 +122,9 @@ export function VoteStage({
       const choice = KEYS[event.key]
       if (!choice || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
       if ((event.target as Element).closest?.('input, textarea, select, dialog')) return
+      if (inline && !stage.current!.contains(event.target as Node)) return
       // Com a página rolada, a seta para cima volta a ser só rolagem.
-      if (choice === 'maybe' && scrollY > 0) return
+      if (!inline && choice === 'maybe' && scrollY > 0) return
       event.preventDefault()
       vote(choice)
     }
@@ -177,11 +186,16 @@ export function VoteStage({
   const active = lean ?? reaction
   const shown = [...leaving, ...cards.slice(0, 3)]
   return (
-    <div className="stage" data-lean={lean ?? undefined}>
+    <div
+      ref={stage}
+      className={cx('stage', inline && 'stage-inline')}
+      data-lean={lean ?? undefined}
+    >
       <Mascot kind="planet" className="stage-planet" pose={active ?? rest.planet} />
       <Mascot kind="star" className="stage-star" pose={active ?? rest.star} />
       <div className="stage-halo" />
       <div className="deck" ref={deck}>
+        {!top && empty && <div className="deck-empty">{empty}</div>}
         {shown.map((card, index) => {
           const position = index - leaving.length
           return (
