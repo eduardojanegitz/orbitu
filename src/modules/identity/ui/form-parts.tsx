@@ -5,29 +5,10 @@ import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/ui/button'
 import { Notice } from '@/ui/feedback'
+import { Failure } from '@/ui/failure'
 import { Checkbox, TextField } from '@/ui/fields'
-import { callApi, goTo } from './api'
+import { callApi, goTo } from '@/ui/client-api'
 import type { Field } from './use-form'
-
-export function useErrorText() {
-  const t = useTranslations('account.errors')
-  return (code: string) => t((t.has(code as 'UNEXPECTED') ? code : 'UNEXPECTED') as 'UNEXPECTED')
-}
-
-/** A região existe sempre, para o leitor de tela anunciar quando o erro aparece. */
-export function Failure({ code }: { code?: string }) {
-  const t = useTranslations('account')
-  const errorText = useErrorText()
-  return (
-    <div role="alert" className="empty:absolute">
-      {code && (
-        <Notice tone="danger" title={t('errorTitle')}>
-          {errorText(code)}
-        </Notice>
-      )}
-    </div>
-  )
-}
 
 type InputProps = { invalid: readonly Field[]; defaultValue?: string }
 
@@ -141,7 +122,7 @@ export function GoogleButton() {
     setBusy(true)
     const { code, data } = await callApi('/auth/sign-in/social', {
       provider: 'google',
-      callbackURL: '/voce',
+      callbackURL: '/continuar',
       errorCallbackURL: '/entrar',
     })
     if (!code) await goTo(String(data.url))

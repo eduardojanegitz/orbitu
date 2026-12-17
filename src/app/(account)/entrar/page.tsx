@@ -9,7 +9,7 @@ export async function generateMetadata() {
 }
 
 export default async function SignInPage({ searchParams }: PageProps<'/entrar'>) {
-  if (await getCurrentUser()) redirect('/voce')
+  if (await getCurrentUser()) redirect('/continuar')
   const { error } = await searchParams
   return (
     <SignInForm

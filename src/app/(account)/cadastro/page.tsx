@@ -9,6 +9,6 @@ export async function generateMetadata() {
 }
 
 export default async function SignUpPage() {
-  if (await getCurrentUser()) redirect('/voce')
+  if (await getCurrentUser()) redirect('/continuar')
   return <SignUpForm {...accountFeatures()} />
 }

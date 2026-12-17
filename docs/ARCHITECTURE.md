@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1) e o módulo `identity`, sem exclusão e exportação (1.2). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity`, sem exclusão e exportação (1.2), e o módulo `orbits` (1.3). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -66,7 +66,7 @@ erDiagram
 |---|---|---|
 | ORBIT | Estado PENDING (uma pessoa, convite em aberto), ACTIVE (exatamente duas) ou ENDED. Aceita votos em PENDING e ACTIVE. O tipo não altera permissões | 01 |
 | ORBIT_MEMBER | Chave (órbita, vaga), com vaga A ou B: nunca três pessoas. Único (órbita, usuário) | 01 |
-| INVITE | Só o hash do token e do código; um convite ativo por órbita; uso único | 01 |
+| INVITE | Só o hash do token e do código; um convite aberto por órbita; uso único | 01 |
 | BLOCK | Único (quem bloqueia, quem foi bloqueado) | 01 |
 | REPORT | Motivo e trechos escolhidos por quem denuncia | 01 |
 | UNIVERSE, ITEM | Único (fonte, id externo): sincronizar de novo não duplica. Universo personalizado pertence a uma órbita | 02 |
@@ -116,7 +116,8 @@ O teste marca os votos para o mesmo instante e insere uma pausa de 2 ms, então 
 - O link leva o token depois de `#`, que o navegador não envia ao servidor: ele não aparece em logs de acesso nem no cabeçalho Referer. A página o troca por um cookie `HttpOnly` de curta duração, que sobrevive ao cadastro.
 - O código digitável tem 8 caracteres de um alfabeto de 32 (40 bits), como `ORB-7K4M-Q2XP`. Quatro dígitos dariam só 10 mil combinações.
 - O aceite trava a órbita, confere bloqueio e autoconvite, consome o convite e ocupa a vaga B em uma transação.
-- Cada par de pessoas tem no máximo uma órbita ativa.
+- Cada par de pessoas tem no máximo uma órbita ativa, garantido por uma coluna única no banco.
+- Link e código são calculados a partir do id do convite e do segredo do servidor, então a tela pode mostrá-los de novo sem que o banco os guarde ([ADR 0014](adr/0014-regras-dos-convites.md)).
 
 ## Ambientes
 
@@ -170,6 +171,8 @@ Conferidos na documentação oficial em 17/12/2026.
 
 ## Pontos a lembrar nas próximas fases
 
+- A Fase 02 precisa perguntar, ao trocar de convidado, se os votos já dados ficam ou são apagados (regra 9).
+- A entrega 1.6 precisa apagar convites encerrados e órbitas encerradas depois de 30 dias, e definir a ordem da exclusão de conta: o banco recusa excluir quem tem órbitas, bloqueios ou denúncias.
 - A Fase 03 precisa criar os cards de chat dos matches que nasceram na Fase 02.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.

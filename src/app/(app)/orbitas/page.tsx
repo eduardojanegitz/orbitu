@@ -1,0 +1,54 @@
+import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
+import { requirePageUser } from '@/modules/identity/current-user'
+import { listOrbits } from '@/modules/orbits/orbits'
+import { buttonClass } from '@/ui/button'
+import { Mascot } from '@/ui/mascots/mascot'
+import { OrbitChip } from '@/ui/navigation'
+
+export async function generateMetadata() {
+  return { title: (await getTranslations('orbits'))('title') }
+}
+
+export default async function OrbitsPage() {
+  const user = await requirePageUser()
+  const t = await getTranslations('orbits')
+  const orbits = await listOrbits(user.id)
+  return (
+    <div className="grid gap-8">
+      <h1 className="text-(length:--text-heading)">{t('title')}</h1>
+      {orbits.length === 0 ? (
+        <div className="empty">
+          <div className="duo">
+            <Mascot kind="planet" pose="wait" />
+            <Mascot kind="star" pose="wait" />
+          </div>
+          <h2 className="text-(length:--text-title)">{t('emptyTitle')}</h2>
+          <p className="max-w-[52ch]">{t('emptyBody')}</p>
+        </div>
+      ) : (
+        <ul className="grid list-none p-0">
+          {orbits.map(({ id, other, type, active }) => (
+            <li key={id} className="border-t-2 border-under first:border-t-0">
+              <Link
+                href={`/orbitas/${id}`}
+                className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4 no-underline hover:underline"
+              >
+                <OrbitChip label={t('label', { name: other })} names={[user.name, other]} />
+                <span className="text-muted">{active ? t(`types.${type}`) : t('pending')}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Link className={buttonClass('primary')} href="/orbitas/nova">
+          {orbits.length === 0 ? t('create') : t('createAnother')}
+        </Link>
+        <Link className="py-3" href="/orbitas/codigo">
+          {t('haveCode')}
+        </Link>
+      </div>
+    </div>
+  )
+}

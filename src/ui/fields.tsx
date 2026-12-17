@@ -6,10 +6,13 @@ type TextFieldProps = Omit<ComponentProps<'input'>, 'id'> & {
   error?: string
   /** Ação ao lado do rótulo, como mostrar a senha. */
   action?: ReactNode
+  /** Texto longo. */
+  multiline?: boolean
 }
 
-export function TextField({ label, hint, error, action, ...props }: TextFieldProps) {
+export function TextField({ label, hint, error, action, multiline, ...props }: TextFieldProps) {
   const id = useId()
+  const Control = (multiline ? 'textarea' : 'input') as 'input'
   return (
     <div className="field">
       {action ? (
@@ -20,7 +23,7 @@ export function TextField({ label, hint, error, action, ...props }: TextFieldPro
       ) : (
         <label htmlFor={id}>{label}</label>
       )}
-      <input
+      <Control
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={`${hint ? `${id}-hint ` : ''}${id}-error`}
@@ -62,6 +65,33 @@ export function Checkbox({ children, error, ...props }: CheckboxProps) {
         {error}
       </span>
     </div>
+  )
+}
+
+type RadioGroupProps = {
+  name: string
+  label: string
+  options: readonly { value: string; label: string }[]
+  error?: string
+}
+
+export function RadioGroup({ name, label, options, error }: RadioGroupProps) {
+  const id = useId()
+  return (
+    <fieldset aria-describedby={`${id}-error`}>
+      <legend className="mb-1 font-bold">{label}</legend>
+      <div className="grid gap-x-6 sm:grid-cols-2">
+        {options.map((option) => (
+          <label key={option.value} className="choice">
+            <input className="radio" type="radio" name={name} value={option.value} />
+            <span>{option.label}</span>
+          </label>
+        ))}
+      </div>
+      <span id={`${id}-error`} className={error ? 'error' : undefined} aria-live="polite">
+        {error}
+      </span>
+    </fieldset>
   )
 }
 

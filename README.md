@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 01, entrega 1.2 (conta). Já dá para criar conta, entrar, recuperar a senha e ativar duas etapas no ambiente local. **Ainda não dá para formar órbitas nem votar.** Nada foi publicado.
+> **Estado atual:** Fase 01, entrega 1.3 (órbitas). No ambiente local já dá para criar conta, formar, encerrar e bloquear órbitas. **Ainda não dá para votar.** Nada foi publicado.
 
 ## Rodar o projeto
 

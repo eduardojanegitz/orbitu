@@ -5,9 +5,10 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/ui/button'
 import { LetterInOrbit } from '@/ui/illustrations'
-import { callApi, goTo } from './api'
-import { EmailField, Failure, GoogleButton, PasswordField, ResendButton } from './form-parts'
-import { Step } from './step'
+import { callApi, goTo } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
+import { EmailField, GoogleButton, PasswordField, ResendButton } from './form-parts'
+import { Step } from '@/ui/step'
 import { TwoFactorStep } from './two-factor-step'
 import { useForm } from './use-form'
 
@@ -21,7 +22,7 @@ export function SignInForm({ google, error }: { google: boolean; error?: string 
     if (code === 'EMAIL_NOT_VERIFIED') setStep('unverified')
     else if (code) return code
     else if (data.twoFactorRedirect) setStep('code')
-    else await goTo('/voce')
+    else await goTo('/continuar')
   })
 
   if (step === 'code') return <TwoFactorStep onBack={() => setStep('password')} />

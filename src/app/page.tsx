@@ -18,7 +18,7 @@ export default async function Home() {
           <p className="mt-6 max-w-[42ch] text-(length:--text-lg)">{t('status')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {user ? (
-              <Link className={buttonClass('primary')} href="/voce">
+              <Link className={buttonClass('primary')} href="/orbitas">
                 {t('account')}
               </Link>
             ) : (

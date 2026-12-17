@@ -108,7 +108,7 @@
   .field label {
     font-weight: 700;
   }
-  .field input {
+  .field :is(input, textarea) {
     min-height: 52px;
     padding: 10px 16px;
     border: var(--stroke) solid var(--color-line);
@@ -116,10 +116,10 @@
     background: var(--color-surface);
     width: 100%;
   }
-  .field input:focus-visible {
+  .field :is(input, textarea):focus-visible {
     outline-offset: 2px;
   }
-  .field input::placeholder {
+  .field :is(input, textarea)::placeholder {
     color: var(--color-text-muted);
     opacity: 1;
   }
@@ -147,7 +147,7 @@
     color: var(--color-on-danger);
     font-size: 13px;
   }
-  .field input[aria-invalid='true'] {
+  .field :is(input, textarea)[aria-invalid='true'] {
     border-color: var(--color-danger);
   }
 
@@ -219,6 +219,23 @@
   }
   .check[aria-invalid='true'] {
     border-color: var(--color-danger);
+  }
+  .field textarea {
+    min-height: 132px;
+    resize: vertical;
+  }
+  .radio {
+    appearance: none;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border: var(--stroke) solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+  .radio:checked {
+    background: radial-gradient(circle, var(--color-on-vivid) 0 5px, var(--color-accent) 6px);
   }
   .segmented {
     border: var(--stroke) solid var(--color-line);
@@ -477,6 +494,7 @@
   }
   .orbit-chip .bodies {
     display: flex;
+    flex: none;
   }
   .orbit-chip .bodies i {
     width: 30px;

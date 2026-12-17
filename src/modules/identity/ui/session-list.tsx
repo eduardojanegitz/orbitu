@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Button } from '@/ui/button'
 import { useToast } from '@/ui/feedback'
-import { callApi } from './api'
-import { Failure } from './form-parts'
+import { callApi } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
 
 export type SessionItem = { id: string; device: string; since: string; current: boolean }
 

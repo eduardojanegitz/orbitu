@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 01, entrega 1.2 (conta) pronta, aguardando aprovação. Não inicie a 1.3 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 01, entrega 1.3 (órbitas) pronta, aguardando aprovação. Não inicie a 1.4 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -36,7 +36,7 @@ A regra mais importante do produto.
 ## Segurança
 
 - Todo acesso a órbita passa por `requireOrbitAccess`, com identidade vinda da sessão. Nunca confie em id enviado pelo cliente. Proibido e inexistente devolvem o mesmo 404.
-- Transação que muda voto, participante ou estado começa travando a linha da órbita. Nenhuma chamada externa dentro dela.
+- Transação que muda voto, participante ou estado passa por `changeOrbit`, que trava a linha da órbita. Só o aceite e o bloqueio também travam o par ([ADR 0014](docs/adr/0014-regras-dos-convites.md)). Nenhuma chamada externa dentro dela.
 - Segredos só em variáveis de ambiente do servidor, nunca em `NEXT_PUBLIC_*`, logs ou exemplos. Não peça que colem segredos no código nem no chat.
 - Preview e desenvolvimento nunca tocam o banco de produção nem usam dados pessoais reais.
 
@@ -70,6 +70,8 @@ npm run check
 - Testes usam o banco `orbitu_test` e gravam e-mails em `.mail-test/`. Localmente, os e-mails ficam em `.mail/` e em http://localhost:3000/dev/emails.
 - Rota do Better Auth só existe se estiver na lista de `src/modules/identity/auth-routes.ts`, com os campos que pode devolver. Ao atualizar a biblioteca, releia o ADR 0013.
 - Páginas usam `requirePageUser`; a API usa `requireApiUser`. Escrita própria passa por `readJson` ou `assertSameOrigin`.
+- Rota em `/api/orbits/[id]` é criada com `orbitRoute`; página de órbita usa `requirePageOrbit`. O teste de isolamento encontra rotas novas sozinho.
+- Depois de entrar, o destino é `/continuar`, que devolve a pessoa ao convite ou à lista de órbitas.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
 - A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.

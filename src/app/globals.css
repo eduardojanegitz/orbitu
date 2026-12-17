@@ -26,6 +26,11 @@
     color: var(--color-text);
     font: 400 var(--text-md) / 1.5 var(--font-text);
   }
+  /* Nomes e e-mails longos quebram em vez de alargar a página. */
+  main,
+  dialog {
+    overflow-wrap: anywhere;
+  }
   svg {
     display: block;
     max-width: 100%;

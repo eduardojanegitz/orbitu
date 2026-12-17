@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/ui/button'
-import { callApi, goTo } from './api'
-import { Failure } from './form-parts'
+import { callApi, goTo } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
 
 export function SignOutButton() {
   const t = useTranslations('account')

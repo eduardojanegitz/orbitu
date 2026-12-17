@@ -3,9 +3,10 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/ui/button'
-import { callApi, goTo } from './api'
-import { CodeField, Failure } from './form-parts'
-import { Step } from './step'
+import { callApi, goTo } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
+import { CodeField } from './form-parts'
+import { Step } from '@/ui/step'
 import { useForm } from './use-form'
 
 function CodeForm({ backup }: { backup: boolean }) {
@@ -14,7 +15,7 @@ function CodeForm({ backup }: { backup: boolean }) {
   const { busy, failure, invalid, formProps } = useForm([field], async (values) => {
     const path = backup ? 'verify-backup-code' : 'verify-totp'
     const { code } = await callApi(`/auth/two-factor/${path}`, { code: values[field] })
-    return code ?? goTo('/voce')
+    return code ?? goTo('/continuar')
   })
   return (
     <form className="grid gap-5" {...formProps}>

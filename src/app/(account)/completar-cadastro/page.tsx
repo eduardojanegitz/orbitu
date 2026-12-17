@@ -11,7 +11,7 @@ export async function generateMetadata() {
 export default async function CompleteRegistrationPage() {
   const user = await getCurrentUser()
   if (!user) redirect('/entrar')
-  if (user.registered) redirect('/voce')
+  if (user.registered) redirect('/continuar')
   return (
     <div className="grid gap-8">
       <CompleteRegistrationForm name={user.name} />

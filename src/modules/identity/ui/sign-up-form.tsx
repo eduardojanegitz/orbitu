@@ -5,18 +5,18 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/ui/button'
 import { LetterInOrbit } from '@/ui/illustrations'
-import { callApi } from './api'
+import { callApi } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
 import {
   AgreementFields,
   EmailField,
   EmailOffNotice,
-  Failure,
   GoogleButton,
   NameField,
   PasswordField,
   ResendButton,
 } from './form-parts'
-import { Step } from './step'
+import { Step } from '@/ui/step'
 import { useForm } from './use-form'
 
 export function SignUpForm({ google, email: canSend }: { google: boolean; email: boolean }) {

@@ -6,8 +6,9 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Button } from '@/ui/button'
 import { useToast } from '@/ui/feedback'
-import { callApi } from './api'
-import { Failure, PasswordField } from './form-parts'
+import { callApi } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
+import { PasswordField } from './form-parts'
 import { useForm } from './use-form'
 
 export function PasswordSection({ hasPassword }: { hasPassword: boolean }) {

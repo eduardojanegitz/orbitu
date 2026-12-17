@@ -14,7 +14,7 @@ export default async function YouPage() {
     <div className="grid gap-8">
       <div>
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
-        <p className="mt-4 break-words">
+        <p className="mt-4">
           <b>{user.name}</b>
           <br />
           <span className="text-muted">{user.email}</span>
@@ -28,7 +28,6 @@ export default async function YouPage() {
         <br />
         <span className="text-muted">{t('securityBody')}</span>
       </Link>
-      <p>{t('orbits')}</p>
       <SignOutButton />
     </div>
   )

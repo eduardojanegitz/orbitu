@@ -1,6 +1,6 @@
 # ADR 0013: Regras da conta
 
-- **Status:** Proposta
+- **Status:** Aceita em 17/12/2026
 - **Data:** 2026-12-17
 - **Complementa:** [ADR 0005](0005-autenticacao.md) e [ADR 0008](0008-limites-de-tentativas.md)
 

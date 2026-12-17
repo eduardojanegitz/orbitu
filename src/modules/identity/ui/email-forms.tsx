@@ -5,16 +5,10 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button, buttonClass } from '@/ui/button'
 import { LetterInOrbit } from '@/ui/illustrations'
-import { callApi, goTo, tokenInAddress } from './api'
-import {
-  AgreementFields,
-  EmailField,
-  EmailOffNotice,
-  Failure,
-  NameField,
-  PasswordField,
-} from './form-parts'
-import { Step } from './step'
+import { callApi, goTo, tokenInAddress } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
+import { AgreementFields, EmailField, EmailOffNotice, NameField, PasswordField } from './form-parts'
+import { Step } from '@/ui/step'
 import { TwoFactorStep } from './two-factor-step'
 import { useForm } from './use-form'
 
@@ -27,7 +21,7 @@ export function ConfirmEmailForm() {
       password,
     })
     if (code) return code
-    if (!data.twoFactorRedirect) return goTo('/voce')
+    if (!data.twoFactorRedirect) return goTo('/continuar')
     setNeedsCode(true)
   })
   if (needsCode) return <TwoFactorStep onBack={() => void goTo('/entrar')} />
@@ -140,7 +134,7 @@ export function CompleteRegistrationForm({ name }: { name: string }) {
         ageConfirmed: true,
         termsAccepted: true,
       })
-      return code ?? goTo('/voce')
+      return code ?? goTo('/continuar')
     },
   )
   return (

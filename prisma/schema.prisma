@@ -29,6 +29,12 @@ model User {
   accounts  Account[]
   twoFactor TwoFactor?
 
+  memberships     OrbitMember[]
+  blocksMade      Block[]       @relation("blocker")
+  blocksReceived  Block[]       @relation("blocked")
+  reportsMade     Report[]      @relation("reporter")
+  reportsReceived Report[]      @relation("reported")
+
   @@map("user")
 }
 
@@ -102,6 +108,126 @@ model RateLimit {
   lastRequest BigInt @map("last_request")
 
   @@map("rate_limit")
+}
+
+// --- orbits
+// Excluir uma pessoa com órbitas é recusado pelo banco: a entrega 1.6 define a ordem.
+
+enum OrbitType {
+  COUPLE
+  FRIENDS
+  FAMILY
+  CUSTOM
+
+  @@map("orbit_type")
+}
+
+enum OrbitStatus {
+  PENDING
+  ACTIVE
+  ENDED
+
+  @@map("orbit_status")
+}
+
+enum Slot {
+  A
+  B
+
+  @@map("slot")
+}
+
+model Orbit {
+  id          String      @id @default(uuid()) @db.Uuid
+  type        OrbitType
+  status      OrbitStatus @default(PENDING)
+  // Como quem convidou chama a outra pessoa. Só quem convidou vê; some no aceite.
+  nickname    String?
+  // As duas pessoas, em ordem fixa, só enquanto ativa: o banco recusa a segunda órbita do par.
+  pairKey     String?     @unique @map("pair_key")
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  activatedAt DateTime?   @map("activated_at") @db.Timestamptz(3)
+  endedAt     DateTime?   @map("ended_at") @db.Timestamptz(3)
+
+  members OrbitMember[]
+  invites Invite[]
+  reports Report[]
+
+  @@map("orbit")
+}
+
+// A chave com duas vagas impede uma terceira pessoa. A vaga A é de quem criou.
+model OrbitMember {
+  orbitId  String   @map("orbit_id") @db.Uuid
+  slot     Slot
+  userId   String   @map("user_id")
+  joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+
+  orbit Orbit @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([orbitId, slot])
+  @@unique([orbitId, userId])
+  @@index([userId])
+  @@map("orbit_member")
+}
+
+// A migration acrescenta um índice parcial: no máximo um convite aberto por órbita.
+model Invite {
+  id        String    @id @default(uuid()) @db.Uuid
+  orbitId   String    @map("orbit_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  codeHash  String    @unique @map("code_hash")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  // Aceito, recusado, cancelado ou substituído: de propósito, não guardamos qual.
+  closedAt  DateTime? @map("closed_at") @db.Timestamptz(3)
+
+  orbit Orbit @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+
+  @@index([orbitId])
+  @@map("invite")
+}
+
+model Block {
+  blockerId String   @map("blocker_id")
+  blockedId String   @map("blocked_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  blocker User @relation("blocker", fields: [blockerId], references: [id], onDelete: Restrict)
+  blocked User @relation("blocked", fields: [blockedId], references: [id], onDelete: Restrict)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("block")
+}
+
+enum ReportReason {
+  HARASSMENT
+  CONTENT
+  IMPERSONATION
+  OTHER
+
+  @@map("report_reason")
+}
+
+model Report {
+  id         String       @id @default(uuid()) @db.Uuid
+  reporterId String       @map("reporter_id")
+  reportedId String       @map("reported_id")
+  orbitId    String?      @map("orbit_id") @db.Uuid
+  reason     ReportReason
+  details    String?
+  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  reporter User   @relation("reporter", fields: [reporterId], references: [id], onDelete: Restrict)
+  reported User   @relation("reported", fields: [reportedId], references: [id], onDelete: Restrict)
+  orbit    Orbit? @relation(fields: [orbitId], references: [id], onDelete: SetNull)
+
+  @@index([reporterId])
+  @@index([reportedId])
+  @@index([orbitId])
+  @@map("report")
 }
 
 // --- platform

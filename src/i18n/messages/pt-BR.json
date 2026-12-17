@@ -2,6 +2,28 @@
   "common": {
     "close": "Fechar"
   },
+  "errors": {
+    "title": "Não deu certo",
+    "INVALID_EMAIL_OR_PASSWORD": "E-mail ou senha incorretos.",
+    "INVALID_PASSWORD": "A senha está incorreta.",
+    "INVALID_TOKEN": "Este link expirou ou já foi usado. Peça um novo.",
+    "TOO_MANY_ATTEMPTS": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",
+    "INVALID_CODE": "O código não confere. Use o que aparece agora no aplicativo.",
+    "INVALID_BACKUP_CODE": "Esse código não confere ou já foi usado.",
+    "INVALID_TWO_FACTOR_COOKIE": "O tempo para digitar o código acabou. Entre de novo com sua senha.",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "Foram muitos códigos errados. Entre de novo com sua senha.",
+    "UNAUTHORIZED": "Sua sessão terminou. Entre de novo.",
+    "account_not_linked": "Já existe um cadastro com esse e-mail que não foi confirmado. Use \"Esqueci minha senha\" para assumir a conta e depois entre com Google.",
+    "access_denied": "A entrada com Google foi cancelada.",
+    "email_not_verified": "O Google ainda não confirmou esse e-mail. Confirme no Google ou crie uma senha.",
+    "OFFLINE": "Não conseguimos falar com o servidor. Confira sua conexão e tente de novo.",
+    "UNEXPECTED": "Algo falhou do nosso lado. Tente de novo em instantes.",
+    "NOT_FOUND": "Esta órbita não está mais disponível. Volte para suas órbitas.",
+    "ORBIT_CHANGED": "Esta órbita mudou enquanto a página estava aberta. Recarregue para ver como ela está.",
+    "INVITE_UNAVAILABLE": "Este convite não está disponível. Ele pode ter expirado ou sido cancelado. Peça um novo para quem convidou você.",
+    "OWN_INVITE": "Este convite é seu. Envie para a outra pessoa.",
+    "ALREADY_LINKED": "Vocês já dividem uma órbita. Ela está na sua lista."
+  },
   "meta": {
     "title": "Orbitu",
     "description": "Dois mundos. Infinitas descobertas."
@@ -32,10 +54,10 @@
   },
   "home": {
     "title": "Dois mundos. Infinitas descobertas.",
-    "status": "O Orbitu está em construção. Já dá para criar sua conta; formar órbitas e votar ainda não.",
+    "status": "O Orbitu está em construção. Já dá para criar sua conta e formar órbitas; votar ainda não.",
     "signUp": "Criar conta",
     "signIn": "Entrar",
-    "account": "Ir para sua conta",
+    "account": "Ver minhas órbitas",
     "privacy": "Privacidade e termos"
   },
   "notFound": {
@@ -81,23 +103,6 @@
       "terms": "Aceite os termos para continuar.",
       "code": "Digite os 6 números do aplicativo.",
       "backupCode": "Digite um dos códigos que você guardou."
-    },
-    "errorTitle": "Não deu certo",
-    "errors": {
-      "INVALID_EMAIL_OR_PASSWORD": "E-mail ou senha incorretos.",
-      "INVALID_PASSWORD": "A senha está incorreta.",
-      "INVALID_TOKEN": "Este link expirou ou já foi usado. Peça um novo.",
-      "TOO_MANY_ATTEMPTS": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",
-      "INVALID_CODE": "O código não confere. Use o que aparece agora no aplicativo.",
-      "INVALID_BACKUP_CODE": "Esse código não confere ou já foi usado.",
-      "INVALID_TWO_FACTOR_COOKIE": "O tempo para digitar o código acabou. Entre de novo com sua senha.",
-      "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "Foram muitos códigos errados. Entre de novo com sua senha.",
-      "UNAUTHORIZED": "Sua sessão terminou. Entre de novo.",
-      "account_not_linked": "Já existe um cadastro com esse e-mail que não foi confirmado. Use \"Esqueci minha senha\" para assumir a conta e depois entre com Google.",
-      "access_denied": "A entrada com Google foi cancelada.",
-      "email_not_verified": "O Google ainda não confirmou esse e-mail. Confirme no Google ou crie uma senha.",
-      "OFFLINE": "Não conseguimos falar com o servidor. Confira sua conexão e tente de novo.",
-      "UNEXPECTED": "Algo falhou do nosso lado. Tente de novo em instantes."
     },
     "signUp": {
       "title": "Criar sua conta",
@@ -162,11 +167,148 @@
     "signOut": "Sair da conta",
     "signingOut": "Saindo…"
   },
+  "nav": {
+    "label": "Áreas do app",
+    "orbits": "Órbitas",
+    "you": "Você"
+  },
+  "orbits": {
+    "title": "Suas órbitas",
+    "label": "Você e {name}",
+    "pending": "Aguardando a outra pessoa",
+    "types": {
+      "COUPLE": "Casal",
+      "FRIENDS": "Amizade",
+      "FAMILY": "Família",
+      "CUSTOM": "Personalizado"
+    },
+    "emptyTitle": "Nenhuma órbita ainda",
+    "emptyBody": "Uma órbita é um espaço só de vocês dois. Crie uma e convide alguém, ou use o convite que recebeu.",
+    "create": "Criar órbita",
+    "createAnother": "Criar outra órbita",
+    "haveCode": "Tenho um código",
+    "back": "Suas órbitas",
+    "new": {
+      "title": "Com quem você quer orbitar?",
+      "type": "Tipo de vínculo",
+      "typeError": "Escolha um tipo.",
+      "nickname": "Como você chama essa pessoa?",
+      "nicknameHint": "Só você vê. Depois do aceite, usamos o nome dela.",
+      "nicknameError": "Escreva de 1 a 40 caracteres.",
+      "submit": "Criar e convidar",
+      "busy": "Criando…"
+    },
+    "invite": {
+      "title": "Convide {name}",
+      "body": "Envie o link ou o código. O convite serve para uma pessoa, e quem abrir vê seu nome.",
+      "expires": "Vale até {date}.",
+      "qr": "Código QR do convite",
+      "code": "Código",
+      "copy": "Copiar link",
+      "copied": "Link copiado.",
+      "copyFailed": "Não foi possível copiar. Use o código.",
+      "share": "Compartilhar",
+      "shareText": "Vamos descobrir o que os dois querem ver? Entre na minha órbita:",
+      "cancel": "Cancelar este convite",
+      "cancelTitle": "Cancelar o convite?",
+      "cancelBody": "O link e o código param de funcionar na hora. Depois, você pode criar outro.",
+      "cancelConfirm": "Cancelar convite",
+      "keep": "Manter convite",
+      "cancelled": "Convite cancelado.",
+      "noneTitle": "Não há convite aberto",
+      "none": "O último convite para {name} não está mais ativo.",
+      "renew": "Criar novo convite",
+      "renewing": "Criando…"
+    },
+    "discard": {
+      "open": "Desfazer esta órbita",
+      "title": "Desfazer esta órbita?",
+      "body": "O convite deixa de funcionar e a órbita sai da sua lista.",
+      "confirm": "Desfazer órbita",
+      "keep": "Manter órbita",
+      "done": "Órbita desfeita."
+    },
+    "active": {
+      "since": "{type}, desde {date}",
+      "status": "Vocês estão em órbita. Votar ainda não está disponível.",
+      "manage": "Gerenciar esta órbita"
+    },
+    "end": {
+      "open": "Encerrar órbita",
+      "title": "Encerrar a órbita com {name}?",
+      "body": "Vocês dois perdem o acesso na hora. Para voltar, será preciso um novo convite.",
+      "confirm": "Encerrar órbita",
+      "keep": "Manter órbita",
+      "done": "Órbita encerrada."
+    },
+    "block": {
+      "open": "Bloquear {name}",
+      "title": "Bloquear {name}?",
+      "body": "Se vocês dividem uma órbita, ela será encerrada. Nenhum dos dois poderá aceitar convites do outro. O Orbitu não informa o bloqueio. Ainda não há como desfazer.",
+      "confirm": "Bloquear",
+      "keep": "Cancelar",
+      "done": "Bloqueio ativado."
+    },
+    "report": {
+      "open": "Denunciar {name}",
+      "title": "O que aconteceu?",
+      "reason": "Motivo",
+      "reasonError": "Escolha um motivo.",
+      "reasons": {
+        "HARASSMENT": "Assédio ou ameaça",
+        "CONTENT": "Conteúdo impróprio",
+        "IMPERSONATION": "Alguém se passando por outra pessoa",
+        "OTHER": "Outro motivo"
+      },
+      "details": "Quer contar mais? (opcional)",
+      "detailsHint": "Até {max} caracteres.",
+      "detailsError": "O texto passou de {max} caracteres.",
+      "submit": "Enviar denúncia",
+      "busy": "Enviando…",
+      "doneTitle": "Denúncia registrada",
+      "done": "O Orbitu não avisa {name}. Você também pode bloquear essa pessoa agora.",
+      "cancel": "Voltar"
+    },
+    "code": {
+      "title": "Digite o código do convite",
+      "label": "Código",
+      "hint": "Como ORB-7K4M-Q2XP.",
+      "error": "O código tem 8 letras e números depois de ORB.",
+      "submit": "Ver convite",
+      "busy": "Procurando…"
+    },
+    "one": "Órbita"
+  },
+  "inviteReceived": {
+    "opening": "Abrindo o convite",
+    "unavailableTitle": "Este convite não está disponível",
+    "unavailable": "Ele pode ter expirado ou sido cancelado. Peça um novo para quem convidou você.",
+    "tryCode": "Digitar um código",
+    "home": "Ir para o início",
+    "guestTitle": "{name} chamou você para uma órbita",
+    "guestBody": "Vocês votam separados e descobrem o que os dois querem ver. Seus votos são só seus.",
+    "signUp": "Criar conta e continuar",
+    "signIn": "Já tenho conta",
+    "unknown": "Não conheço essa pessoa",
+    "title": "Entrar em órbita com {name}?",
+    "body": "{name} verá seu nome, os matches, as mensagens e os planos desta órbita. Seus votos, não.",
+    "accept": "Aceitar convite",
+    "accepting": "Aceitando…",
+    "decline": "Recusar",
+    "declining": "Recusando…",
+    "ownTitle": "Este convite é seu",
+    "own": "Envie o link para a outra pessoa. Ela é quem aceita.",
+    "declinedTitle": "Convite recusado",
+    "declined": "Esse convite não pode mais ser usado.",
+    "declinedSafety": "Se precisar, você pode agir sobre quem enviou o convite.",
+    "blocked": "Pronto. Nenhum dos dois poderá aceitar convites do outro.",
+    "myOrbits": "Ver minhas órbitas",
+    "pageTitle": "Convite"
+  },
   "you": {
     "title": "Você",
     "security": "Segurança",
-    "securityBody": "Senha, duas etapas e sessões abertas",
-    "orbits": "Criar e convidar para uma órbita ainda não está disponível."
+    "securityBody": "Senha, duas etapas e sessões abertas"
   },
   "security": {
     "title": "Segurança",
@@ -243,6 +385,10 @@
       "data": {
         "title": "O que guardamos da sua conta",
         "body": "E-mail, nome, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+      },
+      "orbits": {
+        "title": "O que guardamos das suas órbitas",
+        "body": "Com quem você divide cada órbita, o tipo, as datas e os convites. Se você bloquear ou denunciar alguém, guardamos o registro, e o Orbitu não avisa a pessoa."
       },
       "rules": {
         "title": "Regras de uso",

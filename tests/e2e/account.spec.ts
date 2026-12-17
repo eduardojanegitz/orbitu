@@ -1,67 +1,38 @@
-import { randomInt } from 'node:crypto'
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { linkIn, waitForMail } from '../support/mail'
 import { totp } from '../support/totp'
 import { expectAccessible, watchErrors } from './checks'
-
-const PASSWORD = 'uma senha bem comprida'
-const NEW_PASSWORD = 'outra senha bem comprida'
-const newEmail = () => `pessoa-${crypto.randomUUID()}@example.com`
-const ip = () => `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}`
+import {
+  button,
+  heading,
+  ip,
+  NEW_PASSWORD,
+  newEmail,
+  otherDevice,
+  PASSWORD,
+  password,
+  register,
+  signIn,
+  signUp,
+} from './journey'
 
 // Um IP por teste, para os limites de um não atrapalharem outro.
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
-const button = (page: Page, name: string | RegExp) =>
-  page.getByRole('button', { name, exact: true })
-const heading = (page: Page, name: string) => page.getByRole('heading', { name })
-const password = (page: Page, label = 'Senha') =>
-  page.getByRole('textbox', { name: label, exact: true })
-
-async function signUp(page: Page, email: string) {
-  await page.goto('/cadastro')
-  await page.getByLabel('Nome de exibição').fill('Lia')
-  await page.getByLabel('E-mail').fill(email)
-  await password(page).fill(PASSWORD)
-  await page.getByLabel('Tenho 18 anos ou mais').check()
-  await page.getByLabel(/Li e aceito/).check()
-  await button(page, 'Criar conta').click()
-  await expect(heading(page, 'Confira seu e-mail')).toBeFocused()
-}
-
-async function register(page: Page, email = newEmail()) {
-  await signUp(page, email)
-  await page.goto(linkIn(await waitForMail(email, /Confirme/)))
-  await password(page).fill(PASSWORD)
-  await button(page, 'Confirmar e entrar').click()
-  await expect(page).toHaveURL('/voce')
-  return email
-}
-
-async function signIn(page: Page, email: string, secret = PASSWORD) {
-  await page.goto('/entrar')
-  await page.getByLabel('E-mail').fill(email)
-  await password(page).fill(secret)
-  await button(page, 'Entrar').click()
-}
-
-async function otherDevice(browser: Browser) {
-  const context = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': ip() } })
-  return context.newPage()
-}
-
 test('cadastro, confirmação, saída e volta', async ({ page }) => {
   const errors = watchErrors(page)
   const email = await register(page)
+  await page.goto('/voce')
   await expect(page.getByText(email)).toBeVisible()
   await page.goto('/entrar')
-  await expect(page).toHaveURL('/voce')
+  await expect(page).toHaveURL('/orbitas')
+  await page.goto('/voce')
   await button(page, 'Sair da conta').click()
   await expect(page).toHaveURL('/')
   await page.goto('/voce/seguranca')
   await expect(page).toHaveURL('/entrar')
   await signIn(page, email)
-  await expect(page).toHaveURL('/voce')
+  await expect(page).toHaveURL('/orbitas')
   expect(errors).toEqual([])
 })
 
@@ -111,7 +82,7 @@ test('recuperação troca a senha, e o link não serve de novo', async ({ page }
   await button(page, 'Salvar senha').click()
   await expect(page.getByText(/expirou ou já foi usado/)).toBeVisible()
   await signIn(page, email, NEW_PASSWORD)
-  await expect(page).toHaveURL('/voce')
+  await expect(page).toHaveURL('/orbitas')
 })
 
 test('duas etapas: ativar, entrar com código e com código reserva', async ({ page, browser }) => {
@@ -140,14 +111,14 @@ test('duas etapas: ativar, entrar com código e com código reserva', async ({ p
   await expect(phone.getByText(/Digite os 6 números/)).toBeVisible()
   await phone.getByLabel('Código de 6 dígitos').fill(totp(uri!))
   await button(phone, 'Entrar').click()
-  await expect(phone).toHaveURL('/voce')
+  await expect(phone).toHaveURL('/orbitas')
 
   const tablet = await otherDevice(browser)
   await signIn(tablet, email)
   await button(tablet, 'Usar código reserva').click()
   await tablet.getByLabel('Código reserva').fill(backup!.toLowerCase())
   await button(tablet, 'Entrar').click()
-  await expect(tablet).toHaveURL('/voce')
+  await expect(tablet).toHaveURL('/orbitas')
 })
 
 test('trocar a senha e encerrar sessões derrubam os outros aparelhos', async ({
@@ -157,7 +128,7 @@ test('trocar a senha e encerrar sessões derrubam os outros aparelhos', async ({
   const email = await register(page)
   const phone = await otherDevice(browser)
   await signIn(phone, email)
-  await expect(phone).toHaveURL('/voce')
+  await expect(phone).toHaveURL('/orbitas')
   await page.goto('/voce/seguranca')
   await button(page, /^Encerrar .+ em .+/).click()
   await expect(page.getByText('Sessão encerrada.')).toBeVisible()
@@ -165,7 +136,7 @@ test('trocar a senha e encerrar sessões derrubam os outros aparelhos', async ({
   await expect(phone).toHaveURL('/entrar')
 
   await signIn(phone, email)
-  await expect(phone).toHaveURL('/voce')
+  await expect(phone).toHaveURL('/orbitas')
   await button(page, 'Alterar senha').click()
   await password(page, 'Senha atual').fill(PASSWORD)
   await password(page, 'Nova senha').fill(NEW_PASSWORD)
@@ -201,7 +172,9 @@ for (const colorScheme of ['light', 'dark'] as const)
     await page.goto(linkIn(await waitForMail(email, /Confirme/)))
     await password(page).fill(PASSWORD)
     await button(page, 'Confirmar e entrar').click()
-    await expect(page).toHaveURL('/voce')
+    await expect(page).toHaveURL('/orbitas')
+    await look('orbitas-vazia')
+    await page.goto('/voce')
     await look('voce')
     await page.goto('/voce/seguranca')
     await look('seguranca')

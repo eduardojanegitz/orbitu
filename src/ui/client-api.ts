@@ -1,6 +1,6 @@
 export type Result = { code?: string; data: Record<string, unknown> }
 
-/** Chama a API da conta. Sem `code`, deu certo. */
+/** Chama a API do app. Sem `code`, deu certo. */
 export async function callApi(path: string, body: object = {}, method = 'POST'): Promise<Result> {
   try {
     const response = await fetch(`/api${path}`, {

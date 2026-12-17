@@ -6,8 +6,9 @@ import { useState, type ReactNode } from 'react'
 import { Button } from '@/ui/button'
 import { useToast } from '@/ui/feedback'
 import { QrCode } from '@/ui/qr-code'
-import { callApi } from './api'
-import { CodeField, Failure, PasswordField } from './form-parts'
+import { callApi } from '@/ui/client-api'
+import { Failure } from '@/ui/failure'
+import { CodeField, PasswordField } from './form-parts'
 import { useForm } from './use-form'
 
 const PATHS = { enable: 'enable', newCodes: 'generate-backup-codes', disable: 'disable' } as const

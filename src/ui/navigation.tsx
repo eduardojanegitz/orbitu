@@ -28,12 +28,14 @@ export function NavBar<T extends string>({ label, items, current, onSelect }: Na
 }
 
 /** Mostra em qual órbita a pessoa está, para ninguém votar na órbita errada. */
-export function OrbitChip({ label, initials }: { label: string; initials: [string, string] }) {
+export function OrbitChip({ label, names }: { label: string; names: [string, string] }) {
+  // Pelo caractere visível, para nomes que começam com emoji ou acento composto.
+  const [mine, other] = names.map((name) => [...new Intl.Segmenter().segment(name)][0]?.segment)
   return (
     <div className="orbit-chip">
       <span className="bodies" aria-hidden="true">
-        <i>{initials[0]}</i>
-        <i>{initials[1]}</i>
+        <i>{mine}</i>
+        <i>{other}</i>
       </span>
       {label}
     </div>

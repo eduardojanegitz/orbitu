@@ -2,7 +2,7 @@
 
 > Aprovado em 17/12/2026. Descreve controles planejados. Não é declaração de conformidade legal.
 >
-> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel ou no Neon. O restante ainda não existe.
+> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)); órbitas, convites, bloqueio, denúncia e teste de isolamento (1.3, [ADR 0014](adr/0014-regras-dos-convites.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel ou no Neon. O restante ainda não existe.
 
 ## O que protegemos, em ordem
 
@@ -64,6 +64,12 @@ O GitHub só oferece varredura de segredos gratuita em repositórios públicos. 
 | Gerenciar catálogo | Não | Não | Não | Editor |
 
 Os papéis administrativos detalhados serão aprovados antes da Fase 05.
+
+## Bloqueio e denúncia: limites atuais
+
+- Quem for bloqueado não recebe aviso, mas pode deduzir: um convite que abre sem conta e aparece como indisponível depois de entrar.
+- Depois que uma órbita termina, ela responde 404 a todos. Quem quiser bloquear ou denunciar precisa fazer isso antes, ou ao receber um novo convite.
+- Ainda não há como desfazer um bloqueio nem ferramenta para analisar denúncias. As denúncias ficam guardadas no banco. **Isso precisa existir antes de usuários reais.**
 
 ## Tempo real
 

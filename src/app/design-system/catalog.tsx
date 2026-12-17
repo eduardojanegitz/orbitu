@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import { Button, VoteButton, type VoteChoice } from '@/ui/button'
 import { ChatBubble, ContentCard, MatchRow, SpoilerVeil, type MatchState } from '@/ui/content'
-import { Dialog, Notice, Skeleton, ToastProvider, useToast } from '@/ui/feedback'
-import { Switch, TextField } from '@/ui/fields'
+import { Dialog, Notice, Skeleton, useToast } from '@/ui/feedback'
+import { Checkbox, RadioGroup, Switch, TextField } from '@/ui/fields'
 import { ChatIcon, DiscoverIcon, OursIcon, YouIcon } from '@/ui/icons'
 import { Logo } from '@/ui/logo'
 import { Mascot } from '@/ui/mascots/mascot'
@@ -87,9 +87,9 @@ const Art = ({ index }: { index: number }) => (
 type CatalogProps = { contrast: ContrastRow[]; theme: ThemePreference }
 
 export const Catalog = (props: CatalogProps) => (
-  <ToastProvider>
+  <>
     <Pieces {...props} />
-  </ToastProvider>
+  </>
 )
 
 function Pieces({ contrast, theme }: CatalogProps) {
@@ -337,6 +337,16 @@ function Pieces({ contrast, theme }: CatalogProps) {
                 />
               </div>
               <div>
+                <h3>Escolhas em formulário</h3>
+                <p>Só valem depois de enviar.</p>
+                <RadioGroup
+                  name="catalogo"
+                  label="Tipo de vínculo"
+                  options={['Casal', 'Amizade'].map((label) => ({ value: label, label }))}
+                />
+                <Checkbox>Tenho 18 anos ou mais</Checkbox>
+              </div>
+              <div>
                 <h3>Card de conteúdo</h3>
                 <p>Ligue “Esconder possíveis spoilers” para ver a versão coberta.</p>
                 <ContentCard
@@ -414,7 +424,7 @@ function Pieces({ contrast, theme }: CatalogProps) {
               <div className="w5">
                 <h3>Órbita ativa</h3>
                 <p>Sempre visível ao votar, para ninguém votar na órbita errada.</p>
-                <OrbitChip label="Você e Lia" initials={['V', 'L']} />
+                <OrbitChip label="Você e Lia" names={['Téo', 'Lia']} />
               </div>
             </div>
           </div>
