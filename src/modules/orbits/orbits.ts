@@ -26,7 +26,10 @@ const summary = (userId: string) =>
     status: true,
     nickname: true,
     activatedAt: true,
-    members: { where: { userId: { not: userId } }, select: { user: { select: { name: true } } } },
+    members: {
+      where: { userId: { not: userId } },
+      select: { user: { select: { name: true, avatar: true } } },
+    },
   }) as const
 
 type Row = {
@@ -35,14 +38,15 @@ type Row = {
   status: string
   nickname: string | null
   activatedAt: Date | null
-  members: { user: { name: string } }[]
+  members: { user: { name: string; avatar: string | null } }[]
 }
 
-/** Só o nome da outra pessoa. Enquanto ela não aceita, o apelido dado por quem convidou. */
+/** Só o nome e o avatar da outra pessoa. Enquanto ela não aceita, o apelido dado por quem convidou. */
 const present = ({ members, nickname, status, ...orbit }: Row) => ({
   ...orbit,
   active: status === 'ACTIVE',
   other: members[0]?.user.name ?? nickname ?? '',
+  otherAvatar: members[0]?.user.avatar ?? null,
 })
 
 export async function listOrbits(userId: string) {

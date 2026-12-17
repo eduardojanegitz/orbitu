@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 01, entrega 1.3 (órbitas) pronta, aguardando aprovação. Não inicie a 1.4 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 01, entrega 1.4 (onboarding) pronta, aguardando aprovação. Não inicie a 1.5 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -71,7 +71,9 @@ npm run check
 - Rota do Better Auth só existe se estiver na lista de `src/modules/identity/auth-routes.ts`, com os campos que pode devolver. Ao atualizar a biblioteca, releia o ADR 0013.
 - Páginas usam `requirePageUser`; a API usa `requireApiUser`. Escrita própria passa por `readJson` ou `assertSameOrigin`.
 - Rota em `/api/orbits/[id]` é criada com `orbitRoute`; página de órbita usa `requirePageOrbit`. O teste de isolamento encontra rotas novas sozinho.
-- Depois de entrar, o destino é `/continuar`, que devolve a pessoa ao convite ou à lista de órbitas.
+- Depois de entrar, o destino é `/continuar`: convite aberto, treino (só conta nova) ou lista de órbitas. Ele também aplica neste aparelho o tema e o movimento da conta.
+- Animação em JavaScript consulta `isStill()` de `src/ui/motion.ts`, que junta a preferência do app e a do aparelho.
+- `VoteStage` e `MatchCelebration`, em `src/ui`, servem ao treino e à votação real. Não guardam nem enviam voto.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
 - A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.

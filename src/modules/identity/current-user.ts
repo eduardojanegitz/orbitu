@@ -15,6 +15,9 @@ export async function findCurrentUser(requestHeaders: Headers) {
       id: true,
       name: true,
       email: true,
+      avatar: true,
+      theme: true,
+      reduceMotion: true,
       twoFactorEnabled: true,
       ageConfirmedAt: true,
       termsAcceptedAt: true,
@@ -27,6 +30,9 @@ export async function findCurrentUser(requestHeaders: Headers) {
     id: user.id,
     name: user.name,
     email: user.email,
+    avatar: user.avatar,
+    theme: user.theme,
+    reduceMotion: user.reduceMotion,
     twoFactorEnabled: user.twoFactorEnabled,
     hasPassword: providers.includes('credential'),
     hasGoogle: providers.includes('google'),
@@ -34,6 +40,8 @@ export async function findCurrentUser(requestHeaders: Headers) {
     sessionId: session.session.id,
   }
 }
+
+export type CurrentUser = NonNullable<Awaited<ReturnType<typeof findCurrentUser>>>
 
 export const getCurrentUser = cache(async () => findCurrentUser(await headers()))
 

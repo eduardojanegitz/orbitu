@@ -1,6 +1,7 @@
 {
   "common": {
-    "close": "Fechar"
+    "close": "Fechar",
+    "onlyThisDevice": "Mudou só neste aparelho. Não conseguimos guardar na sua conta."
   },
   "errors": {
     "title": "Não deu certo",
@@ -231,7 +232,8 @@
     "active": {
       "since": "{type}, desde {date}",
       "status": "Vocês estão em órbita. Votar ainda não está disponível.",
-      "manage": "Gerenciar esta órbita"
+      "manage": "Gerenciar esta órbita",
+      "training": "Ver como a votação funciona"
     },
     "end": {
       "open": "Encerrar órbita",
@@ -291,7 +293,7 @@
     "signIn": "Já tenho conta",
     "unknown": "Não conheço essa pessoa",
     "title": "Entrar em órbita com {name}?",
-    "body": "{name} verá seu nome, os matches, as mensagens e os planos desta órbita. Seus votos, não.",
+    "body": "{name} verá seu nome e avatar, os matches, as mensagens e os planos desta órbita. Seus votos, não.",
     "accept": "Aceitar convite",
     "accepting": "Aceitando…",
     "decline": "Recusar",
@@ -308,7 +310,14 @@
   "you": {
     "title": "Você",
     "security": "Segurança",
-    "securityBody": "Senha, duas etapas e sessões abertas"
+    "securityBody": "Senha, duas etapas e sessões abertas",
+    "profile": "Perfil",
+    "profileBody": "Nome e avatar",
+    "preferences": "Preferências",
+    "preferencesBody": "Tema e movimento",
+    "training": "Rever o treino",
+    "trainingBody": "Os três votos e como seus votos ficam guardados",
+    "back": "Você"
   },
   "security": {
     "title": "Segurança",
@@ -384,7 +393,7 @@
       },
       "data": {
         "title": "O que guardamos da sua conta",
-        "body": "E-mail, nome, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+        "body": "E-mail, nome, avatar, preferências de tema e movimento, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
@@ -434,5 +443,78 @@
       "action": "Ver segurança da conta",
       "footer": "Se não foi você, crie uma senha nova e ative a verificação de novo."
     }
+  },
+  "voting": {
+    "no": "Não curtir",
+    "maybe": "Talvez",
+    "like": "Curtir",
+    "stamps": {
+      "no": "Passo",
+      "maybe": "Talvez",
+      "like": "Curti"
+    },
+    "said": "{choice}: {title}. Próximo: {next}.",
+    "saidLast": "{choice}: {title}.",
+    "match": "Deu match!"
+  },
+  "training": {
+    "title": "Treino",
+    "progress": "Treino, {step} de {total}",
+    "skip": "Pular treino",
+    "fictional": "Episódio inventado",
+    "steps": [
+      "Curtiu? Vai para a direita",
+      "Na dúvida? Existe o Talvez",
+      "A Estrela quer ver este. E você?"
+    ],
+    "controls": "Também funciona arrastando ou pelas setas do teclado. Nada do treino é salvo.",
+    "match": {
+      "tag": "Treino",
+      "body": "Você e a Estrela querem ver o mesmo episódio. Com alguém de verdade, é assim."
+    },
+    "none": {
+      "title": "Sem match, sem climão",
+      "body": "Quando os dois não curtem a mesma coisa, ninguém recebe aviso.",
+      "show": "Ver como é um match"
+    },
+    "toSecret": "Entender meus votos",
+    "secret": {
+      "title": "Seus votos são só seus",
+      "matchTitle": "Deu match",
+      "match": "Os dois ficam sabendo.",
+      "otherTitle": "Qualquer outro caso",
+      "other": "O app não mostra seu voto.",
+      "orbits": "Tem mais de uma órbita? Elas não se misturam.",
+      "more": "Privacidade em detalhes"
+    },
+    "create": "Criar minha órbita",
+    "done": "Ir para minhas órbitas"
+  },
+  "profile": {
+    "body": "Só quem divide uma órbita com você vê seu nome e avatar. Não existe busca de pessoas.",
+    "avatar": "Avatar",
+    "initial": "Inicial do nome",
+    "avatars": {
+      "galaxy": "Galáxia",
+      "moon": "Lua",
+      "sun": "Sol",
+      "comet": "Cometa",
+      "rocket": "Foguete",
+      "satellite": "Satélite",
+      "eclipse": "Eclipse",
+      "telescope": "Telescópio"
+    },
+    "submit": "Salvar perfil",
+    "busy": "Salvando…",
+    "saved": "Perfil salvo."
+  },
+  "preferences": {
+    "body": "As mudanças valem na hora e acompanham sua conta nos próximos aparelhos em que você entrar.",
+    "theme": "Tema",
+    "themeHint": "Auto segue o tema do aparelho.",
+    "motion": "Movimento",
+    "reduceMotion": "Reduzir movimento",
+    "motionHint": "Troca as animações por mudanças imediatas. Nenhuma informação se perde.",
+    "system": "Seu aparelho já pede menos movimento, e o Orbitu segue esse pedido mesmo com a opção desligada."
   }
 }

@@ -3,8 +3,10 @@ import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { ToastProvider } from '@/ui/feedback'
+import { ThemeFollower } from '@/ui/theme-follower'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -25,13 +27,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const preference = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value)
+  const jar = await cookies()
+  const preference = parseThemePreference(jar.get(THEME_COOKIE)?.value)
+  const reduceMotion = parseReduceMotion(jar.get(MOTION_COOKIE)?.value)
   const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
     <html
       lang={await getLocale()}
       className={`${bricolage.variable} ${dmSans.variable}`}
       data-theme={preference === 'auto' ? 'day' : preference}
+      data-motion={motionValue(reduceMotion)}
       suppressHydrationWarning
     >
       <head>
@@ -45,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <NextIntlClientProvider>
+          <ThemeFollower />
           <ToastProvider>{children}</ToastProvider>
         </NextIntlClientProvider>
       </body>

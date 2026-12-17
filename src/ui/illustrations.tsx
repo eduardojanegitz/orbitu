@@ -57,3 +57,24 @@ export const TwoWorlds = ({ className }: { className?: string }) => (
     </g>
   </svg>
 )
+
+/** Dois votos virados para baixo, cada um no seu envelope. Decorativa. */
+export const SealedVotes = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 264 170" aria-hidden="true">
+    {[
+      ['translate(18 34) rotate(-7 55 55)', 'var(--color-accent)'],
+      ['translate(132 22) rotate(6 55 55)', 'var(--color-companion)'],
+    ].map(([transform, fill]) => (
+      <g key={transform} transform={transform}>
+        <path
+          d="M0 18Q0 8 10 8H102Q112 8 112 18V92Q112 102 102 102H10Q0 102 0 92Z"
+          fill={fill}
+          {...line}
+        />
+        <path d="M4 12L56 58L108 12" fill="none" {...line} />
+        <circle cx="56" cy="56" r="18" fill="var(--color-highlight)" {...line} />
+        <path d={sparkle(56, 56, 11, 8)} fill="var(--line)" />
+      </g>
+    ))}
+  </svg>
+)

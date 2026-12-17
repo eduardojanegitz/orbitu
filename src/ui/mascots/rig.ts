@@ -1,3 +1,4 @@
+import { isStill, onMotionChange } from '../motion'
 import { sparkle } from '../icons'
 
 export type MascotKind = 'planet' | 'star'
@@ -570,8 +571,7 @@ export class MascotRig {
 const rigs = new Set<MascotRig>()
 let frame = 0
 let last = 0
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)')
-const isStill = () => calm().matches
+let stopListening = () => {}
 
 function loop(now: number) {
   const dt = Math.min(0.032, (now - last) / 1000)
@@ -593,13 +593,13 @@ function sync() {
 }
 function join(rig: MascotRig) {
   rigs.add(rig)
-  if (rigs.size === 1) calm().addEventListener('change', sync)
+  if (rigs.size === 1) stopListening = onMotionChange(sync)
   sync()
 }
 function leave(rig: MascotRig) {
   rigs.delete(rig)
   if (rigs.size === 0) {
     cancelAnimationFrame(frame)
-    calm().removeEventListener('change', sync)
+    stopListening()
   }
 }

@@ -1,6 +1,6 @@
 # ADR 0014: Regras dos convites e do par
 
-- **Status:** Proposta
+- **Status:** Aceita em 17/12/2026
 - **Data:** 2026-12-17
 - **Complementa:** [ADR 0003](0003-trava-por-orbita.md) e [ADR 0006](0006-autorizacao-no-dominio.md)
 

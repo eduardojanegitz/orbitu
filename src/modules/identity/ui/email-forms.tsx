@@ -21,7 +21,7 @@ export function ConfirmEmailForm() {
       password,
     })
     if (code) return code
-    if (!data.twoFactorRedirect) return goTo('/continuar')
+    if (!data.twoFactorRedirect) return goTo('/continuar?novo')
     setNeedsCode(true)
   })
   if (needsCode) return <TwoFactorStep onBack={() => void goTo('/entrar')} />
@@ -134,7 +134,7 @@ export function CompleteRegistrationForm({ name }: { name: string }) {
         ageConfirmed: true,
         termsAccepted: true,
       })
-      return code ?? goTo('/continuar')
+      return code ?? goTo('/continuar?novo')
     },
   )
   return (

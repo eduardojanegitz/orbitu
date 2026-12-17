@@ -65,3 +65,11 @@
     transition: none !important;
   }
 }
+
+/* A mesma regra, pedida nas preferências do app. */
+[data-motion='reduce'] *,
+[data-motion='reduce'] *::before,
+[data-motion='reduce'] *::after {
+  animation: none !important;
+  transition: none !important;
+}

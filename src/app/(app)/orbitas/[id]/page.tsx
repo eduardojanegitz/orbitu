@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
+import type { CurrentUser } from '@/modules/identity/current-user'
 import type { OrbitAccess } from '@/modules/orbits/access'
 import { getOpenInvite } from '@/modules/orbits/invites'
 import { getOrbit } from '@/modules/orbits/orbits'
@@ -51,10 +52,10 @@ async function Pending({ access, orbit }: { access: OrbitAccess; orbit: Orbit })
   )
 }
 
-async function Active({ orbit, me }: { orbit: Orbit; me: string }) {
+async function Active({ orbit, me }: { orbit: Orbit; me: CurrentUser }) {
   const t = await getTranslations('orbits')
   const format = await getFormatter()
-  const { id, other, type, activatedAt } = orbit
+  const { id, other, otherAvatar, type, activatedAt } = orbit
   return (
     <>
       <div className="grid justify-items-start gap-4">
@@ -64,9 +65,12 @@ async function Active({ orbit, me }: { orbit: Orbit; me: string }) {
             type: t(`types.${type}`),
             date: format.dateTime(activatedAt!, { dateStyle: 'long' }),
           })}
-          names={[me, other]}
+          people={[me, { name: other, avatar: otherAvatar }]}
         />
         <p>{t('active.status')}</p>
+        <Link className="py-3" href="/treino">
+          {t('active.training')}
+        </Link>
       </div>
       <section className="grid justify-items-start gap-4 border-t-3 border-line pt-6">
         <h2 className="text-(length:--text-title)">{t('active.manage')}</h2>
@@ -88,7 +92,7 @@ export default async function OrbitPage({ params }: PageProps<'/orbitas/[id]'>) 
       <BackToOrbits />
       <div className="grid gap-6">
         {orbit.active ? (
-          <Active orbit={orbit} me={user.name} />
+          <Active orbit={orbit} me={user} />
         ) : (
           <Pending access={access} orbit={orbit} />
         )}

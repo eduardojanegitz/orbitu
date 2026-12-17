@@ -24,16 +24,17 @@ export async function signUp(page: Page, email: string, name = 'Lia') {
   await expect(heading(page, 'Confira seu e-mail')).toBeFocused()
 }
 
-/** Cadastra, confirma e entra. O endereço de chegada depende de haver um convite aberto. */
+/** Cadastra, confirma e entra. Sem convite aberto, a chegada é o treino, que aqui é deixado de lado. */
 export async function register(
   page: Page,
-  { email = newEmail(), name = 'Lia', destination = '/orbitas' } = {},
+  { email = newEmail(), name = 'Lia', destination = '/treino' } = {},
 ) {
   await signUp(page, email, name)
   await page.goto(linkIn(await waitForMail(email, /Confirme/)))
   await password(page).fill(PASSWORD)
   await button(page, 'Confirmar e entrar').click()
   await expect(page).toHaveURL(destination)
+  if (destination === '/treino') await page.goto('/orbitas')
   return email
 }
 

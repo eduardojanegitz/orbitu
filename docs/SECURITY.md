@@ -77,7 +77,7 @@ Cada cliente só recebe permissão de leitura no canal da órbita em que está. 
 
 ## Arquivos
 
-Avatares entram na Fase 01 como desenhos prontos, sem envio de fotos. Quando houver envio (Fase 05): tipo real conferido, imagem recodificada no servidor para remover metadados e código escondido, limite de tamanho e dimensões, bucket privado, URL assinada de curta duração e cota por pessoa.
+Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem na lista, sem envio de fotos. Só quem divide a órbita recebe o avatar; preferências nunca saem da própria conta. O treino não envia nem guarda nenhum voto. Quando houver envio (Fase 05): tipo real conferido, imagem recodificada no servidor para remover metadados e código escondido, limite de tamanho e dimensões, bucket privado, URL assinada de curta duração e cota por pessoa.
 
 ## Resposta a incidentes
 

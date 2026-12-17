@@ -13,7 +13,8 @@ import { NavBar, OrbitChip } from '@/ui/navigation'
 import type { ThemePreference } from '@/ui/theme'
 import { ThemeControl } from '@/ui/theme-control'
 import type { ContrastRow } from './contrast'
-import EPISODES from './fixtures.json'
+import { FictionalArt } from '../fictional-art'
+import EPISODES from '../fictional-episodes.json'
 
 // Catálogo interno: textos ficam aqui, fora do i18n, porque nenhum usuário os vê.
 const CODE = 'ORB-7K4M-Q2XP'
@@ -76,13 +77,7 @@ const checkCode = (value: string) =>
     ? `Esse código não está completo. Confira se ele se parece com ${CODE}.`
     : undefined
 
-// SVG fixo do repositório, não conteúdo de usuário.
-const Art = ({ index }: { index: number }) => (
-  <div
-    className="h-full [&>svg]:size-full"
-    dangerouslySetInnerHTML={{ __html: EPISODES[index]!.art }}
-  />
-)
+const Art = ({ index }: { index: number }) => <FictionalArt svg={EPISODES[index]!.art} />
 
 type CatalogProps = { contrast: ContrastRow[]; theme: ThemePreference }
 
@@ -424,7 +419,13 @@ function Pieces({ contrast, theme }: CatalogProps) {
               <div className="w5">
                 <h3>Órbita ativa</h3>
                 <p>Sempre visível ao votar, para ninguém votar na órbita errada.</p>
-                <OrbitChip label="Você e Lia" names={['Téo', 'Lia']} />
+                <OrbitChip
+                  label="Você e Lia"
+                  people={[
+                    { name: 'Téo', avatar: 'rocket' },
+                    { name: 'Lia', avatar: null },
+                  ]}
+                />
               </div>
             </div>
           </div>

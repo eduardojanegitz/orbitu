@@ -28,13 +28,16 @@ export default async function OrbitsPage() {
         </div>
       ) : (
         <ul className="grid list-none p-0">
-          {orbits.map(({ id, other, type, active }) => (
+          {orbits.map(({ id, other, otherAvatar, type, active }) => (
             <li key={id} className="border-t-2 border-under first:border-t-0">
               <Link
                 href={`/orbitas/${id}`}
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4 no-underline hover:underline"
               >
-                <OrbitChip label={t('label', { name: other })} names={[user.name, other]} />
+                <OrbitChip
+                  label={t('label', { name: other })}
+                  people={[user, { name: other, avatar: otherAvatar }]}
+                />
                 <span className="text-muted">{active ? t(`types.${type}`) : t('pending')}</span>
               </Link>
             </li>

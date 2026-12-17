@@ -25,6 +25,12 @@ model User {
   termsAcceptedAt DateTime? @map("terms_accepted_at") @db.Timestamptz(3)
   termsVersion    String?   @map("terms_version")
 
+  // Desenho pronto, pelo nome. Sem escolha, aparece a inicial.
+  avatar       String?
+  // Vazio: a pessoa nunca escolheu, e vale o que o aparelho já usa.
+  theme        String?
+  reduceMotion Boolean? @map("reduce_motion")
+
   sessions  Session[]
   accounts  Account[]
   twoFactor TwoFactor?

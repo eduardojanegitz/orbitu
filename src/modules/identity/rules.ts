@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { AVATARS } from '@/ui/avatar-names'
+import { THEME_PREFERENCES } from '@/ui/theme'
 
 // Compartilhado entre formulário e servidor: sem segredos nem acesso ao banco.
 export const PASSWORD_MIN = 12
@@ -28,3 +30,10 @@ export const agreementNow = () => {
   const now = new Date()
   return { ageConfirmedAt: now, termsAcceptedAt: now, termsVersion: TERMS_VERSION }
 }
+
+export const profileSchema = z.object({ name: nameSchema, avatar: z.enum(AVATARS).nullable() })
+
+export const preferencesSchema = z
+  .strictObject({ theme: z.enum(THEME_PREFERENCES), reduceMotion: z.boolean() })
+  .partial()
+  .refine((changes) => Object.keys(changes).length > 0)

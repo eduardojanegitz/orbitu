@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { Avatar } from './avatar'
 
 export type NavItem<T extends string> = { id: T; label: string; icon: ComponentType }
 
@@ -27,17 +28,16 @@ export function NavBar<T extends string>({ label, items, current, onSelect }: Na
   )
 }
 
+type Person = { name: string; avatar: string | null }
+
 /** Mostra em qual órbita a pessoa está, para ninguém votar na órbita errada. */
-export function OrbitChip({ label, names }: { label: string; names: [string, string] }) {
-  // Pelo caractere visível, para nomes que começam com emoji ou acento composto.
-  const [mine, other] = names.map((name) => [...new Intl.Segmenter().segment(name)][0]?.segment)
-  return (
-    <div className="orbit-chip">
-      <span className="bodies" aria-hidden="true">
-        <i>{mine}</i>
-        <i>{other}</i>
-      </span>
-      {label}
-    </div>
-  )
-}
+export const OrbitChip = ({ label, people }: { label: string; people: [Person, Person] }) => (
+  <div className="orbit-chip">
+    <span className="bodies">
+      {people.map((person, index) => (
+        <Avatar key={index} {...person} />
+      ))}
+    </span>
+    {label}
+  </div>
+)
