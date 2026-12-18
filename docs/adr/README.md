@@ -27,4 +27,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0021 | [Talvez e revisão de votos](0021-revisao-de-votos.md) | Aceita em 18/12/2026 |
 | 0022 | [Match e spoilers](0022-match-e-spoilers.md) | Aceita em 18/12/2026 |
 | 0023 | [Prova da Fase 02](0023-prova-da-fase-02.md) | Aceita em 18/12/2026 |
-| 0024 | [Nossos, planos e favoritos](0024-nossos-e-planos.md) | Proposta |
+| 0024 | [Nossos, planos e favoritos](0024-nossos-e-planos.md) | Aceita em 18/12/2026 |

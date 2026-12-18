@@ -1,6 +1,6 @@
 # ADR 0024: Nossos, planos e favoritos
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0003](0003-trava-por-orbita.md), [ADR 0021](0021-revisao-de-votos.md), [ADR 0022](0022-match-e-spoilers.md) e [ADR 0023](0023-prova-da-fase-02.md)
 
