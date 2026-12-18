@@ -1,6 +1,6 @@
 # ADR 0023: Prova da Fase 02
 
-- **Status:** Proposta, aguardando a prova no Neon e a aprovação
+- **Status:** Proposta, aguardando repetir a prova no Neon em São Paulo e a aprovação
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0003](0003-trava-por-orbita.md), [ADR 0012](0012-driver-do-banco.md) e [ADR 0019](0019-votos-e-matches.md)
 
@@ -32,10 +32,18 @@ A fase só termina com a varredura de privacidade e o teste de concorrência com
 | Celular fraco (CPU 6x mais lenta, 4G lento) | 2,0 a 2,1 s | 0,5 s |
 
 - **Concorrência com 33 ms de rede simulada:** 200 de 200 matches, sem duplicata; 300 mudanças aleatórias coerentes; um convite com 6 disputas teve um vencedor.
-- **Neon:** pendente.
+- **Neon, primeira rodada:** Ohio, Postgres 18.7, 155 ms de rede a partir do Brasil. Região e versão diferentes das planejadas (São Paulo, Postgres 17).
+
+| Prova | Resultado |
+|---|---|
+| 200 pares de likes simultâneos | 200 matches, sem duplicata; voto com mediana de 2,0 s |
+| Convite disputado por 6 pessoas | Um vencedor |
+| Voto e encerramento simultâneos | Nada gravado depois do fim |
+| 300 mudanças, até 6 ao mesmo tempo | **Falhou:** uma transação passou do limite de 5 s |
+| 150 mudanças, até 8 ao mesmo tempo, aceitando recusas (verificação avulsa) | 139 recusadas por tempo, 11 gravadas; votos, matches e avisos coerentes |
 
 ## Consequências
 
 - A comparação não mede tempo de resposta. Dois votos no mesmo instante esperam um pelo outro, e essa espera de milissegundos é, em tese, um sinal.
-- Cada voto faz várias idas ao banco. Com 33 ms de rede, um voto simultâneo levou 0,3 s na mediana. Na publicação, servidor e banco devem ficar na mesma região.
+- Cada voto faz várias idas ao banco. Com 33 ms de rede, um voto simultâneo levou 0,3 s na mediana. Com 155 ms, uma rajada na mesma órbita estoura o limite da transação: os votos são recusados, sem corromper nada. Na publicação, servidor e banco precisam ficar na mesma região.
 - Sem a mensagem, um erro de produção exige o código e a linha para ser investigado.
