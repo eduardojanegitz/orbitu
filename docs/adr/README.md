@@ -20,4 +20,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0014 | [Regras dos convites e do par](0014-regras-dos-convites.md) | Aceita em 17/12/2026 |
 | 0015 | [Treino e preferências](0015-treino-e-preferencias.md) | Aceita em 17/12/2026 |
 | 0016 | [Landing sem GSAP](0016-landing-sem-gsap.md) | Aceita em 18/12/2026 |
-| 0017 | [Exclusão de conta, exportação e limpeza](0017-exclusao-de-conta.md) | Proposta |
+| 0017 | [Exclusão de conta, exportação e limpeza](0017-exclusao-de-conta.md) | Aceita em 18/12/2026 |

@@ -1,6 +1,6 @@
 # ADR 0017: Exclusão de conta, exportação e limpeza
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0011](0011-retencao.md)
 
