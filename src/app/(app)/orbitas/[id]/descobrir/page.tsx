@@ -46,7 +46,7 @@ export default async function DiscoverPage({
       <Discover
         key={season ?? 'all'}
         orbitId={orbit.id}
-        path={path}
+        path={orbitPath}
         other={orbit.active ? orbit.other : null}
         season={season}
         initial={await getDeck(access, 'friends', season)}

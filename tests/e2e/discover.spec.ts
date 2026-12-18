@@ -1,4 +1,5 @@
-import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { fakeImages } from '../support/images'
 import { EPISODES, UNTRANSLATED } from '../support/seed-catalog'
 import { expectAccessible, watchErrors } from './checks'
 import {
@@ -14,16 +15,6 @@ import {
   register,
 } from './journey'
 
-const ART = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 439"><rect width="780" height="439" fill="#b7a1ed"/><circle cx="390" cy="220" r="120" fill="#fbcb48"/></svg>`
-/** Nenhum teste chama o TMDB. Guarda os cabeçalhos que ele receberia. */
-async function fakeImages(context: BrowserContext) {
-  const referers: (string | undefined)[] = []
-  await context.route('https://image.tmdb.org/**', (route) => {
-    referers.push(route.request().headers().referer)
-    return route.fulfill({ contentType: 'image/svg+xml', body: ART })
-  })
-  return referers
-}
 const card = (page: Page) => page.locator('[data-position="0"]')
 const title = (page: Page) => card(page).getByRole('heading').innerText()
 const voted = (page: Page, text: string) => expect(page.getByText(text)).toBeVisible()

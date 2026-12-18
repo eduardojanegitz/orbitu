@@ -665,7 +665,46 @@
       "body": "Você votou nos {total} episódios.",
       "season": "Temporada {season} completa",
       "seasonBody": "Escolha outra temporada ou veja todas.",
-      "all": "Ver todas as temporadas"
+      "all": "Ver todas as temporadas",
+      "maybe": "Rever os Talvez"
+    },
+    "back": "Voltar para Descobrir",
+    "discover": "Descobrir episódios",
+    "review": "Rever seus votos",
+    "actions": {
+      "LIKE": "Curtir",
+      "DISLIKE": "Não curtir"
+    },
+    "maybe": {
+      "title": "Talvez",
+      "body": "Episódios que deixaram você em dúvida. Só você vê esta lista no app.",
+      "like": "Curtir: {title}",
+      "no": "Não curtir: {title}",
+      "empty": "Nenhuma indecisão por aqui."
+    },
+    "votes": {
+      "page": "Meus votos",
+      "body": "Só você vê esta lista no app.",
+      "empty": "Você ainda não votou nesta órbita.",
+      "emptySeason": "Nenhum voto seu na temporada {season}.",
+      "change": "Mudar",
+      "changeOf": "Mudar voto: {title}",
+      "title": "Mudar este voto?",
+      "current": "Seu voto: {vote}.",
+      "keep": "Manter como está",
+      "values": {
+        "LIKE": "Curti",
+        "DISLIKE": "Não curti",
+        "MAYBE": "Talvez"
+      },
+      "to": {
+        "LIKE": "Mudar para Curti",
+        "DISLIKE": "Mudar para Não curti",
+        "MAYBE": "Mudar para Talvez"
+      },
+      "matched": "Curti, deu match",
+      "ends": "Este episódio é um match. Se você mudar o voto, ele fica inativo para vocês dois. O app não diz quem mudou nem qual é o novo voto, mas {name} pode deduzir que foi você.",
+      "changed": "Voto alterado em \"{title}\"."
     }
   }
 }

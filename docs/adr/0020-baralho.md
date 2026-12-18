@@ -1,6 +1,6 @@
 # ADR 0020: Baralho e tela Descobrir
 
-- **Status:** Proposta, aguardando aprovação
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0018](0018-catalogo.md) e [ADR 0019](0019-votos-e-matches.md)
 

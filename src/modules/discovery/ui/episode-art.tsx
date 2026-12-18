@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { SpoilerVeil } from '@/ui/content'
 
 /** A imagem inteira, sem recorte, direto do TMDB e sem dizer de que página veio (ADR 0018). */
-export function EpisodeArt({ src }: { src: string | null }) {
+export function EpisodeArt({ src, lazy }: { src: string | null; lazy?: boolean }) {
   const t = useTranslations('discover')
   const [broken, setBroken] = useState(false)
   if (!src || broken) return <SpoilerVeil label={t('noImage')} />
@@ -18,6 +18,7 @@ export function EpisodeArt({ src }: { src: string | null }) {
       width={780}
       height={439}
       referrerPolicy="no-referrer"
+      loading={lazy ? 'lazy' : undefined}
       draggable={false}
       onError={() => setBroken(true)}
       className="size-full bg-companion object-contain"

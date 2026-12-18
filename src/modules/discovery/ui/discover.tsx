@@ -28,6 +28,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 type DiscoverProps = {
   orbitId: string
+  /** Endereço da órbita. */
   path: string
   /** Nome da outra pessoa, ou nulo enquanto o convite não foi aceito. */
   other: string | null
@@ -149,6 +150,14 @@ export function Discover({ orbitId, path, other, season, initial }: DiscoverProp
         <br />
         {t('private')}
       </p>
+      <nav aria-label={t('review')} className="flex justify-center gap-6">
+        <Link className="py-2" href={`${path}/talvez`}>
+          {t('maybe.title')}
+        </Link>
+        <Link className="py-2" href={`${path}/votos`}>
+          {t('votes.page')}
+        </Link>
+      </nav>
       <Failure code={failure?.code} />
       {failure?.title && <p>{t('returned', { title: failure.title })}</p>}
     </div>
@@ -167,8 +176,12 @@ function End({ path, season, total }: { path: string; season?: number; total: nu
         {season === undefined ? t('end.title') : t('end.season', { season })}
       </h2>
       <p>{season === undefined ? t('end.body', { total }) : t('end.seasonBody')}</p>
-      {season !== undefined && (
-        <Link className={buttonClass('primary')} href={path}>
+      {season === undefined ? (
+        <Link className={buttonClass('primary')} href={`${path}/talvez`}>
+          {t('end.maybe')}
+        </Link>
+      ) : (
+        <Link className={buttonClass('primary')} href={`${path}/descobrir`}>
           {t('end.all')}
         </Link>
       )}
