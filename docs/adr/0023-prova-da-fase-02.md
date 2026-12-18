@@ -1,6 +1,6 @@
 # ADR 0023: Prova da Fase 02
 
-- **Status:** Proposta, aguardando aprovação
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0003](0003-trava-por-orbita.md), [ADR 0012](0012-driver-do-banco.md) e [ADR 0019](0019-votos-e-matches.md)
 

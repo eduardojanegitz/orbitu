@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 02, entrega 2.6 (prova final) pronta, aguardando aprovação. Não inicie a Fase 03 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 02 encerrada em 18/12/2026. Fase 03 em planejamento ([plano](docs/planos/fase-03.md)): não escreva código dela sem um "aprovo" do responsável para o plano. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
