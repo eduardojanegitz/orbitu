@@ -8,11 +8,6 @@ test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip()
 const field = (page: Page) => page.getByRole('textbox', { name: 'Mensagem' })
 const row = (page: Page, text: string) => page.locator('.message').filter({ hasText: text })
 const dialog = (page: Page) => page.getByRole('dialog')
-/** Fica depois da última mensagem, que pode estar atrás do campo fixo. */
-async function refresh(page: Page) {
-  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
-  await button(page, 'Buscar novas mensagens').click()
-}
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Áreas do app' })
 
 async function say(page: Page, text: string) {
@@ -106,7 +101,6 @@ for (const colorScheme of ['light', 'dark'] as const)
     await shot(guest, 'conversa', true)
 
     // Apagar pede confirmação e vale para os dois.
-    await refresh(page)
     await expect(row(page, 'com pipoca?').locator('.reaction')).toHaveText(/Amei\s*Lia/)
     await row(page, 'com pipoca?').getByRole('button').click()
     await dialog(page).getByRole('button', { name: 'Apagar mensagem' }).click()
@@ -115,7 +109,6 @@ for (const colorScheme of ['light', 'dark'] as const)
     await expect(row(page, 'Mensagem apagada')).toBeVisible()
     await expect(row(page, 'com pipoca?')).toHaveCount(0)
     await shot(page, 'apagada')
-    await refresh(guest)
     await expect(row(guest, 'Mensagem apagada')).toBeVisible()
 
     // Do detalhe do match ao card dele.

@@ -519,21 +519,22 @@ model MessageReaction {
 
 enum EventKind {
   MATCH_CHANGED
+  CONVERSATION_CHANGED
 
   @@map("event_kind")
 }
 
-// Aviso gravado na transação da mudança (ADR 0004). A publicação começa na Fase 03.
+// Aviso gravado na transação da mudança (ADR 0004). O que se publica é só "algo mudou".
 model OutboxEvent {
   id          String    @id @default(uuid()) @db.Uuid
   orbitId     String    @map("orbit_id") @db.Uuid
-  matchId     String    @map("match_id") @db.Uuid
+  matchId     String?   @map("match_id") @db.Uuid
   kind        EventKind
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
 
   orbit Orbit @relation(fields: [orbitId], references: [id], onDelete: Cascade)
-  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  match Match? @relation(fields: [matchId], references: [id], onDelete: Cascade)
 
   @@index([orbitId, publishedAt])
   @@index([matchId])

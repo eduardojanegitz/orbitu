@@ -1,12 +1,14 @@
 import type { MessageKind } from '@/generated/prisma/enums'
 import type { Prisma } from '@/generated/prisma/client'
 import type { OrbitAccess, Tx } from '@/modules/orbits/access'
+import { announce } from '@/modules/orbits/events'
 
 type NewMessage = Omit<Prisma.MessageUncheckedCreateInput, 'orbitId' | 'seq'>
 
 /** Sempre com a órbita travada: é a trava que dá a cada mensagem uma posição única. */
 export async function append(tx: Tx, orbitId: string, message: NewMessage) {
   const { _max } = await tx.message.aggregate({ where: { orbitId }, _max: { seq: true } })
+  await announce(tx, orbitId)
   return tx.message.create({ data: { ...message, orbitId, seq: (_max.seq ?? 0) + 1 } })
 }
 

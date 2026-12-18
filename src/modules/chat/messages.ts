@@ -3,6 +3,7 @@ import type { Slot } from '@/generated/prisma/enums'
 import { imageUrl, presentTexts } from '@/modules/catalog/present'
 import { presentShared } from '@/modules/discovery/matches'
 import { changeOrbit, type OrbitAccess } from '@/modules/orbits/access'
+import { announce } from '@/modules/orbits/events'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -130,6 +131,7 @@ export async function deleteMessage(access: OrbitAccess, id: string) {
     // Da outra pessoa, do sistema ou inexistente: a mesma resposta.
     if (!count) throw new HttpError(404, 'MESSAGE_NOT_FOUND')
     await tx.messageReaction.deleteMany({ where: { messageId: id } })
+    await announce(tx, orbitId)
   })
 }
 
@@ -152,5 +154,6 @@ export async function react(
         create: { ...key, reaction },
         update: { reaction },
       })
+    await announce(tx, orbitId)
   })
 }

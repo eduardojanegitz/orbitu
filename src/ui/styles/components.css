@@ -889,11 +889,21 @@
     background: var(--color-highlight);
     box-shadow: var(--shadow-control);
   }
-  .composer {
+  .composer-dock {
     position: sticky;
     /* Encosta na barra: nada aparece entre as duas. */
     bottom: 88px;
     z-index: 4;
+  }
+  .composer-dock .below {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    translate: -50%;
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+  .composer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
@@ -920,8 +930,10 @@
     display: none;
   }
   @media (min-width: 64rem) {
-    .composer {
+    .composer-dock {
       bottom: 0;
+    }
+    .composer {
       padding-bottom: var(--space-4);
     }
   }

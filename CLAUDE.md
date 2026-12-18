@@ -83,6 +83,7 @@ npm run check
 - Comemoração passa por `useCelebration`, sempre depois da resposta do servidor. Matches da dupla saem de `getMatches`, sem hora ([ADR 0022](docs/adr/0022-match-e-spoilers.md)). Tela nova com imagem ou sinopse respeita `user.hideSpoilers`.
 - Planos passam por `src/modules/planning/plans.ts`: versão (`revision`) contra mudança simultânea, e o fuso de quem marcou nunca sai do servidor. Hora na tela é com `PlanTime` ([ADR 0024](docs/adr/0024-nossos-e-planos.md)).
 - Conversa: módulo `chat` ([ADR 0025](docs/adr/0025-conversa.md)). Mensagem nova só por `append` (`cards.ts`), com a órbita travada. Card nasce na transação do match ou do plano; plano que cai por mudança de voto não gera card. Hora do card de match e posição de leitura nunca saem do servidor.
+- Tempo real ([ADR 0026](docs/adr/0026-tempo-real.md)): `announce` (`src/modules/orbits/events.ts`) grava o aviso na transação, só para o que os dois podem ver, e `changeOrbit` publica depois. Voto sem match, favorito, leitura e match desfeito nunca avisam. Tela que precisa se atualizar usa `useLiveNotice` ou `useRefreshOnReturn` e relê a API. Testes usam `tests/support/fake-ably.ts`, nunca o Ably real.
 - Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
 - Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.

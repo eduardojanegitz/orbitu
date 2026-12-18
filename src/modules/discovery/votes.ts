@@ -2,14 +2,11 @@ import type { Prisma } from '@/generated/prisma/client'
 import { addMatchCard } from '@/modules/chat/cards'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { exportCutoff } from '@/modules/orbits/departure'
+import { announce } from '@/modules/orbits/events'
 import { dropPlan } from '@/modules/planning/plans'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import type { VoteInput, VotesChoice } from './rules'
-
-/** Aviso só com o id do match. Nunca diz quem agiu, e voto sem match não passa por aqui. */
-const announce = (tx: Tx, orbitId: string, matchId: string) =>
-  tx.outboxEvent.create({ data: { orbitId, matchId, kind: 'MATCH_CHANGED' } })
 
 /**
  * Grava o voto e acerta o match na mesma transação, com a órbita travada (ADR 0003).
@@ -50,7 +47,7 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       await tx.match.update({ where: { id: match.id }, data: { status: 'INACTIVE' } })
       // O que já foi realizado continua registrado.
       if (planned) await dropPlan(tx, match.id)
-      await announce(tx, orbitId, match.id)
+      // Sem aviso: ao vivo, ele mostraria o instante em que alguém mudou de ideia.
     }
     // Repetir um like já combinado, como em uma nova tentativa de rede, devolve o mesmo match.
     return { match: mutual ? { id: match!.id, isNew: false } : null }
@@ -111,13 +108,3 @@ export async function exportVotes(userId: string) {
     })),
   }
 }
-
-const EVENT_DAYS = 7
-
-/** Aviso antigo não serve a ninguém: quem reconecta busca o estado atual. */
-export const purgeOldEvents = async (now = Date.now()) =>
-  (
-    await getDb().outboxEvent.deleteMany({
-      where: { createdAt: { lt: new Date(now - EVENT_DAYS * 24 * 60 * 60 * 1000) } },
-    })
-  ).count

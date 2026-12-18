@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLiveNotice, useLiveStatus } from '@/modules/orbits/ui/live'
 import { useTimeZone } from '@/modules/planning/ui/plan-time'
 import { Button } from '@/ui/button'
 import { callApi } from '@/ui/client-api'
@@ -28,6 +29,7 @@ type ConversationProps = {
 const NEAR_END = 160
 
 const height = () => document.documentElement.scrollHeight
+const isNearEnd = () => height() - innerHeight - scrollY < NEAR_END
 /** Sem devolver nada: no Chrome atual, `scrollTo` devolve uma promessa, que quebraria um efeito. */
 function toEnd(behavior: ScrollBehavior = 'instant') {
   scrollTo({ top: height(), behavior })
@@ -43,10 +45,14 @@ export function Conversation(props: ConversationProps) {
   const [busy, setBusy] = useState<'older' | 'refresh'>()
   const [failure, setFailure] = useState<string>()
   const [said, setSaid] = useState('')
+  /** Chegaram com a pessoa lendo mais acima. */
+  const [below, setBelow] = useState(0)
+  const live = useLiveStatus()
   const { box, send, retry, discard } = useOutbox(orbitId)
   const list = useRef<HTMLOListElement>(null)
   const latest = useRef(initial)
-  const asked = useRef(0)
+  const asking = useRef<Promise<void>>(undefined)
+  const again = useRef(false)
   const read = useRef(readSeq)
   /** O que fazer com a rolagem depois que a lista mudar. */
   const scroll = useRef<{ keep: number } | 'end' | undefined>(undefined)
@@ -64,10 +70,7 @@ export function Conversation(props: ConversationProps) {
 
   const load = useCallback(
     async (query: string) => {
-      const turn = ++asked.current
       const { code, data } = await callApi(`/orbits/${orbitId}/messages${query}`, {}, 'GET')
-      // Outra busca começou depois: a resposta dela é a que vale.
-      if (turn !== asked.current) return null
       setFailure(code)
       return code ? null : (data.messages as ChatMessage[])
     },
@@ -75,16 +78,32 @@ export function Conversation(props: ConversationProps) {
   )
 
   /** Relê tudo o que está na tela: pega também o que foi apagado, reagido ou desfeito. */
-  const refresh = useCallback(async () => {
+  const reread = useCallback(async () => {
     const last = latest.current.at(-1)?.seq ?? 0
     const first = latest.current[0]?.seq
     const next = await load(first ? `?from=${first}` : '')
     if (!next) return
     const fresh = next.filter(({ seq, mine }) => seq > last && !mine).length
-    if (next.length && height() - innerHeight - scrollY < NEAR_END) scroll.current = 'end'
     if (fresh) setSaid(t('arrived', { count: fresh }))
-    show(next)
+    if (isNearEnd()) scroll.current = 'end'
+    else if (fresh) setBelow((count) => count + fresh)
+    // As anteriores podem ter chegado enquanto esta busca corria. Só não ficam se houver um buraco.
+    const before = next[0]?.seq === first ? latest.current.filter(({ seq }) => seq < first!) : []
+    show([...before, ...next])
   }, [load, show, t])
+
+  /** Uma busca por vez. O que mudar durante ela pede só mais uma, no fim. */
+  const refresh = useCallback(() => {
+    again.current = !!asking.current
+    asking.current ??= (async () => {
+      do {
+        again.current = false
+        await reread()
+      } while (again.current)
+    })().finally(() => (asking.current = undefined))
+    return asking.current
+  }, [reread])
+  useLiveNotice(() => void refresh())
 
   const older = async () => {
     const first = messages[0]!.seq
@@ -97,7 +116,7 @@ export function Conversation(props: ConversationProps) {
       preventScroll: true,
     })
     scroll.current = { keep: height() - scrollY }
-    show([...next, ...latest.current])
+    show([...next.filter(({ seq }) => seq < latest.current[0]!.seq), ...latest.current])
   }
 
   // Ao chegar: no card pedido, nas novas ou no fim.
@@ -115,6 +134,15 @@ export function Conversation(props: ConversationProps) {
     else if (wish) scrollTo({ top: height() - wish.keep, behavior: 'instant' })
   }, [messages, box])
 
+  useEffect(() => {
+    if (!below) return
+    const onScroll = () => {
+      if (isNearEnd()) setBelow(0)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [below])
+
   // Com o diálogo já fora da tela, o foco volta à mensagem. Antes disso, ele bloqueia a lista.
   const opened = useRef<number>(undefined)
   useLayoutEffect(() => {
@@ -125,7 +153,7 @@ export function Conversation(props: ConversationProps) {
     opened.current = chosen?.seq
   }, [chosen])
 
-  // A página guardada na memória pode estar velha, e ainda não há atualização ao vivo.
+  // A página guardada na memória pode estar velha.
   useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState === 'visible') void refresh()
@@ -211,19 +239,37 @@ export function Conversation(props: ConversationProps) {
         {said}
       </div>
       <Failure code={failure} />
-      <Button
-        className="justify-self-start"
-        busy={busy === 'refresh'}
-        onClick={async () => {
-          setBusy('refresh')
-          setSaid('')
-          await refresh()
-          setBusy(undefined)
-        }}
-      >
-        {t('refresh')}
-      </Button>
-      <Composer onSend={(text) => void after(send(text))} />
+      <div role="status" className="empty:absolute">
+        {live === 'paused' && <p>{t('paused')}</p>}
+      </div>
+      {(live === 'off' || live === 'paused') && (
+        <Button
+          className="justify-self-start"
+          busy={busy === 'refresh'}
+          onClick={async () => {
+            setBusy('refresh')
+            setSaid('')
+            await refresh()
+            setBusy(undefined)
+          }}
+        >
+          {t('refresh')}
+        </Button>
+      )}
+      <div className="composer-dock">
+        {below > 0 && (
+          <Button
+            className="below"
+            onClick={() => {
+              setBelow(0)
+              toEnd(isStill() ? 'instant' : 'smooth')
+            }}
+          >
+            {t('arrived', { count: below })}
+          </Button>
+        )}
+        <Composer onSend={(text) => void after(send(text))} />
+      </div>
       {chosen && (
         <MessageOptions
           key={chosen.id}

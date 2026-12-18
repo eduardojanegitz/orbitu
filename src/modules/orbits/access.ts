@@ -2,7 +2,9 @@ import { z } from 'zod'
 import type { Prisma } from '@/generated/prisma/client'
 import type { OrbitStatus, Slot } from '@/generated/prisma/enums'
 import { getDb } from '@/platform/db'
+import { runInBackground } from '@/platform/background'
 import { HttpError } from '@/platform/http'
+import { hasAnnounced, publishPending } from './events'
 
 declare const proof: unique symbol
 
@@ -44,17 +46,24 @@ export async function lockOrbit(tx: Tx, orbitId: string): Promise<OrbitStatus | 
 
 /**
  * Única forma de mudar uma órbita por quem participa dela. Confere a participação de novo depois
- * da trava, porque a órbita pode ter sido encerrada nesse intervalo.
+ * da trava, porque a órbita pode ter sido encerrada nesse intervalo. Se a mudança gravou um aviso,
+ * ele sai depois do commit e da resposta.
  */
-export const changeOrbit = <T>(
+export async function changeOrbit<T>(
   { orbitId, userId }: OrbitAccess,
   change: (tx: Tx, status: OrbitStatus) => Promise<T>,
-) =>
-  getDb().$transaction(async (tx) => {
+) {
+  let told = false
+  const result = await getDb().$transaction(async (tx) => {
     const status = await lockOrbit(tx, orbitId)
     await findMembership(tx, userId, orbitId)
-    return change(tx, status!)
+    const changed = await change(tx, status!)
+    told = hasAnnounced(tx)
+    return changed
   })
+  if (told) runInBackground(publishPending(orbitId))
+  return result
+}
 
 /** Encerra uma órbita já travada. O convite em aberto deixa de valer junto. */
 export async function endLocked(tx: Tx, orbitId: string) {

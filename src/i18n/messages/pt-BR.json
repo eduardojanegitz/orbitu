@@ -858,6 +858,7 @@
       "confirm": "Apagar"
     },
     "report": "Denunciar",
-    "close": "Fechar"
+    "close": "Fechar",
+    "paused": "A atualização automática parou. Suas mensagens continuam sendo salvas."
   }
 }

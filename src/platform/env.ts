@@ -21,6 +21,15 @@ const schema = z
     EMAIL_FROM: optional,
     // Só no servidor. Sem ele, o catálogo não é sincronizado.
     TMDB_API_TOKEN: optional,
+    // Chave principal do Ably, só no servidor. Sem ela, as telas não se atualizam ao vivo.
+    ABLY_API_KEY: optional.pipe(
+      z
+        .string()
+        .regex(/^[\w-]+\.[\w-]+:[\w-]+$/)
+        .optional(),
+    ),
+    // Porta do servidor falso dos testes, em localhost. Proibida na Vercel.
+    ABLY_TEST_PORT: optional.pipe(z.string().regex(/^\d+$/).optional()),
     // Autentica o cron diário. Na Vercel é obrigatório.
     CRON_SECRET: optional.pipe(z.string().min(32).optional()),
     VERCEL: optional,
@@ -37,6 +46,7 @@ const schema = z
       if (env.EMAIL_TRANSPORT === 'capture') fail('EMAIL_TRANSPORT')
       if (!env.APP_URL.startsWith('https://')) fail('APP_URL')
       if (!env.CRON_SECRET) fail('CRON_SECRET')
+      if (env.ABLY_TEST_PORT) fail('ABLY_TEST_PORT')
     }
   })
 

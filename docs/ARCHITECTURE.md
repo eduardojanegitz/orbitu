@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), o módulo `discovery` (2.2 a 2.6), o módulo `planning` (3.1) e o módulo `chat` (3.2). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), o módulo `discovery` (2.2 a 2.6), o módulo `planning` (3.1), o módulo `chat` (3.2) e o tempo real (3.3). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -76,7 +76,7 @@ erDiagram
 | UNIVERSE, ITEM | Único (fonte, id externo): sincronizar de novo não duplica. Universo personalizado pertence a uma órbita | 02 |
 | VOTE | Único (órbita, vaga, item); LIKE, DISLIKE ou MAYBE; guarda só o valor atual, sem histórico | 02 |
 | MATCH | Único (órbita, item); `matchStatus` e `experienceStatus` separados | 02 |
-| OUTBOX_EVENT | Gravado na mesma transação da mudança que o originou | 02 |
+| OUTBOX_EVENT | Gravado na mesma transação da mudança que o originou. Guardado por 7 dias | 02 |
 | PLAN | Um por match; instante em UTC, fuso de quem marcou e uma versão que muda a cada gravação ([ADR 0024](adr/0024-nossos-e-planos.md)) | 03 |
 | FAVORITE | Único (match, vaga); sem data. Sai com a pessoa | 03 |
 | MESSAGE | Posição única na órbita; código do cliente único por pessoa, para reenvio seguro; campos conferidos por tipo; um só card por match ([ADR 0025](adr/0025-conversa.md)) | 03 |
@@ -101,7 +101,7 @@ sequenceDiagram
   API->>DB: os dois curtiram? ativa o match e grava o evento
   DB-->>API: commit
   API-->>L: voto salvo e, se houver, o match
-  API->>AB: "match mudou" (só o id do match)
+  API->>AB: "algo mudou" (só o id do aviso)
   AB-->>T: aviso
   T->>API: busca o match
 ```
@@ -109,7 +109,7 @@ sequenceDiagram
 1. A transação começa travando a linha da órbita (`FOR UPDATE`). Só duas pessoas disputam essa trava, então a espera é desprezível, e ela também ordena aceite e encerramento.
 2. Se os dois curtem, o match é criado ou reativado. Se um like é retirado, ele fica inativo. Repetir o mesmo voto não gera nada.
 3. **Voto sem match não gera evento.** A outra pessoa não recebe nenhum sinal, nem técnico.
-4. O evento é publicado logo após o commit. Se falhar, fica pendente e é recuperado na próxima ação da órbita, ou no cron diário.
+4. O evento é publicado logo após o commit. Se falhar, fica pendente e sai na próxima mudança visível da órbita ou no cron diário. Um voto secreto nunca solta um aviso parado ([ADR 0026](adr/0026-tempo-real.md)).
 
 O experimento [voto-concorrente](experimentos/voto-concorrente/rodar.sh) testou essa regra em PostgreSQL 17 local. Duas pessoas curtiram os mesmos 500 itens ao mesmo tempo:
 
@@ -182,7 +182,6 @@ Conferidos na documentação oficial em 17/12/2026.
 
 - O lembrete da 3.5 deve usar a versão do plano (`revision`) para descartar avisos de planos que já mudaram.
 - Um toque em botão antes de o JavaScript carregar é guardado e entregue quando a tela fica pronta ([ADR 0023](adr/0023-prova-da-fase-02.md)). Os tempos foram medidos com aparelho lento simulado; falta um celular real.
-- Na 3.3, o aviso de conversa deve levar só tipo e id, e a tela já sabe reler o que está aberto. "Buscar novas mensagens" vira a saída para quando a atualização automática parar.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.
 

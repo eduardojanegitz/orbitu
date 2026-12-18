@@ -1,7 +1,7 @@
-import { purgeOldEvents } from '@/modules/discovery/votes'
 import { purgeExpiredAccess } from '@/modules/identity/deletion'
 import { syncStale } from '@/modules/catalog/sync'
 import { purgeOldOrbits } from '@/modules/orbits/departure'
+import { publishLate, purgeOldEvents } from '@/modules/orbits/events'
 import { requireCron } from '@/platform/cron'
 import { handle, json } from '@/platform/http'
 import { purgeExpiredLimits } from '@/platform/limits'
@@ -16,6 +16,7 @@ export const GET = (request: Request) =>
       ...(await purgeOldOrbits()),
       ...(await purgeExpiredAccess()),
       events: await purgeOldEvents(),
+      late: await publishLate(),
       limits: await purgeExpiredLimits(),
       catalog: await syncStale(),
     })

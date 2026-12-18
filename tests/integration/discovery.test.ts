@@ -2,7 +2,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { POST as deleteRoute } from '@/app/api/account/delete/route'
 import { GET as exportRoute } from '@/app/api/account/export/route'
 import { VOTE_VALUES, type VoteInput } from '@/modules/discovery/rules'
-import { castVote, purgeOldEvents } from '@/modules/discovery/votes'
+import { castVote } from '@/modules/discovery/votes'
+import { purgeOldEvents } from '@/modules/orbits/events'
 import { requireOrbitAccess, type OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
 import { makeItems } from '../support/items'
@@ -95,6 +96,7 @@ describe('match', () => {
     await vote(lia, orbit, id, 'LIKE')
     const matchId = (await vote(teo, orbit, id, 'LIKE')).data.match.id
     await db.match.update({ where: { id: matchId }, data: { experience: 'COMPLETED' } })
+    const sent = await db.outboxEvent.count({ where: { orbitId: orbit } })
 
     expect(await vote(lia, orbit, id, 'MAYBE')).toMatchObject({
       status: 409,
@@ -103,14 +105,14 @@ describe('match', () => {
     expect((await matchOf(orbit, id))!.status).toBe('ACTIVE')
     expect((await vote(lia, orbit, id, 'MAYBE', true)).text).toBe('{"match":null}')
     expect(await matchOf(orbit, id)).toMatchObject({ status: 'INACTIVE', experience: 'COMPLETED' })
-    // Trocar entre Talvez e Não curtir depois disso não gera sinal nenhum.
+    // Desistir não gera aviso: ele mostraria o instante em que alguém mudou de ideia.
     await vote(lia, orbit, id, 'DISLIKE')
-    expect((await matchOf(orbit, id))!.events).toHaveLength(2)
+    expect(await db.outboxEvent.count({ where: { orbitId: orbit } })).toBe(sent)
 
     expect((await vote(lia, orbit, id, 'LIKE')).data.match).toEqual({ id: matchId, isNew: true })
     const back = (await matchOf(orbit, id))!
     expect(back).toMatchObject({ status: 'ACTIVE', experience: 'COMPLETED' })
-    expect(back.events).toHaveLength(3)
+    expect(back.events).toHaveLength(2)
   })
 
   it('votos de uma órbita não contam em outra', async () => {

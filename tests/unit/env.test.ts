@@ -23,6 +23,16 @@ it.each([
   ['BETTER_AUTH_SECRET', { BETTER_AUTH_SECRET: 'curto' }],
   ['GOOGLE_CLIENT_SECRET', { GOOGLE_CLIENT_ID: 'id' }],
   ['RESEND_API_KEY, EMAIL_FROM', { EMAIL_TRANSPORT: 'resend' }],
+  ['ABLY_API_KEY', { ABLY_API_KEY: 'sem-segredo' }],
+  [
+    'ABLY_TEST_PORT',
+    {
+      ABLY_TEST_PORT: '3199',
+      VERCEL: '1',
+      APP_URL: 'https://orbitu.example',
+      CRON_SECRET: 'x'.repeat(32),
+    },
+  ],
   ['EMAIL_TRANSPORT, APP_URL', { EMAIL_TRANSPORT: 'capture', VERCEL: '1' }],
 ])('recusa configuração insegura ou incompleta: %s', (names, extra) => {
   expect(() => readEnv({ ...base, ...extra })).toThrow(names)

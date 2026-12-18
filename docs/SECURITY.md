@@ -2,7 +2,7 @@
 
 > Aprovado em 17/12/2026. Descreve controles planejados. Não é declaração de conformidade legal.
 >
-> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)); órbitas, convites, bloqueio, denúncia e teste de isolamento (1.3, [ADR 0014](adr/0014-regras-dos-convites.md)). Votos, matches e varredura de privacidade (2.2 a 2.6, [ADR 0023](adr/0023-prova-da-fase-02.md)); planos e favoritos (3.1, [ADR 0024](adr/0024-nossos-e-planos.md)); conversa, trechos de denúncia e segurança depois do fim (3.2, [ADR 0025](adr/0025-conversa.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel. No Neon, só votos, convites e encerramento, em um projeto de testes; planos e conversa, não. O restante ainda não existe.
+> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)); órbitas, convites, bloqueio, denúncia e teste de isolamento (1.3, [ADR 0014](adr/0014-regras-dos-convites.md)). Votos, matches e varredura de privacidade (2.2 a 2.6, [ADR 0023](adr/0023-prova-da-fase-02.md)); planos e favoritos (3.1, [ADR 0024](adr/0024-nossos-e-planos.md)); conversa, trechos de denúncia e segurança depois do fim (3.2, [ADR 0025](adr/0025-conversa.md)); tempo real, contra um Ably falso (3.3, [ADR 0026](adr/0026-tempo-real.md)). **Não testados:** o Ably real, login contra o Google real, envio pela Resend e qualquer coisa na Vercel. No Neon, só votos, convites e encerramento, em um projeto de testes; planos e conversa, não. O restante ainda não existe.
 
 ## O que protegemos, em ordem
 
@@ -78,6 +78,10 @@ Os papéis administrativos detalhados serão aprovados antes da Fase 05.
 
 Cada cliente só recebe permissão de leitura no canal da órbita em que está. Só o servidor publica. Encerrar ou bloquear interrompe a publicação na hora; um token ainda válido não recebe nada novo.
 
+- O aviso diz só "algo mudou". Voto sem match, favorito, leitura e match desfeito não geram aviso nenhum.
+- O token dura até 1 hora e não identifica a pessoa. A chave principal fica no servidor.
+- Se a chave vazar: crie outra no painel do Ably, troque `ABLY_API_KEY` e revogue a antiga. Com ela, alguém poderia ouvir e enviar avisos, mas não ler conversas nem votos.
+
 ## Arquivos
 
 Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem na lista, sem envio de fotos. Só quem divide a órbita recebe o avatar; preferências nunca saem da própria conta. O treino não envia nem guarda nenhum voto. Quando houver envio (Fase 05): tipo real conferido, imagem recodificada no servidor para remover metadados e código escondido, limite de tamanho e dimensões, bucket privado, URL assinada de curta duração e cota por pessoa.
@@ -98,6 +102,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | Confirmação de idade e aceite dos termos | Regras de acesso | Neon |
 | Votos, favoritos, matches, planos (com o fuso de quem marcou), mensagens, reações e posição de leitura | Funcionamento do produto | Neon |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
+| IP de quem está com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
 | Inscrição de push | Avisos escolhidos pela pessoa | Serviço de push do navegador |
 
 As bases legais serão definidas na consulta jurídica.

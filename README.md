@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 03, entrega 3.2 (Conversa). No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla, marcar quando ver, registrar o que já viram, guardar favoritos, esconder spoilers e conversar, com reações e cards de match e plano. A conversa ainda não se atualiza sozinha. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Nada foi publicado.
+> **Estado atual:** Fase 03, entrega 3.3 (Tempo real). No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla, marcar quando ver, registrar o que já viram, guardar favoritos, esconder spoilers e conversar, com reações e cards de match e plano. Com uma chave gratuita do Ably, conversa, matches e planos se atualizam sozinhos. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Nada foi publicado.
 
 ## Rodar o projeto
 
@@ -82,6 +82,15 @@ python -m http.server 4173 --bind 127.0.0.1 --directory docs
 ## Stack aprovada
 
 Next.js, React, TypeScript, Neon PostgreSQL, Prisma, Better Auth, Ably, Tailwind, Motion, GSAP, Cloudflare R2, Resend, TMDB, Sentry, Vercel e GitHub Actions. As versões estão no [ADR 0002](docs/adr/0002-versoes-e-bibliotecas.md).
+
+## Tempo real
+
+Opcional. Sem a chave, as telas se atualizam ao abrir, ao voltar à aba e pelo botão da conversa.
+
+1. Crie uma conta gratuita em [ably.com](https://ably.com/sign-up). Ela não pede cartão.
+2. Crie um app só para desenvolvimento, por exemplo `orbitu-dev`.
+3. Em **API Keys**, crie uma chave só com **Publish** e **Subscribe**.
+4. Cole a chave em `ABLY_API_KEY`, no `.env.local`, e reinicie `npm run dev`. Ela nunca vai para o código, para o chat nem para uma variável `NEXT_PUBLIC_*`.
 
 ## Login com Google
 

@@ -22,14 +22,18 @@ type PlanPanelProps = {
   past: boolean
 }
 
+type Seen = { revision: string | null; outdated?: boolean }
+
 /** O plano da dupla. A tela só muda com a resposta do servidor, que é de quem salvou por último. */
 export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
   const t = useTranslations('planning')
   const router = useRouter()
   const title = useRef<HTMLHeadingElement>(null)
   const dropped = useRef(false)
-  const [editing, setEditing] = useState(false)
-  const [dropping, setDropping] = useState(false)
+  // O plano que a pessoa tinha diante de si ao abrir o formulário ou a confirmação. A tela pode se
+  // atualizar por baixo, e salvar com a versão nova apagaria a mudança da outra pessoa sem aviso.
+  const [editing, setEditing] = useState<Seen>()
+  const [dropping, setDropping] = useState<Seen>()
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string>()
   const { plan, active, experience } = match
@@ -49,12 +53,14 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
     focusTitle()
   }
   const act = async (...args: Parameters<typeof send>) => setFailure(await send(...args))
+  const now = { revision: plan?.revision ?? null }
+  if (editing?.outdated && editing.revision !== now.revision) setEditing(now)
   const edit = () => {
     setFailure(undefined)
-    setEditing(true)
+    setEditing(now)
   }
   const stop = () => {
-    setEditing(false)
+    setEditing(undefined)
     focusTitle()
   }
   const complete = () => act('experience', { completed: !completed })
@@ -93,8 +99,13 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
           startsAt={plan?.startsAt}
           onCancel={stop}
           onSave={async (values) => {
-            const code = await send('plan', { ...values, revision: plan?.revision ?? null })
-            if (!code) setEditing(false)
+            const code = await send('plan', {
+              ...values,
+              revision: editing.revision,
+            })
+            if (!code) setEditing(undefined)
+            // Avisada, a pessoa vê o plano novo acima do formulário, e salvar de novo vale sobre ele.
+            if (code === 'PLAN_CHANGED') setEditing({ ...editing, outdated: true })
             return code
           }}
         />
@@ -114,34 +125,34 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
               {t(completed ? 'undo' : 'complete')}
             </Button>
             {!completed && past && <Button onClick={edit}>{t('change')}</Button>}
-            {plan && <Button onClick={() => setDropping(true)}>{t('drop.open')}</Button>}
+            {plan && <Button onClick={() => setDropping(now)}>{t('drop.open')}</Button>}
           </div>
         )
       )}
       <Failure code={failure} />
       <Dialog
-        open={dropping}
+        open={!!dropping}
         title={t('drop.title')}
         onClose={() => {
-          setDropping(false)
+          setDropping(undefined)
           // Desmarcado, o botão que abriu a janela sai da tela. Com ela aberta, o foco não passa.
           if (dropped.current) focusTitle()
           dropped.current = false
         }}
         actions={
           <>
-            <Button autoFocus onClick={() => setDropping(false)}>
+            <Button autoFocus onClick={() => setDropping(undefined)}>
               {t('drop.keep')}
             </Button>
             <Button
               variant="danger"
               busy={busy}
               onClick={async () => {
-                if (!plan) return setDropping(false)
-                const code = await send('cancel-plan', { revision: plan.revision })
+                if (!dropping?.revision) return setDropping(undefined)
+                const code = await send('cancel-plan', dropping)
                 setFailure(code)
                 dropped.current = !code
-                setDropping(false)
+                setDropping(undefined)
               }}
             >
               {t('drop.confirm')}
