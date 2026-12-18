@@ -11,6 +11,8 @@ export const watchErrors = (page: Page) => {
 
 /** WCAG 2.2 AA automatizável e nenhuma rolagem lateral. */
 export async function expectAccessible(page: Page) {
+  // Ao trocar de tela, o Next entrega o título um instante depois do conteúdo.
+  await expect(page).toHaveTitle(/\S/)
   // No fim da página, a barra fixa do celular está no lugar dela e não cobre nenhum botão.
   const top = await page.evaluate(() => {
     const before = scrollY
