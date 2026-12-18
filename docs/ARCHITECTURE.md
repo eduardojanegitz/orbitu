@@ -166,7 +166,7 @@ Conferidos na documentação oficial em 17/12/2026.
 2. O preview usa o próprio banco. Produção só com aprovação do responsável.
 3. Migrations aditivas primeiro; remoção de coluna só em um deploy posterior. Assim, voltar à versão anterior do app não exige desfazer o banco.
 4. Depois do deploy: conferir saúde, login, leitura de órbita e erros no Sentry.
-5. Antes de usuários reais: backup diário criptografado fora do Neon, guardado por 14 dias, com restauração testada. O destino será decidido na Fase 01.
+5. Antes de usuários reais: backup diário criptografado fora do Neon, guardado por 14 dias, com restauração testada. No teste fechado, `npm run backup` guarda as cópias no computador do responsável ([roteiro](planos/teste-fechado.md)).
 
 ## Quando uma cota acaba
 

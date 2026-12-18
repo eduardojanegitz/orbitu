@@ -104,6 +104,7 @@ export function AgreementFields({ invalid }: InputProps) {
   )
   return (
     <div className="grid gap-2">
+      <p className="notice bg-halo mb-2">{t('trial')}</p>
       <Checkbox name="age" error={invalid.includes('age') ? t('invalid.age') : undefined}>
         {t('fields.age')}
       </Checkbox>

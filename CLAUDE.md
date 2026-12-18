@@ -92,6 +92,7 @@ npm run check
 - Toque dado antes de a tela ligar é guardado por `src/ui/early-tap.ts` e entregue uma vez.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md)). Com o app rodando, `npm run catalog:sync` sincroniza agora. Testes usam respostas fictícias, nunca o TMDB.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
+- Teste fechado: [roteiro](docs/planos/teste-fechado.md). Cópias e atendimento manual ficam em `scripts/ops` e leem `.env.beta`, que nunca se abre nem se mostra.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
 - A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.
 - O `overrides` de `effect` corrige um alerta do CLI do Prisma; remova quando o Prisma atualizar.

@@ -1,0 +1,147 @@
+import { execFile } from 'node:child_process'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { Client } from 'pg'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { getDb } from '@/platform/db'
+import { linked, Member, people } from '../support/member'
+import { testEnv } from '../support/test-env'
+
+const db = getDb()
+const dir = mkdtempSync(join(tmpdir(), 'orbitu-ops-'))
+const copies = join(dir, 'copias')
+const restored = `orbitu_restore_${crypto.randomUUID().slice(0, 8)}`
+const restoredUrl = testEnv.DATABASE_URL.replace(/[^/]+$/, restored)
+const env = {
+  OPS_ENV_FILE: join(dir, 'ausente'),
+  BETA_DATABASE_URL_DIRECT: testEnv.DATABASE_URL,
+  BACKUP_DIR: copies,
+  BACKUP_PASSPHRASE: 'frase longa usada só nos testes',
+  RESTORE_DATABASE_URL: restoredUrl,
+}
+const run = (script: string, args: string[], extra = {}) =>
+  new Promise<{ code: number; text: string }>((resolve) =>
+    execFile(
+      process.execPath,
+      [`scripts/ops/${script}.mjs`, ...args],
+      { env: { ...process.env, ...env, ...extra } },
+      (error, out, err) => resolve({ code: error ? 1 : 0, text: out + err }),
+    ),
+  )
+const moderation = (...args: string[]) => run('moderation', args)
+
+let lia: Member, teo: Member, orbit: string
+const emailOf = async (who: Member) =>
+  (await db.user.findUniqueOrThrow({ where: { id: who.id } })).email
+
+beforeAll(async () => {
+  ;[lia, teo] = (await people(2)) as [Member, Member]
+  orbit = await linked(lia, teo)
+  await db.$executeRawUnsafe(`CREATE DATABASE ${restored}`)
+}, 60_000)
+afterAll(async () => {
+  rmSync(dir, { recursive: true, force: true })
+  await db.$executeRawUnsafe(`DROP DATABASE IF EXISTS ${restored} WITH (FORCE)`)
+  await db.$disconnect()
+})
+
+describe('cópia de segurança', () => {
+  it('cria, apaga só as vencidas, confere e restaura, sempre criptografada', async () => {
+    mkdirSync(copies)
+    const old = 'orbitu-2026-01-01T00-00-00Z.backup'
+    const foreign = 'fotos-da-viagem.zip'
+    for (const name of [old, foreign]) {
+      writeFileSync(join(copies, name), 'x')
+      utimesSync(join(copies, name), new Date(0), new Date(0))
+    }
+    const created = await run('backup', ['create'])
+    expect(created.text).toContain('Antigas apagadas: 1.')
+    const names = readdirSync(copies)
+    expect(names).toContain(foreign)
+    expect(names).not.toContain(old)
+    const file = join(
+      copies,
+      names.find((name) => name.endsWith('.backup'))!,
+    )
+    const bytes = readFileSync(file)
+    for (const secret of ['PGDMP', 'better', await emailOf(lia)])
+      expect(bytes.includes(secret)).toBe(false)
+
+    const verified = await run('backup', ['verify'])
+    expect(verified.text).toMatch(/Restauração conferida/)
+    expect(verified.text).toMatch(/^user [1-9]\d*$/m)
+
+    expect((await run('backup', ['restore'])).text).toContain('Cópia restaurada.')
+    const copy = new Client({ connectionString: restoredUrl })
+    await copy.connect()
+    const { rows } = await copy.query('SELECT name FROM "user" WHERE id = $1', [lia.id])
+    expect(rows).toHaveLength(1)
+    await copy.end()
+    // Nunca por cima de um banco em uso.
+    expect((await run('backup', ['restore'])).text).toContain('já tem tabelas')
+
+    expect(
+      (await run('backup', ['verify'], { BACKUP_PASSPHRASE: 'outra frase, também longa' })).text,
+    ).toContain('a senha está errada')
+    bytes[bytes.length - 1]! ^= 1
+    writeFileSync(file, bytes)
+    expect((await run('backup', ['verify'])).text).toContain('o arquivo foi alterado')
+  }, 180_000)
+
+  it('se o banco falhar, não apaga nada nem mostra o endereço', async () => {
+    const before = readdirSync(copies)
+    const { code, text } = await run('backup', ['create'], {
+      BETA_DATABASE_URL_DIRECT: 'postgresql://orbitu:senha-secreta@127.0.0.1:5433/nao_existe',
+    })
+    expect(code).toBe(1)
+    expect(text).not.toContain('senha-secreta')
+    expect(readdirSync(copies)).toEqual(before)
+  }, 60_000)
+})
+
+describe('atendimento manual', () => {
+  it('mostra a denúncia com os trechos, sem deixar o texto mexer no terminal', async () => {
+    await db.report.create({
+      data: {
+        reporterId: lia.id,
+        reportedId: teo.id,
+        orbitId: orbit,
+        reason: 'HARASSMENT',
+        details: 'relato \u001b[2Jda Lia',
+        excerpts: { create: [{ text: 'trecho ofensivo', sentAt: new Date() }] },
+      },
+    })
+    const { text } = await moderation('reports')
+    expect(text).toContain('relato [2Jda Lia')
+    expect(text).toContain('trecho ofensivo')
+    expect(text).toContain(await emailOf(teo))
+  })
+
+  it('desbloqueia só com confirmação e só no sentido pedido', async () => {
+    await db.block.create({ data: { blockerId: lia.id, blockedId: teo.id } })
+    const [from, to] = [await emailOf(lia), await emailOf(teo)]
+    const left = () => db.block.count({ where: { blockerId: lia.id } })
+    expect((await moderation('unblock', to, from, '--confirm')).code).toBe(1)
+    expect((await moderation('unblock', from, to)).text).toContain('Nada mudou')
+    expect(await left()).toBe(1)
+    expect((await moderation('unblock', from, to, '--confirm')).text).toContain('Desbloqueado')
+    expect(await left()).toBe(0)
+  })
+
+  it('encerra as sessões de uma pessoa e de mais ninguém', async () => {
+    const open = (who: Member) => db.session.count({ where: { userId: who.id } })
+    await moderation('logout', await emailOf(teo))
+    expect(await open(teo)).toBe(1)
+    await moderation('logout', await emailOf(teo), '--confirm')
+    expect([await open(teo), await open(lia)]).toEqual([0, 1])
+  })
+})

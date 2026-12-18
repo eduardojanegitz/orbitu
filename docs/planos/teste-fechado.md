@@ -1,0 +1,109 @@
+# Roteiro do teste fechado
+
+> **Status:** preparo aprovado em 18/12/2026. Cada publicação e cada mudança em serviço externo ainda pede um "sim" próprio.
+
+**Objetivo:** você e poucas pessoas convidadas usam o Orbitu em celulares reais, enquanto o restante continua sendo feito. Sem divulgação.
+
+## Como fica
+
+| Parte | Escolha | Por quê |
+|---|---|---|
+| Vercel | Ambiente *Production* do projeto, em `.vercel.app` | Nos *Previews*, a Vercel pede login dela a quem abre e não roda o cron diário, que apaga dados vencidos |
+| Publicação | Só pela branch `production`. A `main` gera prévias sem as chaves do teste | Um envio comum não muda o que os convidados usam |
+| Banco | Projeto do Neon só para isto, em São Paulo | Separado dos testes automáticos e do ambiente local |
+| Entrada | Só com Google, em modo de teste, com os e-mails listados | Ninguém de fora entra. Sem domínio, a Resend não envia e-mail aos convidados |
+| Ably | App novo, com chave só de **Publish** e **Subscribe** | A chave de desenvolvimento fica no seu computador |
+| Cópias | Uma por dia, criptografada, no seu computador | O Neon gratuito guarda só 6 horas de histórico |
+
+## Variáveis na Vercel, só em *Production*
+
+| Nome | Valor |
+|---|---|
+| `APP_URL` | `https://` e o endereço final, sem caminho |
+| `DATABASE_URL` | Endereço do Neon **com** `-pooler` |
+| `BETTER_AUTH_SECRET`, `CRON_SECRET` | Um valor novo para cada, de 32 caracteres ou mais |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Do cliente OAuth deste ambiente |
+| `TMDB_API_TOKEN` | O token do TMDB |
+| `ABLY_API_KEY` | A chave do app novo do Ably |
+
+Não cadastre `EMAIL_TRANSPORT`: sem ela, o cadastro por senha fica desligado. Não cadastre `ABLY_TEST_PORT` nem `DATABASE_URL_UNPOOLED`. Variável nova só vale depois de um novo deploy.
+
+Para gerar um segredo:
+
+```powershell
+node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
+```
+
+## Se `/api/health` responder `unavailable`
+
+| Nome do erro no log da Vercel | Causa |
+|---|---|
+| `Error` | Variável ausente ou inválida, ou o banco levou mais de 5 segundos para responder. Na segunda causa, espere 30 segundos e tente de novo |
+| `PrismaClientKnownRequestError` | Endereço, usuário, senha ou nome do banco errado |
+
+## Antes do primeiro convidado
+
+1. `npm run check` passa e o responsável aprova a publicação.
+2. Migrations aplicadas no banco do teste, pelo seu computador, com a conexão direta.
+3. `/api/health` responde `ok`.
+4. Catálogo carregado pela rota protegida `/api/cron/catalog`.
+5. Uma conta Google **fora** da lista tenta entrar e é recusada. Se entrar, o teste não está fechado: pare.
+6. Duas contas suas fazem o caminho inteiro em dois celulares: convite, voto, match, plano, conversa, queda de rede e encerramento.
+7. `npm run backup` e `npm run backup:verify` funcionam com o banco do teste.
+8. Os convidados recebem a mensagem abaixo.
+
+## Cópia de segurança
+
+Crie `.env.beta` na raiz. Ele está fora do Git e não deve ir para o chat:
+
+```text
+BETA_DATABASE_URL_DIRECT=endereço do Neon sem -pooler
+BACKUP_DIR=pasta fora do projeto, de preferência em um disco criptografado
+BACKUP_PASSPHRASE=frase de 24 caracteres ou mais
+```
+
+Guarde a frase também em um gerenciador de senhas. **Sem ela, as cópias não abrem.** Com o Docker aberto:
+
+```powershell
+npm run backup
+```
+
+```powershell
+npm run backup:verify
+```
+
+O primeiro cria a cópia e apaga as de mais de 14 dias, prazo prometido na página de privacidade. O segundo restaura a mais recente em um banco descartável, em memória e sem rede. Faça a cópia todo dia e a conferência uma vez por semana.
+
+Para recuperar de verdade, crie um banco vazio, ponha o endereço direto dele em `RESTORE_DATABASE_URL`, no `.env.beta`, e rode `npm run backup:restore`. O comando recusa banco que já tenha tabelas. Depois, troque `DATABASE_URL` na Vercel. Quem excluiu a conta depois da cópia volta a existir: exclua de novo.
+
+## Denúncias e bloqueios
+
+```powershell
+npm run moderation -- reports
+```
+
+Leia uma vez por dia. A saída traz dados pessoais: não copie para outro lugar. Para desfazer um bloqueio, só a pedido de quem bloqueou:
+
+```powershell
+npm run moderation -- unblock quem-bloqueou@exemplo.com bloqueado@exemplo.com
+```
+
+Para tirar alguém do teste, remova o e-mail da lista do Google e encerre as sessões:
+
+```powershell
+npm run moderation -- logout pessoa@exemplo.com
+```
+
+Os dois últimos só mostram o que fariam. Para fazer, repita com `--confirm`.
+
+## Mensagem aos convidados
+
+> Você está convidado para o teste fechado do Orbitu. Ele pode falhar, mudar ou sair do ar. Guardamos sua conta, seus votos, matches, planos e mensagens. A outra pessoa nunca vê seus votos no app, mas eu, que opero o banco, tenho acesso técnico aos dados. Você pode baixar ou excluir tudo em Você, Segurança; cópias somem em até 14 dias. É só para maiores de 18 anos. Para entrar, me passe o e-mail da sua conta Google. Problemas e dúvidas, fale comigo.
+
+## Para interromper
+
+Na Vercel, volte para o deploy anterior. Se houver risco aos dados, troque `DATABASE_URL` por um valor inválido e faça novo deploy: o app sai do ar sem apagar nada.
+
+## Fora do teste fechado
+
+Domínio, e-mail, consulta jurídica, tela de moderação, monitoramento de erros e conferência das regras do TMDB continuam obrigatórios antes de abrir ao público.

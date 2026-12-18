@@ -54,7 +54,7 @@ describe('cadastro', () => {
         expect(row).toMatchObject({
           emailVerified: false,
           twoFactorEnabled: false,
-          termsVersion: 'provisoria-2026-12',
+          termsVersion: 'teste-fechado-2026-12',
           image: null,
         })
         expect(row!.id).not.toBe('escolhido')

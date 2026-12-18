@@ -219,7 +219,8 @@
       "busy": "Concluindo…"
     },
     "signOut": "Sair da conta",
-    "signingOut": "Saindo…"
+    "signingOut": "Saindo…",
+    "trial": "O Orbitu está em teste fechado. Algo pode falhar ou mudar, e quem administra o banco tem acesso técnico aos dados."
   },
   "nav": {
     "label": "Áreas do app",
@@ -464,8 +465,8 @@
   },
   "privacy": {
     "title": "Privacidade e termos",
-    "draftTitle": "Versão provisória",
-    "draft": "O Orbitu está em desenvolvimento. Este resumo descreve como ele funciona e será trocado pelo texto jurídico revisado antes da abertura ao público. Quando isso acontecer, pediremos seu aceite de novo.",
+    "draftTitle": "Teste fechado, versão provisória",
+    "draft": "O Orbitu está em teste com poucas pessoas convidadas: algo pode falhar, mudar ou ficar fora do ar. Este resumo descreve como ele funciona e será trocado pelo texto jurídico revisado antes da abertura ao público. Quando isso acontecer, pediremos seu aceite de novo.",
     "sections": {
       "sees": {
         "title": "O que a outra pessoa vê",
@@ -485,7 +486,11 @@
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
-        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches, os planos com data, hora e o fuso de quem marcou, seus favoritos e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, e o Orbitu não avisa a pessoa."
+        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches, os planos com data, hora e o fuso de quem marcou, as mensagens, as reações, até onde você leu a conversa, seus favoritos e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, com cópia das mensagens que você escolher na denúncia, e o Orbitu não avisa a pessoa."
+      },
+      "services": {
+        "title": "Serviços que usamos",
+        "body": "A Vercel hospeda o app e o Neon guarda os dados. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens."
       },
       "rules": {
         "title": "Regras de uso",

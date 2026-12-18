@@ -8,7 +8,7 @@ export const PASSWORD_MAX = 128
 export const NAME_MAX = 40
 
 /** Muda quando o texto mudar de sentido. Provisória até a consulta jurídica (ADR 0010). */
-export const TERMS_VERSION = 'provisoria-2026-12'
+export const TERMS_VERSION = 'teste-fechado-2026-12'
 
 // Controles e marcas de direção permitiriam embaralhar o texto ao redor do nome.
 const UNSAFE = /[\p{Cc}‎‏‪-‮⁦-⁩]/u

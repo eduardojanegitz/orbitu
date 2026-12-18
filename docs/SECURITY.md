@@ -72,7 +72,7 @@ Os papéis administrativos detalhados serão aprovados antes da Fase 05.
 - Quem for bloqueado não recebe aviso, mas pode deduzir: um convite que abre sem conta e aparece como indisponível depois de entrar.
 - Depois que uma órbita termina, ela responde 404 a todos. Por 30 dias, as rotas em `/api/ended/[id]` ainda aceitam denúncia e bloqueio, sem devolver dados.
 - Se a outra pessoa excluir a conta, não dá mais para denunciá-la. O que já foi denunciado fica guardado.
-- Ainda não há como desfazer um bloqueio nem ferramenta para analisar denúncias. As denúncias ficam guardadas no banco. **Isso precisa existir antes de usuários reais.**
+- No teste fechado, denúncias e desbloqueios são atendidos à mão, com `npm run moderation` ([roteiro](planos/teste-fechado.md)). **Uma tela própria precisa existir antes da abertura ao público.**
 
 ## Tempo real
 

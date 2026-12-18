@@ -7,6 +7,7 @@ const SECTIONS = [
   'limits',
   'data',
   'orbits',
+  'services',
   'rules',
   'rights',
   'retention',
