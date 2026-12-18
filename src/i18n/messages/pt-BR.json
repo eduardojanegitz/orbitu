@@ -23,7 +23,8 @@
     "ORBIT_CHANGED": "Esta órbita mudou enquanto a página estava aberta. Recarregue para ver como ela está.",
     "INVITE_UNAVAILABLE": "Este convite não está disponível. Ele pode ter expirado ou sido cancelado. Peça um novo para quem convidou você.",
     "OWN_INVITE": "Este convite é seu. Envie para a outra pessoa.",
-    "ALREADY_LINKED": "Vocês já dividem uma órbita. Ela está na sua lista."
+    "ALREADY_LINKED": "Vocês já dividem uma órbita. Ela está na sua lista.",
+    "SIGN_IN_AGAIN": "Para confirmar, entre de novo com Google e exclua em até 10 minutos."
   },
   "meta": {
     "title": "Orbitu",
@@ -279,7 +280,7 @@
     "end": {
       "open": "Encerrar órbita",
       "title": "Encerrar a órbita com {name}?",
-      "body": "Vocês dois perdem o acesso na hora. Para voltar, será preciso um novo convite.",
+      "body": "Vocês dois perdem o acesso na hora. Por 30 dias, cada um ainda pode baixar os próprios dados em Você, Segurança. Para voltar, será preciso um novo convite.",
       "confirm": "Encerrar órbita",
       "keep": "Manter órbita",
       "done": "Órbita encerrada."
@@ -351,7 +352,7 @@
   "you": {
     "title": "Você",
     "security": "Segurança",
-    "securityBody": "Senha, duas etapas e sessões abertas",
+    "securityBody": "Senha, duas etapas, sessões e seus dados",
     "profile": "Perfil",
     "profileBody": "Nome e avatar",
     "preferences": "Preferências",
@@ -413,6 +414,16 @@
       "ending": "Encerrando…",
       "ended": "Sessão encerrada.",
       "endedOthers": "As outras sessões foram encerradas."
+    },
+    "data": {
+      "title": "Seus dados",
+      "body": "Um arquivo com sua conta, suas sessões, suas órbitas, inclusive as encerradas há menos de 30 dias, e os bloqueios e denúncias que você fez. Nada do que a outra pessoa fez entra nele.",
+      "download": "Baixar meus dados"
+    },
+    "delete": {
+      "title": "Excluir conta",
+      "body": "Apaga sua conta e encerra suas órbitas. Não pode ser desfeito.",
+      "open": "Excluir minha conta"
     }
   },
   "privacy": {
@@ -443,6 +454,14 @@
       "rules": {
         "title": "Regras de uso",
         "body": "O Orbitu é para maiores de 18 anos e para pessoas que já se conhecem. Não use o app para pressionar, ameaçar ou vigiar alguém."
+      },
+      "rights": {
+        "title": "Seus dados, sua escolha",
+        "body": "Em Você, Segurança, você baixa um arquivo com seus dados ou exclui a conta. A exclusão apaga a conta na hora e encerra suas órbitas; cópias de segurança somem em até 14 dias."
+      },
+      "retention": {
+        "title": "Quanto tempo guardamos",
+        "body": "Órbitas encerradas e convites que não valem mais ficam 30 dias, para quem quiser baixar os dados, e então são apagados. Uma denúncia é guardada até 180 dias depois de analisada, mesmo que uma das contas seja excluída: nesse caso ficam só o nome e o e-mail da pessoa denunciada."
       }
     }
   },
@@ -483,6 +502,12 @@
       "body": "Sua conta no Orbitu agora pede só a senha para entrar. Se foi você, não precisa fazer nada.",
       "action": "Ver segurança da conta",
       "footer": "Se não foi você, crie uma senha nova e ative a verificação de novo."
+    },
+    "deleted": {
+      "subject": "Sua conta do Orbitu foi excluída",
+      "body": "Sua conta e seus dados foram apagados e suas órbitas foram encerradas. Cópias de segurança são apagadas em até 14 dias.",
+      "action": "Abrir o Orbitu",
+      "footer": "Enviamos este aviso porque a exclusão não pode ser desfeita."
     }
   },
   "voting": {
@@ -557,5 +582,26 @@
     "reduceMotion": "Reduzir movimento",
     "motionHint": "Troca as animações por mudanças imediatas. Nenhuma informação se perde.",
     "system": "Seu aparelho já pede menos movimento, e o Orbitu segue esse pedido mesmo com a opção desligada."
+  },
+  "deleteAccount": {
+    "title": "Excluir sua conta",
+    "back": "Voltar para Segurança",
+    "body": "Sua conta e seus dados serão apagados e suas órbitas serão encerradas. Essa ação não pode ser desfeita.",
+    "others": "As pessoas das suas órbitas não recebem aviso. Elas deixam de ver a órbita, como quando alguém a encerra.",
+    "backups": "Cópias de segurança são apagadas em até 14 dias.",
+    "export": "Se quiser guardar uma cópia, baixe seus dados antes.",
+    "download": "Baixar meus dados",
+    "password": "Digite sua senha para confirmar.",
+    "google": "Você entra com Google. Para confirmar que é você, entre de novo e volte aqui.",
+    "googleAgain": "Entrar de novo com Google",
+    "googleReady": "Você entrou há pouco. Pode excluir nos próximos minutos.",
+    "confirm": "Excluir conta",
+    "busy": "Excluindo…",
+    "keep": "Manter conta"
+  },
+  "accountDeleted": {
+    "title": "Sua conta foi excluída",
+    "body": "Seus dados foram apagados e suas órbitas foram encerradas. Mandamos uma confirmação para o seu e-mail.",
+    "home": "Ir para o início"
   }
 }

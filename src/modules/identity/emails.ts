@@ -19,7 +19,7 @@ const escape = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.ch
  * O token vai depois de "#", que não chega a servidores nem a logs.
  */
 export async function sendAccountEmail(kind: Kind, to: string, path: string) {
-  const notice = kind === 'passwordChanged' || kind === 'twoFactorOff'
+  const notice = kind === 'passwordChanged' || kind === 'twoFactorOff' || kind === 'deleted'
   if (!(await consumeLimit(notice ? NOTICES : LINKS, to.toLowerCase())))
     return logError('limite de e-mails por destinatário atingido')
   const t = createTranslator({ locale: 'pt-BR', messages, namespace: 'emails' })

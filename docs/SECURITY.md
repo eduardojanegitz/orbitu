@@ -113,7 +113,7 @@ Respostas autenticadas usam `Cache-Control: private, no-store`. Só catálogo p�
 
 ## Retenção
 
-Prazos no [ADR 0011](adr/0011-retencao.md). O arquivo exportado traz só os votos de quem pediu, além de matches, planos e conversas das suas órbitas, inclusive das encerradas há menos de 30 dias.
+Prazos no [ADR 0011](adr/0011-retencao.md). Exclusão de conta e destino de denúncias no [ADR 0017](adr/0017-exclusao-de-conta.md). O arquivo exportado traz só os votos de quem pediu, além de matches, planos e conversas das suas órbitas, inclusive das encerradas há menos de 30 dias.
 
 ## Idade e legislação
 

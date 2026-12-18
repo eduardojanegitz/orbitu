@@ -21,3 +21,6 @@ export async function consumeLimit({ name, max, windowSeconds }: Limit, subject:
   if (row!.count === 1) await db.$executeRaw`DELETE FROM attempt_limit WHERE reset_at < now()`
   return row!.count <= max
 }
+
+export const purgeExpiredLimits = async () =>
+  (await getDb().attemptLimit.deleteMany({ where: { resetAt: { lt: new Date() } } })).count

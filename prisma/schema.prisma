@@ -117,7 +117,8 @@ model RateLimit {
 }
 
 // --- orbits
-// Excluir uma pessoa com órbitas é recusado pelo banco: a entrega 1.6 define a ordem.
+// O banco recusa excluir quem tem órbitas ou bloqueios: a exclusão de conta passa por
+// `leaveEverything`, que decide o destino de cada linha (ADR 0017).
 
 enum OrbitType {
   COUPLE
@@ -217,17 +218,21 @@ enum ReportReason {
   @@map("report_reason")
 }
 
+// Sobrevive à exclusão das contas: sem quem denunciou e, de quem foi denunciado, só nome e e-mail.
 model Report {
-  id         String       @id @default(uuid()) @db.Uuid
-  reporterId String       @map("reporter_id")
-  reportedId String       @map("reported_id")
-  orbitId    String?      @map("orbit_id") @db.Uuid
-  reason     ReportReason
-  details    String?
-  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  id            String       @id @default(uuid()) @db.Uuid
+  reporterId    String?      @map("reporter_id")
+  reportedId    String?      @map("reported_id")
+  // Preenchidos só quando a conta denunciada é excluída.
+  reportedName  String?      @map("reported_name")
+  reportedEmail String?      @map("reported_email")
+  orbitId       String?      @map("orbit_id") @db.Uuid
+  reason        ReportReason
+  details       String?
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  reporter User   @relation("reporter", fields: [reporterId], references: [id], onDelete: Restrict)
-  reported User   @relation("reported", fields: [reportedId], references: [id], onDelete: Restrict)
+  reporter User?  @relation("reporter", fields: [reporterId], references: [id], onDelete: Restrict)
+  reported User?  @relation("reported", fields: [reportedId], references: [id], onDelete: Restrict)
   orbit    Orbit? @relation(fields: [orbitId], references: [id], onDelete: SetNull)
 
   @@index([reporterId])

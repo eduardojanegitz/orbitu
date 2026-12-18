@@ -1,7 +1,16 @@
 import { getTranslations } from 'next-intl/server'
 import { SiteHeader } from '@/app/site-header'
 
-const SECTIONS = ['sees', 'hidden', 'limits', 'data', 'orbits', 'rules'] as const
+const SECTIONS = [
+  'sees',
+  'hidden',
+  'limits',
+  'data',
+  'orbits',
+  'rules',
+  'rights',
+  'retention',
+] as const
 
 export async function generateMetadata() {
   return { title: (await getTranslations('privacy'))('title') }

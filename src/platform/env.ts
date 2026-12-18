@@ -19,6 +19,8 @@ const schema = z
     MAIL_DIR: optional.transform((dir) => dir ?? '.mail'),
     RESEND_API_KEY: optional,
     EMAIL_FROM: optional,
+    // Autentica o cron diário. Na Vercel é obrigatório.
+    CRON_SECRET: optional.pipe(z.string().min(32).optional()),
     VERCEL: optional,
   })
   .superRefine((env, ctx) => {
@@ -32,6 +34,7 @@ const schema = z
     if (env.VERCEL) {
       if (env.EMAIL_TRANSPORT === 'capture') fail('EMAIL_TRANSPORT')
       if (!env.APP_URL.startsWith('https://')) fail('APP_URL')
+      if (!env.CRON_SECRET) fail('CRON_SECRET')
     }
   })
 

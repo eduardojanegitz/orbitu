@@ -1,0 +1,109 @@
+import { getDb } from '@/platform/db'
+import { endLocked, lockOrbit, type Tx } from './access'
+
+/**
+ * Tira a pessoa de tudo o que o módulo guarda, dentro da transação que exclui a conta (ADR 0017).
+ * A outra pessoa de cada órbita só percebe que ela terminou: não há aviso nem motivo.
+ */
+export async function leaveEverything(tx: Tx, userId: string) {
+  const memberships = await tx.orbitMember.findMany({
+    where: { userId },
+    select: { orbitId: true },
+    orderBy: { orbitId: 'asc' },
+  })
+  const ids = memberships.map(({ orbitId }) => orbitId)
+  for (const orbitId of ids) {
+    if ((await lockOrbit(tx, orbitId)) !== 'ENDED') await endLocked(tx, orbitId)
+  }
+  await tx.orbitMember.deleteMany({ where: { userId } })
+  // Quem ficou ainda pode exportar a órbita por 30 dias. Sem ninguém, ela sai na hora.
+  await tx.orbit.deleteMany({ where: { id: { in: ids }, members: { none: {} } } })
+
+  await tx.block.deleteMany({ where: { OR: [{ blockerId: userId }, { blockedId: userId }] } })
+  // A denúncia contra a pessoa continua como prova, com nome e e-mail. A feita por ela perde o autor.
+  const { name, email } = await tx.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { name: true, email: true },
+  })
+  await tx.report.updateMany({
+    where: { reportedId: userId },
+    data: { reportedId: null, reportedName: name, reportedEmail: email },
+  })
+  await tx.report.updateMany({ where: { reporterId: userId }, data: { reporterId: null } })
+}
+
+const DAY = 24 * 60 * 60 * 1000
+export const KEEP_ENDED_DAYS = 30
+export const exportCutoff = (now = Date.now()) => new Date(now - KEEP_ENDED_DAYS * DAY)
+
+/**
+ * O que a pessoa guardou nas órbitas. Nunca entra o que a outra pessoa fez: bloqueios e denúncias
+ * recebidos, e-mail dela e, a partir da Fase 02, os votos dela.
+ */
+export async function exportOrbitData(userId: string) {
+  const db = getDb()
+  const [orbits, blocks, reports] = await Promise.all([
+    db.orbit.findMany({
+      where: {
+        members: { some: { userId } },
+        OR: [{ status: { not: 'ENDED' } }, { endedAt: { gte: exportCutoff() } }],
+      },
+      select: {
+        id: true,
+        type: true,
+        status: true,
+        nickname: true,
+        createdAt: true,
+        activatedAt: true,
+        endedAt: true,
+        members: { select: { userId: true, joinedAt: true, user: { select: { name: true } } } },
+      },
+      orderBy: { createdAt: 'asc' },
+    }),
+    db.block.findMany({
+      where: { blockerId: userId },
+      select: { createdAt: true, blocked: { select: { name: true } } },
+    }),
+    db.report.findMany({
+      where: { reporterId: userId },
+      select: {
+        orbitId: true,
+        reason: true,
+        details: true,
+        createdAt: true,
+        reportedName: true,
+        reported: { select: { name: true } },
+      },
+    }),
+  ])
+  return {
+    orbits: orbits.map(({ members, ...orbit }) => {
+      const me = members.find((member) => member.userId === userId)!
+      const other = members.find((member) => member.userId !== userId)
+      return {
+        ...orbit,
+        joinedAt: me.joinedAt,
+        // Sem a outra pessoa: ainda não aceitou, ou excluiu a conta.
+        otherPerson: other ? { name: other.user.name } : null,
+      }
+    }),
+    blocksMade: blocks.map(({ createdAt, blocked }) => ({ name: blocked.name, createdAt })),
+    reportsMade: reports.map(({ reported, reportedName, ...report }) => ({
+      ...report,
+      reportedName: reported?.name ?? reportedName,
+    })),
+  }
+}
+
+/** Limpeza diária: órbitas encerradas e convites fechados ou vencidos há mais de 30 dias. */
+export async function purgeOldOrbits(now = Date.now()) {
+  const cutoff = exportCutoff(now)
+  const db = getDb()
+  const orbits = await db.orbit.deleteMany({ where: { status: 'ENDED', endedAt: { lt: cutoff } } })
+  const invites = await db.invite.deleteMany({
+    where: {
+      OR: [{ closedAt: { lt: cutoff } }, { closedAt: null, expiresAt: { lt: cutoff } }],
+    },
+  })
+  return { orbits: orbits.count, invites: invites.count }
+}

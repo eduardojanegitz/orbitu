@@ -38,6 +38,7 @@ export async function findCurrentUser(requestHeaders: Headers) {
     hasGoogle: providers.includes('google'),
     registered: !!user.ageConfirmedAt && !!user.termsAcceptedAt,
     sessionId: session.session.id,
+    sessionStartedAt: new Date(session.session.createdAt),
   }
 }
 

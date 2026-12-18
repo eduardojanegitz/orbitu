@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity`, sem exclusão e exportação (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), e a landing (1.5). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), e exportação, exclusão de conta e limpeza diária (1.6). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -172,7 +172,6 @@ Conferidos na documentação oficial em 17/12/2026.
 ## Pontos a lembrar nas próximas fases
 
 - A Fase 02 precisa perguntar, ao trocar de convidado, se os votos já dados ficam ou são apagados (regra 9).
-- A entrega 1.6 precisa apagar convites encerrados e órbitas encerradas depois de 30 dias, e definir a ordem da exclusão de conta: o banco recusa excluir quem tem órbitas, bloqueios ou denúncias.
 - A Fase 03 precisa criar os cards de chat dos matches que nasceram na Fase 02.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.

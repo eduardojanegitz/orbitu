@@ -1,6 +1,6 @@
 # ADR 0016: Landing sem GSAP
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-17
 - **Complementa:** [ADR 0009](0009-animacao.md)
 

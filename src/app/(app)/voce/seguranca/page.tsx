@@ -6,6 +6,7 @@ import { describeDevice, listSessions } from '@/modules/identity/sessions'
 import { PasswordSection } from '@/modules/identity/ui/password-section'
 import { SessionList } from '@/modules/identity/ui/session-list'
 import { TwoFactorSection } from '@/modules/identity/ui/two-factor-section'
+import { buttonClass } from '@/ui/button'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('security'))('title') }
@@ -54,6 +55,19 @@ export default async function SecurityPage() {
       <Section title={t('sessions.title')}>
         <p>{t('sessions.body')}</p>
         <SessionList sessions={sessions} />
+      </Section>
+      <Section title={t('data.title')}>
+        <p>{t('data.body')}</p>
+        {/* Rota de arquivo: o navegador baixa sem sair da página. */}
+        <a className={buttonClass()} href="/api/account/export" download>
+          {t('data.download')}
+        </a>
+      </Section>
+      <Section title={t('delete.title')}>
+        <p>{t('delete.body')}</p>
+        <Link className="py-3" href="/voce/seguranca/excluir">
+          {t('delete.open')}
+        </Link>
       </Section>
     </div>
   )
