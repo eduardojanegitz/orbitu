@@ -1,6 +1,6 @@
 # ADR 0021: Talvez e revisão de votos
 
-- **Status:** Proposta, aguardando aprovação
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0019](0019-votos-e-matches.md) e [ADR 0020](0020-baralho.md)
 

@@ -8,11 +8,11 @@ import { Failure } from '@/ui/failure'
 import type { OwnVote } from '../own-votes'
 import type { VoteInput } from '../rules'
 import { useOwnVotes, type OwnVotesProps } from './use-own-votes'
-import { VoteRow } from './vote-row'
+import { ItemRow } from './item-row'
 
 export function MaybeList({ path, ...props }: OwnVotesProps & { path: string }) {
   const t = useTranslations('discover')
-  const { list, saving, change, refresh, toast } = useOwnVotes(props)
+  const { list, saving, change, celebration, refresh, toast } = useOwnVotes(props)
   const [failure, setFailure] = useState<string>()
   const root = useRef<HTMLDivElement>(null)
   const decided = useRef<number>(undefined)
@@ -48,7 +48,7 @@ export function MaybeList({ path, ...props }: OwnVotesProps & { path: string }) 
           {maybes.map((vote) => {
             const busy = saving.includes(vote.id)
             return (
-              <VoteRow key={vote.id} vote={vote}>
+              <ItemRow key={vote.id} item={vote} hideSpoilers={props.hideSpoilers}>
                 <Button
                   busy={busy}
                   aria-label={t('maybe.no', { title: vote.title })}
@@ -64,7 +64,7 @@ export function MaybeList({ path, ...props }: OwnVotesProps & { path: string }) 
                 >
                   {t('actions.LIKE')}
                 </Button>
-              </VoteRow>
+              </ItemRow>
             )
           })}
         </ul>
@@ -76,6 +76,7 @@ export function MaybeList({ path, ...props }: OwnVotesProps & { path: string }) 
           </Link>
         </>
       )}
+      {celebration}
     </div>
   )
 }

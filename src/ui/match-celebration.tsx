@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Button } from './button'
+import { cx } from './cx'
 import { sparkle } from './icons'
 import { Mascot } from './mascots/mascot'
 import type { MascotPose } from './mascots/rig'
@@ -70,6 +71,10 @@ type MatchCelebrationProps = {
   title: string
   tag?: ReactNode
   action: string
+  /** Imagem em 16:9, inteira. Em tela estreita, o card ocupa a largura e a dupla fica embaixo. */
+  wide?: boolean
+  /** Depois do botão, que assim recebe o foco ao abrir. */
+  after?: ReactNode
   onClose: () => void
   children: ReactNode
 }
@@ -116,7 +121,7 @@ export function MatchCelebration(props: MatchCelebrationProps) {
           <h2 id={id}>
             <MatchLettering label={t('match')} />
           </h2>
-          <div className="pair">
+          <div className={cx('pair', props.wide && 'pair-wide')}>
             <Mascot kind="planet" pose={pose} />
             <div className="won">
               {props.tag}
@@ -127,6 +132,7 @@ export function MatchCelebration(props: MatchCelebrationProps) {
           </div>
           {props.children}
           <Button onClick={() => dialog.current!.close()}>{props.action}</Button>
+          {props.after}
         </div>
       </div>
     </dialog>

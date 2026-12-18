@@ -1,25 +1,27 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { callApi } from '@/ui/client-api'
 import { useToast } from '@/ui/feedback'
 import type { OwnVote } from '../own-votes'
 import type { VoteInput } from '../rules'
+import { useRefreshOnReturn } from './refresh-on-return'
+import { useCelebration } from './use-celebration'
 
 export type OwnVotesProps = {
   orbitId: string
   /** Nome da outra pessoa ou, enquanto o convite não foi aceito, o apelido dado a ela. */
   other: string
   active: boolean
+  hideSpoilers: boolean
   votes: OwnVote[]
 }
 
 /** A lista na tela e a troca de um voto. A lista só muda depois que o servidor confirma. */
-export function useOwnVotes({ orbitId, other, active, votes }: OwnVotesProps) {
-  const t = useTranslations('discover')
+export function useOwnVotes({ orbitId, other, active, hideSpoilers, votes }: OwnVotesProps) {
   const toast = useToast()
+  const { celebrate, celebration } = useCelebration({ orbitId, other })
   const router = useRouter()
   const [saving, setSaving] = useState<readonly string[]>([])
   const [source, setSource] = useState(votes)
@@ -29,13 +31,7 @@ export function useOwnVotes({ orbitId, other, active, votes }: OwnVotesProps) {
     setList(votes)
   }
 
-  // Ao chegar pelo botão voltar ou reabrir a aba, a lista na memória pode estar velha.
-  useEffect(() => {
-    const refresh = () => document.visibilityState === 'visible' && router.refresh()
-    refresh()
-    document.addEventListener('visibilitychange', refresh)
-    return () => document.removeEventListener('visibilitychange', refresh)
-  }, [router])
+  useRefreshOnReturn()
 
   const change = async (vote: OwnVote, value: VoteInput['value'], endMatch = false) => {
     setSaving((ids) => [...ids, vote.id])
@@ -50,13 +46,12 @@ export function useOwnVotes({ orbitId, other, active, votes }: OwnVotesProps) {
     setList((held) =>
       held.map((each) => (each.id === vote.id ? { ...each, value, matched } : each)),
     )
-    if (matched && active) toast(t('match', { title: vote.title, name: other }))
-    else if (matched) {
-      // O convite foi aceito com esta tela aberta.
-      toast(t('matchNow', { title: vote.title }))
-      router.refresh()
-    }
+    if (!matched) return
+    // Depois que a lista mudar e o foco achar a nova linha, para onde ele volta ao fechar.
+    requestAnimationFrame(() => celebrate({ ...vote, hidden: hideSpoilers }))
+    // O convite foi aceito com esta tela aberta.
+    if (!active) router.refresh()
   }
 
-  return { list, saving, change, refresh: router.refresh, toast }
+  return { list, saving, change, celebration, refresh: router.refresh, toast }
 }

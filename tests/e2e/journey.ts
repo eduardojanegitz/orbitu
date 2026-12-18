@@ -98,3 +98,12 @@ export async function makePair(page: Page, browser: Browser) {
   await acceptInvite(guest, 'Téo')
   return { guest, orbit: new URL(guest.url()).pathname.split('/')[2]! }
 }
+
+/** A comemoração que a pessoa que completou o par vê. Fecha e segue. */
+export async function celebrate(page: Page, title: string, other: string) {
+  const party = page.getByRole('dialog', { name: 'Deu match!' })
+  await expect(party.getByRole('heading', { name: title })).toBeVisible()
+  await expect(party.getByText(`Você e ${other} querem ver este episódio.`)).toBeVisible()
+  await party.getByRole('button', { name: 'Continuar' }).click()
+  await expect(party.getByRole('heading', { name: title })).toHaveCount(0)
+}

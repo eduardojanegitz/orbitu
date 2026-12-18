@@ -10,7 +10,7 @@ export async function generateMetadata() {
 }
 
 export default async function MaybePage({ params }: PageProps<'/orbitas/[id]/talvez'>) {
-  const { access } = await requirePageOrbit((await params).id)
+  const { user, access } = await requirePageOrbit((await params).id)
   const t = await getTranslations('discover')
   const [orbit, votes] = await Promise.all([
     getOrbit(access),
@@ -29,6 +29,7 @@ export default async function MaybePage({ params }: PageProps<'/orbitas/[id]/tal
         orbitId={orbit.id}
         other={orbit.other}
         active={orbit.active}
+        hideSpoilers={user.hideSpoilers}
         votes={votes}
       />
     </div>

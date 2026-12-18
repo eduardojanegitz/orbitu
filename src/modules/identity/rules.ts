@@ -34,6 +34,10 @@ export const agreementNow = () => {
 export const profileSchema = z.object({ name: nameSchema, avatar: z.enum(AVATARS).nullable() })
 
 export const preferencesSchema = z
-  .strictObject({ theme: z.enum(THEME_PREFERENCES), reduceMotion: z.boolean() })
+  .strictObject({
+    theme: z.enum(THEME_PREFERENCES),
+    reduceMotion: z.boolean(),
+    hideSpoilers: z.boolean(),
+  })
   .partial()
   .refine((changes) => Object.keys(changes).length > 0)

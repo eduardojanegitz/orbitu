@@ -289,7 +289,8 @@
       "status": "Vocês estão em órbita. Cada pessoa vota no seu tempo.",
       "manage": "Gerenciar esta órbita",
       "training": "Ver como a votação funciona",
-      "discover": "Descobrir episódios"
+      "discover": "Descobrir episódios",
+      "ours": "Nossos matches"
     },
     "end": {
       "open": "Encerrar órbita",
@@ -370,7 +371,7 @@
     "profile": "Perfil",
     "profileBody": "Nome e avatar",
     "preferences": "Preferências",
-    "preferencesBody": "Tema e movimento",
+    "preferencesBody": "Tema, movimento e spoilers",
     "training": "Rever o treino",
     "trainingBody": "Os três votos e como seus votos ficam guardados",
     "back": "Você"
@@ -459,7 +460,7 @@
       },
       "data": {
         "title": "O que guardamos da sua conta",
-        "body": "E-mail, nome, avatar, preferências de tema e movimento, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
@@ -593,13 +594,17 @@
     "saved": "Perfil salvo."
   },
   "preferences": {
-    "body": "As mudanças valem na hora e acompanham sua conta nos próximos aparelhos em que você entrar.",
+    "body": "As mudanças valem na hora e acompanham sua conta.",
     "theme": "Tema",
     "themeHint": "Auto segue o tema do aparelho.",
     "motion": "Movimento",
     "reduceMotion": "Reduzir movimento",
     "motionHint": "Troca as animações por mudanças imediatas. Nenhuma informação se perde.",
-    "system": "Seu aparelho já pede menos movimento, e o Orbitu segue esse pedido mesmo com a opção desligada."
+    "system": "Seu aparelho já pede menos movimento, e o Orbitu segue esse pedido mesmo com a opção desligada.",
+    "spoilers": "Spoilers",
+    "hideSpoilers": "Esconder possíveis spoilers",
+    "spoilersHint": "Esconde a sinopse e a imagem dos episódios até você tocar em Mostrar. Os títulos continuam visíveis. Vale só para você.",
+    "notSaved": "A mudança não foi salva. Tente de novo."
   },
   "deleteAccount": {
     "title": "Excluir sua conta",
@@ -653,8 +658,11 @@
     "noImage": "Imagem indisponível",
     "progress": "{voted} de {total} votados",
     "private": "Só você vê seus votos e seu progresso no app.",
-    "match": "Deu match! Você e {name} curtiram \"{title}\".",
-    "matchNow": "Convite aceito, e já deu match em \"{title}\"!",
+    "match": {
+      "body": "Você e {name} querem ver este episódio.",
+      "action": "Continuar",
+      "all": "Ver nossos matches"
+    },
     "kept": "\"{title}\" já é um match, então seu voto anterior foi mantido.",
     "returned": "\"{title}\" voltou para o baralho.",
     "loading": "Buscando episódios",
@@ -666,7 +674,8 @@
       "season": "Temporada {season} completa",
       "seasonBody": "Escolha outra temporada ou veja todas.",
       "all": "Ver todas as temporadas",
-      "maybe": "Rever os Talvez"
+      "maybe": "Rever os Talvez",
+      "ours": "Ver nossos matches"
     },
     "back": "Voltar para Descobrir",
     "discover": "Descobrir episódios",
@@ -705,6 +714,21 @@
       "matched": "Curti, deu match",
       "ends": "Este episódio é um match. Se você mudar o voto, ele fica inativo para vocês dois. O app não diz quem mudou nem qual é o novo voto, mas {name} pode deduzir que foi você.",
       "changed": "Voto alterado em \"{title}\"."
+    },
+    "hidden": "Sinopse e imagem ocultas.",
+    "hiddenImage": "Imagem oculta",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "showImage": "Mostrar imagem",
+    "showImageOf": "Mostrar imagem: {title}",
+    "ours": {
+      "title": "Nossos matches",
+      "active": "Matches ativos",
+      "body": "O que vocês dois curtiram. Esta lista é igual para os dois.",
+      "empty": "Nenhum match por aqui. Quando vocês dois curtirem o mesmo episódio, ele aparece nesta lista.",
+      "pending": "Os matches aparecem aqui depois que o convite for aceito.",
+      "inactive": "Não estão mais ativos",
+      "ended": "Este match não está mais ativo."
     }
   }
 }

@@ -2,17 +2,26 @@ import { useTranslations } from 'next-intl'
 import { callApi } from './client-api'
 import { useToast } from './feedback'
 
+type Preference = { theme: string } | { reduceMotion: boolean } | { hideSpoilers: boolean }
+
 // Uma gravação por vez, para a última escolha ser também a última a chegar.
 let last: Promise<unknown> = Promise.resolve()
 
-/** A tela muda na hora. Se a conta não puder ser atualizada, a pessoa fica sabendo. */
+/** Grava na conta e diz se deu certo. */
 export function useSavePreference() {
+  return (preference: Preference) => {
+    const saved = last.then(async () => !(await callApi('/account/preferences', preference)).code)
+    last = saved
+    return saved
+  }
+}
+
+/** Tema e movimento mudam na hora neste aparelho. Se a conta falhar, a pessoa fica sabendo. */
+export function useSaveDevicePreference() {
   const t = useTranslations('common')
   const toast = useToast()
-  return (preference: { theme: string } | { reduceMotion: boolean }) => {
-    last = last.then(async () => {
-      const { code } = await callApi('/account/preferences', preference)
-      if (code) toast(t('onlyThisDevice'))
-    })
+  const save = useSavePreference()
+  return async (preference: Preference) => {
+    if (!(await save(preference))) toast(t('onlyThisDevice'))
   }
 }

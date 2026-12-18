@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { getOwnVotes } from '@/modules/discovery/own-votes'
+import { getMatches } from '@/modules/discovery/matches'
 import { castVote } from '@/modules/discovery/votes'
 import { requireOrbitAccess, type OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
@@ -32,6 +33,44 @@ const brief = async (who: OrbitAccess, filter?: Parameters<typeof getOwnVotes>[2
     value,
     matched,
   ])
+
+describe('os matches da órbita', () => {
+  it('são iguais para os dois, sem hora, autor nem voto', async () => {
+    const [one, two] = await makeItems(2)
+    const like = (who: OrbitAccess, itemId: string) =>
+      castVote(who, { itemId, value: 'LIKE', endMatch: false })
+    await like(asLia, one!.id)
+    expect(await getMatches(asLia)).toEqual([])
+    expect(await getMatches(asTeo)).toEqual([])
+    await like(asTeo, one!.id)
+    await like(asTeo, two!.id)
+    await like(asLia, two!.id)
+    const seen = []
+    for (const [who, value] of [
+      [asLia, 'MAYBE'],
+      [asTeo, 'DISLIKE'],
+    ] as const) {
+      await castVote(who, { itemId: one!.id, value, endMatch: true })
+      const lists = await Promise.all([getMatches(asLia), getMatches(asTeo)])
+      expect(lists[0]).toEqual(lists[1])
+      expect(lists[0].map(({ id, active }) => [id, active])).toEqual([
+        [two!.id, true],
+        [one!.id, false],
+      ])
+      seen.push(JSON.stringify(lists[0]))
+      await castVote(asLia, { itemId: one!.id, value: 'LIKE', endMatch: false })
+      await castVote(asTeo, { itemId: one!.id, value: 'LIKE', endMatch: false })
+      // Volta ao estado anterior, com o outro match mais recente.
+      await castVote(asLia, { itemId: two!.id, value: 'MAYBE', endMatch: true })
+      await like(asLia, two!.id)
+    }
+    // Quem desfez e com qual voto: a lista fica idêntica.
+    expect(seen[0]).toBe(seen[1])
+    expect(Object.keys((await getMatches(asLia))[0]!).sort()).toEqual(
+      ['active', 'episode', 'id', 'image', 'season', 'title', 'titleLanguage'].sort(),
+    )
+  })
+})
 
 describe('os próprios votos', () => {
   it('traz só os da pessoa, na ordem do catálogo, com filtros', async () => {

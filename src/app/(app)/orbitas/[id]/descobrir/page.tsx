@@ -15,7 +15,7 @@ export default async function DiscoverPage({
   params,
   searchParams,
 }: PageProps<'/orbitas/[id]/descobrir'>) {
-  const { access } = await requirePageOrbit((await params).id)
+  const { user, access } = await requirePageOrbit((await params).id)
   const t = await getTranslations('discover')
   const [orbit, universe] = await Promise.all([getOrbit(access), getUniverse('friends')])
   const orbitPath = `/orbitas/${orbit.id}`
@@ -47,7 +47,9 @@ export default async function DiscoverPage({
         key={season ?? 'all'}
         orbitId={orbit.id}
         path={orbitPath}
-        other={orbit.active ? orbit.other : null}
+        other={orbit.other}
+        active={orbit.active}
+        hideSpoilers={user.hideSpoilers}
         season={season}
         initial={await getDeck(access, 'friends', season)}
       />

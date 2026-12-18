@@ -5,6 +5,7 @@ import { expectAccessible, watchErrors } from './checks'
 import {
   acceptInvite,
   button,
+  celebrate,
   createOrbit,
   heading,
   inviteLink,
@@ -60,14 +61,15 @@ test('vota antes do aceite, retoma de onde parou, filtra e chega ao fim', async 
   await voted(page, '2 de 7 votados')
   await expect.poll(() => title(page)).not.toBe(next)
 
-  await page.getByLabel('Temporada').selectOption('2')
-  await expect(page).toHaveURL(/temporada=2$/)
-  await expect(card(page).getByText(/Temporada 2, episódio/)).toBeVisible()
+  // A ordem é sorteada: só a temporada 1 tem mais cards que os dois votos já dados.
+  await page.getByLabel('Temporada').selectOption('1')
+  await expect(page).toHaveURL(/temporada=1$/)
+  await expect(card(page).getByText(/Temporada 1, episódio/)).toBeVisible()
   while (await card(page).count()) seen.push(await voteOn(page, 'Talvez'))
-  await expect(heading(page, 'Temporada 2 completa')).toBeFocused()
+  await expect(heading(page, 'Temporada 1 completa')).toBeFocused()
   await link(page, 'Ver todas as temporadas').click()
   await expect(page).toHaveURL(/descobrir$/)
-  await expect(heading(page, 'Temporada 2 completa')).toHaveCount(0)
+  await expect(heading(page, 'Temporada 1 completa')).toHaveCount(0)
   while (await card(page).count()) seen.push(await voteOn(page, 'Curtir'))
   await expect(heading(page, 'Você explorou tudo por aqui')).toBeVisible()
   await voted(page, '7 de 7 votados')
@@ -107,16 +109,16 @@ test('o match aparece para quem completa o par, e nada antes disso', async ({ pa
   await page.goto(path)
   const liked: string[] = []
   while (await card(page).count()) liked.push(await voteOn(page, 'Curtir'))
-  await expect(page.getByText(/Deu match/)).toHaveCount(0)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 
   // A tela de quem ainda não votou não dá pista nenhuma.
   await guest.goto(path)
   await voted(guest, '0 de 7 votados')
   await expect(guest.getByText(/Téo (já|votou|curtiu)/)).toHaveCount(0)
   await voteOn(guest, 'Não curtir')
-  await expect(guest.getByText(/Deu match/)).toHaveCount(0)
+  await expect(guest.getByRole('dialog')).toHaveCount(0)
   const both = await voteOn(guest, 'Curtir')
-  await expect(guest.getByText(`Deu match! Você e Téo curtiram "${both}".`)).toBeVisible()
+  await celebrate(guest, both, 'Téo')
 })
 
 test('convite aceito com a tela aberta: o match seguinte é avisado', async ({ page, browser }) => {
@@ -139,7 +141,7 @@ test('convite aceito com a tela aberta: o match seguinte é avisado', async ({ p
   while (await card(guest).count()) await voteOn(guest, 'Curtir')
 
   const both = await voteOn(page, 'Curtir')
-  await expect(page.getByText(`Convite aceito, e já deu match em "${both}"!`)).toBeVisible()
+  await celebrate(page, both, 'Lia')
   await expect(page.getByText(/Os matches começam quando/)).toHaveCount(0)
   await expect(link(page, 'Você e Lia')).toBeVisible()
 })

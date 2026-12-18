@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { fakeImages } from '../support/images'
 import { expectAccessible, watchErrors } from './checks'
-import { button, createOrbit, heading, ip, link, makePair, register } from './journey'
+import { button, celebrate, createOrbit, heading, ip, link, makePair, register } from './journey'
 
 const ONE = 'O do elevador parado'
 const TWO = 'The Untranslated One'
@@ -13,13 +13,20 @@ const dialog = (page: Page) => page.getByRole('dialog')
 const inDialog = (page: Page, name: string) => dialog(page).getByRole('button', { name })
 
 /** Vota igual nos dois episódios da temporada 2. */
-async function voteSeasonTwo(page: Page, orbit: string, name: 'Curtir' | 'Talvez') {
+async function voteSeasonTwo(
+  page: Page,
+  orbit: string,
+  name: 'Curtir' | 'Talvez',
+  matchWith?: string,
+) {
   await page.goto(`/orbitas/${orbit}/descobrir?temporada=2`)
   for (const done of [0, 1]) {
     await expect(page.getByText(`${done} de 2 votados`)).toBeVisible()
     const saved = page.waitForResponse((r) => r.url().endsWith('/votes'))
+    const title = await page.locator('[data-position="0"] h2').innerText()
     await button(page, name).click()
     expect((await saved).status()).toBe(200)
+    if (matchWith) await celebrate(page, title, matchWith)
   }
   await expect(heading(page, 'Temporada 2 completa')).toBeVisible()
 }
@@ -105,7 +112,7 @@ test('desfazer um match pede confirmação e não conta quem mudou', async ({
   await expect(dialog(page)).toBeVisible()
 
   // O match nasce com a janela aberta: o voto não passa sem o aviso.
-  await voteSeasonTwo(guest, orbit, 'Curtir')
+  await voteSeasonTwo(guest, orbit, 'Curtir', 'Téo')
   await inDialog(page, 'Mudar para Não curti').click()
   await expect(dialog(page).getByText(/Este episódio é um match/)).toBeVisible()
   await expect(dialog(page).getByText(/O app não diz quem mudou/)).toBeVisible()
@@ -129,12 +136,12 @@ test('desfazer um match pede confirmação e não conta quem mudou', async ({
   // Curtir de novo reativa o match.
   await button(page, `Mudar voto: ${ONE}`).click()
   await inDialog(page, 'Mudar para Curti').click()
-  await expect(page.getByText(`Deu match! Você e Lia curtiram "${ONE}".`)).toBeVisible()
+  await celebrate(page, ONE, 'Lia')
   await expect(row(page, ONE).getByText('Curti, deu match')).toBeVisible()
 
   // Quem não participa não encontra nenhuma das telas.
   await guest.context().clearCookies()
   await register(guest, { name: 'Eva' })
-  for (const screen of ['descobrir', 'talvez', 'votos'])
+  for (const screen of ['descobrir', 'talvez', 'votos', 'nossos'])
     expect((await guest.goto(`/orbitas/${orbit}/${screen}`))!.status()).toBe(404)
 })

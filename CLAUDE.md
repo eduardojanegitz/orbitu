@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 02, entrega 2.4 (Talvez e revisão de votos) pronta, aguardando aprovação. Não inicie a 2.5 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 02, entrega 2.5 (match e spoilers) pronta, aguardando aprovação. Não inicie a 2.6 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -80,6 +80,7 @@ npm run check
 - Voto passa só por `castVote` (`src/modules/discovery/votes.ts`, [ADR 0019](docs/adr/0019-votos-e-matches.md)). O lint recusa leitura de votos fora do módulo, mas não enxerga SQL manual. Testes criam itens com `makeItems`.
 - Baralho: `getDeck` (`src/modules/discovery/deck.ts`, [ADR 0020](docs/adr/0020-baralho.md)), ordem por hash, sem nada guardado. Testes no navegador usam os episódios fictícios de `tests/support/seed-catalog.ts`.
 - Talvez e Meus votos leem por `getOwnVotes` (`src/modules/discovery/own-votes.ts`). Um voto só desfaz match com `endMatch`, enviado apenas por quem viu o aviso ([ADR 0021](docs/adr/0021-revisao-de-votos.md)).
+- Comemoração passa por `useCelebration`, sempre depois da resposta do servidor. Matches da dupla saem de `getMatches`, sem hora ([ADR 0022](docs/adr/0022-match-e-spoilers.md)). Tela nova com imagem ou sinopse respeita `user.hideSpoilers`.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md)). Com o app rodando, `npm run catalog:sync` sincroniza agora. Testes usam respostas fictícias, nunca o TMDB.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.

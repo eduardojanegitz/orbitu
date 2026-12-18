@@ -24,4 +24,5 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0018 | [Catálogo e sincronização com o TMDB](0018-catalogo.md) | Aceita em 18/12/2026 |
 | 0019 | [Regras do voto e do match no servidor](0019-votos-e-matches.md) | Aceita em 18/12/2026 |
 | 0020 | [Baralho e tela Descobrir](0020-baralho.md) | Aceita em 18/12/2026 |
-| 0021 | [Talvez e revisão de votos](0021-revisao-de-votos.md) | Proposta |
+| 0021 | [Talvez e revisão de votos](0021-revisao-de-votos.md) | Aceita em 18/12/2026 |
+| 0022 | [Match e spoilers](0022-match-e-spoilers.md) | Proposta |

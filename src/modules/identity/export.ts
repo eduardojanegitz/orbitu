@@ -18,6 +18,7 @@ export async function exportAccount(userId: string) {
       avatar: true,
       theme: true,
       reduceMotion: true,
+      hideSpoilers: true,
       twoFactorEnabled: true,
       createdAt: true,
       ageConfirmedAt: true,

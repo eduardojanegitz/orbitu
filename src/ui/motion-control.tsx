@@ -5,11 +5,11 @@ import { useState } from 'react'
 import { Switch } from './fields'
 import { applyReduceMotion, MOTION_COOKIE, motionValue } from './motion'
 import { preferenceCookie } from './preference-cookie'
-import { useSavePreference } from './preferences'
+import { useSaveDevicePreference } from './preferences'
 
 export function MotionControl({ initial }: { initial: boolean }) {
   const t = useTranslations('preferences')
-  const savePreference = useSavePreference()
+  const savePreference = useSaveDevicePreference()
   const [reduce, setReduce] = useState(initial)
   const choose = (next: boolean) => {
     setReduce(next)

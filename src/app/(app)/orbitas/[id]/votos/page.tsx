@@ -16,7 +16,7 @@ export default async function VotesPage({
   params,
   searchParams,
 }: PageProps<'/orbitas/[id]/votos'>) {
-  const { access } = await requirePageOrbit((await params).id)
+  const { user, access } = await requirePageOrbit((await params).id)
   const t = await getTranslations('discover')
   const [orbit, universe] = await Promise.all([getOrbit(access), getUniverse('friends')])
   const seasons = universe?.seasons ?? []
@@ -38,7 +38,13 @@ export default async function VotesPage({
         </div>
       )}
       {votes.length ? (
-        <VoteList orbitId={orbit.id} other={orbit.other} active={orbit.active} votes={votes} />
+        <VoteList
+          orbitId={orbit.id}
+          other={orbit.other}
+          active={orbit.active}
+          hideSpoilers={user.hideSpoilers}
+          votes={votes}
+        />
       ) : (
         <p>{none ? t('votes.empty') : t('votes.emptySeason', { season: season! })}</p>
       )}

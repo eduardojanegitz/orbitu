@@ -6,11 +6,13 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button, buttonClass, type VoteChoice } from '@/ui/button'
 import { callApi } from '@/ui/client-api'
+import { SpoilerVeil } from '@/ui/content'
 import { Failure } from '@/ui/failure'
 import { Skeleton, useToast } from '@/ui/feedback'
 import { VoteStage, type StageCard } from '@/ui/vote-stage'
 import type { Deck, DeckCard } from '../deck'
 import type { VoteInput } from '../rules'
+import { useCelebration } from './use-celebration'
 import { EpisodeArt } from './episode-art'
 
 const VALUES: Record<VoteChoice, VoteInput['value']> = {
@@ -30,17 +32,30 @@ type DiscoverProps = {
   orbitId: string
   /** Endereço da órbita. */
   path: string
-  /** Nome da outra pessoa, ou nulo enquanto o convite não foi aceito. */
-  other: string | null
+  /** Nome da outra pessoa ou, enquanto o convite não foi aceito, o apelido dado a ela. */
+  other: string
+  active: boolean
+  hideSpoilers: boolean
   season?: number
   initial: Deck
 }
 
 /** O card sai na hora e o voto segue em segundo plano. Se não for salvo, o card volta. */
-export function Discover({ orbitId, path, other, season, initial }: DiscoverProps) {
+export function Discover({
+  orbitId,
+  path,
+  other,
+  active,
+  hideSpoilers,
+  season,
+  initial,
+}: DiscoverProps) {
   const t = useTranslations('discover')
   const toast = useToast()
   const router = useRouter()
+  const { celebrate, celebration } = useCelebration({ orbitId, other })
+  const [revealed, setRevealed] = useState<readonly string[]>([])
+  const isHidden = (id: string) => hideSpoilers && !revealed.includes(id)
   const [queue, setQueue] = useState(initial.cards)
   const [counts, setCounts] = useState({ total: initial.total, voted: initial.voted })
   const [failure, setFailure] = useState<{ code: string; title?: string }>()
@@ -95,10 +110,12 @@ export function Discover({ orbitId, path, other, season, initial }: DiscoverProp
     pending.current--
     if (!code) {
       if (!data.match) return
-      if (other) return toast(t('match', { title: card.title, name: other }))
-      // O convite foi aceito com esta tela aberta: avisa e busca o estado atual da órbita.
-      toast(t('matchNow', { title: card.title }))
-      return router.refresh()
+      // Vale também para uma nova tentativa, cuja primeira resposta se perdeu (ADR 0019).
+      await gone
+      celebrate({ ...card, hidden: isHidden(card.id) })
+      // O convite foi aceito com esta tela aberta: busca o estado atual da órbita.
+      if (!active) router.refresh()
+      return
     }
     // Curtido em outro aparelho, e já é um match: este voto não o desfaz.
     if (code === 'MATCH_WOULD_END') return toast(t('kept', { title: card.title }))
@@ -111,20 +128,32 @@ export function Discover({ orbitId, path, other, season, initial }: DiscoverProp
   }
 
   const toCard = (card: DeckCard): StageCard => {
-    const language = card.titleLanguage ?? card.overviewLanguage
+    const hidden = isHidden(card.id)
+    const language = card.titleLanguage ?? (hidden ? null : card.overviewLanguage)
     return {
       id: card.id,
       tag: t('tag', { season: card.season ?? 0, episode: card.episode ?? 0 }),
       title: card.title,
       titleLang: card.titleLanguage ?? undefined,
-      text: card.overview ?? t('noOverview'),
-      textLang: card.overviewLanguage ?? undefined,
+      text: hidden ? t('hidden') : (card.overview ?? t('noOverview')),
+      textLang: hidden ? undefined : (card.overviewLanguage ?? undefined),
       note: language
         ? t('original', {
             language: new Intl.DisplayNames('pt-BR', { type: 'language' }).of(language) ?? language,
           })
         : undefined,
-      art: <EpisodeArt src={card.image} />,
+      // Oculta, a imagem nem é pedida.
+      art: hidden ? <SpoilerVeil label={t('hiddenImage')} /> : <EpisodeArt src={card.image} />,
+      action: hideSpoilers && (
+        <Button
+          className="justify-self-start"
+          onClick={() =>
+            setRevealed((ids) => (hidden ? [...ids, card.id] : ids.filter((id) => id !== card.id)))
+          }
+        >
+          {hidden ? t('show') : t('hide')}
+        </Button>
+      ),
     }
   }
 
@@ -150,16 +179,20 @@ export function Discover({ orbitId, path, other, season, initial }: DiscoverProp
         <br />
         {t('private')}
       </p>
-      <nav aria-label={t('review')} className="flex justify-center gap-6">
+      <nav aria-label={t('review')} className="flex flex-wrap justify-center gap-x-6">
         <Link className="py-2" href={`${path}/talvez`}>
           {t('maybe.title')}
         </Link>
         <Link className="py-2" href={`${path}/votos`}>
           {t('votes.page')}
         </Link>
+        <Link className="py-2" href={`${path}/nossos`}>
+          {t('ours.title')}
+        </Link>
       </nav>
       <Failure code={failure?.code} />
       {failure?.title && <p>{t('returned', { title: failure.title })}</p>}
+      {celebration}
     </div>
   )
 }
@@ -177,9 +210,14 @@ function End({ path, season, total }: { path: string; season?: number; total: nu
       </h2>
       <p>{season === undefined ? t('end.body', { total }) : t('end.seasonBody')}</p>
       {season === undefined ? (
-        <Link className={buttonClass('primary')} href={`${path}/talvez`}>
-          {t('end.maybe')}
-        </Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link className={buttonClass('primary')} href={`${path}/talvez`}>
+            {t('end.maybe')}
+          </Link>
+          <Link className={buttonClass()} href={`${path}/nossos`}>
+            {t('end.ours')}
+          </Link>
+        </div>
       ) : (
         <Link className={buttonClass('primary')} href={`${path}/descobrir`}>
           {t('end.all')}

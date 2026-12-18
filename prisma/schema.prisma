@@ -30,6 +30,7 @@ model User {
   // Vazio: a pessoa nunca escolheu, e vale o que o aparelho já usa.
   theme        String?
   reduceMotion Boolean? @map("reduce_motion")
+  hideSpoilers Boolean  @default(false) @map("hide_spoilers")
 
   sessions  Session[]
   accounts  Account[]

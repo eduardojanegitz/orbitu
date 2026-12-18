@@ -9,13 +9,13 @@ import { CompletedIcon, VoteLikeIcon, VoteMaybeIcon, VoteNoIcon } from '@/ui/ico
 import type { OwnVote } from '../own-votes'
 import { VOTE_VALUES, type VoteInput } from '../rules'
 import { useOwnVotes, type OwnVotesProps } from './use-own-votes'
-import { VoteRow } from './vote-row'
+import { ItemRow } from './item-row'
 
 const ICONS = { LIKE: VoteLikeIcon, DISLIKE: VoteNoIcon, MAYBE: VoteMaybeIcon }
 
 export function VoteList(props: OwnVotesProps) {
   const t = useTranslations('discover')
-  const { list, saving, change, refresh, toast } = useOwnVotes(props)
+  const { list, saving, change, celebration, refresh, toast } = useOwnVotes(props)
   const [editing, setEditing] = useState<OwnVote>()
   const [failure, setFailure] = useState<string>()
   const busy = !!editing && saving.includes(editing.id)
@@ -44,23 +44,18 @@ export function VoteList(props: OwnVotesProps) {
         {list.map((vote) => {
           const Icon = vote.matched ? CompletedIcon : ICONS[vote.value]
           return (
-            <VoteRow
-              key={vote.id}
-              vote={vote}
-              status={
-                <span className="status mr-auto">
-                  <Icon />
-                  {vote.matched ? t('votes.matched') : t(`votes.values.${vote.value}`)}
-                </span>
-              }
-            >
+            <ItemRow key={vote.id} item={vote} hideSpoilers={props.hideSpoilers}>
+              <span className="status mr-auto">
+                <Icon />
+                {vote.matched ? t('votes.matched') : t(`votes.values.${vote.value}`)}
+              </span>
               <Button
                 aria-label={t('votes.changeOf', { title: vote.title })}
                 onClick={() => setEditing(vote)}
               >
                 {t('votes.change')}
               </Button>
-            </VoteRow>
+            </ItemRow>
           )
         })}
       </ul>
@@ -101,6 +96,7 @@ export function VoteList(props: OwnVotesProps) {
           </div>
         )}
       </Dialog>
+      {celebration}
     </>
   )
 }

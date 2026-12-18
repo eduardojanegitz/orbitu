@@ -59,10 +59,10 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 ### Matches
 
 16. Só Curtir dos dois gera match, um único por órbita e conteúdo.
-17. A comemoração só aparece depois da confirmação do servidor.
+17. A comemoração só aparece depois da confirmação do servidor, e só para quem completou o par. A outra pessoa encontra o match na lista.
 18. Validade (ativo, inativo) e experiência (pendente, planejado, realizado) são estados separados.
 19. Retirar um like de um match pede confirmação e o deixa inativo. O histórico permanece, e o app não diz quem mudou nem o novo voto.
-20. Se os dois voltarem a curtir, o mesmo match é reativado.
+20. Se os dois voltarem a curtir, o mesmo match é reativado, com a mesma comemoração e sem dizer que voltou.
 21. Qualquer um pode criar, mudar ou desmarcar um plano. A mudança aparece na conversa.
 
 ### Conta, idade e avisos
@@ -71,7 +71,7 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 23. O onboarding é "Aprender jogando": três votos de treino, match de treino, privacidade e criação da órbita. Pode ser pulado e revisto. Nada dele é salvo.
 24. O perfil só é visível para quem divide uma órbita. Não há busca de pessoas.
 25. O pedido de notificação aparece na tela do convite. A tela bloqueada mostra texto genérico.
-26. O conteúdo com possível spoiler pode ser ocultado, por escolha de cada pessoa.
+26. Sinopse e imagem podem ser ocultadas, por escolha de cada pessoa, e mostradas item a item. Os títulos continuam visíveis.
 
 ## Roadmap e critérios de aceite
 
@@ -151,7 +151,6 @@ Apenas registradas, sem implementação antecipada: Será que você me conhece?,
 | Pesquisa de marca registrada do nome e do símbolo | Antes do lançamento |
 | Domínio próprio para e-mails | Antes de outra pessoa se cadastrar por senha |
 | Destino dos backups | Antes de usuários reais |
-| Avisos e comemoração na reativação de um match | Antes da Fase 02 |
 | Favoritos pessoais ou compartilhados | Antes da Fase 03 |
 | Como exibir afinidade. O blueprint define um percentual; recomendo faixas, mínimo de itens e atualização periódica, para não revelar votos | Antes da Fase 04 |
 | Regras de repetição da roleta; nomes e critérios das conquistas | Antes da Fase 04 |

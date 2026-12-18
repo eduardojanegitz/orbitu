@@ -26,6 +26,8 @@ export type StageCard = {
   titleLang?: string
   textLang?: string
   note?: string
+  /** Botão dentro do card, como mostrar o que está oculto. */
+  action?: ReactNode
 }
 type Throw = { x: number; y: number; turn: number; speed: number }
 type Mood = VoteChoice | 'wait' | null
@@ -156,6 +158,8 @@ export function VoteStage({
   })
 
   const grab = (event: ReactPointerEvent<HTMLElement>) => {
+    // Um botão dentro do card recebe o próprio toque.
+    if ((event.target as Element).closest('button')) return
     const card = event.currentTarget
     if (!top || event.button || card.dataset.card !== top.id || voted.current === top.id) return
     const box = card.getBoundingClientRect()
@@ -238,6 +242,7 @@ export function VoteStage({
                   <h2 lang={card.titleLang}>{card.title}</h2>
                   <p lang={card.textLang}>{card.text}</p>
                   {card.note && <p className="deck-note">{card.note}</p>}
+                  {card.action}
                 </div>
               </div>
               {CHOICES.map((choice) => (

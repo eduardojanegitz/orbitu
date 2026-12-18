@@ -76,17 +76,30 @@ describe('preferências', () => {
     expect(await whoIs(lia)).toMatchObject({ theme: null, reduceMotion: null })
     await preferences(lia, { theme: 'night' })
     await preferences(lia, { reduceMotion: true })
-    expect(await whoIs(lia)).toMatchObject({ theme: 'night', reduceMotion: true })
+    expect(await whoIs(lia)).toMatchObject({
+      theme: 'night',
+      reduceMotion: true,
+      hideSpoilers: false,
+    })
+    await preferences(lia, { hideSpoilers: true })
+    expect(await whoIs(lia)).toMatchObject({
+      theme: 'night',
+      reduceMotion: true,
+      hideSpoilers: true,
+    })
   })
 
-  it.each([{}, { theme: 'neon' }, { reduceMotion: 'sim' }, { theme: 'day', name: 'Outro' }])(
-    'recusa %j',
-    async (body) => {
-      const lia = await new Person().register()
-      expect((await preferences(lia, body)).status).toBe(400)
-      expect(await whoIs(lia)).toMatchObject({ name: 'Lia', theme: null, reduceMotion: null })
-    },
-  )
+  it.each([
+    {},
+    { theme: 'neon' },
+    { reduceMotion: 'sim' },
+    { hideSpoilers: 1 },
+    { theme: 'day', name: 'Outro' },
+  ])('recusa %j', async (body) => {
+    const lia = await new Person().register()
+    expect((await preferences(lia, body)).status).toBe(400)
+    expect(await whoIs(lia)).toMatchObject({ name: 'Lia', theme: null, reduceMotion: null })
+  })
 })
 
 it('perfil e preferências exigem sessão e a própria origem', async () => {
