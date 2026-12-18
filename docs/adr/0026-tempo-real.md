@@ -41,3 +41,13 @@ O ADR 0004 já decidiu que o Ably só avisa e que o conteúdo vem da nossa API. 
 - Cada tela de órbita aberta usa uma das 500 conexões gratuitas. Acima disso, o Ably recusa e o app cai no botão.
 - O plano gratuito inclui 500 pessoas por mês. Passar muito disso reduz os limites por um tempo, sem cobrança.
 - A CSP só libera os endereços do Ably quando a chave existe.
+
+## Prova no serviço real
+
+Em 18/12/2026, com `npm run test:ably`, contas fictícias e o app rodando localmente, três execuções passaram:
+
+- As mensagens chegaram sozinhas à outra pessoa. Na primeira execução, entre 226 e 353 ms do envio à tela.
+- Cinco mensagens enviadas enquanto ela estava sem rede apareceram ao reconectar, sem perda nem repetição.
+- O aviso não trouxe conteúdo nem autor. Votos secretos e leitura não geraram aviso.
+- Com o token do navegador, o Ably recusou publicar, ler histórico e presença e entrar em outro canal.
+- Encerrada a órbita, nada mais saiu, mesmo com um token ainda válido e conectado.
