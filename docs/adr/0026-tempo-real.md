@@ -1,6 +1,6 @@
 # ADR 0026: Tempo real
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0004](0004-outbox-e-ably-como-aviso.md), [ADR 0024](0024-nossos-e-planos.md) e [ADR 0025](0025-conversa.md)
 
