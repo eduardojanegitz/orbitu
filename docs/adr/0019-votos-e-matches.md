@@ -30,4 +30,4 @@ Com Prisma e PostgreSQL local, 500 pares de likes simultâneos geraram 500 match
 - Se a resposta se perder, a nova tentativa traz `isNew: false`. A 2.5 decide como mostrar o match nesse caso.
 - A lista de Talvez não pode ser ordenada por data. Segue a ordem do baralho ou do catálogo.
 - A regra de lint não enxerga SQL escrito à mão: revisar em cada entrega.
-- Falta repetir no Neon (2.6).
+- Repetido no Neon na 2.6, com 200 de 200 ([ADR 0023](0023-prova-da-fase-02.md)).

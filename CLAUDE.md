@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 02, entrega 2.6 (prova final) em andamento: falta repetir `npm run test:neon` em São Paulo com Postgres 17 (em Ohio, a prova de rajada falhou por latência). Não inicie a Fase 03 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 02, entrega 2.6 (prova final) pronta, aguardando aprovação. Não inicie a Fase 03 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 

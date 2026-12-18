@@ -109,7 +109,7 @@ O experimento [voto-concorrente](experimentos/voto-concorrente/rodar.sh) testou 
 | Sem trava | 27 de 500 |
 | Com trava | 500 de 500 |
 
-O teste marca os votos para o mesmo instante e insere uma pausa de 2 ms, então exagera a frequência real da falha. Em 4.000 mudanças aleatórias com 16 conexões, houve 0 inconsistências entre votos, matches e eventos. Em 91 convites disputados por 8 pessoas, 0 resultados errados. Com Prisma, o resultado se repetiu no banco local (500 de 500 com trava, 104 sem; [ADR 0019](adr/0019-votos-e-matches.md)). Com 33 ms de rede simulada, 200 de 200. No Neon em Ohio, 200 de 200, mas a prova de rajada falhou pela distância; falta repetir em São Paulo ([ADR 0023](adr/0023-prova-da-fase-02.md)).
+O teste marca os votos para o mesmo instante e insere uma pausa de 2 ms, então exagera a frequência real da falha. Em 4.000 mudanças aleatórias com 16 conexões, houve 0 inconsistências entre votos, matches e eventos. Em 91 convites disputados por 8 pessoas, 0 resultados errados. Com Prisma, o resultado se repetiu no banco local (500 de 500 com trava, 104 sem; [ADR 0019](adr/0019-votos-e-matches.md)). Com 33 ms de rede simulada, 200 de 200. No Neon, em São Paulo, 200 de 200 ([ADR 0023](adr/0023-prova-da-fase-02.md)).
 
 ## Convite
 

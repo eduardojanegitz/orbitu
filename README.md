@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 02, entrega 2.6 (prova final), faltando só o teste no Neon. No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla e esconder spoilers. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Nada foi publicado.
+> **Estado atual:** Fase 02, entrega 2.6 (prova final). No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla e esconder spoilers. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Nada foi publicado.
 
 ## Rodar o projeto
 
