@@ -1,6 +1,7 @@
 import type { Prisma } from '@/generated/prisma/client'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { exportCutoff } from '@/modules/orbits/departure'
+import { dropPlan } from '@/modules/planning/plans'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import type { VoteInput, VotesChoice } from './rules'
@@ -14,7 +15,7 @@ const announce = (tx: Tx, orbitId: string, matchId: string) =>
  * A resposta só fala do match, que os dois podem ver. Sem match, ela é sempre igual: não distingue
  * se a outra pessoa não votou, não curtiu, marcou Talvez ou nem entrou na órbita.
  */
-export const castVote = (access: OrbitAccess, { itemId, value, endMatch }: VoteInput) =>
+export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan }: VoteInput) =>
   changeOrbit(access, async (tx) => {
     const { orbitId, slot } = access
     const key = { orbitId, itemId }
@@ -24,6 +25,8 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch }: VoteI
     const active = match?.status === 'ACTIVE'
     // Cobre também o match que nasceu enquanto a tela mostrava dados antigos.
     if (active && value !== 'LIKE' && !endMatch) throw new HttpError(409, 'MATCH_WOULD_END')
+    const planned = active && match.experience === 'PLANNED'
+    if (planned && value !== 'LIKE' && !endPlan) throw new HttpError(409, 'PLAN_WOULD_END')
 
     await tx.vote.upsert({
       where: { orbitId_itemId_slot: { ...key, slot } },
@@ -43,6 +46,8 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch }: VoteI
     }
     if (!mutual && active) {
       await tx.match.update({ where: { id: match.id }, data: { status: 'INACTIVE' } })
+      // O que já foi realizado continua registrado.
+      if (planned) await dropPlan(tx, match.id)
       await announce(tx, orbitId, match.id)
     }
     // Repetir um like já combinado, como em uma nova tentativa de rede, devolve o mesmo match.
@@ -83,11 +88,26 @@ export async function exportVotes(userId: string) {
     }),
     db.match.findMany({
       where: { orbit: { members: { some: { userId } }, ...visible } },
-      select: { orbitId: true, status: true, experience: true, item: itemNames },
+      select: {
+        orbitId: true,
+        status: true,
+        experience: true,
+        item: itemNames,
+        plan: { select: { startsAt: true } },
+        // Só os de quem pediu o arquivo.
+        favorites: { where: { member: { userId } }, select: { slot: true } },
+      },
       orderBy: byEpisode,
     }),
   ])
-  return { votes, matches }
+  return {
+    votes,
+    matches: matches.map(({ plan, favorites, ...match }) => ({
+      ...match,
+      plannedFor: plan?.startsAt ?? null,
+      myFavorite: favorites.length > 0,
+    })),
+  }
 }
 
 const EVENT_DAYS = 7

@@ -50,6 +50,16 @@ export const CompletedIcon = icon(
 )
 export const InactiveIcon = icon(<path d="M5 12h14" {...stroke} />)
 
+/** Vazada ou cheia: o estilo de quem usa decide o preenchimento. */
+export const FavoriteIcon = icon(
+  <path
+    d="M12 2.8l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.3l-5.8 3.3 1.3-6.5L2.6 9.6l6.6-.8Z"
+    stroke="currentColor"
+    strokeWidth={2.4}
+    strokeLinejoin="round"
+  />,
+)
+
 export const DiscoverIcon = icon(
   <>
     <path d="M8 2.5h13v14H8Z" {...stroke} />

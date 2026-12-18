@@ -21,9 +21,12 @@ export async function getOwnVotes(
       select: { value: true, item: true },
       orderBy: [{ item: { season: 'asc' } }, { item: { episode: 'asc' } }],
     }),
-    db.match.findMany({ where: { orbitId, status: 'ACTIVE' }, select: { itemId: true } }),
+    db.match.findMany({
+      where: { orbitId, status: 'ACTIVE' },
+      select: { itemId: true, experience: true },
+    }),
   ])
-  const matched = new Set(matches.map(({ itemId }) => itemId))
+  const matched = new Map(matches.map(({ itemId, experience }) => [itemId, experience]))
   return votes.map((vote) => {
     const { title, titleLanguage } = presentTexts(vote.item)
     return {
@@ -35,6 +38,7 @@ export async function getOwnVotes(
       image: imageUrl(vote.item.imagePath, 300),
       value: vote.value,
       matched: matched.has(vote.item.id),
+      planned: matched.get(vote.item.id) === 'PLANNED',
     }
   })
 }

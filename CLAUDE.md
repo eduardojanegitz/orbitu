@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 02 encerrada em 18/12/2026. Fase 03 em planejamento ([plano](docs/planos/fase-03.md)): não escreva código dela sem um "aprovo" do responsável para o plano. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entrega 3.1 (Nossos e planos) em andamento. Não inicie a 3.2 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -29,7 +29,7 @@ A regra mais importante do produto.
 
 - Voto, Talvez, progresso, horário ou histórico de uma pessoa nunca chega à outra: nem em API, evento, cache, log, notificação, métrica ou exportação.
 - Voto sem match não gera evento nenhum.
-- Só o módulo `discovery` lê votos.
+- Só o módulo `discovery` lê votos e favoritos. Favorito é pessoal, com o mesmo sigilo do voto.
 - Nenhum texto insinua se, quando ou como a outra pessoa votou. Match inativo: "Este match não está mais ativo."
 - Não escreva que "ninguém consegue ver": quem opera o banco tem acesso técnico.
 
@@ -81,6 +81,8 @@ npm run check
 - Baralho: `getDeck` (`src/modules/discovery/deck.ts`, [ADR 0020](docs/adr/0020-baralho.md)), ordem por hash, sem nada guardado. Testes no navegador usam os episódios fictícios de `tests/support/seed-catalog.ts`.
 - Talvez e Meus votos leem por `getOwnVotes` (`src/modules/discovery/own-votes.ts`). Um voto só desfaz match com `endMatch`, enviado apenas por quem viu o aviso ([ADR 0021](docs/adr/0021-revisao-de-votos.md)).
 - Comemoração passa por `useCelebration`, sempre depois da resposta do servidor. Matches da dupla saem de `getMatches`, sem hora ([ADR 0022](docs/adr/0022-match-e-spoilers.md)). Tela nova com imagem ou sinopse respeita `user.hideSpoilers`.
+- Planos passam por `src/modules/planning/plans.ts`: versão (`revision`) contra mudança simultânea, e o fuso de quem marcou nunca sai do servidor. Hora na tela é com `PlanTime` ([ADR 0024](docs/adr/0024-nossos-e-planos.md)).
+- Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.
 - Privacidade: `tests/e2e/privacy.spec.ts` compara tudo o que uma pessoa recebe antes e depois do que a outra faz, e encontra telas novas sozinho. Rota de leitura nova da API entra na lista `places` ([ADR 0023](docs/adr/0023-prova-da-fase-02.md)).
 - Log de produção passa por `guardConsole` (`src/platform/log.ts`): mensagem de erro do Prisma repete valores da consulta e nunca pode sair.
 - Toque dado antes de a tela ligar é guardado por `src/ui/early-tap.ts` e entregue uma vez.

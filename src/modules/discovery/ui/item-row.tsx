@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { cx } from '@/ui/cx'
@@ -19,6 +20,8 @@ type ItemRowProps = {
   inactive?: boolean
   /** Dentro de uma seção com título próprio, um nível abaixo. */
   level?: 'h2' | 'h3'
+  /** Para onde o título leva. */
+  href?: string
   children?: ReactNode
 }
 
@@ -28,6 +31,7 @@ export function ItemRow({
   hideSpoilers,
   inactive,
   level: Title = 'h2',
+  href,
   children,
 }: ItemRowProps) {
   const t = useTranslations('discover')
@@ -52,7 +56,9 @@ export function ItemRow({
         )}
       </div>
       <div className="min-w-0">
-        <Title lang={item.titleLanguage ?? undefined}>{item.title}</Title>
+        <Title lang={item.titleLanguage ?? undefined}>
+          {href ? <Link href={href}>{item.title}</Link> : item.title}
+        </Title>
         <p className="text-(length:--text-sm) text-muted">
           {t('tag', { season: item.season ?? 0, episode: item.episode ?? 0 })}
         </p>

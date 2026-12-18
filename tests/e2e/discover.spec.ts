@@ -182,6 +182,14 @@ for (const colorScheme of ['light', 'dark'] as const)
     while (!(await card(page).getByText(UNTRANSLATED).count())) await voteOn(page, 'Talvez')
     await expect(card(page).getByText(/Texto original em inglês/)).toBeVisible()
     await expect(card(page).getByRole('heading')).toHaveAttribute('lang', 'en')
+    // Sem rolar, o card e os três botões cabem inteiros, e a barra de baixo não os cobre.
+    await page.evaluate(() => scrollTo(0, 0))
+    const bar = (await page.getByRole('navigation', { name: 'Áreas do app' }).boundingBox())!
+    for (const name of ['Não curtir', 'Talvez', 'Curtir']) {
+      await expect(button(page, name)).toBeInViewport({ ratio: 1 })
+      const box = (await button(page, name).boundingBox())!
+      if (info.project.name === 'mobile') expect(box.y + box.height).toBeLessThan(bar.y)
+    }
     await expectAccessible(page)
     if (process.env.SHOTS)
       await page.screenshot({

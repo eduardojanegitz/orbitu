@@ -1,45 +1,104 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { getFavorites } from '@/modules/discovery/favorites'
 import { getMatches } from '@/modules/discovery/matches'
+import { FavoriteButton } from '@/modules/discovery/ui/favorite-button'
 import { ItemRow } from '@/modules/discovery/ui/item-row'
 import { RefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
+import { arrange, parseView, VIEWS } from '@/modules/planning/ours'
+import { PlanTime } from '@/modules/planning/ui/plan-time'
+import { AddressFilter } from '@/ui/address-filter'
 import { buttonClass } from '@/ui/button'
+import { Status } from '@/ui/content'
 import { Mascot } from '@/ui/mascots/mascot'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('discover'))('ours.title') }
 }
 
-export default async function OursPage({ params }: PageProps<'/orbitas/[id]/nossos'>) {
+const STATE = { PENDING: 'pending', PLANNED: 'planned', COMPLETED: 'completed' } as const
+
+export default async function OursPage({
+  params,
+  searchParams,
+}: PageProps<'/orbitas/[id]/nossos'>) {
   const { user, access } = await requirePageOrbit((await params).id)
-  const t = await getTranslations('discover')
-  const [orbit, matches] = await Promise.all([getOrbit(access), getMatches(access)])
+  const [t, tp, orbit, matches, favorites] = await Promise.all([
+    getTranslations('discover'),
+    getTranslations('planning'),
+    getOrbit(access),
+    getMatches(access),
+    getFavorites(access),
+  ])
   const path = `/orbitas/${orbit.id}`
-  const [active, inactive] = [true, false].map((is) =>
-    matches.filter((match) => match.active === is),
+  const view = parseView((await searchParams).ver)
+  const shown = arrange(matches, favorites, view)
+  const active = shown.filter((match) => match.active)
+  const inactive = shown.filter((match) => !match.active)
+  const rows = (list: typeof shown) => (
+    <ul>
+      {list.map((match) => (
+        <ItemRow
+          key={match.id}
+          level="h3"
+          item={match}
+          href={`${path}/nossos/${match.id}`}
+          hideSpoilers={user.hideSpoilers}
+          inactive={!match.active}
+        >
+          <div className="mr-auto grid gap-1">
+            {(match.active || match.experience === 'COMPLETED') && (
+              <Status state={STATE[match.experience]} label={tp(`states.${match.experience}`)} />
+            )}
+            {match.plan && (
+              <span className="text-(length:--text-sm)">
+                <PlanTime startsAt={match.plan.startsAt} />
+              </span>
+            )}
+            {!match.active && <p className="text-(length:--text-sm)">{t('ours.ended')}</p>}
+          </div>
+          <FavoriteButton
+            orbitId={orbit.id}
+            itemId={match.id}
+            title={match.title}
+            initial={favorites.has(match.id)}
+          />
+        </ItemRow>
+      ))}
+    </ul>
   )
   return (
     <div className="grid gap-4">
       <RefreshOnReturn />
-      <Link className="justify-self-start py-1" href={path}>
-        {t('orbit', { name: orbit.other })}
-      </Link>
       <h1 className="text-(length:--text-heading)">{t('ours.title')}</h1>
-      {active!.length > 0 ? (
+      {matches.length > 0 && (
         <>
           <p>{t('ours.body')}</p>
-          <section aria-label={t('ours.active')}>
-            <h2 className="sr-only">{t('ours.active')}</h2>
-            <ul>
-              {active!.map((match) => (
-                <ItemRow level="h3" key={match.id} item={match} hideSpoilers={user.hideSpoilers} />
-              ))}
-            </ul>
-          </section>
+          <div className="justify-self-start">
+            <AddressFilter
+              label={tp('filter.label')}
+              path={`${path}/nossos`}
+              param="ver"
+              value={view ?? ''}
+              options={[
+                { value: '', label: tp('filter.all') },
+                ...VIEWS.map((value) => ({ value, label: tp(`filter.${value}`) })),
+              ]}
+            />
+          </div>
         </>
-      ) : (
+      )}
+      {view === 'favoritos' && <p>{tp('filter.favoritesOnly')}</p>}
+      {active.length > 0 && (
+        <section aria-label={t('ours.active')}>
+          <h2 className="sr-only">{t('ours.active')}</h2>
+          {rows(active)}
+        </section>
+      )}
+      {view && !shown.length && <p>{tp('filter.empty')}</p>}
+      {!view && !active.length && (
         <div className="empty">
           <div className="duo">
             <Mascot kind="planet" />
@@ -48,35 +107,25 @@ export default async function OursPage({ params }: PageProps<'/orbitas/[id]/noss
           <p className="max-w-[52ch]">{t(orbit.active ? 'ours.empty' : 'ours.pending')}</p>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link
-          className={buttonClass(active!.length ? 'default' : 'primary')}
-          href={`${path}/descobrir`}
-        >
-          {t('discover')}
-        </Link>
-        {!orbit.active && (
-          <Link className="py-3" href={path}>
-            {t('seeInvite')}
+      {!view && (
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link
+            className={buttonClass(active.length ? 'default' : 'primary')}
+            href={`${path}/descobrir`}
+          >
+            {t('discover')}
           </Link>
-        )}
-      </div>
-      {inactive!.length > 0 && (
+          {!orbit.active && (
+            <Link className="py-3" href={path}>
+              {t('seeInvite')}
+            </Link>
+          )}
+        </div>
+      )}
+      {inactive.length > 0 && (
         <section className="mt-6 grid gap-4">
           <h2 className="text-(length:--text-title)">{t('ours.inactive')}</h2>
-          <ul>
-            {inactive!.map((match) => (
-              <ItemRow
-                level="h3"
-                key={match.id}
-                item={match}
-                hideSpoilers={user.hideSpoilers}
-                inactive
-              >
-                <p className="text-(length:--text-sm)">{t('ours.ended')}</p>
-              </ItemRow>
-            ))}
-          </ul>
+          {rows(inactive)}
         </section>
       )}
     </div>

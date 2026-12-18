@@ -66,9 +66,17 @@ describe('os matches da órbita', () => {
     }
     // Quem desfez e com qual voto: a lista fica idêntica.
     expect(seen[0]).toBe(seen[1])
-    expect(Object.keys((await getMatches(asLia))[0]!).sort()).toEqual(
-      ['active', 'episode', 'id', 'image', 'season', 'title', 'titleLanguage'].sort(),
-    )
+    expect(Object.keys((await getMatches(asLia))[0]!).sort()).toEqual([
+      'active',
+      'episode',
+      'experience',
+      'id',
+      'image',
+      'plan',
+      'season',
+      'title',
+      'titleLanguage',
+    ])
   })
 })
 

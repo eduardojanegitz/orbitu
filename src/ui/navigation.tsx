@@ -38,6 +38,6 @@ export const OrbitChip = ({ label, people }: { label: string; people: [Person, P
         <Avatar key={index} {...person} />
       ))}
     </span>
-    {label}
+    <span className="label">{label}</span>
   </div>
 )

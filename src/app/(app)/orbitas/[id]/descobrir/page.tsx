@@ -22,23 +22,16 @@ export default async function DiscoverPage({
   const path = `${orbitPath}/descobrir`
   const asked = Number((await searchParams).temporada)
   const season = universe?.seasons.includes(asked) ? asked : undefined
-  const back = (
-    <Link className="relative z-1 justify-self-start py-1" href={orbitPath}>
-      {t('orbit', { name: orbit.other })}
-    </Link>
-  )
   if (!universe?.seasons.length)
     return (
       <div className="grid gap-4">
-        {back}
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
         <p>{t('noCatalog')}</p>
       </div>
     )
   return (
     // Sobe o conteúdo: card e botões precisam caber juntos na primeira tela.
-    <div className="-mt-5 grid gap-2 lg:-mt-8">
-      {back}
+    <div className="-mt-5 grid gap-2 lg:-mt-4">
       <div className="relative z-1 flex items-center justify-between gap-4">
         <h1 className="text-(length:--text-title)">{universe.name}</h1>
         <SeasonFilter path={path} seasons={universe.seasons} season={season} />

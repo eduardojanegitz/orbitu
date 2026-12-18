@@ -1,6 +1,6 @@
 # Plano da Fase 03, Shared Universe
 
-> **Status:** proposta de 18/12/2026, aguardando aprovação. Nada daqui foi implementado.
+> **Status:** aprovado em 18/12/2026, com as sete recomendações. Contas externas, o agendador e qualquer publicação ainda pedem autorização própria.
 
 **Objetivo:** o match vira programa. A dupla conversa, marca quando ver e é lembrada.
 
@@ -21,7 +21,9 @@ Não volta à discussão: o Ably só avisa e o conteúdo vem da nossa API ([ADR 
 
 Na 3.1, o chat só entra na navegação quando existir, para não haver botão sem função. Da mesma forma, "lembrar" só aparece no plano na 3.5.
 
-## Decisões a aprovar
+## Decisões aprovadas
+
+Vale a opção marcada como recomendada.
 
 ### 1. O card do match na conversa
 

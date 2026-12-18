@@ -11,9 +11,16 @@ export const watchErrors = (page: Page) => {
 
 /** WCAG 2.2 AA automatizável e nenhuma rolagem lateral. */
 export async function expectAccessible(page: Page) {
+  // No fim da página, a barra fixa do celular está no lugar dela e não cobre nenhum botão.
+  const top = await page.evaluate(() => {
+    const before = scrollY
+    scrollTo(0, document.documentElement.scrollHeight)
+    return before
+  })
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
+  await page.evaluate((y) => scrollTo(0, y), top)
   expect(results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([])
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

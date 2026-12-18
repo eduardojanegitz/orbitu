@@ -173,9 +173,10 @@ model OrbitMember {
   userId   String   @map("user_id")
   joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
 
-  orbit Orbit  @relation(fields: [orbitId], references: [id], onDelete: Cascade)
-  user  User   @relation(fields: [userId], references: [id], onDelete: Restrict)
-  votes Vote[]
+  orbit     Orbit      @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  votes     Vote[]
+  favorites Favorite[]
 
   @@id([orbitId, slot])
   @@unique([orbitId, userId])
@@ -384,17 +385,50 @@ model Match {
   orbitId     String           @map("orbit_id") @db.Uuid
   itemId      String           @map("item_id") @db.Uuid
   status      MatchStatus      @default(ACTIVE)
-  // Separado da validade: desativar não apaga o que a dupla já viveu. Muda a partir da Fase 03.
+  // Separado da validade: desativar não apaga o que a dupla já viveu. PLANNED só com plano.
   experience  ExperienceStatus @default(PENDING)
   activatedAt DateTime         @default(now()) @map("activated_at") @db.Timestamptz(3)
 
-  orbit  Orbit         @relation(fields: [orbitId], references: [id], onDelete: Cascade)
-  item   Item          @relation(fields: [itemId], references: [id], onDelete: Restrict)
-  events OutboxEvent[]
+  orbit     Orbit         @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  item      Item          @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  events    OutboxEvent[]
+  plan      Plan?
+  favorites Favorite[]
 
   @@unique([orbitId, itemId])
   @@index([itemId])
   @@map("match")
+}
+
+// De uma pessoa só: a outra nunca sabe que existe. Sem data, como o voto.
+model Favorite {
+  matchId String @map("match_id") @db.Uuid
+  orbitId String @map("orbit_id") @db.Uuid
+  slot    Slot
+
+  match  Match       @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  member OrbitMember @relation(fields: [orbitId, slot], references: [orbitId, slot], onDelete: Cascade)
+
+  @@id([matchId, slot])
+  @@index([orbitId, slot])
+  @@map("favorite")
+}
+
+// --- planning
+
+// Dos dois, como o match. Continua depois de realizado, para desfazer sem perder a data.
+model Plan {
+  matchId  String   @id @map("match_id") @db.Uuid
+  startsAt DateTime @map("starts_at") @db.Timestamptz(0)
+  // Fuso de quem marcou. Não sai do servidor: diria onde a pessoa está.
+  timeZone String   @map("time_zone")
+  // Muda a cada gravação. Quem salva sobre uma versão antiga é avisado.
+  revision String   @default(uuid()) @db.Uuid
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([startsAt])
+  @@map("plan")
 }
 
 enum EventKind {

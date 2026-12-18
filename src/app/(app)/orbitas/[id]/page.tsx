@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
-import type { CurrentUser } from '@/modules/identity/current-user'
 import type { OrbitAccess } from '@/modules/orbits/access'
 import { getOpenInvite } from '@/modules/orbits/invites'
 import { getOrbit } from '@/modules/orbits/orbits'
@@ -10,8 +9,7 @@ import { InvitePanel, RenewInviteButton } from '@/modules/orbits/ui/invite-panel
 import { BlockButton, DiscardButton, EndButton } from '@/modules/orbits/ui/orbit-actions'
 import { readEnv } from '@/platform/env'
 import { buttonClass } from '@/ui/button'
-import { OrbitChip } from '@/ui/navigation'
-import { BackToOrbits } from '../back-link'
+import { BackToOrbits } from '@/modules/orbits/ui/back-to-orbits'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('orbits'))('one') }
@@ -57,21 +55,20 @@ async function Pending({ access, orbit }: { access: OrbitAccess; orbit: Orbit })
   )
 }
 
-async function Active({ orbit, me }: { orbit: Orbit; me: CurrentUser }) {
+async function Active({ orbit }: { orbit: Orbit }) {
   const t = await getTranslations('orbits')
   const format = await getFormatter()
-  const { id, other, otherAvatar, type, activatedAt } = orbit
+  const { id, other, type, activatedAt } = orbit
   return (
     <>
       <div className="grid justify-items-start gap-4">
         <h1 className="text-(length:--text-heading)">{t('label', { name: other })}</h1>
-        <OrbitChip
-          label={t('active.since', {
+        <p>
+          {t('active.since', {
             type: t(`types.${type}`),
             date: format.dateTime(activatedAt!, { dateStyle: 'long' }),
           })}
-          people={[me, { name: other, avatar: otherAvatar }]}
-        />
+        </p>
         <p>{t('active.status')}</p>
         <Link className={buttonClass('primary')} href={`/orbitas/${id}/descobrir`}>
           {t('active.discover')}
@@ -96,17 +93,13 @@ async function Active({ orbit, me }: { orbit: Orbit; me: CurrentUser }) {
 }
 
 export default async function OrbitPage({ params }: PageProps<'/orbitas/[id]'>) {
-  const { user, access } = await requirePageOrbit((await params).id)
+  const { access } = await requirePageOrbit((await params).id)
   const orbit = await getOrbit(access)
   return (
     <>
       <BackToOrbits />
       <div className="grid gap-6">
-        {orbit.active ? (
-          <Active orbit={orbit} me={user} />
-        ) : (
-          <Pending access={access} orbit={orbit} />
-        )}
+        {orbit.active ? <Active orbit={orbit} /> : <Pending access={access} orbit={orbit} />}
       </div>
     </>
   )

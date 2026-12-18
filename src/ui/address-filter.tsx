@@ -1,0 +1,32 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { SelectField } from './fields'
+
+type AddressFilterProps = {
+  label: string
+  path: string
+  param: string
+  value: string
+  options: readonly { value: string; label: string }[]
+}
+
+/** Fica no endereço, para o botão voltar e recarregar manterem a escolha. Vazio: sem filtro. */
+export function AddressFilter({ label, path, param, value, options }: AddressFilterProps) {
+  const router = useRouter()
+  return (
+    <SelectField
+      label={label}
+      value={value}
+      onChange={({ target }) =>
+        router.replace(target.value ? `${path}?${param}=${target.value}` : path, { scroll: false })
+      }
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </SelectField>
+  )
+}

@@ -36,8 +36,8 @@ export function useCelebration({ orbitId, other }: CelebrationProps) {
       tag={<Tag>{t('tag', { season: now.season ?? 0, episode: now.episode ?? 0 })}</Tag>}
       action={t('match.action')}
       after={
-        <Link className="py-2 font-medium" href={`/orbitas/${orbitId}/nossos`}>
-          {t('match.all')}
+        <Link className="py-2 font-medium" href={`/orbitas/${orbitId}/nossos/${now.id}`}>
+          {t('match.plan')}
         </Link>
       }
       onClose={() => setQueue(([, ...rest]) => rest)}

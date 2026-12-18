@@ -27,10 +27,14 @@ export function VoteList(props: OwnVotesProps) {
   const choose = async (vote: OwnVote, value: VoteInput['value']) => {
     setFailure(undefined)
     // Só confirma o fim do match quem leu o aviso, que aparece junto com estas opções.
-    const code = await change(vote, value, vote.matched)
-    // O match nasceu com a janela aberta: mostra o aviso e espera nova escolha.
-    if (code === 'MATCH_WOULD_END') {
-      setEditing({ ...vote, value: 'LIKE', matched: true })
+    const code = await change(vote, value, {
+      endMatch: vote.matched,
+      endPlan: vote.planned,
+    })
+    // O match ou o plano nasceu com a janela aberta: mostra o aviso e espera nova escolha.
+    if (code === 'MATCH_WOULD_END' || code === 'PLAN_WOULD_END') {
+      const planned = code === 'PLAN_WOULD_END'
+      setEditing({ ...vote, value: 'LIKE', matched: true, planned })
       return refresh()
     }
     if (code) return setFailure(code)
@@ -91,7 +95,10 @@ export function VoteList(props: OwnVotesProps) {
               {t('votes.current', { vote: t(`votes.values.${editing.value}`) })}
             </p>
             {/* Sempre presente, para o leitor de tela anunciar o aviso que chega depois. */}
-            <p aria-live="polite">{editing.matched && t('votes.ends', { name: props.other })}</p>
+            <div className="grid gap-3" aria-live="polite">
+              {editing.matched && <p>{t('votes.ends', { name: props.other })}</p>}
+              {editing.planned && <p>{t('votes.endsPlan')}</p>}
+            </div>
             <Failure code={failure} />
           </div>
         )}

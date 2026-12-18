@@ -9,6 +9,7 @@ import { callApi } from '@/ui/client-api'
 import { SpoilerVeil } from '@/ui/content'
 import { Failure } from '@/ui/failure'
 import { Skeleton, useToast } from '@/ui/feedback'
+import { languageName } from '@/ui/language'
 import { VoteStage, type StageCard } from '@/ui/vote-stage'
 import type { Deck, DeckCard } from '../deck'
 import type { VoteInput } from '../rules'
@@ -137,11 +138,7 @@ export function Discover({
       titleLang: card.titleLanguage ?? undefined,
       text: hidden ? t('hidden') : (card.overview ?? t('noOverview')),
       textLang: hidden ? undefined : (card.overviewLanguage ?? undefined),
-      note: language
-        ? t('original', {
-            language: new Intl.DisplayNames('pt-BR', { type: 'language' }).of(language) ?? language,
-          })
-        : undefined,
+      note: language ? t('original', { language: languageName(language) }) : undefined,
       // Oculta, a imagem nem é pedida.
       art: hidden ? <SpoilerVeil label={t('hiddenImage')} /> : <EpisodeArt src={card.image} />,
       action: hideSpoilers && (
@@ -185,9 +182,6 @@ export function Discover({
         </Link>
         <Link className="py-2" href={`${path}/votos`}>
           {t('votes.page')}
-        </Link>
-        <Link className="py-2" href={`${path}/nossos`}>
-          {t('ours.title')}
         </Link>
       </nav>
       <Failure code={failure?.code} />

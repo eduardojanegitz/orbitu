@@ -13,7 +13,7 @@ const find = (file: string) =>
     .map((path) => `/${path.slice(0, -file.length - 1)}`.replace(/\/\([^)]+\)/g, ''))
 
 /** Toda tela e toda leitura da API que a pessoa alcança. Tela nova entra sozinha. */
-const places = (orbit: string) =>
+const places = (orbit: string, items: string[]) =>
   [
     // A caixa de e-mails de desenvolvimento muda com os outros testes.
     ...find('page.tsx').filter((path) => !path.startsWith('/dev/')),
@@ -23,19 +23,35 @@ const places = (orbit: string) =>
     '/api/orbits/[id]/deck?season=2',
     '/api/account/export',
     '/api/auth/get-session',
-  ].map((path) => path.replace('[id]', orbit))
+  ]
+    .flatMap((path) =>
+      path.includes('[item]') ? items.map((id) => path.replace('[item]', id)) : path,
+    )
+    .map((path) => path.replace('[id]', orbit))
+
+/**
+ * Cabeçalho da órbita e página são montados ao mesmo tempo, e o Next envia primeiro o que ficar
+ * pronto. Os blocos viram uma lista ordenada e sem a numeração de envio: nenhum conteúdo se perde.
+ */
+const unordered = (html: string) =>
+  html
+    .replaceAll('"])</script><script nonce="NONCE">self.__next_f.push([1,"', '')
+    .split('\\n')
+    .map((block) => block.replace(/^[0-9a-f]+:/, '').replace(/\$([A-Z@]?)[0-9a-f]+\b/g, '$$$1#'))
+    .sort()
+    .join('\n')
 
 /** Tudo o que sai do servidor para a pessoa, com cabeçalhos. Fica de fora só o que muda sempre. */
-async function observe(page: Page, orbit: string) {
+async function observe(page: Page, orbit: string, items: string[]) {
   const seen: Record<string, string> = {}
-  for (const path of places(orbit)) {
+  for (const path of places(orbit, items)) {
     const response = await page.request.get(path)
     const headers = response.headers()
     expect(headers['cache-control'], path).toMatch(/no-store/)
     for (const name of ['date', 'set-cookie', 'keep-alive']) delete headers[name]
     const nonce = /nonce-([^']+)/.exec(headers['content-security-policy'] ?? '')?.[1]
     const all = `${response.status()} ${JSON.stringify(headers)}\n${await response.text()}`
-    seen[path] = (nonce ? all.replaceAll(nonce, 'NONCE') : all).replace(
+    seen[path] = (nonce ? unordered(all.replaceAll(nonce, 'NONCE')) : all).replace(
       /"(exportedAt|updatedAt|expiresAt)": ?"[^"]+"/g,
       '"$1":"T"',
     )
@@ -43,7 +59,7 @@ async function observe(page: Page, orbit: string) {
   return seen
 }
 
-test('nada do que uma pessoa vota chega à outra, em tela, API, cabeçalho ou arquivo', async ({
+test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabeçalho ou arquivo', async ({
   page: teo,
   browser,
 }, info) => {
@@ -54,28 +70,34 @@ test('nada do que uma pessoa vota chega à outra, em tela, API, cabeçalho ou ar
     cards: { id: string; title: string }[]
   }
   const ids = deck.cards.map(({ id }) => id)
-  const vote = async (who: Page, item: number, value: Value, endMatch = false) => {
+  // Só curtido, curtido pelos dois e desistido: o detalhe de cada um também é comparado.
+  const look = (who: Page) => observe(who, orbit, [ids[0]!, ids[3]!, ids[4]!])
+  const post = async (who: Page, action: string, body: object) => {
     const { status, data } = await who.evaluate(
-      async ([orbit, itemId, value, endMatch]) => {
-        const response = await fetch(`/api/orbits/${orbit}/votes`, {
+      async ([path, body]) => {
+        const response = await fetch(path, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ itemId, value, endMatch }),
+          body,
         })
         return { status: response.status, data: await response.json() }
       },
-      [orbit, ids[item]!, value, endMatch] as const,
+      [`/api/orbits/${orbit}/${action}`, JSON.stringify(body)] as const,
     )
     expect(status).toBe(200)
-    return data.match as null | { id: string }
+    return data
   }
+  const vote = async (who: Page, item: number, value: Value, endMatch = false) =>
+    (await post(who, 'votes', { itemId: ids[item], value, endMatch })).match as null | {
+      id: string
+    }
   // Lia já votou em parte: o que Téo fizer nesses itens também não pode aparecer.
   await vote(lia, 0, 'DISLIKE')
   await vote(lia, 1, 'MAYBE')
 
-  const before = await observe(lia, orbit)
+  const before = await look(lia)
   expect(Object.keys(before).length).toBeGreaterThan(25)
-  expect(await observe(lia, orbit), 'sem ação nenhuma, nada muda').toEqual(before)
+  expect(await look(lia), 'sem ação nenhuma, nada muda').toEqual(before)
 
   const secrets: [string, () => Promise<unknown>][] = [
     [
@@ -93,27 +115,38 @@ test('nada do que uma pessoa vota chega à outra, em tela, API, cabeçalho ou ar
     ['curte o que Lia não viu', () => vote(teo, 4, 'LIKE')],
     ['desiste da curtida', () => vote(teo, 4, 'MAYBE')],
     ['termina o baralho', () => Promise.all([5, 6].map((i) => vote(teo, i, 'DISLIKE')))],
-    ['relê tudo', () => observe(teo, orbit)],
+    ['relê tudo', () => look(teo)],
   ]
   for (const [name, act] of secrets) {
     await act()
-    expect(await observe(lia, orbit), `Téo ${name}`).toEqual(before)
+    expect(await look(lia), `Téo ${name}`).toEqual(before)
   }
 
   // A prova enxerga o que é dos dois: o match muda a lista e o arquivo exportado.
   expect(await vote(lia, 3, 'LIKE')).toBeNull()
-  const beforeMatch = await observe(lia, orbit)
+  const beforeMatch = await look(lia)
   expect(await vote(teo, 3, 'LIKE')).not.toBeNull()
-  const matched = await observe(lia, orbit)
+  const matched = await look(lia)
   const changed = Object.keys(matched).filter((path) => matched[path] !== beforeMatch[path])
   expect(changed).toContain(`/orbitas/${orbit}/nossos`)
   expect(changed).toContain('/api/account/export')
 
+  // O favorito é só de quem marca, mesmo em um match dos dois.
+  await post(teo, 'favorite', { itemId: ids[3], favorite: true })
+  expect(await look(lia), 'Téo favorita o match').toEqual(matched)
+  // O plano é dos dois e aparece, sem o fuso de quem marcou.
+  const plan = { itemId: ids[3], date: `${new Date().getFullYear() + 1}-01-20`, time: '20:00' }
+  await post(teo, 'plan', { ...plan, timeZone: 'America/Manaus', revision: null })
+  const planned = await look(lia)
+  expect(planned[`/orbitas/${orbit}/nossos/${ids[3]}`]).toContain('Planejado')
+  expect(JSON.stringify(planned)).not.toContain('Manaus')
+  await post(teo, 'experience', { itemId: ids[3], completed: true })
+
   // Desfeito por Talvez ou por Não curtir, Lia recebe exatamente o mesmo.
   await vote(teo, 3, 'MAYBE', true)
-  const ended = await observe(lia, orbit)
+  const ended = await look(lia)
   await vote(teo, 3, 'DISLIKE')
-  expect(await observe(lia, orbit)).toEqual(ended)
+  expect(await look(lia)).toEqual(ended)
 })
 
 test('depois de sair, voltar não mostra votos no aparelho', async ({ page, browser }) => {

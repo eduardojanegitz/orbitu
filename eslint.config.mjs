@@ -15,12 +15,13 @@ export default defineConfig([
       'no-restricted-syntax': [
         'error',
         {
-          selector: "MemberExpression[property.name='vote']",
-          message: 'Só src/modules/discovery acessa a tabela de votos.',
+          selector: 'MemberExpression[property.name=/^(vote|favorite)$/]',
+          message: 'Só src/modules/discovery acessa votos e favoritos.',
         },
         {
-          selector: "Property[key.name='votes'][value.type=/^(ObjectExpression|Literal)$/]",
-          message: 'Só src/modules/discovery inclui a relação de votos em uma consulta.',
+          selector:
+            'Property[key.name=/^(votes|favorites)$/][value.type=/^(ObjectExpression|Literal)$/]',
+          message: 'Só src/modules/discovery inclui votos ou favoritos em uma consulta.',
         },
       ],
     },

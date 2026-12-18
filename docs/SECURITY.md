@@ -2,7 +2,7 @@
 
 > Aprovado em 17/12/2026. Descreve controles planejados. Não é declaração de conformidade legal.
 >
-> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)); órbitas, convites, bloqueio, denúncia e teste de isolamento (1.3, [ADR 0014](adr/0014-regras-dos-convites.md)). votos, matches e varredura de privacidade (2.2 a 2.6, [ADR 0023](adr/0023-prova-da-fase-02.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel. No Neon, só votos, convites e encerramento, em um projeto de testes. O restante ainda não existe.
+> **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)); órbitas, convites, bloqueio, denúncia e teste de isolamento (1.3, [ADR 0014](adr/0014-regras-dos-convites.md)). Votos, matches e varredura de privacidade (2.2 a 2.6, [ADR 0023](adr/0023-prova-da-fase-02.md)); planos e favoritos (3.1, [ADR 0024](adr/0024-nossos-e-planos.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel. No Neon, só votos, convites e encerramento, em um projeto de testes. O restante ainda não existe.
 
 ## O que protegemos, em ordem
 
@@ -54,7 +54,7 @@ O GitHub só oferece varredura de segredos gratuita em repositórios públicos. 
 
 | Ação | Dono do dado | Outra pessoa da órbita | Ex-participante | Administrador |
 |---|---|---|---|---|
-| Ver votos, Talvez e progresso | Sim | Não | Não | Não |
+| Ver votos, Talvez, favoritos e progresso | Sim | Não | Não | Não |
 | Ver matches, planos e chat | Sim | Sim | Só na exportação, por 30 dias | Não |
 | Criar ou mudar plano | Sim | Sim | Não | Não |
 | Apagar a própria mensagem | Sim | Não | Não | Não |
@@ -93,7 +93,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 |---|---|---|
 | E-mail, nome, senha protegida por hash ou id do Google | Conta | Neon, Resend (e-mail), Google |
 | Confirmação de idade e aceite dos termos | Regras de acesso | Neon |
-| Votos, matches, planos e mensagens | Funcionamento do produto | Neon |
+| Votos, favoritos, matches, planos (com o fuso de quem marcou) e mensagens | Funcionamento do produto | Neon |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
 | Inscrição de push | Avisos escolhidos pela pessoa | Serviço de push do navegador |
 
@@ -115,7 +115,7 @@ Respostas autenticadas usam `Cache-Control: private, no-store`. Só catálogo p�
 
 ## Retenção
 
-Prazos no [ADR 0011](adr/0011-retencao.md). Exclusão de conta e destino de denúncias no [ADR 0017](adr/0017-exclusao-de-conta.md). O arquivo exportado traz só os votos de quem pediu, além de matches, planos e conversas das suas órbitas, inclusive das encerradas há menos de 30 dias.
+Prazos no [ADR 0011](adr/0011-retencao.md). Exclusão de conta e destino de denúncias no [ADR 0017](adr/0017-exclusao-de-conta.md). O arquivo exportado traz só os votos e os favoritos de quem pediu, além de matches, planos e conversas das suas órbitas, inclusive das encerradas há menos de 30 dias.
 
 ## Idade e legislação
 

@@ -9,6 +9,9 @@ import type { VoteInput } from '../rules'
 import { useRefreshOnReturn } from './refresh-on-return'
 import { useCelebration } from './use-celebration'
 
+/** O que o aviso na tela já disse que este voto desfaz. */
+type Seen = Pick<VoteInput, 'endMatch' | 'endPlan'>
+
 export type OwnVotesProps = {
   orbitId: string
   /** Nome da outra pessoa ou, enquanto o convite não foi aceito, o apelido dado a ela. */
@@ -33,18 +36,20 @@ export function useOwnVotes({ orbitId, other, active, hideSpoilers, votes }: Own
 
   useRefreshOnReturn()
 
-  const change = async (vote: OwnVote, value: VoteInput['value'], endMatch = false) => {
+  const change = async (vote: OwnVote, value: VoteInput['value'], seen: Seen = {}) => {
     setSaving((ids) => [...ids, vote.id])
     const { code, data } = await callApi(`/orbits/${orbitId}/votes`, {
       itemId: vote.id,
       value,
-      endMatch,
+      ...seen,
     })
     setSaving((ids) => ids.filter((id) => id !== vote.id))
     if (code) return code
     const matched = !!data.match
     setList((held) =>
-      held.map((each) => (each.id === vote.id ? { ...each, value, matched } : each)),
+      held.map((each) =>
+        each.id === vote.id ? { ...each, value, matched, planned: matched && each.planned } : each,
+      ),
     )
     if (!matched) return
     // Depois que a lista mudar e o foco achar a nova linha, para onde ele volta ao fechar.

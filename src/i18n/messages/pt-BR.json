@@ -27,7 +27,11 @@
     "SIGN_IN_AGAIN": "Para confirmar, entre de novo com Google e exclua em até 10 minutos.",
     "ITEM_NOT_FOUND": "Este conteúdo não está mais disponível.",
     "MATCH_WOULD_END": "Este voto desfaz um match. Confirme para continuar.",
-    "VOTES_CHOICE_NEEDED": "Você já votou nesta órbita. Escolha se os votos ficam ou são apagados."
+    "VOTES_CHOICE_NEEDED": "Você já votou nesta órbita. Escolha se os votos ficam ou são apagados.",
+    "PLAN_WOULD_END": "Este voto desfaz um match com plano marcado. Confirme para continuar.",
+    "PLAN_CHANGED": "O plano mudou enquanto esta tela estava aberta. Veja como ele ficou e, se quiser, salve de novo.",
+    "PLAN_TIME": "Escolha um dia e um horário a partir de agora, em até 2 anos.",
+    "MATCH_INACTIVE": "Este match não está mais ativo."
   },
   "meta": {
     "title": "Orbitu",
@@ -218,6 +222,8 @@
   "nav": {
     "label": "Áreas do app",
     "orbits": "Órbitas",
+    "discover": "Descobrir",
+    "ours": "Nossos",
     "you": "Você"
   },
   "orbits": {
@@ -432,7 +438,7 @@
     },
     "data": {
       "title": "Seus dados",
-      "body": "Um arquivo com sua conta, suas sessões, seus votos, os matches e suas órbitas, inclusive as encerradas há menos de 30 dias, e os bloqueios e denúncias que você fez. Os votos da outra pessoa nunca entram nele.",
+      "body": "Um arquivo com sua conta, suas sessões, seus votos, os matches, os planos, seus favoritos e suas órbitas, inclusive as encerradas há menos de 30 dias, e os bloqueios e denúncias que você fez. Os votos e os favoritos da outra pessoa nunca entram nele.",
       "download": "Baixar meus dados"
     },
     "delete": {
@@ -452,7 +458,7 @@
       },
       "hidden": {
         "title": "O que a outra pessoa não vê",
-        "body": "Seus votos, sua lista de Talvez, seu progresso e suas outras órbitas."
+        "body": "Seus votos, sua lista de Talvez, seus favoritos, seu progresso e suas outras órbitas."
       },
       "limits": {
         "title": "Bom saber",
@@ -464,7 +470,7 @@
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
-        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, e o Orbitu não avisa a pessoa."
+        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches, os planos com data, hora e o fuso de quem marcou, seus favoritos e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, e o Orbitu não avisa a pessoa."
       },
       "rules": {
         "title": "Regras de uso",
@@ -647,7 +653,6 @@
   },
   "discover": {
     "title": "Descobrir",
-    "orbit": "Você e {name}",
     "season": "Temporada",
     "allSeasons": "Todas",
     "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
@@ -661,7 +666,7 @@
     "match": {
       "body": "Você e {name} querem ver este episódio.",
       "action": "Continuar",
-      "all": "Ver nossos matches"
+      "plan": "Marcar quando ver"
     },
     "kept": "\"{title}\" já é um match, então seu voto anterior foi mantido.",
     "returned": "\"{title}\" voltou para o baralho.",
@@ -713,7 +718,8 @@
       },
       "matched": "Curti, deu match",
       "ends": "Este episódio é um match. Se você mudar o voto, ele fica inativo para vocês dois. O app não diz quem mudou nem qual é o novo voto, mas {name} pode deduzir que foi você.",
-      "changed": "Voto alterado em \"{title}\"."
+      "changed": "Voto alterado em \"{title}\".",
+      "endsPlan": "O plano que vocês marcaram também é desmarcado."
     },
     "hidden": "Sinopse e imagem ocultas.",
     "hiddenImage": "Imagem oculta",
@@ -729,6 +735,64 @@
       "pending": "Os matches aparecem aqui depois que o convite for aceito.",
       "inactive": "Não estão mais ativos",
       "ended": "Este match não está mais ativo."
+    },
+    "favorite": {
+      "label": "Favorito: {title}",
+      "failed": "O favorito não foi salvo. Tente de novo."
+    }
+  },
+  "planning": {
+    "page": "Detalhes do match",
+    "back": "Voltar para Nossos matches",
+    "title": "Quando vocês vão ver?",
+    "titleOver": "O plano de vocês",
+    "states": {
+      "PENDING": "Sem data",
+      "PLANNED": "Planejado",
+      "COMPLETED": "Realizado",
+      "inactive": "Este match não está mais ativo."
+    },
+    "none": "Escolham um dia e um horário.",
+    "shared": "{name} vê este plano e também pode mudar.",
+    "past": "O horário marcado já passou. Vocês viram?",
+    "open": "Marcar quando ver",
+    "change": "Mudar plano",
+    "saved": "Plano salvo.",
+    "complete": "Marcar como realizado",
+    "undo": "Desfazer realizado",
+    "undone": "O episódio não está mais como realizado.",
+    "completed": {
+      "body": "Vocês já viram este episódio.",
+      "done": "Marcado como realizado."
+    },
+    "form": {
+      "date": "Data",
+      "dateError": "Escolha uma data.",
+      "time": "Horário",
+      "timeError": "Escolha um horário.",
+      "zone": "{zone}. Cada pessoa vê no próprio fuso.",
+      "submit": "Salvar plano",
+      "busy": "Salvando…",
+      "cancel": "Cancelar"
+    },
+    "drop": {
+      "open": "Desmarcar",
+      "title": "Desmarcar este plano?",
+      "body": "O match continua na lista, sem data. {name} também vê a mudança.",
+      "keep": "Manter plano",
+      "confirm": "Desmarcar plano",
+      "done": "Plano desmarcado."
+    },
+    "filter": {
+      "label": "Mostrar",
+      "all": "Todos",
+      "pendentes": "Sem data",
+      "planejados": "Planejados",
+      "realizados": "Realizados",
+      "favoritos": "Favoritos",
+      "inativos": "Inativos",
+      "favoritesOnly": "Só você vê seus favoritos no app.",
+      "empty": "Nenhum match com este filtro."
     }
   }
 }

@@ -131,7 +131,7 @@ test('desfazer um match pede confirmação e não conta quem mudou', async ({
   await guest.goto(`/orbitas/${orbit}/votos`)
   await expect(row(guest, ONE).getByText('Curti', { exact: true })).toBeVisible()
   await expect(row(guest, TWO).getByText('Curti, deu match')).toBeVisible()
-  await expect(guest.getByText(/mudou|Não curti|Téo/)).toHaveCount(0)
+  await expect(guest.getByRole('main').getByText(/mudou|Não curti|Téo/)).toHaveCount(0)
 
   // Curtir de novo reativa o match.
   await button(page, `Mudar voto: ${ONE}`).click()

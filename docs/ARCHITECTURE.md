@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), e votos e matches no servidor (2.2). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), o módulo `discovery` (2.2 a 2.6) e o módulo `planning` (3.1). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -29,7 +29,8 @@ src/
     orbits/            órbitas, participantes, convites, bloqueio
     catalog/           universos, itens, sincronização TMDB
     discovery/         votos e matches
-    planning/ chat/ notifications/ moderation/    a partir da Fase 03
+    planning/          planos, realizado e a lista Nossos
+    chat/ notifications/ moderation/    próximas entregas da Fase 03
   platform/            banco, outbox, limites, logs, e-mail, tempo real
   ui/                  design system e mascotes
   i18n/                textos da interface
@@ -73,7 +74,9 @@ erDiagram
 | VOTE | Único (órbita, vaga, item); LIKE, DISLIKE ou MAYBE; guarda só o valor atual, sem histórico | 02 |
 | MATCH | Único (órbita, item); `matchStatus` e `experienceStatus` separados | 02 |
 | OUTBOX_EVENT | Gravado na mesma transação da mudança que o originou | 02 |
-| PLAN, MESSAGE, NOTIFICATION | Plano guarda instante em UTC e fuso; mensagem tem id do cliente único, para reenvio seguro | 03 |
+| PLAN | Um por match; instante em UTC, fuso de quem marcou e uma versão que muda a cada gravação ([ADR 0024](adr/0024-nossos-e-planos.md)) | 03 |
+| FAVORITE | Único (match, vaga); sem data. Sai com a pessoa | 03 |
+| MESSAGE, NOTIFICATION | Mensagem tem id do cliente único, para reenvio seguro | 03 |
 
 Guardar só o voto atual elimina um histórico sensível que o produto não usa.
 
@@ -171,7 +174,7 @@ Conferidos na documentação oficial em 17/12/2026.
 
 ## Pontos a lembrar nas próximas fases
 
-- Detalhe do match, plano e estado da experiência entram na Fase 03, quando passam a ter função. Até lá, `experience` fica sempre pendente e não aparece.
+- O lembrete da 3.5 deve usar a versão do plano (`revision`) para descartar avisos de planos que já mudaram.
 - Um toque em botão antes de o JavaScript carregar é guardado e entregue quando a tela fica pronta ([ADR 0023](adr/0023-prova-da-fase-02.md)). Os tempos foram medidos com aparelho lento simulado; falta um celular real.
 - A Fase 03 precisa criar os cards de chat dos matches que nasceram na Fase 02.
 - A constelação é derivada dos matches; não precisa de tabela própria.

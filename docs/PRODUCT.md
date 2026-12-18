@@ -63,7 +63,7 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 18. Validade (ativo, inativo) e experiência (pendente, planejado, realizado) são estados separados.
 19. Retirar um like de um match pede confirmação e o deixa inativo. O histórico permanece, e o app não diz quem mudou nem o novo voto.
 20. Se os dois voltarem a curtir, o mesmo match é reativado, com a mesma comemoração e sem dizer que voltou.
-21. Qualquer um pode criar, mudar ou desmarcar um plano. A mudança aparece na conversa.
+21. Qualquer um pode criar, mudar ou desmarcar um plano, e marcar ou desfazer o realizado. A mudança aparece na conversa (a partir da entrega 3.2). Se os dois mudarem juntos, quem salvar depois é avisado. Desfazer o match desmarca o plano, com aviso antes; o realizado continua registrado. Favoritos são de cada pessoa: a outra nunca sabe.
 
 ### Conta, idade e avisos
 
@@ -151,7 +151,6 @@ Apenas registradas, sem implementação antecipada: Será que você me conhece?,
 | Pesquisa de marca registrada do nome e do símbolo | Antes do lançamento |
 | Domínio próprio para e-mails | Antes de outra pessoa se cadastrar por senha |
 | Destino dos backups | Antes de usuários reais |
-| Favoritos pessoais ou compartilhados | Antes da Fase 03 |
 | Como exibir afinidade. O blueprint define um percentual; recomendo faixas, mínimo de itens e atualização periódica, para não revelar votos | Antes da Fase 04 |
 | Regras de repetição da roleta; nomes e critérios das conquistas | Antes da Fase 04 |
 | Permissões em universos personalizados e papéis administrativos | Antes da Fase 05 |
