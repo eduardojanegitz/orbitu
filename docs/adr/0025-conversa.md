@@ -1,6 +1,6 @@
 # ADR 0025: Conversa da órbita
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0003](0003-trava-por-orbita.md), [ADR 0004](0004-outbox-e-ably-como-aviso.md), [ADR 0011](0011-retencao.md), [ADR 0017](0017-exclusao-de-conta.md) e [ADR 0024](0024-nossos-e-planos.md)
 
