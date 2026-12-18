@@ -28,7 +28,7 @@ export default async function OrbitLayout({ children, params }: LayoutProps<'/or
           />
         </Link>
       </header>
-      <OrbitNav orbit={path} />
+      <OrbitNav orbitId={orbit.id} />
       <main className="min-w-0 py-8">{children}</main>
     </div>
   )

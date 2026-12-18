@@ -31,7 +31,9 @@
     "PLAN_WOULD_END": "Este voto desfaz um match com plano marcado. Confirme para continuar.",
     "PLAN_CHANGED": "O plano mudou enquanto esta tela estava aberta. Veja como ele ficou e, se quiser, salve de novo.",
     "PLAN_TIME": "Escolha um dia e um horário a partir de agora, em até 2 anos.",
-    "MATCH_INACTIVE": "Este match não está mais ativo."
+    "MATCH_INACTIVE": "Este match não está mais ativo.",
+    "MESSAGE_NOT_FOUND": "Esta mensagem não está mais disponível.",
+    "EXCERPT_GONE": "Uma das mensagens escolhidas foi apagada. Recarregue a página e escolha de novo."
   },
   "meta": {
     "title": "Orbitu",
@@ -224,7 +226,9 @@
     "orbits": "Órbitas",
     "discover": "Descobrir",
     "ours": "Nossos",
-    "you": "Você"
+    "you": "Você",
+    "chat": "Chat",
+    "unread": "{count, plural, one {# nova} other {# novas}}"
   },
   "orbits": {
     "title": "Suas órbitas",
@@ -296,12 +300,13 @@
       "manage": "Gerenciar esta órbita",
       "training": "Ver como a votação funciona",
       "discover": "Descobrir episódios",
-      "ours": "Nossos matches"
+      "ours": "Nossos matches",
+      "chat": "Abrir a conversa"
     },
     "end": {
       "open": "Encerrar órbita",
       "title": "Encerrar a órbita com {name}?",
-      "body": "Vocês dois perdem o acesso na hora. Por 30 dias, cada um ainda pode baixar os próprios dados em Você, Segurança. Para voltar, será preciso um novo convite.",
+      "body": "Vocês dois perdem o acesso na hora. Por 30 dias, cada um ainda pode baixar os próprios dados em Você, Segurança. Denunciar e bloquear também continuam possíveis nesse prazo. Para voltar, será preciso um novo convite.",
       "confirm": "Encerrar órbita",
       "keep": "Manter órbita",
       "done": "Órbita encerrada."
@@ -332,7 +337,9 @@
       "busy": "Enviando…",
       "doneTitle": "Denúncia registrada",
       "done": "O Orbitu não avisa {name}. Você também pode bloquear essa pessoa agora.",
-      "cancel": "Voltar"
+      "cancel": "Voltar",
+      "messages": "Incluir mensagens de {name}? (opcional)",
+      "messagesHint": "Quem analisa recebe uma cópia só das que você marcar, até {max}. A denúncia não abre o resto da conversa."
     },
     "code": {
       "title": "Digite o código do convite",
@@ -342,7 +349,15 @@
       "submit": "Ver convite",
       "busy": "Procurando…"
     },
-    "one": "Órbita"
+    "one": "Órbita",
+    "unread": "{count, plural, one {# nova na conversa} other {# novas na conversa}}",
+    "ended": {
+      "title": "Órbitas encerradas",
+      "body": "Por 30 dias depois do fim, ainda dá para denunciar ou bloquear.",
+      "none": "Nenhuma órbita encerrada nos últimos 30 dias.",
+      "on": "Encerrada em {date}.",
+      "blocked": "Bloqueio ativado."
+    }
   },
   "inviteReceived": {
     "opening": "Abrindo o convite",
@@ -753,7 +768,7 @@
       "inactive": "Este match não está mais ativo."
     },
     "none": "Escolham um dia e um horário.",
-    "shared": "{name} vê este plano e também pode mudar.",
+    "shared": "{name} vê o plano na conversa e também pode mudar.",
     "past": "O horário marcado já passou. Vocês viram?",
     "open": "Marcar quando ver",
     "change": "Mudar plano",
@@ -787,6 +802,62 @@
       "inativos": "Inativos",
       "favoritesOnly": "Só você vê seus favoritos no app.",
       "empty": "Nenhum match com este filtro."
-    }
+    },
+    "chat": "Ver na conversa"
+  },
+  "chat": {
+    "title": "Conversa",
+    "about": "Esta conversa é só de vocês dois.",
+    "pending": "A conversa começa quando o convite for aceito.",
+    "invite": "Ver convite",
+    "empty": "Nenhuma mensagem ainda. Que tal um oi para {name}?",
+    "older": "Ver mensagens anteriores",
+    "refresh": "Buscar novas mensagens",
+    "field": "Mensagem",
+    "send": "Enviar",
+    "left": "{count, plural, one {Falta # caractere} other {Faltam # caracteres}} para o limite.",
+    "over": "{count, plural, one {Passou # caractere} other {Passaram # caracteres}} do limite.",
+    "sending": "Enviando…",
+    "sent": "Enviada",
+    "retry": "Tentar de novo",
+    "discard": "Descartar",
+    "you": "Você",
+    "said": "{name}:",
+    "today": "Hoje",
+    "new": "Novas mensagens",
+    "arrived": "{count, plural, one {# nova mensagem} other {# novas mensagens}}",
+    "gone": "Mensagem apagada",
+    "options": "Opções da mensagem de {name}, {time}",
+    "optionsCard": "Opções deste card",
+    "match": "Deu match!",
+    "stale": "Depois disso, o plano mudou.",
+    "cards": {
+      "PLAN_SET": "{who, select, me {Você marcou} other {{name} marcou}} um plano",
+      "PLAN_CHANGED": "{who, select, me {Você mudou} other {{name} mudou}} o plano",
+      "PLAN_CANCELLED": "{who, select, me {Você desmarcou} other {{name} desmarcou}} o plano",
+      "COMPLETED": "{who, select, me {Você marcou} other {{name} marcou}} como realizado",
+      "REOPENED": "{who, select, me {Você desfez} other {{name} desfez}} o realizado"
+    },
+    "react": "Reagir",
+    "reactions": {
+      "LOVE": "Amei",
+      "LAUGH": "Haha",
+      "WOW": "Uau",
+      "SAD": "Triste",
+      "YES": "Curti",
+      "FIRE": "Fogo"
+    },
+    "reacted": "Reação enviada.",
+    "unreacted": "Reação retirada.",
+    "deleted": "Mensagem apagada.",
+    "delete": {
+      "open": "Apagar mensagem",
+      "title": "Apagar esta mensagem?",
+      "body": "O texto some para vocês dois e fica “Mensagem apagada” no lugar. Não dá para desfazer.",
+      "keep": "Manter mensagem",
+      "confirm": "Apagar"
+    },
+    "report": "Denunciar",
+    "close": "Fechar"
   }
 }

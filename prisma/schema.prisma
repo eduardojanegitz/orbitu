@@ -157,11 +157,12 @@ model Orbit {
   activatedAt DateTime?   @map("activated_at") @db.Timestamptz(3)
   endedAt     DateTime?   @map("ended_at") @db.Timestamptz(3)
 
-  members OrbitMember[]
-  invites Invite[]
-  reports Report[]
-  matches Match[]
-  events  OutboxEvent[]
+  members  OrbitMember[]
+  invites  Invite[]
+  reports  Report[]
+  matches  Match[]
+  events   OutboxEvent[]
+  messages Message[]
 
   @@map("orbit")
 }
@@ -172,6 +173,8 @@ model OrbitMember {
   slot     Slot
   userId   String   @map("user_id")
   joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+  // Até onde a própria pessoa leu a conversa. A outra nunca recebe isto.
+  readSeq  Int      @default(0) @map("read_seq")
 
   orbit     Orbit      @relation(fields: [orbitId], references: [id], onDelete: Cascade)
   user      User       @relation(fields: [userId], references: [id], onDelete: Restrict)
@@ -236,14 +239,28 @@ model Report {
   details       String?
   createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  reporter User?  @relation("reporter", fields: [reporterId], references: [id], onDelete: Restrict)
-  reported User?  @relation("reported", fields: [reportedId], references: [id], onDelete: Restrict)
-  orbit    Orbit? @relation(fields: [orbitId], references: [id], onDelete: SetNull)
+  reporter User?           @relation("reporter", fields: [reporterId], references: [id], onDelete: Restrict)
+  reported User?           @relation("reported", fields: [reportedId], references: [id], onDelete: Restrict)
+  orbit    Orbit?          @relation(fields: [orbitId], references: [id], onDelete: SetNull)
+  excerpts ReportExcerpt[]
 
   @@index([reporterId])
   @@index([reportedId])
   @@index([orbitId])
   @@map("report")
+}
+
+// Cópia da mensagem no momento da denúncia: apagar a original não desfaz a prova.
+model ReportExcerpt {
+  id       String   @id @default(uuid()) @db.Uuid
+  reportId String   @map("report_id") @db.Uuid
+  text     String
+  sentAt   DateTime @map("sent_at") @db.Timestamptz(3)
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@map("report_excerpt")
 }
 
 // --- catalog: dados públicos, iguais para todas as órbitas. Nada aqui é da pessoa.
@@ -394,6 +411,7 @@ model Match {
   events    OutboxEvent[]
   plan      Plan?
   favorites Favorite[]
+  messages  Message[]
 
   @@unique([orbitId, itemId])
   @@index([itemId])
@@ -429,6 +447,74 @@ model Plan {
 
   @@index([startsAt])
   @@map("plan")
+}
+
+// --- chat
+
+enum MessageKind {
+  TEXT
+  // Daqui em diante, só o servidor cria.
+  MATCH
+  PLAN_SET
+  PLAN_CHANGED
+  PLAN_CANCELLED
+  COMPLETED
+  REOPENED
+
+  @@map("message_kind")
+}
+
+// Uma conversa por órbita: a própria órbita a identifica. A migration acrescenta as regras de cada
+// tipo e o índice que permite um só card por match.
+model Message {
+  id        String      @id @default(uuid()) @db.Uuid
+  orbitId   String      @map("orbit_id") @db.Uuid
+  // Posição na conversa, dada com a órbita travada: sem empates nem buracos.
+  seq       Int
+  kind      MessageKind
+  // Quem escreveu ou mudou o plano. Vazio no card de match, que não tem autor.
+  slot      Slot?
+  // Escolhido por quem envia: repetir o envio não cria outra mensagem.
+  clientId  String?     @map("client_id") @db.Uuid
+  // Vazio em uma mensagem apagada: o texto sai do banco.
+  text      String?
+  matchId   String?     @map("match_id") @db.Uuid
+  // A data marcada naquele momento.
+  planAt    DateTime?   @map("plan_at") @db.Timestamptz(0)
+  // No card de match, não sai do servidor: diria quando alguém votou.
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  orbit     Orbit             @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  match     Match?            @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  reactions MessageReaction[]
+
+  @@unique([orbitId, seq])
+  @@unique([orbitId, slot, clientId])
+  @@index([matchId])
+  @@map("message")
+}
+
+enum Reaction {
+  LOVE
+  LAUGH
+  WOW
+  SAD
+  YES
+  FIRE
+
+  @@map("reaction")
+}
+
+// No máximo uma por pessoa em cada mensagem.
+model MessageReaction {
+  messageId String   @map("message_id") @db.Uuid
+  slot      Slot
+  reaction  Reaction
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, slot])
+  @@map("message_reaction")
 }
 
 enum EventKind {

@@ -82,6 +82,9 @@ npm run check
 - Talvez e Meus votos leem por `getOwnVotes` (`src/modules/discovery/own-votes.ts`). Um voto só desfaz match com `endMatch`, enviado apenas por quem viu o aviso ([ADR 0021](docs/adr/0021-revisao-de-votos.md)).
 - Comemoração passa por `useCelebration`, sempre depois da resposta do servidor. Matches da dupla saem de `getMatches`, sem hora ([ADR 0022](docs/adr/0022-match-e-spoilers.md)). Tela nova com imagem ou sinopse respeita `user.hideSpoilers`.
 - Planos passam por `src/modules/planning/plans.ts`: versão (`revision`) contra mudança simultânea, e o fuso de quem marcou nunca sai do servidor. Hora na tela é com `PlanTime` ([ADR 0024](docs/adr/0024-nossos-e-planos.md)).
+- Conversa: módulo `chat` ([ADR 0025](docs/adr/0025-conversa.md)). Mensagem nova só por `append` (`cards.ts`), com a órbita travada. Card nasce na transação do match ou do plano; plano que cai por mudança de voto não gera card. Hora do card de match e posição de leitura nunca saem do servidor.
+- Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
+- Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.
 - Privacidade: `tests/e2e/privacy.spec.ts` compara tudo o que uma pessoa recebe antes e depois do que a outra faz, e encontra telas novas sozinho. Rota de leitura nova da API entra na lista `places` ([ADR 0023](docs/adr/0023-prova-da-fase-02.md)).
 - Log de produção passa por `guardConsole` (`src/platform/log.ts`): mensagem de erro do Prisma repete valores da consulta e nunca pode sair.

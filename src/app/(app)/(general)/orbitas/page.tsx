@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { countUnread } from '@/modules/chat/unread'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { listOrbits } from '@/modules/orbits/orbits'
+import { listEnded } from '@/modules/orbits/safety'
 import { buttonClass } from '@/ui/button'
 import { Mascot } from '@/ui/mascots/mascot'
 import { OrbitChip } from '@/ui/navigation'
@@ -13,7 +15,11 @@ export async function generateMetadata() {
 export default async function OrbitsPage() {
   const user = await requirePageUser()
   const t = await getTranslations('orbits')
-  const orbits = await listOrbits(user.id)
+  const [orbits, unread, ended] = await Promise.all([
+    listOrbits(user.id),
+    countUnread(user.id),
+    listEnded(user.id),
+  ])
   return (
     <div className="grid gap-8">
       <h1 className="text-(length:--text-heading)">{t('title')}</h1>
@@ -39,6 +45,9 @@ export default async function OrbitsPage() {
                   people={[user, { name: other, avatar: otherAvatar }]}
                 />
                 <span className="text-muted">{active ? t(`types.${type}`) : t('pending')}</span>
+                {unread.has(id) && (
+                  <span className="font-bold">{t('unread', { count: unread.get(id)! })}</span>
+                )}
               </Link>
             </li>
           ))}
@@ -51,6 +60,11 @@ export default async function OrbitsPage() {
         <Link className="py-3" href="/orbitas/codigo">
           {t('haveCode')}
         </Link>
+        {ended.length > 0 && (
+          <Link className="py-3" href="/orbitas/encerradas">
+            {t('ended.title')}
+          </Link>
+        )}
       </div>
     </div>
   )

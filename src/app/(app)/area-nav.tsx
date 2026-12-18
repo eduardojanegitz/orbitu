@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { DiscoverIcon, OursIcon, YouIcon } from '@/ui/icons'
+import { useUnread } from '@/modules/chat/ui/use-unread'
+import { ChatIcon, DiscoverIcon, OursIcon, YouIcon } from '@/ui/icons'
 
 const inside = (path: string, root: string) => path === root || path.startsWith(`${root}/`)
 
@@ -31,13 +32,17 @@ export function AreaNav() {
   )
 }
 
-/** A barra aprovada, ao alcance do polegar no celular. O Chat entra quando existir. */
-export function OrbitNav({ orbit }: { /** Endereço da órbita. */ orbit: string }) {
+/** A barra aprovada, ao alcance do polegar no celular. */
+export function OrbitNav({ orbitId }: { orbitId: string }) {
   const t = useTranslations('nav')
   const path = usePathname()
+  const orbit = `/orbitas/${orbitId}`
+  const chat = `${orbit}/chat`
+  const unread = useUnread(orbitId, chat)
   const areas = [
     { href: `${orbit}/descobrir`, label: t('discover'), Icon: DiscoverIcon },
     { href: `${orbit}/nossos`, label: t('ours'), Icon: OursIcon },
+    { href: chat, label: t('chat'), Icon: ChatIcon, count: unread },
     { href: '/voce', label: t('you'), Icon: YouIcon },
   ]
   const here = ['talvez', 'votos'].some((review) => inside(path, `${orbit}/${review}`))
@@ -45,10 +50,16 @@ export function OrbitNav({ orbit }: { /** Endereço da órbita. */ orbit: string
     : path
   return (
     <nav aria-label={t('label')} className="nav nav-orbit">
-      {areas.map(({ href, label, Icon }) => (
+      {areas.map(({ href, label, Icon, count = 0 }) => (
         <Link key={href} href={href} aria-current={inside(here, href) ? 'page' : undefined}>
           <Icon />
           {label}
+          {count > 0 && (
+            <span className="count">
+              <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
+              <span className="sr-only">{t('unread', { count })}</span>
+            </span>
+          )}
         </Link>
       ))}
     </nav>

@@ -75,7 +75,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     // Téo abre a tela, e Lia muda o plano enquanto ele preenche.
     await page.goto(detail)
     await expect(plan(page).locator('time')).toContainText('20:30')
-    await expect(page.getByText('Lia vê este plano e também pode mudar.')).toBeVisible()
+    await expect(page.getByText('Lia vê o plano na conversa e também pode mudar.')).toBeVisible()
     await button(page, 'Mudar plano').click()
     await button(guest, 'Mudar plano').click()
     await schedule(guest, `${year}-03-11`, '21:00')

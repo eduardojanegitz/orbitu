@@ -68,6 +68,7 @@ export const DiscoverIcon = icon(
 )
 export const OursIcon = icon(<path d={sparkle(12, 12, 10.5)} fill="currentColor" />)
 export const ChatIcon = icon(<path d="M4 5h16v11h-9l-5 4v-4H4Z" {...stroke} />)
+export const MoreIcon = icon(<path d="M5 12h.01M12 12h.01M19 12h.01" {...stroke} strokeWidth={5} />)
 export const YouIcon = icon(
   <>
     <circle cx="12" cy="7.5" r="4.5" {...stroke} />

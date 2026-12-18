@@ -21,6 +21,8 @@ const places = (orbit: string, items: string[]) =>
     '/orbitas/[id]/votos?temporada=1',
     '/api/orbits/[id]/deck',
     '/api/orbits/[id]/deck?season=2',
+    '/api/orbits/[id]/messages',
+    '/api/orbits/[id]/unread',
     '/api/account/export',
     '/api/auth/get-session',
   ]
@@ -130,6 +132,10 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   const changed = Object.keys(matched).filter((path) => matched[path] !== beforeMatch[path])
   expect(changed).toContain(`/orbitas/${orbit}/nossos`)
   expect(changed).toContain('/api/account/export')
+  expect(changed).toContain(`/orbitas/${orbit}/chat`)
+  // Ler a conversa é de cada um: não há "visto".
+  await post(teo, 'read', { seq: 1 })
+  expect(await look(lia), 'Téo lê a conversa').toEqual(matched)
 
   // O favorito é só de quem marca, mesmo em um match dos dois.
   await post(teo, 'favorite', { itemId: ids[3], favorite: true })

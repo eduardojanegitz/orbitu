@@ -1,4 +1,5 @@
 import type { Prisma } from '@/generated/prisma/client'
+import { addMatchCard } from '@/modules/chat/cards'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { exportCutoff } from '@/modules/orbits/departure'
 import { dropPlan } from '@/modules/planning/plans'
@@ -41,6 +42,7 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
         create: key,
         update: { status: 'ACTIVE', activatedAt: new Date() },
       })
+      await addMatchCard(tx, orbitId, id)
       await announce(tx, orbitId, id)
       return { match: { id, isNew: true } }
     }

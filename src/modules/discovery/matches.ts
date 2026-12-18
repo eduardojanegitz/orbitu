@@ -10,7 +10,7 @@ type Shared = {
 }
 
 /** O plano só conta em match ativo; o realizado continua registrado mesmo depois de desfeito. */
-const present = ({ status, experience, plan }: Shared) => ({
+export const presentShared = ({ status, experience, plan }: Shared) => ({
   active: status === 'ACTIVE',
   experience,
   plan: experience === 'PLANNED' ? plan : null,
@@ -42,7 +42,7 @@ export async function getMatches({ orbitId }: OrbitAccess) {
       season: item.season,
       episode: item.episode,
       image: imageUrl(item.imagePath, 300),
-      ...present(match),
+      ...presentShared(match),
     }
   })
 }
@@ -62,7 +62,7 @@ export async function getMatch({ orbitId }: OrbitAccess, itemId: string) {
     episode: item.episode,
     minutes: item.runtimeMinutes,
     image: imageUrl(item.imagePath),
-    ...present(match),
+    ...presentShared(match),
   }
 }
 

@@ -15,7 +15,8 @@ export async function leaveEverything(tx: Tx, userId: string) {
   for (const orbitId of ids) {
     if ((await lockOrbit(tx, orbitId)) !== 'ENDED') await endLocked(tx, orbitId)
   }
-  // Os votos da pessoa saem junto, em cascata.
+  // Os votos e favoritos da pessoa saem junto, em cascata. As mensagens ficam até a órbita ser
+  // apagada: são também da conversa de quem ficou (ADR 0025).
   await tx.orbitMember.deleteMany({ where: { userId } })
   // Quem ficou ainda pode exportar a órbita por 30 dias. Sem ninguém, ela sai na hora.
   await tx.orbit.deleteMany({ where: { id: { in: ids }, members: { none: {} } } })
@@ -74,6 +75,7 @@ export async function exportOrbitData(userId: string) {
         createdAt: true,
         reportedName: true,
         reported: { select: { name: true } },
+        excerpts: { select: { text: true, sentAt: true }, orderBy: { sentAt: 'asc' } },
       },
     }),
   ])

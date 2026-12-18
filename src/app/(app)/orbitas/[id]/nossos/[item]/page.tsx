@@ -47,6 +47,12 @@ export default async function MatchPage({ params }: PageProps<'/orbitas/[id]/nos
         }}
         past={!!match.plan && match.plan.startsAt.getTime() <= serverNow()}
       />
+      <Link
+        className="justify-self-start py-3"
+        href={`/orbitas/${orbit.id}/chat?match=${match.id}`}
+      >
+        {t('chat')}
+      </Link>
     </div>
   )
 }

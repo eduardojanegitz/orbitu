@@ -63,7 +63,15 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 18. Validade (ativo, inativo) e experiência (pendente, planejado, realizado) são estados separados.
 19. Retirar um like de um match pede confirmação e o deixa inativo. O histórico permanece, e o app não diz quem mudou nem o novo voto.
 20. Se os dois voltarem a curtir, o mesmo match é reativado, com a mesma comemoração e sem dizer que voltou.
-21. Qualquer um pode criar, mudar ou desmarcar um plano, e marcar ou desfazer o realizado. A mudança aparece na conversa (a partir da entrega 3.2). Se os dois mudarem juntos, quem salvar depois é avisado. Desfazer o match desmarca o plano, com aviso antes; o realizado continua registrado. Favoritos são de cada pessoa: a outra nunca sabe.
+21. Qualquer um pode criar, mudar ou desmarcar um plano, e marcar ou desfazer o realizado. A mudança aparece na conversa, com quem a fez. Se os dois mudarem juntos, quem salvar depois é avisado. Desfazer o match desmarca o plano, com aviso antes; o realizado continua registrado. Favoritos são de cada pessoa: a outra nunca sabe.
+
+### Conversa
+
+- Cada órbita tem uma conversa, que começa com o aceite. Não há "visto", "digitando", "online" nem edição.
+- Apagar vale só para a própria mensagem e deixa "Mensagem apagada" para os dois.
+- Cada match tem um card, sem hora. Se o match for desfeito, o card muda de estado, sem mensagem nova.
+- O contador de não lidas é só de quem o vê.
+- A denúncia leva uma cópia só das mensagens marcadas por quem denuncia. Denunciar e bloquear valem por 30 dias depois do fim.
 
 ### Conta, idade e avisos
 

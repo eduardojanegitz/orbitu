@@ -1,3 +1,4 @@
+import { exportConversations } from '@/modules/chat/export'
 import { exportVotes } from '@/modules/discovery/votes'
 import { exportOrbitData, KEEP_ENDED_DAYS } from '@/modules/orbits/departure'
 import { getDb } from '@/platform/db'
@@ -47,5 +48,6 @@ export async function exportAccount(userId: string) {
     sessions,
     ...(await exportOrbitData(userId)),
     ...(await exportVotes(userId)),
+    ...(await exportConversations(userId)),
   }
 }

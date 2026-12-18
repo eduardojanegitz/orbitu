@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), o módulo `discovery` (2.2 a 2.6) e o módulo `planning` (3.1). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), o módulo `discovery` (2.2 a 2.6), o módulo `planning` (3.1) e o módulo `chat` (3.2). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -30,7 +30,8 @@ src/
     catalog/           universos, itens, sincronização TMDB
     discovery/         votos e matches
     planning/          planos, realizado e a lista Nossos
-    chat/ notifications/ moderation/    próximas entregas da Fase 03
+    chat/              conversa, cards, reações, não lidas e trechos de denúncia
+    notifications/ moderation/    próximas entregas e fases
   platform/            banco, outbox, limites, logs, e-mail, tempo real
   ui/                  design system e mascotes
   i18n/                textos da interface
@@ -57,6 +58,8 @@ erDiagram
   ORBIT ||--o{ MATCH : compartilha
   MATCH ||--o| PLAN : agenda
   ORBIT ||--o{ MESSAGE : conversa
+  MATCH ||--o{ MESSAGE : "vira card"
+  MESSAGE ||--o{ MESSAGE_REACTION : recebe
   ORBIT ||--o{ OUTBOX_EVENT : publica
   USER ||--o{ NOTIFICATION : recebe
   USER ||--o{ BLOCK : bloqueia
@@ -76,7 +79,10 @@ erDiagram
 | OUTBOX_EVENT | Gravado na mesma transação da mudança que o originou | 02 |
 | PLAN | Um por match; instante em UTC, fuso de quem marcou e uma versão que muda a cada gravação ([ADR 0024](adr/0024-nossos-e-planos.md)) | 03 |
 | FAVORITE | Único (match, vaga); sem data. Sai com a pessoa | 03 |
-| MESSAGE, NOTIFICATION | Mensagem tem id do cliente único, para reenvio seguro | 03 |
+| MESSAGE | Posição única na órbita; código do cliente único por pessoa, para reenvio seguro; campos conferidos por tipo; um só card por match ([ADR 0025](adr/0025-conversa.md)) | 03 |
+| MESSAGE_REACTION | Uma por pessoa em cada mensagem, entre seis | 03 |
+| REPORT_EXCERPT | Cópia do texto no momento da denúncia | 03 |
+| NOTIFICATION | Entrega 3.4 | 03 |
 
 Guardar só o voto atual elimina um histórico sensível que o produto não usa.
 
@@ -176,7 +182,7 @@ Conferidos na documentação oficial em 17/12/2026.
 
 - O lembrete da 3.5 deve usar a versão do plano (`revision`) para descartar avisos de planos que já mudaram.
 - Um toque em botão antes de o JavaScript carregar é guardado e entregue quando a tela fica pronta ([ADR 0023](adr/0023-prova-da-fase-02.md)). Os tempos foram medidos com aparelho lento simulado; falta um celular real.
-- A Fase 03 precisa criar os cards de chat dos matches que nasceram na Fase 02.
+- Na 3.3, o aviso de conversa deve levar só tipo e id, e a tela já sabe reler o que está aberto. "Buscar novas mensagens" vira a saída para quando a atualização automática parar.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.
 

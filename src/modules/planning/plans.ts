@@ -1,3 +1,4 @@
+import { addPlanCard } from '@/modules/chat/cards'
 import { setExperience } from '@/modules/discovery/matches'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { HttpError } from '@/platform/http'
@@ -48,6 +49,7 @@ export async function savePlan(access: OrbitAccess, input: PlanInput, now = Date
       update: data,
     })
     await setExperience(tx, id, 'PLANNED')
+    await addPlanCard(tx, access, id, plan ? 'PLAN_CHANGED' : 'PLAN_SET', startsAt)
   })
 }
 
@@ -60,6 +62,7 @@ export const cancelPlan = (
     if (!plan) return
     if (plan.revision !== revision) throw changed()
     await dropPlan(tx, id)
+    await addPlanCard(tx, access, id, 'PLAN_CANCELLED', plan.startsAt)
   })
 
 /** Desfazer o realizado devolve o plano que havia. */
@@ -70,9 +73,13 @@ export const setCompleted = (
   change(access, itemId, async (tx, { id, experience, plan }) => {
     if ((experience === 'COMPLETED') === completed) return
     await setExperience(tx, id, completed ? 'COMPLETED' : plan ? 'PLANNED' : 'PENDING')
+    await addPlanCard(tx, access, id, completed ? 'COMPLETED' : 'REOPENED')
   })
 
-/** Com a órbita travada: ao desmarcar, ou quando o match deixa de valer. */
+/**
+ * Com a órbita travada: ao desmarcar, ou quando o match deixa de valer. Neste caso nada entra na
+ * conversa, porque o card diria quem mudou o voto.
+ */
 export async function dropPlan(tx: Tx, matchId: string) {
   await tx.plan.deleteMany({ where: { matchId } })
   await setExperience(tx, matchId, 'PENDING')
