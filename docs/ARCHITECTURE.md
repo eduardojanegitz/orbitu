@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), e o módulo `catalog` (2.1). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), o módulo `catalog` (2.1), e votos e matches no servidor (2.2). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 
@@ -109,7 +109,7 @@ O experimento [voto-concorrente](experimentos/voto-concorrente/rodar.sh) testou 
 | Sem trava | 27 de 500 |
 | Com trava | 500 de 500 |
 
-O teste marca os votos para o mesmo instante e insere uma pausa de 2 ms, então exagera a frequência real da falha. Em 4.000 mudanças aleatórias com 16 conexões, houve 0 inconsistências entre votos, matches e eventos. Em 91 convites disputados por 8 pessoas, 0 resultados errados. Falta repetir com Prisma e Neon, o que é o primeiro teste da Fase 02.
+O teste marca os votos para o mesmo instante e insere uma pausa de 2 ms, então exagera a frequência real da falha. Em 4.000 mudanças aleatórias com 16 conexões, houve 0 inconsistências entre votos, matches e eventos. Em 91 convites disputados por 8 pessoas, 0 resultados errados. Com Prisma, o resultado se repetiu no banco local (500 de 500 com trava, 104 sem; [ADR 0019](adr/0019-votos-e-matches.md)). Falta o Neon, na entrega 2.6.
 
 ## Convite
 
@@ -171,7 +171,7 @@ Conferidos na documentação oficial em 17/12/2026.
 
 ## Pontos a lembrar nas próximas fases
 
-- A Fase 02 precisa perguntar, ao trocar de convidado, se os votos já dados ficam ou são apagados (regra 9).
+- A entrega 2.3 precisa mostrar a pergunta da regra 9 ao trocar de convidado. O servidor já a exige (`VOTES_CHOICE_NEEDED`).
 - A Fase 03 precisa criar os cards de chat dos matches que nasceram na Fase 02.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.

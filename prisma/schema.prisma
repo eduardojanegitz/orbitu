@@ -159,6 +159,8 @@ model Orbit {
   members OrbitMember[]
   invites Invite[]
   reports Report[]
+  matches Match[]
+  events  OutboxEvent[]
 
   @@map("orbit")
 }
@@ -170,8 +172,9 @@ model OrbitMember {
   userId   String   @map("user_id")
   joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
 
-  orbit Orbit @relation(fields: [orbitId], references: [id], onDelete: Cascade)
-  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  orbit Orbit  @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  user  User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  votes Vote[]
 
   @@id([orbitId, slot])
   @@unique([orbitId, userId])
@@ -295,6 +298,8 @@ model Item {
   updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   universe Universe @relation(fields: [universeId], references: [id], onDelete: Restrict)
+  votes    Vote[]
+  matches  Match[]
 
   @@unique([universeId, externalId])
   @@index([universeId, season, episode])
@@ -328,6 +333,91 @@ model CatalogSync {
 
   @@index([slug, startedAt])
   @@map("catalog_sync")
+}
+
+// --- discovery
+
+enum VoteValue {
+  LIKE
+  DISLIKE
+  MAYBE
+
+  @@map("vote_value")
+}
+
+// Só o módulo discovery lê esta tabela. Guarda o voto atual, sem data nem histórico, de propósito.
+// Sai junto com a participação: excluir a conta apaga os votos na hora.
+model Vote {
+  orbitId String    @map("orbit_id") @db.Uuid
+  slot    Slot
+  itemId  String    @map("item_id") @db.Uuid
+  value   VoteValue
+
+  member OrbitMember @relation(fields: [orbitId, slot], references: [orbitId, slot], onDelete: Cascade)
+  item   Item        @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  @@id([orbitId, itemId, slot])
+  @@index([orbitId, slot])
+  @@index([itemId])
+  @@map("vote")
+}
+
+enum MatchStatus {
+  ACTIVE
+  INACTIVE
+
+  @@map("match_status")
+}
+
+enum ExperienceStatus {
+  PENDING
+  PLANNED
+  COMPLETED
+
+  @@map("experience_status")
+}
+
+// Visível aos dois. Não guarda quem completou nem quem desfez.
+model Match {
+  id          String           @id @default(uuid()) @db.Uuid
+  orbitId     String           @map("orbit_id") @db.Uuid
+  itemId      String           @map("item_id") @db.Uuid
+  status      MatchStatus      @default(ACTIVE)
+  // Separado da validade: desativar não apaga o que a dupla já viveu. Muda a partir da Fase 03.
+  experience  ExperienceStatus @default(PENDING)
+  activatedAt DateTime         @default(now()) @map("activated_at") @db.Timestamptz(3)
+
+  orbit  Orbit         @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  item   Item          @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  events OutboxEvent[]
+
+  @@unique([orbitId, itemId])
+  @@index([itemId])
+  @@map("match")
+}
+
+enum EventKind {
+  MATCH_CHANGED
+
+  @@map("event_kind")
+}
+
+// Aviso gravado na transação da mudança (ADR 0004). A publicação começa na Fase 03.
+model OutboxEvent {
+  id          String    @id @default(uuid()) @db.Uuid
+  orbitId     String    @map("orbit_id") @db.Uuid
+  matchId     String    @map("match_id") @db.Uuid
+  kind        EventKind
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+
+  orbit Orbit @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([orbitId, publishedAt])
+  @@index([matchId])
+  @@index([createdAt])
+  @@map("outbox_event")
 }
 
 // --- platform

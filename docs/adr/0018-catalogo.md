@@ -1,6 +1,6 @@
 # ADR 0018: Catálogo e sincronização com o TMDB
 
-- **Status:** Proposta. Imagens direto do TMDB e renovação pelo cron aprovadas em 18/12/2026
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 
 ## Contexto

@@ -1,3 +1,4 @@
+import { purgeOldEvents } from '@/modules/discovery/votes'
 import { purgeExpiredAccess } from '@/modules/identity/deletion'
 import { syncStale } from '@/modules/catalog/sync'
 import { purgeOldOrbits } from '@/modules/orbits/departure'
@@ -14,6 +15,7 @@ export const GET = (request: Request) =>
     return json({
       ...(await purgeOldOrbits()),
       ...(await purgeExpiredAccess()),
+      events: await purgeOldEvents(),
       limits: await purgeExpiredLimits(),
       catalog: await syncStale(),
     })

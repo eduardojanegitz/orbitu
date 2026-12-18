@@ -30,11 +30,15 @@ export function openInvite(tx: Tx, orbitId: string) {
 
 // --- quem convida
 
-/** Cria um convite novo. O anterior para de funcionar no mesmo instante. */
-export async function renewInvite(access: OrbitAccess) {
+/**
+ * Cria um convite novo. O anterior para de funcionar no mesmo instante. `prepare` roda na mesma
+ * transação: é onde a rota resolve os votos já dados, que este módulo não lê.
+ */
+export async function renewInvite(access: OrbitAccess, prepare: (tx: Tx) => Promise<void>) {
   if (!(await consumeLimit(RENEWED, access.userId))) throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
   await changeOrbit(access, async (tx, status) => {
     if (status !== 'PENDING') throw new HttpError(409, 'ORBIT_CHANGED')
+    await prepare(tx)
     await closeOpen(tx, access.orbitId)
     await openInvite(tx, access.orbitId)
   })

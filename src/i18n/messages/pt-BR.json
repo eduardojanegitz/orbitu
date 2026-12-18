@@ -24,7 +24,10 @@
     "INVITE_UNAVAILABLE": "Este convite não está disponível. Ele pode ter expirado ou sido cancelado. Peça um novo para quem convidou você.",
     "OWN_INVITE": "Este convite é seu. Envie para a outra pessoa.",
     "ALREADY_LINKED": "Vocês já dividem uma órbita. Ela está na sua lista.",
-    "SIGN_IN_AGAIN": "Para confirmar, entre de novo com Google e exclua em até 10 minutos."
+    "SIGN_IN_AGAIN": "Para confirmar, entre de novo com Google e exclua em até 10 minutos.",
+    "ITEM_NOT_FOUND": "Este conteúdo não está mais disponível.",
+    "MATCH_WOULD_END": "Este voto desfaz um match. Confirme para continuar.",
+    "VOTES_CHOICE_NEEDED": "Você já votou nesta órbita. Escolha se os votos ficam ou são apagados."
   },
   "meta": {
     "title": "Orbitu",
@@ -418,7 +421,7 @@
     },
     "data": {
       "title": "Seus dados",
-      "body": "Um arquivo com sua conta, suas sessões, suas órbitas, inclusive as encerradas há menos de 30 dias, e os bloqueios e denúncias que você fez. Nada do que a outra pessoa fez entra nele.",
+      "body": "Um arquivo com sua conta, suas sessões, seus votos, os matches e suas órbitas, inclusive as encerradas há menos de 30 dias, e os bloqueios e denúncias que você fez. Os votos da outra pessoa nunca entram nele.",
       "download": "Baixar meus dados"
     },
     "delete": {
@@ -450,7 +453,7 @@
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
-        "body": "Com quem você divide cada órbita, o tipo, as datas e os convites. Se você bloquear ou denunciar alguém, guardamos o registro, e o Orbitu não avisa a pessoa."
+        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, e o Orbitu não avisa a pessoa."
       },
       "rules": {
         "title": "Regras de uso",

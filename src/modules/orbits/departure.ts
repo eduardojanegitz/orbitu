@@ -15,6 +15,7 @@ export async function leaveEverything(tx: Tx, userId: string) {
   for (const orbitId of ids) {
     if ((await lockOrbit(tx, orbitId)) !== 'ENDED') await endLocked(tx, orbitId)
   }
+  // Os votos da pessoa saem junto, em cascata.
   await tx.orbitMember.deleteMany({ where: { userId } })
   // Quem ficou ainda pode exportar a órbita por 30 dias. Sem ninguém, ela sai na hora.
   await tx.orbit.deleteMany({ where: { id: { in: ids }, members: { none: {} } } })
@@ -38,7 +39,7 @@ export const exportCutoff = (now = Date.now()) => new Date(now - KEEP_ENDED_DAYS
 
 /**
  * O que a pessoa guardou nas órbitas. Nunca entra o que a outra pessoa fez: bloqueios e denúncias
- * recebidos, e-mail dela e, a partir da Fase 02, os votos dela.
+ * recebidos e o e-mail dela. Votos e matches vêm de `exportVotes`, no módulo discovery.
  */
 export async function exportOrbitData(userId: string) {
   const db = getDb()

@@ -8,6 +8,7 @@ import { testEnv } from '../support/test-env'
 const db = getDb()
 const TOKEN = 'token-ficticio-dos-testes'
 const ID = UNIVERSES.friends.tmdbId
+const FRIENDS = { universe: { slug: 'friends' } }
 
 /**
  * Série fictícia, no formato das respostas do TMDB: nenhum texto aqui é de Friends.
@@ -73,13 +74,15 @@ function fakeTmdb() {
 
 const items = () =>
   db.item.findMany({
+    where: FRIENDS,
     orderBy: [{ season: 'asc' }, { episode: 'asc' }],
     include: { universe: true },
   })
 
 beforeEach(async () => {
-  await db.item.deleteMany()
-  await db.universe.deleteMany()
+  // Só o universo deste arquivo: outros testes criam os seus no mesmo banco.
+  await db.item.deleteMany({ where: FRIENDS })
+  await db.universe.deleteMany({ where: { slug: 'friends' } })
 })
 afterAll(() => db.$disconnect())
 
@@ -138,14 +141,14 @@ describe('sincronização do catálogo', () => {
       updated: 1,
       unchanged: 2,
     })
-    expect(await db.item.count()).toBe(4)
-    expect(await db.universe.count()).toBe(1)
+    expect(await db.item.count({ where: FRIENDS })).toBe(4)
+    expect(await db.universe.count({ where: { slug: 'friends' } })).toBe(1)
   })
 
   it('duas sincronizações ao mesmo tempo não duplicam', async () => {
     const { client } = fakeTmdb()
     await Promise.all([syncUniverse('friends', client), syncUniverse('friends', client)])
-    expect(await db.item.count()).toBe(3)
+    expect(await db.item.count({ where: FRIENDS })).toBe(3)
   })
 
   it('espera quando o TMDB pede calma', async () => {
@@ -160,7 +163,7 @@ describe('sincronização do catálogo', () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {})
     state.status = 401
     await expect(syncUniverse('friends', client)).rejects.toMatchObject({ code: 401 })
-    expect(await db.item.count()).toBe(3)
+    expect(await db.item.count({ where: FRIENDS })).toBe(3)
     const run = await db.catalogSync.findFirst({
       where: { slug: 'friends' },
       orderBy: { startedAt: 'desc' },

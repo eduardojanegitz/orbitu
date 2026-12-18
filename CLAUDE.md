@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 02, entrega 2.1 (catálogo) pronta, aguardando aprovação. Não inicie a 2.2 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 02, entrega 2.2 (votos e matches no servidor) pronta, aguardando aprovação. Não inicie a 2.3 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -77,6 +77,7 @@ npm run check
 - Animação em JavaScript consulta `isStill()` de `src/ui/motion.ts`, que junta a preferência do app e a do aparelho.
 - `VoteStage` e `MatchCelebration`, em `src/ui`, servem ao treino e à votação real. Não guardam nem enviam voto.
 - Exclusão de conta passa por `leaveEverything` (`src/modules/orbits/departure.ts`), que decide o destino de órbitas, bloqueios e denúncias ([ADR 0017](docs/adr/0017-exclusao-de-conta.md)). Tabela nova ligada à pessoa precisa entrar ali e na exportação.
+- Voto passa só por `castVote` (`src/modules/discovery/votes.ts`, [ADR 0019](docs/adr/0019-votos-e-matches.md)). O lint recusa leitura de votos fora do módulo, mas não enxerga SQL manual. Testes criam itens com `makeItems`.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md)). Com o app rodando, `npm run catalog:sync` sincroniza agora. Testes usam respostas fictícias, nunca o TMDB.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
