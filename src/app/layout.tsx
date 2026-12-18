@@ -6,6 +6,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { readEnv } from '@/platform/env'
 import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
+import { EARLY_TAP_SCRIPT } from '@/ui/early-tap'
+import { EarlyTapReplay } from '@/ui/early-tap-replay'
 import { ToastProvider } from '@/ui/feedback'
 import { ThemeFollower } from '@/ui/theme-follower'
 import './globals.css'
@@ -57,11 +59,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             dangerouslySetInnerHTML={{ __html: AUTO_THEME_SCRIPT }}
           />
         )}
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }}
+        />
       </head>
       <body>
         <NextIntlClientProvider>
           <ThemeFollower />
           <ToastProvider>{children}</ToastProvider>
+          <EarlyTapReplay />
         </NextIntlClientProvider>
       </body>
     </html>

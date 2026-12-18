@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 02, entrega 2.5 (match e spoilers) pronta, aguardando aprovação. Não inicie a 2.6 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
+**Estado:** Fase 02, entrega 2.6 (prova final) em andamento: falta rodar `npm run test:neon` com a conta do responsável. Não inicie a Fase 03 sem um "aprovo" do responsável. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -81,6 +81,9 @@ npm run check
 - Baralho: `getDeck` (`src/modules/discovery/deck.ts`, [ADR 0020](docs/adr/0020-baralho.md)), ordem por hash, sem nada guardado. Testes no navegador usam os episódios fictícios de `tests/support/seed-catalog.ts`.
 - Talvez e Meus votos leem por `getOwnVotes` (`src/modules/discovery/own-votes.ts`). Um voto só desfaz match com `endMatch`, enviado apenas por quem viu o aviso ([ADR 0021](docs/adr/0021-revisao-de-votos.md)).
 - Comemoração passa por `useCelebration`, sempre depois da resposta do servidor. Matches da dupla saem de `getMatches`, sem hora ([ADR 0022](docs/adr/0022-match-e-spoilers.md)). Tela nova com imagem ou sinopse respeita `user.hideSpoilers`.
+- Privacidade: `tests/e2e/privacy.spec.ts` compara tudo o que uma pessoa recebe antes e depois do que a outra faz, e encontra telas novas sozinho. Rota de leitura nova da API entra na lista `places` ([ADR 0023](docs/adr/0023-prova-da-fase-02.md)).
+- Log de produção passa por `guardConsole` (`src/platform/log.ts`): mensagem de erro do Prisma repete valores da consulta e nunca pode sair.
+- Toque dado antes de a tela ligar é guardado por `src/ui/early-tap.ts` e entregue uma vez.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md)). Com o app rodando, `npm run catalog:sync` sincroniza agora. Testes usam respostas fictícias, nunca o TMDB.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.

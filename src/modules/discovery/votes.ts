@@ -1,3 +1,4 @@
+import type { Prisma } from '@/generated/prisma/client'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { exportCutoff } from '@/modules/orbits/departure'
 import { getDb } from '@/platform/db'
@@ -62,6 +63,14 @@ const itemNames = {
   select: { title: true, originalTitle: true, season: true, episode: true },
 } as const
 
+/** Ordem fixa: a do banco sugeriria quando cada voto foi dado. */
+const byEpisode: Prisma.VoteOrderByWithRelationInput[] & Prisma.MatchOrderByWithRelationInput[] = [
+  { orbitId: 'asc' },
+  { item: { season: 'asc' } },
+  { item: { episode: 'asc' } },
+  { itemId: 'asc' },
+]
+
 /** Para o arquivo da pessoa: os próprios votos e os matches, que são dos dois. */
 export async function exportVotes(userId: string) {
   const db = getDb()
@@ -70,10 +79,12 @@ export async function exportVotes(userId: string) {
     db.vote.findMany({
       where: { member: { userId, orbit: visible } },
       select: { orbitId: true, value: true, item: itemNames },
+      orderBy: byEpisode,
     }),
     db.match.findMany({
       where: { orbit: { members: { some: { userId } }, ...visible } },
       select: { orbitId: true, status: true, experience: true, item: itemNames },
+      orderBy: byEpisode,
     }),
   ])
   return { votes, matches }

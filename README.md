@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 02, entrega 2.5 (match e spoilers). No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla e esconder spoilers. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Nada foi publicado.
+> **Estado atual:** Fase 02, entrega 2.6 (prova final), faltando só o teste no Neon. No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla e esconder spoilers. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Nada foi publicado.
 
 ## Rodar o projeto
 
@@ -94,6 +94,28 @@ Opcional. Sem as credenciais, o botão não aparece.
 ## Migrations, seeds e deploy
 
 `npm run db:migrate` aplica as migrations de `prisma/migrations`. Os testes criam e usam um banco separado, `orbitu_test`. Ainda não há seeds. O deploy só será configurado com aprovação.
+
+## Prova no Neon
+
+Repete os votos simultâneos e a disputa de convites em um banco Neon de verdade. Use um projeto só para isso, nunca o de produção: a prova grava contas fictícias e recusa um banco que tenha contas reais.
+
+1. Crie uma conta gratuita em https://console.neon.tech. O plano gratuito não pede cartão. Não escolha plano pago.
+2. Crie um projeto chamado `orbitu-testes`, na região AWS South America (São Paulo), com Postgres 17.
+3. Em Connect, copie os dois endereços: com Connection pooling ligado (tem `-pooler` no nome) e desligado.
+4. Na raiz do projeto, crie o arquivo `.env.neon` com as duas linhas abaixo, cada uma com o seu endereço. Ele contém a senha do banco: já está fora do Git e não deve ir para o chat.
+
+```
+NEON_TEST_POOLED=
+NEON_TEST_DIRECT=
+```
+
+5. Rode a prova, que leva alguns minutos:
+
+```powershell
+npm run test:neon
+```
+
+Para ensaiar no banco local, com atraso de rede artificial, use `npm run test:neon:rehearsal`.
 
 ## Problemas comuns
 

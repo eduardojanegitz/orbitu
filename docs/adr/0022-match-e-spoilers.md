@@ -1,6 +1,6 @@
 # ADR 0022: Match e spoilers
 
-- **Status:** Proposta, aguardando aprovação
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0015](0015-treino-e-preferencias.md), [ADR 0019](0019-votos-e-matches.md) e [ADR 0021](0021-revisao-de-votos.md)
 

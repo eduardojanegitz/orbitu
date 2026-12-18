@@ -6,6 +6,7 @@ import { castVote, purgeOldEvents } from '@/modules/discovery/votes'
 import { requireOrbitAccess, type OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
 import { makeItems } from '../support/items'
+import { expectConsistent, inParallel } from '../support/votes'
 import { linked, Member, people } from '../support/member'
 import { PASSWORD } from '../support/person'
 
@@ -18,27 +19,6 @@ const cast = (access: OrbitAccess, itemId: string, value: Value) =>
   castVote(access, { itemId, value, endMatch: true })
 const matchOf = (orbitId: string, itemId: string) =>
   db.match.findUnique({ where: { orbitId_itemId: { orbitId, itemId } }, include: { events: true } })
-
-/** Verdade esperada: match ativo se, e só se, os dois curtiram; cada mudança gerou um aviso. */
-async function expectConsistent(orbitId: string) {
-  const wrong = await db.$queryRaw`
-    SELECT item_id FROM (SELECT item_id FROM vote WHERE orbit_id = ${orbitId}::uuid AND value = 'LIKE'
-      GROUP BY 1 HAVING count(*) = 2) l
-    FULL JOIN (SELECT item_id FROM match WHERE orbit_id = ${orbitId}::uuid AND status = 'ACTIVE') m
-    USING (item_id) WHERE l IS NULL OR m IS NULL`
-  expect(wrong).toEqual([])
-  const matches = await db.match.findMany({ where: { orbitId }, include: { events: true } })
-  for (const { status, events } of matches)
-    expect(events.length % 2).toBe(status === 'ACTIVE' ? 1 : 0)
-}
-
-async function inParallel<T>(list: T[], width: number, run: (item: T) => Promise<unknown>) {
-  const queue = [...list]
-  const worker = async () => {
-    for (let next = queue.shift(); next !== undefined; next = queue.shift()) await run(next)
-  }
-  await Promise.all(Array.from({ length: width }, worker))
-}
 
 let lia: Member, teo: Member, orbit: string, asLia: OrbitAccess, asTeo: OrbitAccess
 beforeAll(async () => {

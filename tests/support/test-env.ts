@@ -10,4 +10,10 @@ export const testEnv = {
   MAIL_DIR: '.mail-test',
 }
 
+// `npm run test:neon` troca o banco (tests/neon/setup.ts).
+if (process.env.NEON_TEST_POOLED) {
+  testEnv.DATABASE_URL = process.env.NEON_TEST_POOLED
+  testEnv.DATABASE_URL_UNPOOLED = process.env.NEON_TEST_DIRECT!
+}
+
 if (process.env.VITEST) Object.assign(process.env, testEnv)

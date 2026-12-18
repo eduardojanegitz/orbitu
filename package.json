@@ -21,6 +21,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
+    "test:neon": "vitest run --config tests/neon/vitest.config.ts",
+    "test:neon:rehearsal": "vitest run --config tests/neon/vitest.config.ts --mode rehearsal",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:integration && npm run build && npm run test:e2e",
     "catalog:sync": "node scripts/sync-catalog.mjs"
