@@ -52,13 +52,15 @@ export async function startFakeAbly(port = FAKE_PORT) {
     return JSON.parse(text)
   }
   const server = createServer(async (request, response) => {
-    const { pathname } = new URL(request.url!, 'http://localhost')
+    const { pathname, searchParams } = new URL(request.url!, 'http://localhost')
     const [, area, name, action] = pathname.split('/').map(decodeURIComponent)
     const reply = (status: number, data: unknown = {}) =>
       response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(data))
     if (area === 'channels' && action === 'messages' && request.method === 'POST') {
       const basic = `Basic ${Buffer.from(FAKE_KEY).toString('base64')}`
       if (request.headers.authorization !== basic) return reply(401)
+      // Como no serviço real: quem não se declara servidor conta como pessoa sem código.
+      if (searchParams.get('clientType') !== 'server') return reply(401)
       if (failing.has(name!)) return reply(503)
       const notice = (await body(request)) as Notice
       const before = (notices[name!] ??= [])
@@ -93,7 +95,10 @@ export async function startFakeAbly(port = FAKE_PORT) {
     const send = (message: object) => socket.send(JSON.stringify(message))
     let allowed: string[]
     try {
-      const { capability } = readToken(query.get('accessToken') ?? query.get('access_token') ?? '')
+      const { capability, claims } = readToken(
+        query.get('accessToken') ?? query.get('access_token') ?? '',
+      )
+      if (!claims['x-ably-clientId']) throw new Error('sem clientId')
       allowed = Object.keys(capability).filter((channel) =>
         capability[channel]!.includes('message-subscribe'),
       )

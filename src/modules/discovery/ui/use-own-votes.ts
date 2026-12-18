@@ -12,6 +12,9 @@ import { useCelebration } from './use-celebration'
 /** O que o aviso na tela já disse que este voto desfaz. */
 type Seen = Pick<VoteInput, 'endMatch' | 'endPlan'>
 
+/** O que o servidor já confirmou nesta tela, por item. */
+type Saved = Record<string, Pick<OwnVote, 'value' | 'matched'>>
+
 export type OwnVotesProps = {
   orbitId: string
   /** Nome da outra pessoa ou, enquanto o convite não foi aceito, o apelido dado a ela. */
@@ -28,11 +31,24 @@ export function useOwnVotes({ orbitId, other, active, hideSpoilers, votes }: Own
   const router = useRouter()
   const [saving, setSaving] = useState<readonly string[]>([])
   const [source, setSource] = useState(votes)
-  const [list, setList] = useState(votes)
+  const [saved, setSaved] = useState<Saved>({})
+  // Uma atualização pode ter saído do servidor antes do voto e chegar depois dele. O voto confirmado
+  // vale até a lista do servidor alcançar a mudança.
   if (source !== votes) {
     setSource(votes)
-    setList(votes)
+    setSaved((held) =>
+      Object.fromEntries(
+        votes.flatMap(({ id, value }) => {
+          const own = held[id]
+          return own && own.value !== value ? [[id, own]] : []
+        }),
+      ),
+    )
   }
+  const list = votes.map((vote) => {
+    const own = saved[vote.id]
+    return own ? { ...vote, ...own, planned: own.matched && vote.planned } : vote
+  })
 
   useRefreshOnReturn()
 
@@ -46,11 +62,7 @@ export function useOwnVotes({ orbitId, other, active, hideSpoilers, votes }: Own
     setSaving((ids) => ids.filter((id) => id !== vote.id))
     if (code) return code
     const matched = !!data.match
-    setList((held) =>
-      held.map((each) =>
-        each.id === vote.id ? { ...each, value, matched, planned: matched && each.planned } : each,
-      ),
-    )
+    setSaved((held) => ({ ...held, [vote.id]: { value, matched } }))
     if (!matched) return
     // Depois que a lista mudar e o foco achar a nova linha, para onde ele volta ao fechar.
     requestAnimationFrame(() => celebrate({ ...vote, hidden: hideSpoilers }))

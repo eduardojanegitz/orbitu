@@ -10,5 +10,5 @@ export const POST = orbitRoute(async ({ orbitId, userId }) => {
   if (!isRealtimeOn()) throw new HttpError(503, 'LIVE_OFF')
   if (!(await consumeLimit(TOKENS, userId))) throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
   const channel = channelOf(orbitId)
-  return json({ channel, token: createToken(channel) })
+  return json({ channel, token: createToken(channel, userId) })
 })

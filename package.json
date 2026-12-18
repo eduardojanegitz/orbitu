@@ -21,6 +21,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
+    "test:ably": "playwright test --config tests/ably/playwright.config.ts",
     "test:neon": "vitest run --config tests/neon/vitest.config.ts",
     "test:neon:rehearsal": "vitest run --config tests/neon/vitest.config.ts --mode rehearsal",
     "test:e2e": "playwright test",
@@ -28,9 +29,9 @@
     "catalog:sync": "node scripts/sync-catalog.mjs"
   },
   "dependencies": {
+    "@ably/pubsub-device": "3.4.1",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
-    "ably": "2.30.0",
     "better-auth": "1.7.30",
     "next": "16.5.3",
     "next-intl": "4.17.4",

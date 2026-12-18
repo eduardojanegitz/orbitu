@@ -79,7 +79,7 @@ Os papéis administrativos detalhados serão aprovados antes da Fase 05.
 Cada cliente só recebe permissão de leitura no canal da órbita em que está. Só o servidor publica. Encerrar ou bloquear interrompe a publicação na hora; um token ainda válido não recebe nada novo.
 
 - O aviso diz só "algo mudou". Voto sem match, favorito, leitura e match desfeito não geram aviso nenhum.
-- O token dura até 1 hora e não identifica a pessoa. A chave principal fica no servidor.
+- O token dura até 1 hora e leva um código que só o nosso servidor liga à pessoa. A chave principal fica no servidor.
 - Se a chave vazar: crie outra no painel do Ably, troque `ABLY_API_KEY` e revogue a antiga. Com ela, alguém poderia ouvir e enviar avisos, mas não ler conversas nem votos.
 
 ## Arquivos
@@ -102,7 +102,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | Confirmação de idade e aceite dos termos | Regras de acesso | Neon |
 | Votos, favoritos, matches, planos (com o fuso de quem marcou), mensagens, reações e posição de leitura | Funcionamento do produto | Neon |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
-| IP de quem está com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
+| IP e código da pessoa com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
 | Inscrição de push | Avisos escolhidos pela pessoa | Serviço de push do navegador |
 
 As bases legais serão definidas na consulta jurídica.

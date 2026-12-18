@@ -20,8 +20,18 @@ function hosts() {
 
 const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
 
+/**
+ * O Ably conta pessoas ativas e exige um código para cada uma. Este é sempre o mesmo para a mesma
+ * pessoa e não permite descobrir quem ela é sem o segredo do servidor.
+ */
+const pseudonym = (userId: string) =>
+  createHmac('sha256', readEnv().BETTER_AUTH_SECRET)
+    .update(`ably:${userId}`)
+    .digest('base64url')
+    .slice(0, 22)
+
 /** Só recebe mensagens, e só deste canal: não publica, não vê presença nem histórico. */
-export function createToken(channel: string, now = Date.now()) {
+export function createToken(channel: string, userId: string, now = Date.now()) {
   const [kid, secret] = readEnv().ABLY_API_KEY!.split(':') as [string, string]
   const iat = Math.floor(now / 1000)
   const body = [
@@ -29,6 +39,7 @@ export function createToken(channel: string, now = Date.now()) {
     encode({
       iat,
       exp: iat + TOKEN_SECONDS,
+      'x-ably-clientId': pseudonym(userId),
       'x-ably-capability': JSON.stringify({ [channel]: ['message-subscribe'] }),
     }),
   ].join('.')
@@ -41,14 +52,18 @@ export async function publishNotice(channel: string, id: string) {
   let last: unknown
   for (const host of hosts()) {
     try {
-      const response = await fetch(`${host}/channels/${encodeURIComponent(channel)}/messages`, {
+      // O Ably exige que o servidor se declare, para não contar como uma pessoa.
+      const url = `${host}/channels/${encodeURIComponent(channel)}/messages?clientType=server`
+      const response = await fetch(url, {
         method: 'POST',
         headers: { Authorization: `Basic ${key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, name: 'changed' }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       if (response.ok) return
-      last = Object.assign(new Error('Ably'), { code: response.status })
+      // O código do Ably diz a causa: 40160, por exemplo, é chave sem permissão para publicar.
+      const { error } = await response.json().catch(() => ({}))
+      last = Object.assign(new Error('Ably'), { code: error?.code ?? response.status })
     } catch (error) {
       last = error
     }

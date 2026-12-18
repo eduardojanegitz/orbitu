@@ -75,14 +75,14 @@ export function LiveOrbit({ orbitId, on, testPort, children }: LiveOrbitProps) {
     const connect = async () => {
       waiting()
       // Baixado à parte, depois de a tela estar pronta.
-      const [{ BaseRealtime, FetchRequest, WebSocketTransport }, first] = await Promise.all([
-        import('ably/modular'),
+      const [{ createClient, FetchRequest, WebSocketTransport }, first] = await Promise.all([
+        import('@ably/pubsub-device/modular'),
         callApi(`/orbits/${orbitId}/live`),
       ])
       if (closed) return
       if (first.code && FINAL.includes(first.code)) return give()
       let ready: string | undefined = first.data.token as string | undefined
-      const client = new BaseRealtime({
+      const client = createClient({
         plugins: { FetchRequest, WebSocketTransport },
         ...(testPort
           ? { endpoint: 'localhost', port: Number(testPort), tls: false }

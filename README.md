@@ -89,8 +89,14 @@ Opcional. Sem a chave, as telas se atualizam ao abrir, ao voltar à aba e pelo b
 
 1. Crie uma conta gratuita em [ably.com](https://ably.com/sign-up). Ela não pede cartão.
 2. Crie um app só para desenvolvimento, por exemplo `orbitu-dev`.
-3. Em **API Keys**, crie uma chave só com **Publish** e **Subscribe**.
+3. Em **API Keys**, crie uma chave com **Publish** e **Subscribe** marcados e mais nada. Sem **Publish**, nenhum aviso sai.
 4. Cole a chave em `ABLY_API_KEY`, no `.env.local`, e reinicie `npm run dev`. Ela nunca vai para o código, para o chat nem para uma variável `NEXT_PUBLIC_*`.
+
+Para conferir contra o serviço real, com contas fictícias no banco de testes, faça o build e rode:
+
+```powershell
+npm run test:ably
+```
 
 ## Login com Google
 

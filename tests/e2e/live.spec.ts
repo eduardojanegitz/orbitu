@@ -177,3 +177,43 @@ test('encerrada a órbita, os avisos param na hora', async ({ page: teo, browser
   expect(await ably(orbit, 'notices')).toEqual(before)
   expect(await post(teo, orbit, 'live', {})).toBe(404)
 })
+
+test('uma atualização que saiu antes do voto não desfaz o voto na tela', async ({
+  page: teo,
+  browser,
+}) => {
+  test.slow()
+  const { guest: lia, orbit } = await makePair(teo, browser)
+  const deck = await teo.request.get(`/api/orbits/${orbit}/deck?season=2`)
+  const { cards } = (await deck.json()) as { cards: { id: string; title: string }[] }
+  const { id, title } = cards[0]!
+  await teo.goto(`/orbitas/${orbit}`)
+  await post(teo, orbit, 'votes', { itemId: id, value: 'LIKE' })
+  await teo.goto(`/orbitas/${orbit}/votos`)
+  await expect(heading(teo, title)).toBeVisible()
+  await listening(orbit, 1)
+  await teo.waitForLoadState('networkidle')
+
+  // A resposta sai do servidor com o voto antigo e só chega depois do novo.
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  let left = () => {}
+  const stale = new Promise<void>((resolve) => (left = resolve))
+  await teo.route('**/votos*', async (route) => {
+    const response = await route.fetch()
+    left()
+    await held
+    await route.fulfill({ response })
+  })
+  await say(lia, orbit, 'um aviso qualquer')
+  await stale
+  await button(teo, `Mudar voto: ${title}`).click()
+  await button(teo, 'Mudar para Talvez').click()
+  const vote = teo.getByRole('listitem').filter({ hasText: title })
+  await expect(vote.getByText('Talvez', { exact: true })).toBeVisible()
+  const arrived = teo.waitForResponse((response) => response.url().includes('/votos'))
+  release()
+  await arrived
+  await teo.waitForTimeout(500)
+  await expect(vote.getByText('Talvez', { exact: true })).toBeVisible()
+})

@@ -147,12 +147,23 @@ describe('encerramento', () => {
 })
 
 describe('token', () => {
-  it('só ouve o canal desta órbita, por até 1 hora, sem dizer quem é a pessoa', async () => {
+  it('só ouve o canal desta órbita, por até 1 hora, com um código que não diz quem é a pessoa', async () => {
     const { token, channel: name } = (await post(lia, 'live')) as Record<string, string>
     expect(name).toBe(channel())
     const { capability, claims } = readToken(token!)
     expect(capability).toEqual({ [channel()]: ['message-subscribe'] })
-    expect(Object.keys(claims).sort()).toEqual(['exp', 'iat', 'x-ably-capability'])
+    expect(Object.keys(claims).sort()).toEqual([
+      'exp',
+      'iat',
+      'x-ably-capability',
+      'x-ably-clientId',
+    ])
+    // O mesmo a cada renovação, para não contar como outra pessoa.
+    const codeOf = async (who: Member) =>
+      readToken((await post(who, 'live')).token as string).claims['x-ably-clientId']
+    expect(await codeOf(lia)).toBe(claims['x-ably-clientId'])
+    expect(await codeOf(teo)).not.toBe(claims['x-ably-clientId'])
+    expect(claims['x-ably-clientId']).not.toContain(lia.id)
     expect(Number(claims.exp) - Number(claims.iat)).toBe(3600)
     expect(() => readToken(token!, Date.now() + 3_601_000)).toThrow('vencido')
     expect(token).not.toContain(FAKE_KEY.split(':')[1])
