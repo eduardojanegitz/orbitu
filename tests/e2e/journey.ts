@@ -49,3 +49,52 @@ export async function otherDevice(browser: Browser) {
   const context = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': ip() } })
   return context.newPage()
 }
+
+export const link = (page: Page, name: string | RegExp) =>
+  page.getByRole('link', { name, exact: true })
+
+export async function createOrbit(page: Page, nickname = 'Meu bem') {
+  await page.goto('/orbitas/nova')
+  await page.getByLabel('Amizade').check()
+  await page.getByLabel('Como você chama essa pessoa?').fill(nickname)
+  await button(page, 'Criar e convidar').click()
+  await expect(heading(page, `Convide ${nickname}`)).toBeVisible()
+}
+
+/** O mesmo link que o botão "Copiar link" entrega. */
+export async function inviteLink(page: Page) {
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text: string) => void (document.title = text) },
+    }),
+  )
+  await button(page, 'Copiar link').click()
+  await expect(page.getByText('Link copiado.')).toBeVisible()
+  return page.title()
+}
+
+/**
+ * Com a máquina carregada, o toque pode chegar antes de o JavaScript ligar o botão, e se perde.
+ * Como uma pessoa faria, toca de novo. Aceitar duas vezes não tem efeito extra.
+ */
+export async function acceptInvite(guest: Page, inviter: string) {
+  await expect(async () => {
+    const accept = button(guest, 'Aceitar convite')
+    if (await accept.isVisible()) await accept.click({ timeout: 1000 })
+    await expect(heading(guest, `Você e ${inviter}`)).toBeVisible({ timeout: 3000 })
+  }).toPass({ timeout: 20_000 })
+}
+
+/** Duas contas na mesma órbita. Devolve a página da outra pessoa e o id da órbita. */
+export async function makePair(page: Page, browser: Browser) {
+  await register(page, { name: 'Téo' })
+  await createOrbit(page)
+  const url = await inviteLink(page)
+  const guest = await otherDevice(browser)
+  await guest.goto(url)
+  await link(guest, 'Criar conta e continuar').waitFor()
+  await register(guest, { name: 'Lia', destination: '/convite/aceitar' })
+  await acceptInvite(guest, 'Téo')
+  return { guest, orbit: new URL(guest.url()).pathname.split('/')[2]! }
+}

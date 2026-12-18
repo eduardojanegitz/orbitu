@@ -42,6 +42,19 @@ export function TextField({ label, hint, error, action, multiline, ...props }: T
   )
 }
 
+type SelectFieldProps = Omit<ComponentProps<'select'>, 'id'> & { label: string }
+
+/** Lista nativa, com o rótulo ao lado. */
+export function SelectField({ label, ...props }: SelectFieldProps) {
+  const id = useId()
+  return (
+    <div className="field shrink-0 grid-flow-col items-center gap-3">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} {...props} />
+    </div>
+  )
+}
+
 type CheckboxProps = Omit<ComponentProps<'input'>, 'id' | 'type'> & {
   children: ReactNode
   error?: string

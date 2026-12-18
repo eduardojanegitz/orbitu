@@ -7,6 +7,8 @@ export async function callApi(path: string, body: object = {}, method = 'POST'):
       method,
       headers: { 'Content-Type': 'application/json' },
       body: method === 'POST' ? JSON.stringify(body) : undefined,
+      // Termina o envio mesmo que a pessoa feche a página logo depois.
+      keepalive: method !== 'GET',
     })
     const data = await response.json()
     return response.ok ? { data } : { code: data.code ?? 'UNEXPECTED', data: {} }

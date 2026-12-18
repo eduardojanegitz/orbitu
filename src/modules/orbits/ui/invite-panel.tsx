@@ -6,7 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '@/ui/button'
 import { callApi } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
-import { useToast } from '@/ui/feedback'
+import { Dialog, useToast } from '@/ui/feedback'
 import { QrCode } from '@/ui/qr-code'
 import { ConfirmAction } from './confirm-action'
 
@@ -83,19 +83,40 @@ export function RenewInviteButton({ id }: { id: string }) {
   const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string>()
-  const renew = async () => {
+  const [asking, setAsking] = useState(false)
+  // O servidor só pergunta quando há votos: eles são de quem convida, e o convite não os revela.
+  const renew = async (votes?: 'keep' | 'delete') => {
     setBusy(true)
-    const { code } = await callApi(`/orbits/${id}/invite`)
-    setFailure(code)
+    const { code } = await callApi(`/orbits/${id}/invite`, { votes })
     setBusy(false)
+    if (code === 'VOTES_CHOICE_NEEDED') return setAsking(true)
+    setFailure(code)
+    setAsking(false)
     if (!code) router.refresh()
   }
   return (
     <div className="grid justify-items-start gap-3">
       <Failure code={failure} />
-      <Button variant="primary" busy={busy} onClick={renew}>
+      <Button variant="primary" busy={busy} onClick={() => renew()}>
         {busy ? t('renewing') : t('renew')}
       </Button>
+      <Dialog
+        open={asking}
+        title={t('votes.title')}
+        onClose={() => setAsking(false)}
+        actions={
+          <>
+            <Button autoFocus busy={busy} onClick={() => renew('keep')}>
+              {t('votes.keep')}
+            </Button>
+            <Button variant="danger" busy={busy} onClick={() => renew('delete')}>
+              {t('votes.delete')}
+            </Button>
+          </>
+        }
+      >
+        <p>{t('votes.body')}</p>
+      </Dialog>
     </div>
   )
 }

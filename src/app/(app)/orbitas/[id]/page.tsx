@@ -9,6 +9,7 @@ import { formatCode } from '@/modules/orbits/rules'
 import { InvitePanel, RenewInviteButton } from '@/modules/orbits/ui/invite-panel'
 import { BlockButton, DiscardButton, EndButton } from '@/modules/orbits/ui/orbit-actions'
 import { readEnv } from '@/platform/env'
+import { buttonClass } from '@/ui/button'
 import { OrbitChip } from '@/ui/navigation'
 import { BackToOrbits } from '../back-link'
 
@@ -45,7 +46,11 @@ async function Pending({ access, orbit }: { access: OrbitAccess; orbit: Orbit })
           <RenewInviteButton id={orbit.id} />
         </>
       )}
-      <div className="border-t-3 border-line pt-6">
+      <div className="grid justify-items-start gap-4 border-t-3 border-line pt-6">
+        <p>{t('early')}</p>
+        <Link className={buttonClass()} href={`/orbitas/${orbit.id}/descobrir`}>
+          {t('startVoting')}
+        </Link>
         <DiscardButton id={orbit.id} />
       </div>
     </>
@@ -68,6 +73,9 @@ async function Active({ orbit, me }: { orbit: Orbit; me: CurrentUser }) {
           people={[me, { name: other, avatar: otherAvatar }]}
         />
         <p>{t('active.status')}</p>
+        <Link className={buttonClass('primary')} href={`/orbitas/${id}/descobrir`}>
+          {t('active.discover')}
+        </Link>
         <Link className="py-3" href="/treino">
           {t('active.training')}
         </Link>

@@ -29,7 +29,7 @@ export class Member extends Person {
     return this.send(
       (request) => route[method](request, { params: Promise.resolve({ id }) }),
       `/api/orbits/${id}/${action}`,
-      { method, body },
+      { method, body: method === 'GET' ? undefined : body },
     )
   }
   inviteOf = async (id: string) => (await getOpenInvite(await requireOrbitAccess(this.id, id)))!

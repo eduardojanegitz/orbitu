@@ -16,7 +16,17 @@ import { Mascot } from './mascots/mascot'
 import type { MascotPose } from './mascots/rig'
 import { isStill } from './motion'
 
-export type StageCard = { id: string; tag: string; title: string; text: string; art: ReactNode }
+export type StageCard = {
+  id: string
+  tag: string
+  title: string
+  text: string
+  art: ReactNode
+  /** Idioma, quando o texto não está em português. */
+  titleLang?: string
+  textLang?: string
+  note?: string
+}
 type Throw = { x: number; y: number; turn: number; speed: number }
 type Mood = VoteChoice | 'wait' | null
 
@@ -40,6 +50,11 @@ const aim = (x: number, y: number): VoteChoice | null => {
   return Math.abs(x) > 24 ? (x > 0 ? 'like' : 'no') : null
 }
 
+/** Sinopse que não cabe também rola pelo teclado. */
+function fitText(copy: HTMLElement | null) {
+  if (copy && copy.scrollHeight > copy.clientHeight + 1) copy.tabIndex = 0
+}
+
 function mark(card: HTMLElement, choice: VoteChoice | null, pull: number) {
   if (choice) card.dataset.vote = choice
   else delete card.dataset.vote
@@ -54,6 +69,8 @@ type VoteStageProps = {
   rest?: { planet: MascotPose; star: MascotPose }
   /** No meio de uma página: teclas só com o foco no palco, e arrastar na vertical rola a tela. */
   inline?: boolean
+  /** Card mais alto, com a imagem inteira em 16:9 e espaço para a sinopse. */
+  tall?: boolean
   /** O que aparece no lugar dos cards quando eles acabam. */
   empty?: ReactNode
 }
@@ -64,6 +81,7 @@ export function VoteStage({
   onVote,
   rest = { planet: 'idle', star: 'idle' },
   inline = false,
+  tall = false,
   empty,
 }: VoteStageProps) {
   const t = useTranslations('voting')
@@ -81,6 +99,11 @@ export function VoteStage({
     const timer = setTimeout(() => setReaction(null), MOOD_MS)
     return () => clearTimeout(timer)
   }, [reaction, top?.id])
+
+  // O mesmo card pode voltar ao topo, se o voto não foi salvo.
+  useEffect(() => {
+    voted.current = undefined
+  }, [top?.id])
 
   const vote = (choice: VoteChoice, from: Throw = { x: 0, y: 0, turn: REST_TURN, speed: 0 }) => {
     // Um card recebe um voto só, mesmo com tecla e arraste ao mesmo tempo.
@@ -188,7 +211,7 @@ export function VoteStage({
   return (
     <div
       ref={stage}
-      className={cx('stage', inline && 'stage-inline')}
+      className={cx('stage', inline && 'stage-inline', tall && 'stage-tall')}
       data-lean={lean ?? undefined}
     >
       <Mascot kind="planet" className="stage-planet" pose={active ?? rest.planet} />
@@ -211,8 +234,11 @@ export function VoteStage({
               <div className="deck-art">{card.art}</div>
               <div className="card-copy">
                 <Tag>{card.tag}</Tag>
-                <h2>{card.title}</h2>
-                <p>{card.text}</p>
+                <div className="deck-text" ref={tall ? fitText : undefined}>
+                  <h2 lang={card.titleLang}>{card.title}</h2>
+                  <p lang={card.textLang}>{card.text}</p>
+                  {card.note && <p className="deck-note">{card.note}</p>}
+                </div>
               </div>
               {CHOICES.map((choice) => (
                 <span key={choice} className={`stamp stamp-${choice}`} aria-hidden="true">

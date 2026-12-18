@@ -171,7 +171,8 @@ Conferidos na documentação oficial em 17/12/2026.
 
 ## Pontos a lembrar nas próximas fases
 
-- A entrega 2.3 precisa mostrar a pergunta da regra 9 ao trocar de convidado. O servidor já a exige (`VOTES_CHOICE_NEEDED`).
+- O match da 2.3 é só um aviso curto. A 2.5 traz a comemoração e a lista.
+- Em aparelho lento, um toque dado antes de o JavaScript carregar se perde sem aviso, em qualquer botão. Visto nos testes com a máquina saturada; medir em celular real na 2.6.
 - A Fase 03 precisa criar os cards de chat dos matches que nasceram na Fase 02.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.

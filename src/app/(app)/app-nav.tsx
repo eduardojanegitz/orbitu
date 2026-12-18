@@ -14,7 +14,7 @@ export function AppNav() {
   const t = useTranslations('nav')
   const path = usePathname()
   return (
-    <nav aria-label={t('label')} className="mt-4 flex gap-6 border-b-3 border-line">
+    <nav aria-label={t('label')} className="flex gap-6">
       {AREAS.map(([href, name]) => (
         <Link
           key={href}

@@ -1,31 +1,18 @@
 import { expect, test, type Page } from '@playwright/test'
 import { expectAccessible, watchErrors } from './checks'
-import { button, heading, ip, otherDevice, register } from './journey'
+import {
+  acceptInvite,
+  button,
+  createOrbit,
+  heading,
+  inviteLink,
+  ip,
+  link,
+  otherDevice,
+  register,
+} from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
-
-const link = (page: Page, name: string | RegExp) => page.getByRole('link', { name, exact: true })
-
-async function createOrbit(page: Page, nickname = 'Meu bem') {
-  await page.goto('/orbitas/nova')
-  await page.getByLabel('Amizade').check()
-  await page.getByLabel('Como você chama essa pessoa?').fill(nickname)
-  await button(page, 'Criar e convidar').click()
-  await expect(heading(page, `Convide ${nickname}`)).toBeVisible()
-}
-
-/** O mesmo link que o botão "Copiar link" entrega. */
-async function inviteLink(page: Page) {
-  await page.evaluate(() =>
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: { writeText: async (text: string) => void (document.title = text) },
-    }),
-  )
-  await button(page, 'Copiar link').click()
-  await expect(page.getByText('Link copiado.')).toBeVisible()
-  return page.title()
-}
 
 const inviteCode = (page: Page) => page.getByText(/^ORB-.{4}-.{4}$/).innerText()
 
@@ -57,8 +44,7 @@ test('convite leva uma pessoa nova do link ao aceite', async ({ page, browser })
   await page.reload()
   await expect(heading(page, 'Convide Meu bem')).toBeVisible()
 
-  await button(guest, 'Aceitar convite').click()
-  await expect(heading(guest, 'Você e Téo')).toBeVisible()
+  await acceptInvite(guest, 'Téo')
   await expect(guest.getByText(/Vocês estão em órbita/)).toBeVisible()
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
   await expect(heading(page, 'Você e Lia')).toBeVisible()

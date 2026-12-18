@@ -220,6 +220,18 @@
   .check[aria-invalid='true'] {
     border-color: var(--color-danger);
   }
+  .field select {
+    min-height: var(--target);
+    padding: 8px 12px;
+    border: var(--stroke) solid var(--color-line);
+    border-radius: var(--radius-field);
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+  }
+  .field select:focus-visible {
+    outline-offset: 2px;
+  }
   .field textarea {
     min-height: 132px;
     resize: vertical;
@@ -625,6 +637,50 @@
   }
   .stage-inline .deck-card {
     touch-action: pan-y;
+  }
+  .stage-tall .deck {
+    height: clamp(392px, 100dvh - 348px, 480px);
+  }
+  @media (min-width: 64rem) {
+    .stage-tall .deck {
+      height: clamp(392px, 100dvh - 274px, 500px);
+    }
+  }
+  .stage-tall .deck-art {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+  .deck-text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-height: 0;
+  }
+  .stage-tall .card-copy {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    padding-bottom: var(--space-3);
+  }
+  .stage-tall .deck-text {
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+  .stage-tall .stage-votes {
+    margin-top: 18px;
+  }
+  /* Tela baixa: a dupla encolhe antes de o card perder espaço. */
+  @media (max-width: 63.99rem) and (max-height: 760px) {
+    .stage-tall {
+      grid-template-columns: 1fr 64px 64px 1fr;
+    }
+  }
+  .stage-tall .card-copy p {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  .card-copy .deck-note {
+    color: var(--color-text-muted);
   }
   .deck-empty {
     position: absolute;

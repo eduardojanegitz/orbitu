@@ -81,6 +81,8 @@ const items = () =>
 
 beforeEach(async () => {
   // Só o universo deste arquivo: outros testes criam os seus no mesmo banco.
+  await db.vote.deleteMany({ where: { item: FRIENDS } })
+  await db.match.deleteMany({ where: { item: FRIENDS } })
   await db.item.deleteMany({ where: FRIENDS })
   await db.universe.deleteMany({ where: { slug: 'friends' } })
 })

@@ -1,6 +1,6 @@
 # ADR 0019: Regras do voto e do match no servidor
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Complementa:** [ADR 0003](0003-trava-por-orbita.md) e [ADR 0004](0004-outbox-e-ably-como-aviso.md)
 

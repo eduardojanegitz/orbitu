@@ -12,7 +12,8 @@ export const orbitRoute =
   (action: (access: OrbitAccess, request: Request) => Promise<unknown>) =>
   (request: Request, { params }: Context) =>
     handle(async () => {
-      assertSameOrigin(request)
+      // O navegador não manda a origem em leitura do próprio site, e leitura não muda nada.
+      if (request.method !== 'GET') assertSameOrigin(request)
       const user = await requireApiUser(request)
       const result = await action(await requireOrbitAccess(user.id, (await params).id), request)
       return result instanceof Response ? result : json({})

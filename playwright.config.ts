@@ -7,7 +7,11 @@ const baseURL = `http://localhost:${port}`
 // Testa o build de produção: a CSP de desenvolvimento é mais permissiva.
 export default defineConfig({
   testDir: 'tests/e2e',
+  globalSetup: './tests/support/seed-catalog.ts',
   forbidOnly: !!process.env.CI,
+  // Cada jornada abre até três navegadores contra um só servidor. Com mais que isto, a máquina
+  // satura e o teste toca nos botões antes de a página estar pronta.
+  workers: process.env.CI ? undefined : 4,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL, trace: 'retain-on-failure' },
   projects: [

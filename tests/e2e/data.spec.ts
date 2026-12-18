@@ -2,12 +2,14 @@ import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { waitForMail } from '../support/mail'
 import { expectAccessible, watchErrors } from './checks'
-import { button, heading, password, PASSWORD, register, signIn } from './journey'
+import { button, heading, ip, password, PASSWORD, register, signIn } from './journey'
 
 const shot = async (page: import('@playwright/test').Page, name: string, project: string) => {
   if (process.env.SHOTS)
     await page.screenshot({ path: `${process.env.SHOTS}/${project}-${name}.png`, fullPage: true })
 }
+
+test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
 test('baixa os próprios dados em Segurança', async ({ page }) => {
   const errors = watchErrors(page)

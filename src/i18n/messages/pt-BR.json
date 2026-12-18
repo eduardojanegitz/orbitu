@@ -65,7 +65,7 @@
     "start": "Criar minha órbita",
     "signIn": "Entrar",
     "account": "Ver minhas órbitas",
-    "status": "Em construção: já dá para criar a conta e formar órbitas. Votar, ainda não.",
+    "status": "Em construção: já dá para formar órbitas e votar em Friends.",
     "pokePlanet": "Cutucar o Planeta",
     "pokeStar": "Cutucar a Estrela",
     "you": {
@@ -101,7 +101,8 @@
       "movies": "Filmes",
       "trips": "Viagens",
       "soon": "Em breve",
-      "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios."
+      "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios.",
+      "ready": "Disponível"
     },
     "end": "O universo é de vocês",
     "privacy": "Privacidade e termos",
@@ -265,7 +266,15 @@
       "noneTitle": "Não há convite aberto",
       "none": "O último convite para {name} não está mais ativo.",
       "renew": "Criar novo convite",
-      "renewing": "Criando…"
+      "renewing": "Criando…",
+      "early": "Enquanto espera, você já pode votar. Os matches começam quando o convite for aceito.",
+      "startVoting": "Começar a votar",
+      "votes": {
+        "title": "O que fazer com seus votos?",
+        "body": "Você já votou nesta órbita. Se este convite é para outra pessoa, talvez prefira recomeçar. Quem receber o convite não fica sabendo se existem votos.",
+        "keep": "Manter meus votos",
+        "delete": "Apagar meus votos"
+      }
     },
     "discard": {
       "open": "Desfazer esta órbita",
@@ -277,9 +286,10 @@
     },
     "active": {
       "since": "{type}, desde {date}",
-      "status": "Vocês estão em órbita. Votar ainda não está disponível.",
+      "status": "Vocês estão em órbita. Cada pessoa vota no seu tempo.",
       "manage": "Gerenciar esta órbita",
-      "training": "Ver como a votação funciona"
+      "training": "Ver como a votação funciona",
+      "discover": "Descobrir episódios"
     },
     "end": {
       "open": "Encerrar órbita",
@@ -629,5 +639,33 @@
       "body": "Bricolage Grotesque e DM Sans, sob a licença SIL Open Font License."
     },
     "home": "Ir para o início"
+  },
+  "discover": {
+    "title": "Descobrir",
+    "orbit": "Você e {name}",
+    "season": "Temporada",
+    "allSeasons": "Todas",
+    "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
+    "seeInvite": "Ver convite",
+    "tag": "Temporada {season}, episódio {episode}",
+    "noOverview": "Este episódio não tem sinopse.",
+    "original": "Texto original em {language}, ainda sem tradução.",
+    "noImage": "Imagem indisponível",
+    "progress": "{voted} de {total} votados",
+    "private": "Só você vê seus votos e seu progresso no app.",
+    "match": "Deu match! Você e {name} curtiram \"{title}\".",
+    "matchNow": "Convite aceito, e já deu match em \"{title}\"!",
+    "kept": "\"{title}\" já é um match, então seu voto anterior foi mantido.",
+    "returned": "\"{title}\" voltou para o baralho.",
+    "loading": "Buscando episódios",
+    "more": "Buscar mais episódios",
+    "noCatalog": "Os episódios ainda não foram carregados. Tente de novo mais tarde.",
+    "end": {
+      "title": "Você explorou tudo por aqui",
+      "body": "Você votou nos {total} episódios.",
+      "season": "Temporada {season} completa",
+      "seasonBody": "Escolha outra temporada ou veja todas.",
+      "all": "Ver todas as temporadas"
+    }
   }
 }

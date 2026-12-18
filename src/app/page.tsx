@@ -104,7 +104,8 @@ export default async function Landing() {
           <ul className="universes">
             {UNIVERSES.map((name) => (
               <li key={name}>
-                {t(`universes.${name}`)} <Tag>{t('universes.soon')}</Tag>
+                {t(`universes.${name}`)}{' '}
+                <Tag>{t(name === 'friends' ? 'universes.ready' : 'universes.soon')}</Tag>
               </li>
             ))}
           </ul>

@@ -1,0 +1,26 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { useState } from 'react'
+import { SpoilerVeil } from '@/ui/content'
+
+/** A imagem inteira, sem recorte, direto do TMDB e sem dizer de que página veio (ADR 0018). */
+export function EpisodeArt({ src }: { src: string | null }) {
+  const t = useTranslations('discover')
+  const [broken, setBroken] = useState(false)
+  if (!src || broken) return <SpoilerVeil label={t('noImage')} />
+  return (
+    // O otimizador do Next copiaria a imagem para o nosso servidor e gastaria cota.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={780}
+      height={439}
+      referrerPolicy="no-referrer"
+      draggable={false}
+      onError={() => setBroken(true)}
+      className="size-full bg-companion object-contain"
+    />
+  )
+}
