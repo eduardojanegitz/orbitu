@@ -757,14 +757,9 @@
     "past": "O horário marcado já passou. Vocês viram?",
     "open": "Marcar quando ver",
     "change": "Mudar plano",
-    "saved": "Plano salvo.",
     "complete": "Marcar como realizado",
     "undo": "Desfazer realizado",
-    "undone": "O episódio não está mais como realizado.",
-    "completed": {
-      "body": "Vocês já viram este episódio.",
-      "done": "Marcado como realizado."
-    },
+    "completed": "Vocês já viram este episódio.",
     "form": {
       "date": "Data",
       "dateError": "Escolha uma data.",
@@ -780,8 +775,7 @@
       "title": "Desmarcar este plano?",
       "body": "O match continua na lista, sem data. {name} também vê a mudança.",
       "keep": "Manter plano",
-      "confirm": "Desmarcar plano",
-      "done": "Plano desmarcado."
+      "confirm": "Desmarcar plano"
     },
     "filter": {
       "label": "Mostrar",

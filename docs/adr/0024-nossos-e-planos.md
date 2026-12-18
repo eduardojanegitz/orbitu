@@ -25,6 +25,7 @@ O match precisa virar programa. O plano é dos dois: qualquer um cria, muda ou d
 | Ordem de Nossos | Próximo plano, sem data, realizados e, por último, os inativos | Só pela ordem do match: o próximo programa se perde na lista |
 | Filtros | No endereço. O estado pendente aparece como "Sem data" | "Pendente": parece que falta um voto |
 | Endereço de um item sem match | A mesma tela de endereço inexistente | Dizer que ainda não é match: confirmaria algo sobre votos |
+| Confirmação de mudança no plano | O estado muda na tela e é anunciado ao leitor de tela | Aviso flutuante: cobria os botões do plano por 8 s |
 | Navegação | A barra aprovada, embaixo no celular e ao lado em tela larga, com a órbita no topo. O Chat entra na 3.2 | Mostrar o Chat desligado: botão sem função |
 
 ## Consequências

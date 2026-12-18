@@ -9,7 +9,7 @@ import { Button } from '@/ui/button'
 import { callApi } from '@/ui/client-api'
 import { Status } from '@/ui/content'
 import { Failure } from '@/ui/failure'
-import { Dialog, useToast } from '@/ui/feedback'
+import { Dialog } from '@/ui/feedback'
 import { PlanForm } from './plan-form'
 import { PlanTime } from './plan-time'
 
@@ -26,8 +26,8 @@ type PlanPanelProps = {
 export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
   const t = useTranslations('planning')
   const router = useRouter()
-  const toast = useToast()
   const title = useRef<HTMLHeadingElement>(null)
+  const dropped = useRef(false)
   const [editing, setEditing] = useState(false)
   const [dropping, setDropping] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -36,16 +36,17 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
   const completed = experience === 'COMPLETED'
   useRefreshOnReturn()
 
-  const send = async (path: string, body: object, done: string) => {
+  const focusTitle = () => title.current?.focus({ preventScroll: true })
+  const send = async (path: string, body: object) => {
     setBusy(true)
     const { code } = await callApi(`/orbits/${orbitId}/${path}`, { itemId: match.id, ...body })
     setBusy(false)
     // Em conflito também: a pessoa precisa ver como ficou antes de decidir de novo.
     router.refresh()
     if (code) return code
-    toast(done)
-    // O botão tocado dá lugar a outros, e a janela aberta se fecha antes.
-    requestAnimationFrame(() => title.current?.focus({ preventScroll: true }))
+    // O botão tocado dá lugar a outros. Sem aviso flutuante: ele cobriria estes botões, e o novo
+    // estado já aparece logo abaixo do título, em uma área que o leitor de tela anuncia.
+    focusTitle()
   }
   const act = async (...args: Parameters<typeof send>) => setFailure(await send(...args))
   const edit = () => {
@@ -54,10 +55,9 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
   }
   const stop = () => {
     setEditing(false)
-    title.current?.focus({ preventScroll: true })
+    focusTitle()
   }
-  const complete = () =>
-    act('experience', { completed: !completed }, t(completed ? 'undone' : 'completed.done'))
+  const complete = () => act('experience', { completed: !completed })
 
   return (
     <section className="grid gap-4">
@@ -81,7 +81,7 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
         {active && (
           <p>
             {completed
-              ? t('completed.body')
+              ? t('completed')
               : plan
                 ? t(past ? 'past' : 'shared', { name: other })
                 : t('none')}
@@ -93,11 +93,7 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
           startsAt={plan?.startsAt}
           onCancel={stop}
           onSave={async (values) => {
-            const code = await send(
-              'plan',
-              { ...values, revision: plan?.revision ?? null },
-              t('saved'),
-            )
+            const code = await send('plan', { ...values, revision: plan?.revision ?? null })
             if (!code) setEditing(false)
             return code
           }}
@@ -126,7 +122,12 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
       <Dialog
         open={dropping}
         title={t('drop.title')}
-        onClose={() => setDropping(false)}
+        onClose={() => {
+          setDropping(false)
+          // Desmarcado, o botão que abriu a janela sai da tela. Com ela aberta, o foco não passa.
+          if (dropped.current) focusTitle()
+          dropped.current = false
+        }}
         actions={
           <>
             <Button autoFocus onClick={() => setDropping(false)}>
@@ -136,7 +137,10 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
               variant="danger"
               busy={busy}
               onClick={async () => {
-                if (plan) await act('cancel-plan', { revision: plan.revision }, t('drop.done'))
+                if (!plan) return setDropping(false)
+                const code = await send('cancel-plan', { revision: plan.revision })
+                setFailure(code)
+                dropped.current = !code
                 setDropping(false)
               }}
             >
