@@ -101,7 +101,8 @@
       "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios."
     },
     "end": "O universo é de vocês",
-    "privacy": "Privacidade e termos"
+    "privacy": "Privacidade e termos",
+    "credits": "Créditos"
   },
   "notFound": {
     "title": "Esta página saiu de órbita",
@@ -462,6 +463,10 @@
       "retention": {
         "title": "Quanto tempo guardamos",
         "body": "Órbitas encerradas e convites que não valem mais ficam 30 dias, para quem quiser baixar os dados, e então são apagados. Uma denúncia é guardada até 180 dias depois de analisada, mesmo que uma das contas seja excluída: nesse caso ficam só o nome e o e-mail da pessoa denunciada."
+      },
+      "images": {
+        "title": "Imagens de episódios",
+        "body": "As imagens dos episódios vêm direto do TMDB, que recebe o seu endereço IP ao carregá-las. Ele não recebe a página do Orbitu de onde o pedido saiu."
       }
     }
   },
@@ -602,6 +607,24 @@
   "accountDeleted": {
     "title": "Sua conta foi excluída",
     "body": "Seus dados foram apagados e suas órbitas foram encerradas. Mandamos uma confirmação para o seu e-mail.",
+    "home": "Ir para o início"
+  },
+  "credits": {
+    "title": "Créditos",
+    "tmdb": {
+      "title": "Dados dos episódios",
+      "body": "Títulos, sinopses, datas e imagens dos episódios vêm do TMDB, um banco de dados mantido pela comunidade. As imagens são carregadas diretamente do TMDB, que recebe o endereço IP de quem as vê."
+    },
+    "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+    "tmdbLink": "Conhecer o TMDB",
+    "brands": {
+      "title": "Marcas",
+      "body": "Friends e os nomes das séries pertencem aos seus donos. O Orbitu não tem vínculo com elas, com quem detém os direitos nem com o TMDB, e não exibe episódios."
+    },
+    "fonts": {
+      "title": "Fontes",
+      "body": "Bricolage Grotesque e DM Sans, sob a licença SIL Open Font License."
+    },
     "home": "Ir para o início"
   }
 }

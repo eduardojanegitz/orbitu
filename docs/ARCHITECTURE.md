@@ -1,6 +1,6 @@
 # Orbitu: arquitetura
 
-> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), e exportação, exclusão de conta e limpeza diária (1.6). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
+> Aprovada em 17/12/2026. Implementado até agora: a base (1.1), o módulo `identity` (1.2), o módulo `orbits` (1.3), e treino, perfil e preferências (1.4), a landing (1.5), exportação, exclusão de conta e limpeza diária (1.6), e o módulo `catalog` (2.1). O restante é plano. As decisões ficam em [docs/adr](adr/README.md); ameaças e privacidade, em [SECURITY.md](SECURITY.md). O modelo é conceitual: o schema definitivo nasce em cada fase.
 
 ## Visão geral
 

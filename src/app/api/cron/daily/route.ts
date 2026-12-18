@@ -1,8 +1,11 @@
 import { purgeExpiredAccess } from '@/modules/identity/deletion'
+import { syncStale } from '@/modules/catalog/sync'
 import { purgeOldOrbits } from '@/modules/orbits/departure'
 import { requireCron } from '@/platform/cron'
 import { handle, json } from '@/platform/http'
 import { purgeExpiredLimits } from '@/platform/limits'
+
+export const maxDuration = 60
 
 /** Uma vez por dia (vercel.json). Só contagens na resposta, sem dado de ninguém. */
 export const GET = (request: Request) =>
@@ -12,5 +15,6 @@ export const GET = (request: Request) =>
       ...(await purgeOldOrbits()),
       ...(await purgeExpiredAccess()),
       limits: await purgeExpiredLimits(),
+      catalog: await syncStale(),
     })
   })

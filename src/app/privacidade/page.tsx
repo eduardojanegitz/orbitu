@@ -10,6 +10,7 @@ const SECTIONS = [
   'rules',
   'rights',
   'retention',
+  'images',
 ] as const
 
 export async function generateMetadata() {

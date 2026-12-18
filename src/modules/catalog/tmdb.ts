@@ -1,0 +1,82 @@
+import { z } from 'zod'
+
+const BASE = 'https://api.themoviedb.org/3'
+const ATTEMPTS = 4
+
+const series = z.object({
+  id: z.number(),
+  original_name: z.string(),
+  original_language: z.string(),
+  seasons: z.array(z.object({ season_number: z.number() })),
+})
+const season = z.object({
+  episodes: z.array(
+    z.object({
+      id: z.number(),
+      name: z.string(),
+      overview: z.string(),
+      season_number: z.number(),
+      episode_number: z.number(),
+      air_date: z.string().nullish(),
+      runtime: z.number().nullish(),
+      still_path: z.string().nullish(),
+    }),
+  ),
+})
+const translations = z.object({
+  translations: z.array(
+    z.object({
+      iso_639_1: z.string(),
+      iso_3166_1: z.string(),
+      data: z.object({ name: z.string().nullish(), overview: z.string().nullish() }),
+    }),
+  ),
+})
+
+export type Episode = z.infer<typeof season>['episodes'][number]
+export type Translation = { title?: string; overview?: string }
+
+export class TmdbError extends Error {
+  constructor(readonly code: number) {
+    super(`TMDB respondeu ${code}`)
+    this.name = 'TmdbError'
+  }
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** Só no servidor: o token nunca chega ao navegador. `fetcher` permite responder nos testes. */
+export function tmdbClient(token: string, fetcher: typeof fetch = fetch) {
+  async function get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+    for (let attempt = 1; ; attempt++) {
+      const response = await fetcher(`${BASE}${path}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+        signal: AbortSignal.timeout(10_000),
+      })
+      // Acima do limite, o TMDB diz quanto esperar.
+      if (response.status === 429 && attempt < ATTEMPTS) {
+        await sleep(Math.min(Number(response.headers.get('retry-after')) || attempt, 10) * 1000)
+        continue
+      }
+      if (!response.ok) throw new TmdbError(response.status)
+      return schema.parse(await response.json())
+    }
+  }
+  return {
+    series: (id: number) => get(`/tv/${id}`, series),
+    /** No idioma original: é o que aparece quando falta tradução. */
+    season: (id: number, number: number, language: string) =>
+      get(`/tv/${id}/season/${number}?language=${language}`, season).then((s) => s.episodes),
+    /** Tradução em português do Brasil, se alguém a cadastrou. Texto vazio conta como ausente. */
+    async translation(id: number, seasonNumber: number, episode: number): Promise<Translation> {
+      const { translations: all } = await get(
+        `/tv/${id}/season/${seasonNumber}/episode/${episode}/translations`,
+        translations,
+      )
+      const pt = all.find((t) => t.iso_639_1 === 'pt' && t.iso_3166_1 === 'BR')?.data
+      return { title: pt?.name?.trim() || undefined, overview: pt?.overview?.trim() || undefined }
+    },
+  }
+}
+
+export type TmdbClient = ReturnType<typeof tmdbClient>

@@ -22,7 +22,8 @@
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:integration && npm run build && npm run test:e2e"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:integration && npm run build && npm run test:e2e",
+    "catalog:sync": "node scripts/sync-catalog.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

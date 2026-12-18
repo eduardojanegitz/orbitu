@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { POST as deleteRoute } from '@/app/api/account/delete/route'
 import { GET as exportRoute } from '@/app/api/account/export/route'
-import { GET as cleanupRoute } from '@/app/api/cron/cleanup/route'
+import { GET as cleanupRoute } from '@/app/api/cron/daily/route'
 import { findCurrentUser, type CurrentUser } from '@/modules/identity/current-user'
 import { deleteAccount } from '@/modules/identity/deletion'
 import { getDb } from '@/platform/db'
@@ -175,7 +175,7 @@ describe('exclusão da conta', () => {
 describe('limpeza diária', () => {
   const call = (authorization?: string) =>
     cleanupRoute(
-      new Request(`${testEnv.APP_URL}/api/cron/cleanup`, {
+      new Request(`${testEnv.APP_URL}/api/cron/daily`, {
         headers: authorization ? { authorization } : {},
       }),
     )

@@ -7,7 +7,8 @@ export function buildCsp(nonce: string, isDev: boolean): string {
     `style-src 'self' ${isDev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
     // Atributos style do React. Não permitem executar código.
     `style-src-attr 'unsafe-inline'`,
-    `img-src 'self' data: blob:`,
+    // Imagens dos episódios vêm direto do TMDB, sem informar a página de origem.
+    `img-src 'self' data: blob: https://image.tmdb.org`,
     `font-src 'self'`,
     `connect-src 'self'`,
     `object-src 'none'`,

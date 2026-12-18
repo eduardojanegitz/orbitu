@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 01, entrega 1.6 (dados), fim da Fase 01. No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. **Ainda não dá para votar de verdade.** Nada foi publicado.
+> **Estado atual:** Fase 01, entrega 2.1 (catálogo), início da Fase 02. No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. **Ainda não dá para votar de verdade.** Nada foi publicado.
 
 ## Rodar o projeto
 

@@ -1,0 +1,37 @@
+import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
+import { SiteHeader } from '../site-header'
+
+export async function generateMetadata() {
+  return { title: (await getTranslations('credits'))('title') }
+}
+
+const SECTIONS = ['tmdb', 'brands', 'fonts'] as const
+
+export default async function CreditsPage() {
+  const t = await getTranslations('credits')
+  return (
+    <div className="mx-auto min-h-dvh max-w-3xl px-5 py-5">
+      <SiteHeader />
+      <main className="grid max-w-[65ch] gap-8 py-8 lg:py-14">
+        <h1 className="text-(length:--text-heading)">{t('title')}</h1>
+        {SECTIONS.map((key) => (
+          <section key={key}>
+            <h2 className="text-(length:--text-title)">{t(`${key}.title`)}</h2>
+            <p className="mt-2">{t(`${key}.body`)}</p>
+          </section>
+        ))}
+        {/* Texto exigido pelo TMDB, no idioma em que ele o define. */}
+        <p lang="en" className="notice bg-halo">
+          {t('tmdbNotice')}
+        </p>
+        <a className="py-3" href="https://www.themoviedb.org/" rel="noreferrer">
+          {t('tmdbLink')}
+        </a>
+        <Link className="py-3" href="/">
+          {t('home')}
+        </Link>
+      </main>
+    </div>
+  )
+}

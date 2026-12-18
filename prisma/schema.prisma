@@ -241,6 +241,95 @@ model Report {
   @@map("report")
 }
 
+// --- catalog: dados públicos, iguais para todas as órbitas. Nada aqui é da pessoa.
+
+enum CatalogSource {
+  TMDB
+
+  @@map("catalog_source")
+}
+
+enum UniverseKind {
+  TV_SERIES
+
+  @@map("universe_kind")
+}
+
+model Universe {
+  id            String        @id @default(uuid()) @db.Uuid
+  // Nome estável usado no código, como "friends".
+  slug          String        @unique
+  kind          UniverseKind
+  source        CatalogSource
+  externalId    String        @map("external_id")
+  originalTitle String        @map("original_title")
+  // Última sincronização completa. O TMDB pede renovação em até 6 meses.
+  syncedAt      DateTime?     @map("synced_at") @db.Timestamptz(3)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  items Item[]
+  syncs CatalogSync[]
+
+  @@unique([source, externalId])
+  @@map("universe")
+}
+
+// Colunas tipadas por tipo de universo; um tipo novo acrescenta as suas (ADR 0018).
+model Item {
+  id               String    @id @default(uuid()) @db.Uuid
+  universeId       String    @map("universe_id") @db.Uuid
+  externalId       String    @map("external_id")
+  // Sem tradução, fica vazio e a tela mostra o original, avisando.
+  title            String?
+  originalTitle    String    @map("original_title")
+  overview         String?
+  originalOverview String?   @map("original_overview")
+  originalLanguage String    @map("original_language")
+  season           Int?
+  episode          Int?
+  airDate          DateTime? @map("air_date") @db.Date
+  runtimeMinutes   Int?      @map("runtime_minutes")
+  // Caminho no servidor de imagens do TMDB. O arquivo não é copiado.
+  imagePath        String?   @map("image_path")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  universe Universe @relation(fields: [universeId], references: [id], onDelete: Restrict)
+
+  @@unique([universeId, externalId])
+  @@index([universeId, season, episode])
+  @@map("item")
+}
+
+enum SyncStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+
+  @@map("sync_status")
+}
+
+// Registro de cada sincronização, inclusive as que falharam.
+model CatalogSync {
+  id         String     @id @default(uuid()) @db.Uuid
+  universeId String?    @map("universe_id") @db.Uuid
+  slug       String
+  status     SyncStatus @default(RUNNING)
+  created    Int        @default(0)
+  updated    Int        @default(0)
+  unchanged  Int        @default(0)
+  // Só o tipo do erro e o status HTTP, nunca a resposta.
+  errorKind  String?    @map("error_kind")
+  errorCode  String?    @map("error_code")
+  startedAt  DateTime   @default(now()) @map("started_at") @db.Timestamptz(3)
+  finishedAt DateTime?  @map("finished_at") @db.Timestamptz(3)
+
+  universe Universe? @relation(fields: [universeId], references: [id], onDelete: Cascade)
+
+  @@index([slug, startedAt])
+  @@map("catalog_sync")
+}
+
 // --- platform
 
 // Limite por conta ou destinatário. A chave é um hash: a tabela não guarda e-mails.

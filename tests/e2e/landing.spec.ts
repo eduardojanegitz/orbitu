@@ -130,3 +130,14 @@ for (const colorScheme of ['light', 'dark'] as const)
     }
     await expectAccessible(page)
   })
+
+test('os créditos atribuem os dados ao TMDB, sem sugerir vínculo', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Créditos' }).click()
+  await expect(page.getByRole('heading', { name: 'Créditos', level: 1 })).toBeVisible()
+  await expect(
+    page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.'),
+  ).toBeVisible()
+  await expect(page.getByText(/não tem vínculo/)).toBeVisible()
+  await expectAccessible(page)
+})

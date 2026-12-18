@@ -120,6 +120,9 @@ export default async function Landing() {
         <Link className="py-3" href="/privacidade">
           {t('privacy')}
         </Link>
+        <Link className="py-3" href="/creditos">
+          {t('credits')}
+        </Link>
         <div className="flex w-full max-w-sm">
           <Mascot kind="planet" pose="like" className="w-1/2" />
           <Mascot kind="star" pose="like" className="w-1/2" />

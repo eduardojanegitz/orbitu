@@ -19,6 +19,8 @@ const schema = z
     MAIL_DIR: optional.transform((dir) => dir ?? '.mail'),
     RESEND_API_KEY: optional,
     EMAIL_FROM: optional,
+    // Só no servidor. Sem ele, o catálogo não é sincronizado.
+    TMDB_API_TOKEN: optional,
     // Autentica o cron diário. Na Vercel é obrigatório.
     CRON_SECRET: optional.pipe(z.string().min(32).optional()),
     VERCEL: optional,
