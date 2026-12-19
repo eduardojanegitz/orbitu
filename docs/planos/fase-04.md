@@ -1,6 +1,6 @@
 # Plano da Fase 04, Cosmic Experience
 
-> **Status:** proposto em 19/12/2026, aguardando aprovação. Nenhum código foi escrito.
+> **Status:** aprovado em 19/12/2026, com as oito recomendações. Cada publicação ainda pede autorização própria.
 
 **Objetivo:** o que a dupla já tem em comum ganha forma, e fica mais fácil escolher o que fazer hoje.
 
@@ -22,7 +22,9 @@ A roleta vem primeiro porque responde à pergunta que deu origem ao produto: "o 
 
 O céu (4.2) e o planeta (4.3) começam por um desenho para você aprovar, antes do código.
 
-## Decisões para aprovar
+## Decisões aprovadas
+
+Vale a opção marcada como recomendada.
 
 ### 1. Afinidade
 

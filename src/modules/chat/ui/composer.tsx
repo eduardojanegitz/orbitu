@@ -8,10 +8,16 @@ import { TEXT_MAX } from '../rules'
 /** Quanto falta só aparece perto do limite. */
 const WARN_AT = 200
 
-export function Composer({ onSend }: { onSend: (text: string) => void }) {
+type ComposerProps = {
+  onSend: (text: string) => void
+  /** Texto sugerido por outra tela. Só sai se a pessoa enviar. */
+  draft?: string
+}
+
+export function Composer({ onSend, draft = '' }: ComposerProps) {
   const t = useTranslations('chat')
   const id = useId()
-  const [text, setText] = useState('')
+  const [text, setText] = useState(draft)
   const left = TEXT_MAX - text.trim().length
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -19,6 +25,8 @@ export function Composer({ onSend }: { onSend: (text: string) => void }) {
     if (!text.trim() || left < 0) return
     onSend(text.trim())
     setText('')
+    // Recarregar a página não pode trazer de volta a sugestão já enviada.
+    if (draft) history.replaceState(null, '', location.pathname)
     event.currentTarget.querySelector('textarea')!.focus()
   }
   // Em teclado de celular, Enter quebra a linha e o botão envia.
@@ -37,6 +45,7 @@ export function Composer({ onSend }: { onSend: (text: string) => void }) {
         id={id}
         name="text"
         rows={1}
+        autoFocus={!!draft}
         placeholder={t('field')}
         value={text}
         aria-describedby={`${id}-left`}

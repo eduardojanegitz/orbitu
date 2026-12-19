@@ -17,7 +17,10 @@ export async function generateMetadata() {
   return { title: (await getTranslations('planning'))('page') }
 }
 
-export default async function MatchPage({ params }: PageProps<'/orbitas/[id]/nossos/[item]'>) {
+export default async function MatchPage({
+  params,
+  searchParams,
+}: PageProps<'/orbitas/[id]/nossos/[item]'>) {
   const { id, item } = await params
   const { user, access } = await requirePageOrbit(id)
   // Item sem match e item inexistente: a mesma tela.
@@ -48,6 +51,7 @@ export default async function MatchPage({ params }: PageProps<'/orbitas/[id]/nos
           experience: match.experience,
           plan: match.plan,
         }}
+        startOpen={(await searchParams).marcar === '1'}
         reminders={areRemindersOn()}
         past={!!match.plan && match.plan.startsAt.getTime() <= serverNow()}
       />

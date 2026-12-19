@@ -23,3 +23,15 @@ export type PlanInput = z.input<typeof planSchema>
 
 export const cancelSchema = z.object({ itemId: z.uuid(), revision: z.uuid() })
 export const experienceSchema = z.object({ itemId: z.uuid(), completed: z.boolean() })
+
+/** O que entra no sorteio: matches sem data, ou os já realizados, para rever. */
+export const drawFilter = {
+  season: z.int().min(0).max(100).optional(),
+  again: z.boolean().default(false),
+}
+export const drawSchema = z.strictObject({
+  ...drawFilter,
+  /** O que já saiu nesta tela, na ordem. Só evita repetição: nada disso é guardado. */
+  drawn: z.array(z.uuid()).max(2000).default([]),
+})
+export type DrawInput = z.input<typeof drawSchema>

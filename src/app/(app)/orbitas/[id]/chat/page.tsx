@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { findMatchCard, getMessages } from '@/modules/chat/messages'
 import { Conversation } from '@/modules/chat/ui/conversation'
 import { getReadSeq } from '@/modules/chat/unread'
+import { getMatch } from '@/modules/discovery/matches'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { buttonClass } from '@/ui/button'
@@ -31,11 +32,15 @@ export default async function ChatPage({ params, searchParams }: PageProps<'/orb
         </Link>
       </div>
     )
-  const wanted = z.uuid().safeParse((await searchParams).match)
-  const [latest, readSeq, card] = await Promise.all([
+  const query = await searchParams
+  const wanted = z.uuid().safeParse(query.match)
+  // Só o id vem no endereço: o texto nasce aqui, e quem envia é a pessoa.
+  const idea = z.uuid().safeParse(query.sugerir)
+  const [latest, readSeq, card, suggested] = await Promise.all([
     getMessages(access),
     getReadSeq(access),
     wanted.success ? findMatchCard(access, wanted.data) : undefined,
+    idea.success ? getMatch(access, idea.data) : undefined,
   ])
   // Recua até o que precisa estar na tela: o card pedido ou a primeira não lida.
   const first = latest[0]?.seq ?? 1
@@ -53,6 +58,7 @@ export default async function ChatPage({ params, searchParams }: PageProps<'/orb
         initial={from < first ? await getMessages(access, { from }) : latest}
         readSeq={readSeq}
         goTo={card}
+        draft={suggested?.active ? t('suggestion', { title: suggested.title }) : undefined}
         hideSpoilers={user.hideSpoilers}
       />
     </div>

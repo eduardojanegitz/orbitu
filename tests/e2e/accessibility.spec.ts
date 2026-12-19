@@ -27,6 +27,7 @@ async function scene(teo: Page, browser: Parameters<typeof makePair>[1]) {
   const act = async (who: Page, action: string, body: object) =>
     expect(await post(who, `/api/orbits/${orbit}/${action}`, body)).toBe(200)
   for (const who of [teo, lia]) await act(who, 'votes', { itemId: id, value: 'LIKE' })
+  for (const who of [teo, lia]) await act(who, 'votes', { itemId: cards[1]!.id, value: 'LIKE' })
   const plan = { itemId: id, time: '20:00', timeZone: 'America/Sao_Paulo', revision: null }
   await act(lia, 'plan', { ...plan, date: `${year}-03-10`, remind: true })
   for (const text of ['Pipoca doce ou salgada?', `k${'kkkkkkkkkk'.repeat(8)}`])
@@ -108,6 +109,14 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
     ['nossos', `${at}/nossos`],
     ['plano', `${at}/nossos/${id}`],
     ['formulario', `${at}/nossos/${id}`, (page) => button(page, 'Mudar plano').click()],
+    [
+      'surpresa',
+      `${at}/nossos/surpresa`,
+      async (page) => {
+        await button(page, 'Ver qual é').click()
+        await expect(page.getByRole('article')).toBeFocused()
+      },
+    ],
     ['conversa', `${at}/chat`],
     [
       'reagir',

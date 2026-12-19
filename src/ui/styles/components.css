@@ -376,6 +376,54 @@
   .favorite[aria-busy='true'] {
     cursor: progress;
   }
+  /* Modo surpresa: a roda e, ao lado ou embaixo, o resultado em texto. */
+  .surprise {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .surprise-wheel {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: var(--space-2);
+  }
+  .wheel {
+    /* Pela altura também: em celular, roda e botão cabem juntos. */
+    width: min(100%, 22rem, max(14rem, 36dvh));
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 800;
+  }
+  /* Altura de duas linhas: nomes de tamanhos diferentes não sacodem a tela. */
+  .surprise-name,
+  .surprise-count {
+    display: grid;
+    align-content: center;
+    min-height: calc(var(--text-lg) * 2.5);
+    max-width: 30ch;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .surprise-name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  .surprise .card:focus-visible {
+    outline: none;
+  }
+  .surprise .card-art {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .surprise .card-copy h2 {
+    font-size: var(--text-title);
+  }
+  @container orbit (min-width: 46em) {
+    .surprise {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+  }
   .veil {
     display: grid;
     place-items: center;

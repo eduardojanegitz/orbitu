@@ -4,7 +4,7 @@
 
 Duas pessoas que já se conhecem votam, cada uma em segredo, no que gostariam de ver ou fazer. Quando as duas curtem o mesmo, dá match.
 
-> **Estado atual:** Fase 03 concluída (entregas 3.1 a 3.6). No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla, marcar quando ver, registrar o que já viram, guardar favoritos, esconder spoilers e conversar, com reações e cards de match e plano. Com uma chave gratuita do Ably, conversa, matches e planos se atualizam sozinhos. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Há um teste fechado no ar, com avisos no aparelho; os lembretes dependem do agendador, ainda não publicado.
+> **Estado atual:** Fase 03 concluída (entregas 3.1 a 3.6). No ambiente local já dá para conhecer o Orbitu na página inicial, baixar os próprios dados, excluir a conta, criar conta, fazer o treino, ajustar perfil e preferências, e formar, encerrar e bloquear órbitas. Também dá para votar em episódios de Friends e rever os próprios votos, ver os matches da dupla, marcar quando ver, registrar o que já viram, guardar favoritos, sortear um match no modo surpresa, esconder spoilers e conversar, com reações e cards de match e plano. Com uma chave gratuita do Ably, conversa, matches e planos se atualizam sozinhos. A votação precisa do catálogo, carregado com `npm run catalog:sync`. Há um teste fechado no ar, com avisos no aparelho; os lembretes dependem do agendador, ainda não publicado.
 
 ## Rodar o projeto
 

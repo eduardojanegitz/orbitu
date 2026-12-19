@@ -183,6 +183,10 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   await post(teo, 'seen', { itemId: ids[3] })
   expect(await look(lia), 'Téo lê a conversa e vê o match').toEqual(matched)
 
+  // O sorteio é só de quem girou.
+  expect((await post(teo, 'surprise', {})).pick.id).toBe(ids[3])
+  expect(await look(lia), 'Téo gira a roleta').toEqual(matched)
+  expect(await signals()).toEqual(told)
   // O favorito é só de quem marca, mesmo em um match dos dois.
   await post(teo, 'favorite', { itemId: ids[3], favorite: true })
   expect(await look(lia), 'Téo favorita o match').toEqual(matched)

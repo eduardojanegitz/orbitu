@@ -22,19 +22,23 @@ type PlanPanelProps = {
   past: boolean
   /** Este ambiente tem lembretes. */
   reminders: boolean
+  /** Chegou para marcar: o formulário já vem aberto, se ainda não há plano. */
+  startOpen?: boolean
 }
 
 type Seen = { revision: string | null; outdated?: boolean }
 
 /** O plano da dupla. A tela só muda com a resposta do servidor, que é de quem salvou por último. */
-export function PlanPanel({ orbitId, other, match, past, reminders }: PlanPanelProps) {
+export function PlanPanel({ orbitId, other, match, past, reminders, startOpen }: PlanPanelProps) {
   const t = useTranslations('planning')
   const router = useRouter()
   const title = useRef<HTMLHeadingElement>(null)
   const dropped = useRef(false)
   // O plano que a pessoa tinha diante de si ao abrir o formulário ou a confirmação. A tela pode se
   // atualizar por baixo, e salvar com a versão nova apagaria a mudança da outra pessoa sem aviso.
-  const [editing, setEditing] = useState<Seen>()
+  const [editing, setEditing] = useState<Seen | undefined>(
+    startOpen && match.experience === 'PENDING' ? { revision: null } : undefined,
+  )
   const [dropping, setDropping] = useState<Seen>()
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string>()

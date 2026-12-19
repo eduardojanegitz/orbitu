@@ -876,7 +876,8 @@
     },
     "report": "Denunciar",
     "close": "Fechar",
-    "paused": "A atualização automática parou. Suas mensagens continuam sendo salvas."
+    "paused": "A atualização automática parou. Suas mensagens continuam sendo salvas.",
+    "suggestion": "A roleta escolheu \"{title}\". Topa ver?"
   },
   "notifications": {
     "body": "O aviso só diz que há novidade. Na tela bloqueada, ele não cita nome, título nem mensagem.",
@@ -899,5 +900,28 @@
       "body": "Tem novidade em uma das suas órbitas.",
       "reminder": "Um plano de vocês está chegando."
     }
+  },
+  "surprise": {
+    "title": "Modo surpresa",
+    "about": "Ninguém decide? A roleta decide. Só você vê o resultado.",
+    "from": "Sortear entre",
+    "fresh": "Ainda sem data",
+    "seen": "Já realizados, para rever",
+    "among": "{count, plural, one {Só um match entra aqui. Nem precisa de sorteio.} other {# matches, todos com a mesma chance.}}",
+    "spin": "Girar",
+    "again": "Girar de novo",
+    "reveal": "Ver qual é",
+    "skip": "Pular animação",
+    "restarted": "Todos já saíram uma vez, então a volta recomeçou.",
+    "plan": "Marcar quando ver",
+    "details": "Ver detalhes",
+    "suggest": "Sugerir na conversa",
+    "slice": {
+      "season": "T{season}",
+      "episode": "E{episode}"
+    },
+    "allPlanned": "Todos os matches já têm data. Para sortear, vocês precisam de mais um.",
+    "empty": "A roleta gira com os matches de vocês, e ainda não há nenhum ativo.",
+    "discover": "Descobrir episódios"
   }
 }

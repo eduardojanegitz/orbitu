@@ -23,6 +23,7 @@ type ConversationProps = {
   /** Posição a mostrar primeiro: o card de onde a pessoa veio. */
   goTo?: number
   hideSpoilers: boolean
+  draft?: string
 }
 
 /** Distância do fim em que a conversa acompanha o que chega. */
@@ -268,7 +269,7 @@ export function Conversation(props: ConversationProps) {
             {t('arrived', { count: below })}
           </Button>
         )}
-        <Composer onSend={(text) => void after(send(text))} />
+        <Composer draft={props.draft} onSend={(text) => void after(send(text))} />
       </div>
       {chosen && (
         <MessageOptions

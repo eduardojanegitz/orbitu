@@ -73,6 +73,13 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 - O contador de não lidas é só de quem o vê.
 - A denúncia leva uma cópia só das mensagens marcadas por quem denuncia. Denunciar e bloquear valem por 30 dias depois do fim.
 
+### Modo surpresa
+
+- Sorteia entre os matches ativos e sem data, ou entre os já realizados, para rever. Dá para escolher a temporada.
+- Todos têm a mesma chance, e nenhum repete até todos saírem. Fechar a tela recomeça.
+- O servidor sorteia; a roda só mostra o resultado. Com um match só, não há sorteio.
+- Só quem girou vê, e nada é salvo. A pessoa pode marcar o plano ou levar um texto pronto à conversa, que ela mesma envia.
+
 ### Conta, idade e avisos
 
 22. O cadastro exige declarar 18 anos ou mais. Guardamos só a confirmação e o momento ([ADR 0010](adr/0010-idade.md)).
@@ -123,7 +130,8 @@ Identidade, protótipo, design system, wireframes, arquitetura, segurança e doc
 
 ### Fase 04, Cosmic Experience
 
-**Entregas:** planeta pessoal, constelação, conquistas, colecionáveis, afinidade, roleta, sons e easter eggs.
+**Entregas:** planeta pessoal, constelação, conquistas, colecionáveis, afinidade, roleta, sons e easter eggs. Detalhes no [plano](planos/fase-04.md).
+**Afinidade:** sem percentual nem faixas, que revelariam votos. No lugar, um resumo feito só de matches.
 **Aceite:** nenhuma conquista ou estatística permite deduzir voto; o sorteio é decidido antes da animação; nada pressiona a pessoa a voltar.
 
 ### Fase 05, Infinite Worlds
@@ -159,6 +167,4 @@ Apenas registradas, sem implementação antecipada: Será que você me conhece?,
 | Pesquisa de marca registrada do nome e do símbolo | Antes do lançamento |
 | Domínio próprio para e-mails | Antes de outra pessoa se cadastrar por senha |
 | Destino dos backups | Antes de usuários reais |
-| Como exibir afinidade. O blueprint define um percentual; recomendo faixas, mínimo de itens e atualização periódica, para não revelar votos | Antes da Fase 04 |
-| Regras de repetição da roleta; nomes e critérios das conquistas | Antes da Fase 04 |
 | Permissões em universos personalizados e papéis administrativos | Antes da Fase 05 |

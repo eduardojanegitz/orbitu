@@ -26,9 +26,10 @@ export default async function OursPage({
   searchParams,
 }: PageProps<'/orbitas/[id]/nossos'>) {
   const { user, access } = await requirePageOrbit((await params).id)
-  const [t, tp, orbit, matches, favorites, fresh] = await Promise.all([
+  const [t, tp, ts, orbit, matches, favorites, fresh] = await Promise.all([
     getTranslations('discover'),
     getTranslations('planning'),
+    getTranslations('surprise'),
     getOrbit(access),
     getMatches(access),
     getFavorites(access),
@@ -79,7 +80,7 @@ export default async function OursPage({
       {matches.length > 0 && (
         <>
           <p>{t('ours.body')}</p>
-          <div className="justify-self-start">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <AddressFilter
               label={tp('filter.label')}
               path={`${path}/nossos`}
@@ -90,6 +91,11 @@ export default async function OursPage({
                 ...VIEWS.map((value) => ({ value, label: tp(`filter.${value}`) })),
               ]}
             />
+            {matches.some((match) => match.active) && (
+              <Link className={buttonClass()} href={`${path}/nossos/surpresa`}>
+                {ts('title')}
+              </Link>
+            )}
           </div>
         </>
       )}
