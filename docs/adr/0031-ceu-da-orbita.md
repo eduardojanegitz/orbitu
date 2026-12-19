@@ -1,6 +1,6 @@
 # ADR 0031: Céu da órbita
 
-- **Status:** Proposta
+- **Status:** Aceita em 19/12/2026
 - **Data:** 2026-12-19
 - **Complementa:** [ADR 0022](0022-match-e-spoilers.md) e [ADR 0024](0024-nossos-e-planos.md)
 

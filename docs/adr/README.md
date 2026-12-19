@@ -34,4 +34,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0028 | [Lembretes e agendador](0028-lembretes.md) | Aceita em 18/12/2026 |
 | 0029 | [Prova da Fase 03](0029-prova-da-fase-03.md) | Aceita em 19/12/2026 |
 | 0030 | [Modo surpresa](0030-modo-surpresa.md) | Aceita em 19/12/2026 |
-| 0031 | [Céu da órbita](0031-ceu-da-orbita.md) | Proposta |
+| 0031 | [Céu da órbita](0031-ceu-da-orbita.md) | Aceita em 19/12/2026 |
