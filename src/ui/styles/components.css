@@ -611,8 +611,9 @@
     padding: 5px;
   }
   .nav :is(a, button) {
+    /* Partes iguais, até um nome precisar de mais. */
     flex: 1;
-    min-width: 0;
+    min-width: min-content;
     min-height: 60px;
     border: 0;
     background: none;
@@ -624,7 +625,7 @@
     font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
-    padding: 4px 0;
+    padding: 4px 2px;
     text-decoration: none;
   }
   .nav svg {
@@ -998,6 +999,10 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       box-shadow: none;
+    }
+    .nav-orbit a {
+      min-width: 0;
+      padding-inline: 0;
     }
     .composer-dock {
       bottom: 0;

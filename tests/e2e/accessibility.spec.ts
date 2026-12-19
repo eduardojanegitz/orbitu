@@ -80,7 +80,11 @@ const broken = (page: Page) =>
   })
 
 const ADJUST = {
-  'tela de 320 px': async (page: Page) => page.setViewportSize({ width: 320, height: 640 }),
+  // Com uma folga de 3% na letra: cada sistema desenha a fonte com uma largura um pouco diferente.
+  'tela de 320 px': async (page: Page) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.evaluate(() => void (document.documentElement.style.letterSpacing = '.03em'))
+  },
   // Escala do texto do navegador ou do aparelho.
   'texto em 200%': async (page: Page) =>
     page.evaluate(() => void (document.documentElement.style.fontSize = '200%')),
