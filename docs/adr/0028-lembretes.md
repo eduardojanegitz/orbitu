@@ -1,6 +1,6 @@
 # ADR 0028: Lembretes e agendador
 
-- **Status:** Proposta
+- **Status:** Aceita em 18/12/2026
 - **Data:** 2026-12-18
 - **Conclui:** [ADR 0007](0007-agendamento.md)
 - **Complementa:** [ADR 0024](0024-nossos-e-planos.md) e [ADR 0027](0027-notificacoes.md)
