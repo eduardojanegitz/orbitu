@@ -16,6 +16,9 @@ export const CONTRAST_PAIRS: [fg: string, bg: string, min: number, use: string][
   ['text', 'danger-surface', 4.5, 'Texto em aviso de erro'],
   ['success', 'bg', 4.5, 'Confirmação na página'],
   ['text', 'success-surface', 4.5, 'Texto em aviso de sucesso'],
+  ['on-sky', 'sky', 4.5, 'Foco e contornos no céu'],
+  ['highlight', 'sky', 3, 'Estrelas no céu'],
+  ['companion', 'sky', 3, 'Linhas da constelação'],
   ['line', 'bg', 3, 'Contorno de controles na página'],
   ['line', 'surface', 3, 'Contorno de controles em cards'],
 ]

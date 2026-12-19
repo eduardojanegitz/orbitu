@@ -113,6 +113,7 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
     ['nossos', `${at}/nossos`],
     ['plano', `${at}/nossos/${id}`],
     ['formulario', `${at}/nossos/${id}`, (page) => button(page, 'Mudar plano').click()],
+    ['ceu', `${at}/nossos/ceu`, (page) => page.locator('.sky-star').first().click()],
     [
       'surpresa',
       `${at}/nossos/surpresa`,

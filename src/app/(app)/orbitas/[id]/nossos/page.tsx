@@ -9,6 +9,7 @@ import { RefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { arrange, parseView, VIEWS } from '@/modules/planning/ours'
+import { OursViews } from '@/modules/planning/ui/ours-views'
 import { PlanTime } from '@/modules/planning/ui/plan-time'
 import { AddressFilter } from '@/ui/address-filter'
 import { buttonClass } from '@/ui/button'
@@ -76,7 +77,10 @@ export default async function OursPage({
     <div className="grid gap-4">
       <RefreshOnReturn />
       <MatchesSeen orbitId={orbit.id} count={fresh} />
-      <h1 className="text-(length:--text-heading)">{t('ours.title')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <h1 className="text-(length:--text-heading)">{t('ours.title')}</h1>
+        {matches.length > 0 && <OursViews path={`${path}/nossos`} view="list" />}
+      </div>
       {matches.length > 0 && (
         <>
           <p>{t('ours.body')}</p>

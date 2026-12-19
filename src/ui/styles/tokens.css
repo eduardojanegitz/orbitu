@@ -13,6 +13,8 @@
   --color-companion: var(--palette-orbit-lavender);
   --color-on-vivid: var(--palette-deep-cosmos);
   --color-vote-no: var(--palette-cosmic-cream);
+  --color-sky: var(--palette-deep-cosmos); /* o céu é escuro nos dois temas */
+  --color-on-sky: var(--palette-cosmic-cream);
   --color-danger-fill: #a92a17; /* fixo: no Night, o vermelho claro se confundia com o coral */
   --color-on-danger: #fff9ec;
 

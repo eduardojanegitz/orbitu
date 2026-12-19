@@ -923,5 +923,27 @@
     "allPlanned": "Todos os matches já têm data. Para sortear, vocês precisam de mais um.",
     "empty": "A roleta gira com os matches de vocês, e ainda não há nenhum ativo.",
     "discover": "Descobrir episódios"
+  },
+  "sky": {
+    "title": "O céu de vocês",
+    "views": {
+      "label": "Ver como",
+      "list": "Lista",
+      "sky": "Céu"
+    },
+    "summary": "{matches, plural, =0 {Nenhum match ativo agora} one {# match} other {# matches}}{seen, plural, =0 {} one {, # já visto} other {, # já vistos}}.",
+    "richest": "A temporada {season} é a que mais rendeu.",
+    "season": "Temporada {season}",
+    "stars": "Estrelas da temporada {season}",
+    "hint": "Toque em uma estrela para ver qual é.",
+    "open": "Abrir match",
+    "legend": "O que cada estrela mostra",
+    "states": {
+      "pending": "Sem data",
+      "planned": "Planejado",
+      "completed": "Realizado",
+      "inactive": "Não está mais ativo"
+    },
+    "empty": "O céu ainda está vazio. Cada match de vocês acende uma estrela."
   }
 }

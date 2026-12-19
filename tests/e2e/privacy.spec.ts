@@ -36,6 +36,7 @@ const places = (orbit: string, items: string[]) =>
     ...reads,
     '/orbitas/[id]/descobrir?temporada=1',
     '/orbitas/[id]/votos?temporada=1',
+    '/orbitas/[id]/nossos/ceu?temporada=1',
     '/api/orbits/[id]/deck?season=2',
   ]
     .flatMap((path) =>
@@ -173,6 +174,7 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   const matched = await look(lia)
   const changed = Object.keys(matched).filter((path) => matched[path] !== beforeMatch[path])
   expect(changed).toContain(`/orbitas/${orbit}/nossos`)
+  expect(changed).toContain(`/orbitas/${orbit}/nossos/ceu`)
   expect(changed).toContain('/api/account/export')
   expect(changed).toContain(`/orbitas/${orbit}/chat`)
   // Os canais também funcionam: o match sai uma vez em cada um.

@@ -376,6 +376,122 @@
   .favorite[aria-busy='true'] {
     cursor: progress;
   }
+  /* Escolhas que mudam de endereço */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 700;
+  }
+  .pills > span {
+    margin-right: var(--space-1);
+  }
+  .pills a {
+    display: grid;
+    place-items: center;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 4px 16px;
+    border: var(--stroke) solid var(--color-line);
+    border-radius: var(--radius-round);
+    background: var(--color-surface);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .pills a:hover {
+    text-decoration: underline;
+  }
+  .pills [aria-current] {
+    background: var(--color-highlight);
+    color: var(--color-on-vivid);
+    font-weight: 700;
+  }
+  /* O céu da órbita: a prancha e, ao lado ou embaixo, a estrela escolhida. */
+  .sky-layout {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .sky {
+    position: relative;
+    width: 100%;
+    max-width: 27rem;
+    border-radius: var(--radius-card);
+    background: var(--color-sky);
+    overflow: hidden;
+  }
+  .sky > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* No Night, a prancha quase some no fundo: o contorno fica por cima, sem roubar espaço. */
+  .sky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--stroke-strong) solid var(--color-line);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .sky-star {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+  }
+  /* Maior que o sol e o anel da estrela, para não se confundir com eles. */
+  .sky-star[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border: var(--stroke-strong) solid var(--color-on-sky);
+    border-radius: 50%;
+  }
+  .sky-star:focus-visible {
+    outline: 4px solid var(--color-highlight);
+    outline-offset: 9px;
+  }
+  /* Altura reservada: escolher não empurra o que vem depois. */
+  .sky-info {
+    display: grid;
+    align-content: start;
+    min-height: 8.5rem;
+  }
+  .sky-info h2 {
+    font-size: var(--text-title);
+  }
+  .sky-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+  }
+  .sky-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .sky-legend svg {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: var(--radius-field);
+    background: var(--color-sky);
+  }
+  @container orbit (min-width: 46em) {
+    .sky-layout {
+      grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+    .sky-legend {
+      display: grid;
+    }
+  }
   /* Modo surpresa: a roda e, ao lado ou embaixo, o resultado em texto. */
   .surprise {
     display: grid;

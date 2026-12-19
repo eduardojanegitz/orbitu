@@ -73,6 +73,13 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 - O contador de não lidas é só de quem o vê.
 - A denúncia leva uma cópia só das mensagens marcadas por quem denuncia. Denunciar e bloquear valem por 30 dias depois do fim.
 
+### Céu da órbita
+
+- Os mesmos matches de Nossos, como constelação, uma por temporada. Nossos alterna entre Lista e Céu.
+- Cada episódio tem um lugar fixo, que não diz quando o match aconteceu.
+- A estrela mostra o estado: sem data, planejado, realizado ou não mais ativo.
+- O resumo usa só matches: quantos são, quantos já foram vistos e qual temporada mais rendeu.
+
 ### Modo surpresa
 
 - Sorteia entre os matches ativos e sem data, ou entre os já realizados, para rever. Dá para escolher a temporada.
