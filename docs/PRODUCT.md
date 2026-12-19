@@ -78,7 +78,7 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 22. O cadastro exige declarar 18 anos ou mais. Guardamos só a confirmação e o momento ([ADR 0010](adr/0010-idade.md)).
 23. O onboarding é "Aprender jogando": três votos de treino, match de treino, privacidade e criação da órbita. Pode ser pulado e revisto. Nada dele é salvo.
 24. O perfil só é visível para quem divide uma órbita. Não há busca de pessoas.
-25. O pedido de notificação aparece na tela do convite. A tela bloqueada mostra texto genérico.
+25. O pedido de notificação aparece na tela do convite. A tela bloqueada mostra texto genérico, sem nome, título nem hora. Cada pessoa liga ou desliga match, mensagens (com planos e convites) e lembretes. Voto sem match, favorito, leitura, reação e match desfeito nunca avisam.
 26. Sinopse e imagem podem ser ocultadas, por escolha de cada pessoa, e mostradas item a item. Os títulos continuam visíveis.
 
 ## Roadmap e critérios de aceite

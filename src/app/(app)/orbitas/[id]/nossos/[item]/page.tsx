@@ -9,6 +9,7 @@ import { FavoriteButton } from '@/modules/discovery/ui/favorite-button'
 import { MatchesSeen } from '@/modules/discovery/ui/matches-seen'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
+import { areRemindersOn } from '@/modules/planning/reminders'
 import { PlanPanel } from '@/modules/planning/ui/plan-panel'
 import { serverNow } from '@/platform/clock'
 
@@ -47,6 +48,7 @@ export default async function MatchPage({ params }: PageProps<'/orbitas/[id]/nos
           experience: match.experience,
           plan: match.plan,
         }}
+        reminders={areRemindersOn()}
         past={!!match.plan && match.plan.startsAt.getTime() <= serverNow()}
       />
       <Link

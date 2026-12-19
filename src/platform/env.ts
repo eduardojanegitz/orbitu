@@ -39,6 +39,9 @@ const schema = z
     ),
     // Porta do serviço de push falso dos testes, em localhost. Proibida na Vercel.
     PUSH_TEST_PORT: optional.pipe(z.string().regex(/^\d+$/).optional()),
+    // Agendador dos lembretes (workers/reminders) e o segredo que os dois lados usam.
+    SCHEDULER_URL: optional.pipe(z.url({ protocol: /^https?$/ }).optional()),
+    SCHEDULER_SECRET: optional.pipe(z.string().min(32).optional()),
     // Autentica o cron diário. Na Vercel é obrigatório.
     CRON_SECRET: optional.pipe(z.string().min(32).optional()),
     VERCEL: optional,
@@ -47,6 +50,8 @@ const schema = z
     const fail = (name: string) => ctx.addIssue({ code: 'custom', path: [name], message: name })
     if (env.GOOGLE_CLIENT_ID && !env.GOOGLE_CLIENT_SECRET) fail('GOOGLE_CLIENT_SECRET')
     if (env.GOOGLE_CLIENT_SECRET && !env.GOOGLE_CLIENT_ID) fail('GOOGLE_CLIENT_ID')
+    if (env.SCHEDULER_URL && !env.SCHEDULER_SECRET) fail('SCHEDULER_SECRET')
+    if (env.SCHEDULER_SECRET && !env.SCHEDULER_URL) fail('SCHEDULER_URL')
     if (env.EMAIL_TRANSPORT === 'resend') {
       if (!env.RESEND_API_KEY) fail('RESEND_API_KEY')
       if (!env.EMAIL_FROM) fail('EMAIL_FROM')
@@ -55,6 +60,8 @@ const schema = z
       if (env.EMAIL_TRANSPORT === 'capture') fail('EMAIL_TRANSPORT')
       if (!env.APP_URL.startsWith('https://')) fail('APP_URL')
       if (!env.CRON_SECRET) fail('CRON_SECRET')
+      // O segredo vai junto em cada pedido.
+      if (env.SCHEDULER_URL?.startsWith('http:')) fail('SCHEDULER_URL')
       if (env.ABLY_TEST_PORT) fail('ABLY_TEST_PORT')
       if (env.PUSH_TEST_PORT) fail('PUSH_TEST_PORT')
     }

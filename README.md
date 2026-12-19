@@ -83,6 +83,16 @@ python -m http.server 4173 --bind 127.0.0.1 --directory docs
 
 Next.js, React, TypeScript, Neon PostgreSQL, Prisma, Better Auth, Ably, Tailwind, Motion, GSAP, Cloudflare R2, Resend, TMDB, Sentry, Vercel e GitHub Actions. As versões estão no [ADR 0002](docs/adr/0002-versoes-e-bibliotecas.md).
 
+## Avisos e lembretes
+
+Opcionais. Os avisos no aparelho precisam de `VAPID_PRIVATE_KEY`, no `.env.local`:
+
+```powershell
+node -e "console.log(require('web-push').generateVAPIDKeys().privateKey)"
+```
+
+Os lembretes precisam também do [agendador](workers/reminders/README.md). `DATABASE_URL_UNPOOLED`, no `.env.local`, é sempre a do banco local: os comandos de migration a usam.
+
 ## Tempo real
 
 Opcional. Sem a chave, as telas se atualizam ao abrir, ao voltar à aba e pelo botão da conversa.

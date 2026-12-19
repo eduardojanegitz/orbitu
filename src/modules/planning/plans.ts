@@ -1,8 +1,11 @@
 import { addPlanCard } from '@/modules/chat/cards'
 import { setExperience } from '@/modules/discovery/matches'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
+import { announce } from '@/modules/orbits/events'
+import { runInBackground } from '@/platform/background'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
+import { areRemindersOn, scheduleReminder } from './reminders'
 import { MAX_YEARS, type PlanInput } from './rules'
 import { toInstant } from './time'
 
@@ -37,20 +40,33 @@ export async function savePlan(access: OrbitAccess, input: PlanInput, now = Date
   latest.setUTCFullYear(latest.getUTCFullYear() + MAX_YEARS)
   if (!startsAt || startsAt.getTime() <= now || startsAt > latest)
     throw new HttpError(400, 'PLAN_TIME')
+  const remind = !!input.remind && areRemindersOn()
+  let saved: { revision: string; startsAt: Date } | undefined
   await change(access, input.itemId, async (tx, { id, experience, plan }) => {
     if (experience === 'COMPLETED') throw changed()
+    const sameTime = plan?.startsAt.getTime() === startsAt.getTime()
     // Nova tentativa de um envio cuja resposta se perdeu.
-    if (plan?.startsAt.getTime() === startsAt.getTime()) return
+    if (sameTime && plan.remind === remind) return
     if ((plan?.revision ?? null) !== input.revision) throw changed()
-    const data = { startsAt, timeZone: input.timeZone, revision: crypto.randomUUID() }
+    saved = { startsAt, revision: crypto.randomUUID() }
+    const data = {
+      ...saved,
+      timeZone: input.timeZone,
+      remind,
+      scheduledAt: null,
+      remindedAt: null,
+    }
     await tx.plan.upsert({
       where: { matchId: id },
       create: { matchId: id, ...data },
       update: data,
     })
     await setExperience(tx, id, 'PLANNED')
-    await addPlanCard(tx, access, id, plan ? 'PLAN_CHANGED' : 'PLAN_SET', startsAt)
+    // Só o lembrete mudou: as telas se atualizam, sem card repetindo a mesma data.
+    if (sameTime) await announce(tx, access.orbitId)
+    else await addPlanCard(tx, access, id, plan ? 'PLAN_CHANGED' : 'PLAN_SET', startsAt)
   })
+  if (saved && remind) runInBackground(scheduleReminder(saved))
 }
 
 export const cancelPlan = (

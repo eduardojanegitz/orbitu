@@ -77,7 +77,7 @@ erDiagram
 | VOTE | Único (órbita, vaga, item); LIKE, DISLIKE ou MAYBE; guarda só o valor atual, sem histórico | 02 |
 | MATCH | Único (órbita, item); `matchStatus` e `experienceStatus` separados | 02 |
 | OUTBOX_EVENT | Gravado na mesma transação da mudança que o originou. Guardado por 7 dias | 02 |
-| PLAN | Um por match; instante em UTC, fuso de quem marcou e uma versão que muda a cada gravação ([ADR 0024](adr/0024-nossos-e-planos.md)) | 03 |
+| PLAN | Um por match; instante em UTC, fuso de quem marcou e uma versão que muda a cada gravação ([ADR 0024](adr/0024-nossos-e-planos.md)) e serve de código do lembrete ([ADR 0028](adr/0028-lembretes.md)) | 03 |
 | FAVORITE | Único (match, vaga); sem data. Sai com a pessoa | 03 |
 | MESSAGE | Posição única na órbita; código do cliente único por pessoa, para reenvio seguro; campos conferidos por tipo; um só card por match ([ADR 0025](adr/0025-conversa.md)) | 03 |
 | MESSAGE_REACTION | Uma por pessoa em cada mensagem, entre seis | 03 |
@@ -151,7 +151,7 @@ Conferidos na documentação oficial em 17/12/2026.
 | Ably Free | 6 milhões de mensagens por mês, 500 conexões | Suficiente; avisos pequenos |
 | Resend Free | 100 e-mails por dia, 3.000 por mês | Cadastros por e-mail limitados por dia |
 | Resend sem domínio | Só envia para o e-mail do dono da conta | **Cadastro por senha de outras pessoas exige domínio próprio** |
-| Cloudflare Workers Free | 100 mil requisições por dia; Durable Objects com SQLite incluídos | Candidato para lembretes pontuais |
+| Cloudflare Workers Free | 100 mil requisições por dia; Durable Objects com SQLite incluídos | Lembretes: um alarme por plano, em `workers/reminders` |
 | TMDB | Uso não comercial, cache de até 6 meses, atribuição | Ressincronizar antes disso; imagens sem filtro nem recorte automático |
 
 ## Cache e uso offline
@@ -173,6 +173,7 @@ Conferidos na documentação oficial em 17/12/2026.
 | Serviço | Comportamento |
 |---|---|
 | Ably | Votos e mensagens continuam salvos. O app avisa que a atualização automática parou e oferece atualizar |
+| Agendador (Cloudflare) | O plano vale sem lembrete; a tarefa diária agenda o que faltou |
 | Serviço de push | O aviso se perde, sem nova tentativa; os contadores no app continuam |
 | Resend | O cadastro por senha informa que o envio está indisponível; Google continua |
 | TMDB | Usa o catálogo já sincronizado e registra a falha |
@@ -181,7 +182,6 @@ Conferidos na documentação oficial em 17/12/2026.
 
 ## Pontos a lembrar nas próximas fases
 
-- O lembrete da 3.5 deve usar a versão do plano (`revision`) para descartar avisos de planos que já mudaram.
 - Um toque em botão antes de o JavaScript carregar é guardado e entregue quando a tela fica pronta ([ADR 0023](adr/0023-prova-da-fase-02.md)). Os tempos foram medidos com aparelho lento simulado; falta um celular real.
 - A constelação é derivada dos matches; não precisa de tabela própria.
 - Conversa é uma por órbita, então a órbita já a identifica.

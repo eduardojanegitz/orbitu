@@ -80,7 +80,7 @@ test('mensagem, reação, contador, match e plano chegam sem recarregar', async 
   await button(teo, 'Marcar quando ver').click()
   const year = new Date().getFullYear() + 1
   await teo.getByLabel('Data').fill(`${year}-03-10`)
-  await teo.getByLabel('Horário').fill('21:00')
+  await teo.getByLabel('Horário', { exact: true }).fill('21:00')
   const plan = { itemId: id, date: `${year}-01-20`, time: '20:00', timeZone: 'America/Sao_Paulo' }
   expect(await post(lia, orbit, 'plan', { ...plan, revision: null })).toBe(200)
   await expect(teo.getByText(/20 de jan/)).toBeVisible()

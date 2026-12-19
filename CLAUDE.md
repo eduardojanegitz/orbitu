@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.4 aprovadas. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.4 aprovadas; 3.5 pronta, à espera de aprovação, sem agendador publicado. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -67,7 +67,7 @@ npm run dev
 npm run check
 ```
 
-`check` repete o CI: formatação, lint, tipos, unidade, integração, build e navegador. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
+`check` repete o CI: formatação, lint, tipos, unidade, integração, agendador, build e navegador. Antes da primeira vez, `npm ci --prefix workers/reminders`. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
 
 - Testes usam o banco `orbitu_test` e gravam e-mails em `.mail-test/`. Localmente, os e-mails ficam em `.mail/` e em http://localhost:3000/dev/emails.
 - Rota do Better Auth só existe se estiver na lista de `src/modules/identity/auth-routes.ts`, com os campos que pode devolver. Ao atualizar a biblioteca, releia o ADR 0013.
@@ -84,7 +84,8 @@ npm run check
 - Planos passam por `src/modules/planning/plans.ts`: versão (`revision`) contra mudança simultânea, e o fuso de quem marcou nunca sai do servidor. Hora na tela é com `PlanTime` ([ADR 0024](docs/adr/0024-nossos-e-planos.md)).
 - Conversa: módulo `chat` ([ADR 0025](docs/adr/0025-conversa.md)). Mensagem nova só por `append` (`cards.ts`), com a órbita travada. Card nasce na transação do match ou do plano; plano que cai por mudança de voto não gera card. Hora do card de match e posição de leitura nunca saem do servidor.
 - Tempo real ([ADR 0026](docs/adr/0026-tempo-real.md)): `announce` (`src/modules/orbits/events.ts`) grava o aviso na transação, só para o que os dois podem ver, e `changeOrbit` publica depois. Voto sem match, favorito, leitura e match desfeito nunca avisam. Tela que precisa se atualizar usa `useLiveNotice` ou `useRefreshOnReturn` e relê a API. Testes usam `tests/support/fake-ably.ts`; só `npm run test:ably`, a pedido, usa o Ably real.
-- Notificações ([ADR 0027](docs/adr/0027-notificacoes.md)): `notifyOther` anota o aviso na transação e `changeOrbit` o envia depois. Um texto só para tudo. Inscrição é da sessão. Chave nova em `VAPID_PRIVATE_KEY`; testes usam `PUSH_TEST_PORT`. `public/sw.js` nunca guarda página nem resposta.
+- Notificações ([ADR 0027](docs/adr/0027-notificacoes.md)): `notifyOther` anota o aviso na transação e `changeOrbit` o envia depois. Um texto só para tudo, menos o lembrete. Inscrição é da sessão. Chave nova em `VAPID_PRIVATE_KEY`; testes usam `PUSH_TEST_PORT`. `public/sw.js` nunca guarda página nem resposta.
+- Lembretes ([ADR 0028](docs/adr/0028-lembretes.md)): `src/modules/planning/reminders.ts` e o Worker em `workers/reminders`, pacote separado, testado por `npm run test:scheduler`. O código do alarme é a `revision` do plano, e o agendador nunca recebe outro dado. Toda gravação de plano cria uma versão nova.
 - Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
 - Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.

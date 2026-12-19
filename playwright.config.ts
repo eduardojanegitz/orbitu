@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { FAKE_KEY, FAKE_PORT } from './tests/support/fake-ably'
+import { FAKE_KEY, FAKE_PORT, SCHEDULER_SECRET } from './tests/support/fake-ably'
 import { TEST_VAPID_KEY } from './tests/support/push-device'
 import { testEnv } from './tests/support/test-env'
 
@@ -32,6 +32,8 @@ export default defineConfig({
         ABLY_TEST_PORT: String(FAKE_PORT),
         VAPID_PRIVATE_KEY: TEST_VAPID_KEY,
         PUSH_TEST_PORT: String(FAKE_PORT),
+        SCHEDULER_URL: `http://localhost:${FAKE_PORT}`,
+        SCHEDULER_SECRET,
       },
     },
   ],

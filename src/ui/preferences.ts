@@ -8,6 +8,7 @@ type Preference =
   | { hideSpoilers: boolean }
   | { notifyMatches: boolean }
   | { notifyMessages: boolean }
+  | { notifyReminders: boolean }
 
 // Uma gravação por vez, para a última escolha ser também a última a chegar.
 let last: Promise<unknown> = Promise.resolve()

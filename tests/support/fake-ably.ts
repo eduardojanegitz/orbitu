@@ -4,10 +4,12 @@ import { WebSocketServer, type WebSocket } from 'ws'
 
 /**
  * O mínimo do Ably, em localhost: confere chave e token de verdade, entrega avisos e sabe falhar.
- * Em `/push`, faz também o papel do serviço de push do navegador. Nenhum teste fala com os reais.
+ * Em `/push`, faz também o papel do serviço de push do navegador e, em `/reminders`, o do agendador,
+ * que o verdadeiro prova em `workers/reminders`. Nenhum teste fala com os reais.
  */
 export const FAKE_KEY = 'teste.chave:segredo-do-ably-falso'
 export const FAKE_PORT = 3199
+export const SCHEDULER_SECRET = 'segredo-do-agendador-so-para-testes'
 
 // Números do protocolo do Ably.
 const CONNECTED = 4
@@ -49,6 +51,10 @@ export async function startFakeAbly(port = FAKE_PORT) {
   const pushes: Record<string, { headers: IncomingMessage['headers']; data: Buffer }[]> = {}
   const pushStatus: Record<string, number> = {}
 
+  /** Os pedidos ao agendador, e quantos dos próximos falham. */
+  const alarms: { code: string; at: number }[] = []
+  const scheduler = { failures: 0 }
+
   const body = async (request: IncomingMessage) => {
     let text = ''
     for await (const chunk of request) text += chunk
@@ -76,6 +82,12 @@ export async function startFakeAbly(port = FAKE_PORT) {
       }
       return reply(201)
     }
+    if (area === 'reminders' && request.method === 'PUT') {
+      if (request.headers.authorization !== `Bearer ${SCHEDULER_SECRET}`) return reply(401)
+      if (scheduler.failures-- > 0) return reply(503)
+      alarms.push(await body(request))
+      return reply(204)
+    }
     if (area === 'push') {
       const chunks: Buffer[] = []
       for await (const chunk of request) chunks.push(chunk as Buffer)
@@ -83,6 +95,7 @@ export async function startFakeAbly(port = FAKE_PORT) {
       return reply(pushStatus[name!] ?? 201)
     }
     // Controles dos testes.
+    if (area === 'test' && action === 'alarms') return reply(200, alarms)
     if (area === 'test' && action === 'pushes') return reply(200, pushes[name!]?.length ?? 0)
     if (area === 'test') {
       if (action === 'notices') return reply(200, notices[name!] ?? [])
@@ -148,6 +161,8 @@ export async function startFakeAbly(port = FAKE_PORT) {
     failing,
     pushes,
     pushStatus,
+    alarms,
+    scheduler,
     stop: () => {
       for (const { socket } of clients) socket.terminate()
       sockets.close()

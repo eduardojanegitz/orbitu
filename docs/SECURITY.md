@@ -87,6 +87,7 @@ Cada cliente só recebe permissão de leitura no canal da órbita em que está. 
 - O texto é um só para qualquer novidade e vai cifrado até o aparelho.
 - A inscrição pertence à sessão: termina com ela, no banco, mesmo que o navegador guarde a cópia dele.
 - O servidor só envia a endereços dos serviços de push conhecidos. Com o endereço e as chaves de um aparelho não se envia nada sem a nossa chave privada.
+- O agendador dos lembretes só recebe um código aleatório e uma hora. `SCHEDULER_SECRET` vale nos dois sentidos: se vazar, troque na Vercel e na Cloudflare. Com ele dá para antecipar um lembrete de quem se conhece o código, não para ler nada.
 - Se `VAPID_PRIVATE_KEY` vazar: gere outra. Todos precisam ativar os avisos de novo.
 
 ## Arquivos
@@ -110,6 +111,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | Votos, favoritos, matches, planos (com o fuso de quem marcou), mensagens, reações e posição de leitura | Funcionamento do produto | Neon |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
 | IP e código da pessoa com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
+| Código e hora do lembrete | Avisar perto do horário | Neon; Cloudflare, sem ligação com a conta |
 | Inscrição de push e hora de cada aviso | Avisos escolhidos pela pessoa | Neon; serviço de push do navegador (Google, Apple, Mozilla ou Microsoft) |
 
 As bases legais serão definidas na consulta jurídica.

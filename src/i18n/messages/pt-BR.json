@@ -499,7 +499,7 @@
       },
       "services": {
         "title": "Serviços que usamos",
-        "body": "A Vercel hospeda o app e o Neon guarda os dados. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens. Se você ativa os avisos no aparelho, o serviço do navegador (Google, Apple, Mozilla ou Microsoft) entrega um aviso cifrado: sabe quando ele chegou, não o que diz."
+        "body": "A Vercel hospeda o app e o Neon guarda os dados. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens. Se você ativa os avisos no aparelho, o serviço do navegador (Google, Apple, Mozilla ou Microsoft) entrega um aviso cifrado: sabe quando ele chegou, não o que diz. Se um plano tem lembrete, a Cloudflare guarda um código aleatório e a hora de avisar, sem dizer de quem nem do quê."
       },
       "rules": {
         "title": "Regras de uso",
@@ -797,7 +797,9 @@
       "zone": "{zone}. Cada pessoa vê no próprio fuso.",
       "submit": "Salvar plano",
       "busy": "Salvando…",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "remind": "Lembrar perto do horário",
+      "remindHint": "Cerca de 1 hora antes ou, se faltar menos que isso, na hora marcada. Chega a quem de vocês ativou os avisos no aparelho."
     },
     "drop": {
       "open": "Desmarcar",
@@ -817,7 +819,8 @@
       "favoritesOnly": "Só você vê seus favoritos no app.",
       "empty": "Nenhum match com este filtro."
     },
-    "chat": "Ver na conversa"
+    "chat": "Ver na conversa",
+    "reminder": "Com lembrete perto do horário."
   },
   "chat": {
     "title": "Conversa",
@@ -889,10 +892,12 @@
     "categories": "O que avisar",
     "notifyMatches": "Novo match",
     "notifyMessages": "Mensagens, planos e convites",
+    "notifyReminders": "Lembretes de planos",
     "categoriesHint": "Vale para todos os seus aparelhos, na hora.",
     "push": {
       "title": "Orbitu",
-      "body": "Tem novidade em uma das suas órbitas."
+      "body": "Tem novidade em uma das suas órbitas.",
+      "reminder": "Um plano de vocês está chegando."
     }
   }
 }

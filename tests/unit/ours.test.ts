@@ -15,7 +15,7 @@ const make = (
   image: null,
   active,
   experience,
-  plan: day ? { startsAt: new Date(Date.UTC(2027, 0, day)), revision: id } : null,
+  plan: day ? { startsAt: new Date(Date.UTC(2027, 0, day)), revision: id, remind: false } : null,
 })
 const matches = [
   make('visto', 'COMPLETED'),

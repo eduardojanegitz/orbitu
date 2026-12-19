@@ -29,7 +29,7 @@ const shape = {
     select: {
       status: true,
       experience: true,
-      plan: { select: { startsAt: true, revision: true } },
+      plan: { select: { startsAt: true, revision: true, remind: true } },
       item: true,
     },
   },

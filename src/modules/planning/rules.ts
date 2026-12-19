@@ -17,8 +17,9 @@ export const planSchema = z.object({
   ...planFields,
   timeZone: z.string().max(64).refine(isTimeZone),
   revision,
+  remind: z.boolean().default(false),
 })
-export type PlanInput = z.infer<typeof planSchema>
+export type PlanInput = z.input<typeof planSchema>
 
 export const cancelSchema = z.object({ itemId: z.uuid(), revision: z.uuid() })
 export const experienceSchema = z.object({ itemId: z.uuid(), completed: z.boolean() })

@@ -3,6 +3,7 @@ import { requirePageUser } from '@/modules/identity/current-user'
 import { getDeviceEndpoint } from '@/modules/notifications/devices'
 import { CategorySwitch } from '@/modules/notifications/ui/category-switch'
 import { DeviceSwitch } from '@/modules/notifications/ui/device-switch'
+import { areRemindersOn } from '@/modules/planning/reminders'
 import { isPushOn, pushPublicKey } from '@/platform/push'
 import { BackToYou } from '../back-link'
 
@@ -33,6 +34,9 @@ export default async function NotificationsPage() {
             <h2 className="text-(length:--text-title)">{t('notifications.categories')}</h2>
             <CategorySwitch category="notifyMatches" initial={user.notifyMatches} />
             <CategorySwitch category="notifyMessages" initial={user.notifyMessages} />
+            {areRemindersOn() && (
+              <CategorySwitch category="notifyReminders" initial={user.notifyReminders} />
+            )}
             <p className="text-muted">{t('notifications.categoriesHint')}</p>
           </section>
         </>

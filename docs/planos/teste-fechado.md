@@ -35,6 +35,8 @@ Para gerar um segredo:
 node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
 ```
 
+`SCHEDULER_URL` e `SCHEDULER_SECRET` também são opcionais, e só fazem sentido depois de [publicar o agendador](../../workers/reminders/README.md). Sem elas, não há lembretes.
+
 Para gerar a `VAPID_PRIVATE_KEY`:
 
 ```powershell

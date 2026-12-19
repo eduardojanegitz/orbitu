@@ -40,6 +40,7 @@ export const preferencesSchema = z
     hideSpoilers: z.boolean(),
     notifyMatches: z.boolean(),
     notifyMessages: z.boolean(),
+    notifyReminders: z.boolean(),
   })
   .partial()
   .refine((changes) => Object.keys(changes).length > 0)

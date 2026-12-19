@@ -20,12 +20,14 @@ type PlanPanelProps = {
   match: Pick<MatchDetail, 'id' | 'active' | 'experience' | 'plan'>
   /** O horário marcado já passou, pelo relógio do servidor. */
   past: boolean
+  /** Este ambiente tem lembretes. */
+  reminders: boolean
 }
 
 type Seen = { revision: string | null; outdated?: boolean }
 
 /** O plano da dupla. A tela só muda com a resposta do servidor, que é de quem salvou por último. */
-export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
+export function PlanPanel({ orbitId, other, match, past, reminders }: PlanPanelProps) {
   const t = useTranslations('planning')
   const router = useRouter()
   const title = useRef<HTMLHeadingElement>(null)
@@ -84,6 +86,7 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
             <PlanTime startsAt={plan.startsAt} zone />
           </p>
         )}
+        {plan?.remind && reminders && !past && <p>{t('reminder')}</p>}
         {active && (
           <p>
             {completed
@@ -97,6 +100,7 @@ export function PlanPanel({ orbitId, other, match, past }: PlanPanelProps) {
       {active && editing && !completed ? (
         <PlanForm
           startsAt={plan?.startsAt}
+          remind={reminders ? (plan?.remind ?? true) : undefined}
           onCancel={stop}
           onSave={async (values) => {
             const code = await send('plan', {

@@ -6,7 +6,13 @@ import { useToast } from '@/ui/feedback'
 import { Switch } from '@/ui/fields'
 import { useSavePreference } from '@/ui/preferences'
 
-type Category = 'notifyMatches' | 'notifyMessages'
+type Category = 'notifyMatches' | 'notifyMessages' | 'notifyReminders'
+
+const change = {
+  notifyMatches: (on: boolean) => ({ notifyMatches: on }),
+  notifyMessages: (on: boolean) => ({ notifyMessages: on }),
+  notifyReminders: (on: boolean) => ({ notifyReminders: on }),
+}
 
 /** Vale na hora, em todos os aparelhos. Se não for salva, a chave volta. */
 export function CategorySwitch({ category, initial }: { category: Category; initial: boolean }) {
@@ -17,8 +23,7 @@ export function CategorySwitch({ category, initial }: { category: Category; init
   const [on, setOn] = useState(initial)
   const choose = async (next: boolean) => {
     setOn(next)
-    const change = category === 'notifyMatches' ? { notifyMatches: next } : { notifyMessages: next }
-    if (await save(change)) return
+    if (await save(change[category](next))) return
     setOn(!next)
     toast(tp('notSaved'))
   }

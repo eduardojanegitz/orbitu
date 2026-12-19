@@ -60,7 +60,7 @@ describe('planos', () => {
     expect((await save(lia, 2)).status).toBe(200)
     const first = await seen()
     expect(first).toMatchObject({ experience: 'PLANNED', active: true })
-    expect(Object.keys(first.plan!).sort()).toEqual(['revision', 'startsAt'])
+    expect(Object.keys(first.plan!).sort()).toEqual(['remind', 'revision', 'startsAt'])
     expect(await getMatch(asTeo, item)).toEqual(first)
     expect(await getMatches(asTeo)).toEqual(await getMatches(asLia))
 

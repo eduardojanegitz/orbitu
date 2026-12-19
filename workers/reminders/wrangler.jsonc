@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "orbitu-reminders",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Sem registros: nem o código nem a hora precisam sobrar em lugar nenhum.
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "REMINDERS", "class_name": "Reminder" }] },
+  // O plano gratuito só aceita este tipo.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reminder"] }],
+}

@@ -1,0 +1,17 @@
+{
+  "name": "orbitu-reminders",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "tsc && node --test test/reminders.test.ts",
+    "measure": "node test/measure.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3",
+    "wrangler": "4.176.0"
+  }
+}

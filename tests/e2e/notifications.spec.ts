@@ -47,6 +47,8 @@ test('pede na tela do convite, escolhe categorias e deixa o aparelho limpo ao sa
   await expect(toggle(page, 'Novo match')).not.toBeChecked()
   await expect(toggle(page, 'Mensagens, planos e convites')).toBeChecked()
 
+  await expect(toggle(page, 'Lembretes de planos')).toBeChecked()
+
   await toggle(page, 'Receber avisos aqui').click()
   await expect(toggle(page, 'Receber avisos aqui')).not.toBeChecked()
   await page.reload()

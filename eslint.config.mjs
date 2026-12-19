@@ -31,6 +31,7 @@ export default defineConfig([
     'docs/**',
     'src/generated/**',
     'playwright-report/**',
+    'workers/**/.wrangler/**',
     'test-results/**',
     'next-env.d.ts',
   ]),

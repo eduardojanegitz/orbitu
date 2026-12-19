@@ -15,12 +15,14 @@ self.addEventListener('push', (event) => {
   const address = new URL(url, self.location.origin)
   event.waitUntil(
     (async () => {
-      // Com a própria órbita na tela, a conversa e os contadores já se atualizam.
+      // Com a própria órbita na tela, a conversa e os contadores já se atualizam. O lembrete, que leva
+      // ao plano e não à conversa, só existe como aviso.
+      const inApp = address.pathname.endsWith('/chat')
       const watching = (await openPages()).some(
         (page) => page.visibilityState === 'visible' && orbitOf(page.url) === orbitOf(address.href),
       )
-      if (watching && !mustShow) return
-      // Um aviso por órbita: o novo toma o lugar do anterior, sem tocar de novo.
+      if (inApp && watching && !mustShow) return
+      // Um aviso por tela de destino: o novo toma o lugar do anterior, sem tocar de novo.
       await self.registration.showNotification(title, {
         body,
         tag: address.pathname,

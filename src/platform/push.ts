@@ -37,6 +37,14 @@ export function isPushEndpoint(value: string) {
 export type PushTarget = { endpoint: string; p256dh: string; auth: string }
 
 const TIMEOUT_MS = 5000
+const SIZE = 512
+
+/** Espaços no fim não mudam o JSON, e todo aviso sai com o mesmo tamanho. */
+function padded(payload: object) {
+  const data = Buffer.from(JSON.stringify(payload))
+  return Buffer.concat([data, Buffer.alloc(Math.max(0, SIZE - data.length), ' ')])
+}
+
 /** Aparelho desligado por mais tempo não recebe o aviso antigo. */
 const KEEP_SECONDS = 24 * 60 * 60
 
@@ -49,20 +57,16 @@ export async function sendPush(target: PushTarget, payload: object, topic: strin
   const { APP_URL, VAPID_PRIVATE_KEY } = readEnv()
   const { endpoint, p256dh, auth } = target
   try {
-    const request = generateRequestDetails(
-      { endpoint, keys: { p256dh, auth } },
-      JSON.stringify(payload),
-      {
-        TTL: KEEP_SECONDS,
-        topic,
-        vapidDetails: {
-          // Contato exigido pelo protocolo. Fora do local, é o endereço do app.
-          subject: APP_URL.startsWith('https://') ? APP_URL : 'https://example.com',
-          publicKey: pushPublicKey(),
-          privateKey: VAPID_PRIVATE_KEY!,
-        },
+    const request = generateRequestDetails({ endpoint, keys: { p256dh, auth } }, padded(payload), {
+      TTL: KEEP_SECONDS,
+      topic,
+      vapidDetails: {
+        // Contato exigido pelo protocolo. Fora do local, é o endereço do app.
+        subject: APP_URL.startsWith('https://') ? APP_URL : 'https://example.com',
+        publicKey: pushPublicKey(),
+        privateKey: VAPID_PRIVATE_KEY!,
       },
-    )
+    })
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: request.headers as Record<string, string>,

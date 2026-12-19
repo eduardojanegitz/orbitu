@@ -23,6 +23,7 @@ export async function exportAccount(userId: string) {
       hideSpoilers: true,
       notifyMatches: true,
       notifyMessages: true,
+      notifyReminders: true,
       twoFactorEnabled: true,
       createdAt: true,
       ageConfirmedAt: true,

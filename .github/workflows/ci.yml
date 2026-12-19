@@ -39,6 +39,9 @@ jobs:
       - run: npm test
       - run: npm run db:up
       - run: npm run test:integration
+      - run: npm ci --prefix workers/reminders
+      - run: npm audit --audit-level=high --prefix workers/reminders
+      - run: npm run test:scheduler
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

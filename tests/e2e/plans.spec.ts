@@ -28,7 +28,7 @@ async function likeSeasonTwo(page: Page, orbit: string, celebrating = false) {
 
 async function schedule(page: Page, date: string, time: string) {
   await page.getByLabel('Data').fill(date)
-  await page.getByLabel('Horário').fill(time)
+  await page.getByLabel('Horário', { exact: true }).fill(time)
   await button(page, 'Salvar plano').click()
 }
 
@@ -83,7 +83,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     await schedule(page, `${year}-03-12`, '19:00')
     await expect(page.getByText(/O plano mudou enquanto/)).toBeVisible()
     await expect(plan(page).locator('time')).toContainText('21:00')
-    await expect(page.getByLabel('Horário')).toHaveValue('19:00')
+    await expect(page.getByLabel('Horário', { exact: true })).toHaveValue('19:00')
     await expectAccessible(page)
     await shot(page, 'conflito')
     await button(page, 'Salvar plano').click()
@@ -161,7 +161,7 @@ test('cada pessoa vê a hora no próprio fuso', async ({ page, browser }) => {
   await expect(plan(brasilia.tab).locator('time')).toContainText(/19 de jan.*22:00.*Brasília/)
   await button(brasilia.tab, 'Mudar plano').click()
   await expect(brasilia.tab.getByLabel('Data')).toHaveValue(`${year}-01-19`)
-  await expect(brasilia.tab.getByLabel('Horário')).toHaveValue('22:00')
+  await expect(brasilia.tab.getByLabel('Horário', { exact: true })).toHaveValue('22:00')
   for (const { context, errors } of [lisbon, brasilia]) {
     expect(errors).toEqual([])
     await context.close()

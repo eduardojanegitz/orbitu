@@ -6,7 +6,7 @@ import { getDb } from '@/platform/db'
 type Shared = {
   status: MatchStatus
   experience: ExperienceStatus
-  plan: { startsAt: Date; revision: string } | null
+  plan: { startsAt: Date; revision: string; remind: boolean } | null
 }
 
 /** O plano só conta em match ativo; o realizado continua registrado mesmo depois de desfeito. */
@@ -20,7 +20,7 @@ const shared = {
   status: true,
   experience: true,
   item: true,
-  plan: { select: { startsAt: true, revision: true } },
+  plan: { select: { startsAt: true, revision: true, remind: true } },
 } as const
 
 /**

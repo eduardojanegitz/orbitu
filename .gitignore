@@ -6,6 +6,8 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 .vercel/
+.wrangler/
+.dev.vars*
 .env*
 !.env.example
 .claude/settings.local.json

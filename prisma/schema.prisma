@@ -26,14 +26,15 @@ model User {
   termsVersion    String?   @map("terms_version")
 
   // Desenho pronto, pelo nome. Sem escolha, aparece a inicial.
-  avatar         String?
+  avatar          String?
   // Vazio: a pessoa nunca escolheu, e vale o que o aparelho já usa.
-  theme          String?
-  reduceMotion   Boolean? @map("reduce_motion")
-  hideSpoilers   Boolean  @default(false) @map("hide_spoilers")
+  theme           String?
+  reduceMotion    Boolean? @map("reduce_motion")
+  hideSpoilers    Boolean  @default(false) @map("hide_spoilers")
   // Categorias dos avisos. Só têm efeito em aparelho que a pessoa ativou.
-  notifyMatches  Boolean  @default(true) @map("notify_matches")
-  notifyMessages Boolean  @default(true) @map("notify_messages")
+  notifyMatches   Boolean  @default(true) @map("notify_matches")
+  notifyMessages  Boolean  @default(true) @map("notify_messages")
+  notifyReminders Boolean  @default(true) @map("notify_reminders")
 
   sessions  Session[]
   accounts  Account[]
@@ -443,12 +444,17 @@ model Favorite {
 
 // Dos dois, como o match. Continua depois de realizado, para desfazer sem perder a data.
 model Plan {
-  matchId  String   @id @map("match_id") @db.Uuid
-  startsAt DateTime @map("starts_at") @db.Timestamptz(0)
+  matchId     String    @id @map("match_id") @db.Uuid
+  startsAt    DateTime  @map("starts_at") @db.Timestamptz(0)
   // Fuso de quem marcou. Não sai do servidor: diria onde a pessoa está.
-  timeZone String   @map("time_zone")
+  timeZone    String    @map("time_zone")
   // Muda a cada gravação. Quem salva sobre uma versão antiga é avisado.
-  revision String   @default(uuid()) @db.Uuid
+  revision    String    @unique @default(uuid()) @db.Uuid
+  // Escolha de quem salvou, para os dois. O agendador recebe só a versão, como código.
+  remind      Boolean   @default(false)
+  scheduledAt DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  // Enviado uma vez: alarme repetido não avisa de novo.
+  remindedAt  DateTime? @map("reminded_at") @db.Timestamptz(3)
 
   match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
 
