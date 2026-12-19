@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Todas estão no ar desde 19/12/2026. O [plano da Fase 04](docs/planos/fase-04.md) aguarda aprovação: não escreva código dela antes. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Todas estão no ar desde 19/12/2026. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 aprovada, só no computador. A 4.2 espera a escolha entre os três desenhos de `docs/prototipos/ceu`: não escreva código dela antes. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -82,6 +82,7 @@ npm run check
 - Talvez e Meus votos leem por `getOwnVotes` (`src/modules/discovery/own-votes.ts`). Um voto só desfaz match com `endMatch`, enviado apenas por quem viu o aviso ([ADR 0021](docs/adr/0021-revisao-de-votos.md)).
 - Comemoração passa por `useCelebration`, sempre depois da resposta do servidor. Matches da dupla saem de `getMatches`, sem hora ([ADR 0022](docs/adr/0022-match-e-spoilers.md)). Tela nova com imagem ou sinopse respeita `user.hideSpoilers`.
 - Planos passam por `src/modules/planning/plans.ts`: versão (`revision`) contra mudança simultânea, e o fuso de quem marcou nunca sai do servidor. Hora na tela é com `PlanTime` ([ADR 0024](docs/adr/0024-nossos-e-planos.md)).
+- Modo surpresa ([ADR 0030](docs/adr/0030-modo-surpresa.md)): o sorteio é de `src/modules/planning/surprise.ts`, com `randomInt`. A roda (`src/ui/wheel.tsx`) só mostra o resultado recebido, e nada é gravado.
 - Conversa: módulo `chat` ([ADR 0025](docs/adr/0025-conversa.md)). Mensagem nova só por `append` (`cards.ts`), com a órbita travada. Card nasce na transação do match ou do plano; plano que cai por mudança de voto não gera card. Hora do card de match e posição de leitura nunca saem do servidor.
 - Tempo real ([ADR 0026](docs/adr/0026-tempo-real.md)): `announce` (`src/modules/orbits/events.ts`) grava o aviso na transação, só para o que os dois podem ver, e `changeOrbit` publica depois. Voto sem match, favorito, leitura e match desfeito nunca avisam. Tela que precisa se atualizar usa `useLiveNotice` ou `useRefreshOnReturn` e relê a API. Testes usam `tests/support/fake-ably.ts`; só `npm run test:ably`, a pedido, usa o Ably real.
 - Notificações ([ADR 0027](docs/adr/0027-notificacoes.md)): `notifyOther` anota o aviso na transação e `changeOrbit` o envia depois. Um texto só para tudo, menos o lembrete. Inscrição é da sessão. Chave nova em `VAPID_PRIVATE_KEY`; testes usam `PUSH_TEST_PORT`. `public/sw.js` nunca guarda página nem resposta.
