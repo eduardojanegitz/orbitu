@@ -334,14 +334,14 @@
   }
   .card-copy {
     position: relative;
-    padding: 26px 18px 18px;
+    padding: 18px;
     display: grid;
     gap: var(--space-2);
   }
+  /* Sobe sobre a imagem, mas ocupa lugar: com texto ampliado, não cobre o título. */
   .card-copy .tag {
-    position: absolute;
-    top: -18px;
-    left: 14px;
+    place-self: start;
+    margin: -36px 0 3px -4px;
   }
   .card-copy h3 {
     font-size: var(--text-title);
@@ -460,7 +460,8 @@
     align-items: center;
     gap: var(--space-3);
   }
-  @media (min-width: 40rem) {
+  /* Pela letra, e não só pela tela: com texto ampliado, os botões descem. */
+  @container orbit (min-width: 35em) {
     .item-row {
       grid-template-columns: 144px minmax(0, 1fr) auto;
     }
@@ -575,7 +576,7 @@
     font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
-    padding: 4px;
+    padding: 4px 0;
     text-decoration: none;
   }
   .nav svg {
@@ -610,6 +611,7 @@
     flex-direction: column;
     min-height: 100dvh;
     padding: 12px 20px;
+    container: orbit / inline-size;
   }
   .orbit-frame > main {
     flex: 1;
@@ -633,7 +635,7 @@
   @media (min-width: 64rem) {
     .orbit-frame {
       display: grid;
-      grid-template: auto 1fr / 168px minmax(0, 1fr);
+      grid-template: auto 1fr / minmax(168px, auto) minmax(0, 1fr);
       column-gap: 48px;
       max-width: 1024px;
       margin-inline: auto;
@@ -866,18 +868,19 @@
   }
   .reactions {
     display: grid;
-    grid-template-columns: repeat(3, 56px);
+    grid-template-columns: repeat(auto-fill, 3.5rem);
+    max-width: calc(3 * 3.5rem + 2 * var(--space-3));
     gap: var(--space-3);
   }
   @media (min-width: 40rem) {
     .reactions {
-      grid-template-columns: repeat(6, 56px);
+      max-width: calc(6 * 3.5rem + 5 * var(--space-2));
       gap: var(--space-2);
     }
   }
   .reactions button {
-    width: 56px;
-    height: 56px;
+    width: 3.5rem;
+    height: 3.5rem;
     border: var(--stroke) solid var(--color-line);
     border-radius: 50%;
     background: var(--color-bg);
@@ -935,6 +938,21 @@
     }
     .composer {
       padding-bottom: var(--space-4);
+    }
+  }
+  /*
+   * Letra bem maior que a tela comporta: quatro rótulos lado a lado se sobrepõem, e barra e campo
+   * fixos tomariam metade da altura. A barra vira duas colunas, no fim da página.
+   */
+  @container orbit (max-width: 15em) {
+    .nav-orbit {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      box-shadow: none;
+    }
+    .composer-dock {
+      bottom: 0;
     }
   }
   .composer .error {
@@ -1075,7 +1093,7 @@
   .stage-tall .card-copy {
     flex: 1;
     min-height: 0;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     padding-bottom: var(--space-3);
   }
   .stage-tall .deck-text {

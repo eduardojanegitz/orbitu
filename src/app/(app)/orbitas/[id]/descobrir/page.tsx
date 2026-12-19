@@ -32,8 +32,8 @@ export default async function DiscoverPage({
   return (
     // Sobe o conteúdo: card e botões precisam caber juntos na primeira tela.
     <div className="-mt-5 grid gap-2 lg:-mt-4">
-      <div className="relative z-1 flex items-center justify-between gap-4">
-        <h1 className="text-(length:--text-title)">{universe.name}</h1>
+      <div className="relative z-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <h1 className="flex-1 basis-[4em] text-(length:--text-title)">{universe.name}</h1>
         <SeasonFilter path={path} seasons={universe.seasons} season={season} />
       </div>
       <Discover

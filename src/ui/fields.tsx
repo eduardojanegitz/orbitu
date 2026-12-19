@@ -48,8 +48,10 @@ type SelectFieldProps = Omit<ComponentProps<'select'>, 'id'> & { label: string }
 export function SelectField({ label, ...props }: SelectFieldProps) {
   const id = useId()
   return (
-    <div className="field shrink-0 grid-flow-col items-center gap-3">
-      <label htmlFor={id}>{label}</label>
+    <div className="field flex max-w-full shrink-0 flex-wrap items-center gap-3">
+      <label htmlFor={id} className="wrap-normal">
+        {label}
+      </label>
       <select id={id} {...props} />
     </div>
   )

@@ -5,6 +5,7 @@ import { requireOrbitAccess, type OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
 import { makeItems } from '../support/items'
 import { linked, people, type Member } from '../support/member'
+import { expectCoherent, storm } from '../support/storm'
 import { expectConsistent, inParallel } from '../support/votes'
 
 const db = getDb()
@@ -92,4 +93,16 @@ it('voto e encerramento simultâneos: nada é gravado depois do fim', async () =
   const saved = votes.filter(({ status }) => status === 200).length
   expect(votes.every(({ status }) => status === 200 || status === 404)).toBe(true)
   expect(await db.vote.count({ where: { orbitId: id } })).toBe(saved)
+})
+
+it('a dupla usando voto, conversa e plano ao mesmo tempo termina coerente', async () => {
+  const pair = (await people(2)) as [Member, Member]
+  const id = await linked(...pair)
+  const start = performance.now()
+  const { sent, statuses } = await storm(id, pair, { width: 4 })
+  console.log(
+    `240 ações em ${Math.round(performance.now() - start)} ms: ${JSON.stringify(statuses)}`,
+  )
+  expect(Object.values(statuses).some((counts) => 500 in counts)).toBe(false)
+  await expectCoherent(id, sent)
 })

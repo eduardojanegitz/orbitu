@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.5 aprovadas. A 3.4 e a 3.5 estão no ar desde 19/12/2026; o agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. A 3.4 e a 3.5 estão no ar desde 19/12/2026, e a 3.6 ainda não foi publicada. A Fase 04 não foi planejada. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -89,7 +89,8 @@ npm run check
 - Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
 - Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.
-- Privacidade: `tests/e2e/privacy.spec.ts` compara tudo o que uma pessoa recebe antes e depois do que a outra faz, e encontra telas novas sozinho. Rota de leitura nova da API entra na lista `places` ([ADR 0023](docs/adr/0023-prova-da-fase-02.md)).
+- Privacidade: `tests/e2e/privacy.spec.ts` compara tudo o que uma pessoa recebe antes e depois do que a outra faz, e encontra telas e rotas de leitura novas sozinho ([ADR 0023](docs/adr/0023-prova-da-fase-02.md) e [0029](docs/adr/0029-prova-da-fase-03.md)).
+- Acessibilidade: `tests/e2e/accessibility.spec.ts` confere 320 px, texto a 200%, espaçamento, teclado e alto contraste. Tela nova entra na lista `screens`. Medida que acompanha a letra usa `rem` ou `em`.
 - Log de produção passa por `guardConsole` (`src/platform/log.ts`): mensagem de erro do Prisma repete valores da consulta e nunca pode sair.
 - Toque dado antes de a tela ligar é guardado por `src/ui/early-tap.ts` e entregue uma vez.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md)). Com o app rodando, `npm run catalog:sync` sincroniza agora. Testes usam respostas fictícias, nunca o TMDB.

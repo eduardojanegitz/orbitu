@@ -134,6 +134,71 @@ test('o que acontece durante a queda aparece ao reconectar, e o voto não gera a
   expect(await ably(orbit, 'notices')).toEqual(before)
 })
 
+test('quedas repetidas, com os dois escrevendo: nada se perde, repete ou troca de ordem', async ({
+  page: teo,
+  browser,
+}) => {
+  test.setTimeout(180_000)
+  const { guest: lia, orbit } = await makePair(teo, browser)
+  await Promise.all([open(teo, orbit), open(lia, orbit)])
+  await listening(orbit, 2)
+  const write = async (page: Page, text: string) => {
+    await page.getByRole('textbox', { name: 'Mensagem' }).fill(text)
+    await button(page, 'Enviar').click()
+  }
+  let n = 0
+  const next = () => `m${++n}.`
+  const back = async () => {
+    await ably(orbit, 'restore')
+    await Promise.all([networkBack(teo), networkBack(lia)])
+  }
+
+  // Só os avisos caem: as mensagens continuam indo, cada uma pela sua tela.
+  for (let round = 0; round < 3; round++) {
+    await ably(orbit, 'cut')
+    for (let i = 0; i < 2; i++) {
+      await Promise.all([write(teo, next()), write(lia, next())])
+      await say(lia, orbit, next())
+    }
+    await back()
+    await say(teo, orbit, next())
+  }
+
+  // Téo perde a internet inteira: o que escreve espera na tela, e Lia continua.
+  await ably(orbit, 'cut')
+  await teo.context().setOffline(true)
+  const waiting = [next(), next()]
+  for (const text of waiting) await write(teo, text)
+  for (let i = 0; i < 3; i++) await write(lia, next())
+  const retry = (text: string) => row(teo, text).getByRole('button', { name: 'Tentar de novo' })
+  for (const text of waiting) await expect(retry(text)).toBeVisible({ timeout: 30_000 })
+  await teo.context().setOffline(false)
+  await back()
+  for (const text of waiting) await retry(text).click()
+
+  // As duas telas e o servidor contam a mesma história, sem recarregar.
+  const server = async () => {
+    const reply = await lia.request.get(`/api/orbits/${orbit}/messages`)
+    const { messages } = (await reply.json()) as { messages: { text: string }[] }
+    return messages.map(({ text }) => text)
+  }
+  await expect.poll(async () => (await server()).length, { timeout: 20_000 }).toBe(n)
+  const truth = await server()
+  expect(new Set(truth).size).toBe(n)
+  const onScreen = (page: Page) =>
+    page
+      .locator('.message')
+      .evaluateAll((all) => all.map((each) => /m\d+\./.exec(each.textContent!)?.[0]))
+  for (const page of [teo, lia])
+    await expect.poll(() => onScreen(page), { timeout: 30_000 }).toEqual(truth)
+  for (const page of [teo, lia]) {
+    await expect(page.getByText(/A atualização automática parou/)).toHaveCount(0, {
+      timeout: 20_000,
+    })
+    await expect(button(page, 'Tentar de novo')).toHaveCount(0)
+  }
+})
+
 test('quem lê mais acima não é puxado, e um botão leva às novas', async ({
   page: teo,
   browser,

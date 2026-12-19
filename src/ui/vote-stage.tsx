@@ -54,7 +54,13 @@ const aim = (x: number, y: number): VoteChoice | null => {
 
 /** Sinopse que não cabe também rola pelo teclado. */
 function fitText(copy: HTMLElement | null) {
-  if (copy && copy.scrollHeight > copy.clientHeight + 1) copy.tabIndex = 0
+  if (!copy) return
+  const observer = new ResizeObserver(() => {
+    if (copy.scrollHeight > copy.clientHeight + 1) copy.tabIndex = 0
+    else copy.removeAttribute('tabindex')
+  })
+  observer.observe(copy)
+  return () => observer.disconnect()
 }
 
 function mark(card: HTMLElement, choice: VoteChoice | null, pull: number) {

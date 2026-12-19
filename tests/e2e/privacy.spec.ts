@@ -1,30 +1,42 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { FAKE_PORT } from '../support/fake-ably'
+import { allowExports } from '../support/limits'
+import { fakeSubscription, toggle } from './device'
 import { button, ip, link, makePair } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
 type Value = 'LIKE' | 'DISLIKE' | 'MAYBE'
 
-const find = (file: string) =>
+/** Arquivos do app com esse nome, e o endereço que cada um atende. */
+const find = (name: string) =>
   readdirSync('src/app', { recursive: true, encoding: 'utf8' })
-    .map((path) => path.replaceAll('\\', '/'))
-    .filter((path) => path.endsWith(`/${file}`))
-    .map((path) => `/${path.slice(0, -file.length - 1)}`.replace(/\/\([^)]+\)/g, ''))
+    .map((file) => `/${file.replaceAll('\\', '/')}`)
+    .filter((file) => file.endsWith(`/${name}`))
+    .map((file) => ({
+      file: `src/app${file}`,
+      path: file.slice(0, -name.length - 1).replace(/\/\([^)]+\)/g, '') || '/',
+    }))
 
-/** Toda tela e toda leitura da API que a pessoa alcança. Tela nova entra sozinha. */
+// A caixa de e-mails de desenvolvimento muda com os outros testes.
+const pages = find('page.tsx')
+  .map(({ path }) => path)
+  .filter((path) => !path.startsWith('/dev/'))
+/** Pelo código, toda rota que responde a GET. De fora, só as que não são de uma pessoa. */
+const reads = find('route.ts')
+  .filter(({ file }) => /^export .*\bGET\b/m.test(readFileSync(file, 'utf8')))
+  .map(({ path }) => path.replace('[...all]', 'get-session'))
+  .filter((path) => !['/api/health', '/api/cron/daily'].includes(path))
+
+/** Toda tela e toda leitura que a pessoa alcança. As novas entram sozinhas. */
 const places = (orbit: string, items: string[]) =>
   [
-    // A caixa de e-mails de desenvolvimento muda com os outros testes.
-    ...find('page.tsx').filter((path) => !path.startsWith('/dev/')),
+    ...pages,
+    ...reads,
     '/orbitas/[id]/descobrir?temporada=1',
     '/orbitas/[id]/votos?temporada=1',
-    '/api/orbits/[id]/deck',
     '/api/orbits/[id]/deck?season=2',
-    '/api/orbits/[id]/messages',
-    '/api/orbits/[id]/unread',
-    '/api/account/export',
-    '/api/auth/get-session',
   ]
     .flatMap((path) =>
       path.includes('[item]') ? items.map((id) => path.replace('[item]', id)) : path,
@@ -46,9 +58,11 @@ const unordered = (html: string) =>
 /** Tudo o que sai do servidor para a pessoa, com cabeçalhos. Fica de fora só o que muda sempre. */
 async function observe(page: Page, orbit: string, items: string[]) {
   const seen: Record<string, string> = {}
+  await allowExports(orbit)
   for (const path of places(orbit, items)) {
     const response = await page.request.get(path)
     const headers = response.headers()
+    expect(response.status(), path).not.toBe(429)
     expect(headers['cache-control'], path).toMatch(/no-store/)
     for (const name of ['date', 'set-cookie', 'keep-alive']) delete headers[name]
     const nonce = /nonce-([^']+)/.exec(headers['content-security-policy'] ?? '')?.[1]
@@ -66,15 +80,26 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   browser,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'as respostas não dependem do tamanho da tela')
-  test.slow()
+  test.setTimeout(240_000)
   const { guest: lia, orbit } = await makePair(teo, browser)
+  // O aparelho de Lia recebe avisos: um push também é algo que chega a ela.
+  const pushes = await fakeSubscription(lia.context())
+  await lia.goto('/voce/notificacoes')
+  await toggle(lia, 'Receber avisos aqui').click()
+  await expect(toggle(lia, 'Receber avisos aqui')).toBeChecked()
   const deck = (await (await lia.request.get(`/api/orbits/${orbit}/deck`)).json()) as {
     cards: { id: string; title: string }[]
   }
   const ids = deck.cards.map(({ id }) => id)
   // Só curtido, curtido pelos dois e desistido: o detalhe de cada um também é comparado.
   const look = (who: Page) => observe(who, orbit, [ids[0]!, ids[3]!, ids[4]!])
-  const post = async (who: Page, action: string, body: object) => {
+  /** O que sai sem ela pedir: avisos ao vivo e no aparelho. Os dois saem depois da resposta. */
+  const signals = async () => {
+    await lia.waitForTimeout(300)
+    const live = await fetch(`http://localhost:${FAKE_PORT}/test/orbit:${orbit}/notices`)
+    return { live: ((await live.json()) as unknown[]).length, pushes: await pushes() }
+  }
+  const send = async (who: Page, path: string, body: object) => {
     const { status, data } = await who.evaluate(
       async ([path, body]) => {
         const response = await fetch(path, {
@@ -84,11 +109,14 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
         })
         return { status: response.status, data: await response.json() }
       },
-      [`/api/orbits/${orbit}/${action}`, JSON.stringify(body)] as const,
+      [path, JSON.stringify(body)] as const,
     )
     expect(status).toBe(200)
     return data
   }
+  const post = (who: Page, action: string, body: object) =>
+    send(who, `/api/orbits/${orbit}/${action}`, body)
+  const prefer = (who: Page, body: object) => send(who, '/api/account/preferences', body)
   const vote = async (who: Page, item: number, value: Value, endMatch = false) =>
     (await post(who, 'votes', { itemId: ids[item], value, endMatch })).match as null | {
       id: string
@@ -98,6 +126,7 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   await vote(lia, 1, 'MAYBE')
 
   const before = await look(lia)
+  const quiet = await signals()
   expect(Object.keys(before).length).toBeGreaterThan(25)
   expect(await look(lia), 'sem ação nenhuma, nada muda').toEqual(before)
 
@@ -118,10 +147,23 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
     ['desiste da curtida', () => vote(teo, 4, 'MAYBE')],
     ['termina o baralho', () => Promise.all([5, 6].map((i) => vote(teo, i, 'DISLIKE')))],
     ['relê tudo', () => look(teo)],
+    [
+      'muda as próprias preferências e liga e desliga avisos',
+      async () => {
+        await prefer(teo, { hideSpoilers: true })
+        for (const category of ['notifyMatches', 'notifyMessages', 'notifyReminders'])
+          await prefer(teo, { [category]: false })
+      },
+    ],
+    [
+      'abre a conversa ao vivo e os matches',
+      () => Promise.all([post(teo, 'live', {}), post(teo, 'seen', {})]),
+    ],
   ]
   for (const [name, act] of secrets) {
     await act()
     expect(await look(lia), `Téo ${name}`).toEqual(before)
+    expect(await signals(), `Téo ${name}`).toEqual(quiet)
   }
 
   // A prova enxerga o que é dos dois: o match muda a lista e o arquivo exportado.
@@ -133,13 +175,18 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   expect(changed).toContain(`/orbitas/${orbit}/nossos`)
   expect(changed).toContain('/api/account/export')
   expect(changed).toContain(`/orbitas/${orbit}/chat`)
-  // Ler a conversa é de cada um: não há "visto".
+  // Os canais também funcionam: o match sai uma vez em cada um.
+  const told = await signals()
+  expect(told).toEqual({ live: quiet.live + 1, pushes: quiet.pushes + 1 })
+  // Ler a conversa e ver o match são de cada um: não há "visto".
   await post(teo, 'read', { seq: 1 })
-  expect(await look(lia), 'Téo lê a conversa').toEqual(matched)
+  await post(teo, 'seen', { itemId: ids[3] })
+  expect(await look(lia), 'Téo lê a conversa e vê o match').toEqual(matched)
 
   // O favorito é só de quem marca, mesmo em um match dos dois.
   await post(teo, 'favorite', { itemId: ids[3], favorite: true })
   expect(await look(lia), 'Téo favorita o match').toEqual(matched)
+  expect(await signals()).toEqual(told)
   // O plano é dos dois e aparece, sem o fuso de quem marcou.
   const plan = { itemId: ids[3], date: `${new Date().getFullYear() + 1}-01-20`, time: '20:00' }
   await post(teo, 'plan', { ...plan, timeZone: 'America/Manaus', revision: null })
@@ -147,12 +194,17 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   expect(planned[`/orbitas/${orbit}/nossos/${ids[3]}`]).toContain('Planejado')
   expect(JSON.stringify(planned)).not.toContain('Manaus')
   await post(teo, 'experience', { itemId: ids[3], completed: true })
+  const last = await signals()
 
   // Desfeito por Talvez ou por Não curtir, Lia recebe exatamente o mesmo.
   await vote(teo, 3, 'MAYBE', true)
   const ended = await look(lia)
   await vote(teo, 3, 'DISLIKE')
   expect(await look(lia)).toEqual(ended)
+  // Nem o match desfeito, nem o refeito avisa no aparelho. Desfeito, nem ao vivo.
+  expect(await signals()).toEqual(last)
+  await vote(teo, 3, 'LIKE')
+  expect((await signals()).pushes).toBe(last.pushes)
 })
 
 test('depois de sair, voltar não mostra votos no aparelho', async ({ page, browser }) => {
