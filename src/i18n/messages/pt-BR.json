@@ -33,7 +33,10 @@
     "PLAN_TIME": "Escolha um dia e um horário a partir de agora, em até 2 anos.",
     "MATCH_INACTIVE": "Este match não está mais ativo.",
     "MESSAGE_NOT_FOUND": "Esta mensagem não está mais disponível.",
-    "EXCERPT_GONE": "Uma das mensagens escolhidas foi apagada. Recarregue a página e escolha de novo."
+    "EXCERPT_GONE": "Uma das mensagens escolhidas foi apagada. Recarregue a página e escolha de novo.",
+    "PUSH_OFF": "Os avisos no aparelho estão desligados no momento.",
+    "PUSH_UNSUPPORTED": "Este navegador usa um serviço de avisos que o Orbitu ainda não aceita.",
+    "PUSH_FAILED": "Não foi possível ativar os avisos neste aparelho. Tente de novo."
   },
   "meta": {
     "title": "Orbitu",
@@ -229,7 +232,8 @@
     "ours": "Nossos",
     "you": "Você",
     "chat": "Chat",
-    "unread": "{count, plural, one {# nova} other {# novas}}"
+    "unread": "{count, plural, one {# nova} other {# novas}}",
+    "newMatches": "{count, plural, one {# match novo} other {# matches novos}}"
   },
   "orbits": {
     "title": "Suas órbitas",
@@ -280,6 +284,8 @@
       "renewing": "Criando…",
       "early": "Enquanto espera, você já pode votar. Os matches começam quando o convite for aceito.",
       "startVoting": "Começar a votar",
+      "notify": "Avisar quando aceitarem",
+      "notifyHint": "Liga os avisos do Orbitu neste aparelho. Você escolhe quais receber em Você, Notificações.",
       "votes": {
         "title": "O que fazer com seus votos?",
         "body": "Você já votou nesta órbita. Se este convite é para outra pessoa, talvez prefira recomeçar. Quem receber o convite não fica sabendo se existem votos.",
@@ -352,6 +358,7 @@
     },
     "one": "Órbita",
     "unread": "{count, plural, one {# nova na conversa} other {# novas na conversa}}",
+    "newMatches": "{count, plural, one {# match novo} other {# matches novos}}",
     "ended": {
       "title": "Órbitas encerradas",
       "body": "Por 30 dias depois do fim, ainda dá para denunciar ou bloquear.",
@@ -394,6 +401,8 @@
     "profileBody": "Nome e avatar",
     "preferences": "Preferências",
     "preferencesBody": "Tema, movimento e spoilers",
+    "notifications": "Notificações",
+    "notificationsBody": "Avisos neste aparelho e categorias",
     "training": "Rever o treino",
     "trainingBody": "Os três votos e como seus votos ficam guardados",
     "back": "Você"
@@ -482,7 +491,7 @@
       },
       "data": {
         "title": "O que guardamos da sua conta",
-        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, os avisos que você escolheu, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
@@ -490,7 +499,7 @@
       },
       "services": {
         "title": "Serviços que usamos",
-        "body": "A Vercel hospeda o app e o Neon guarda os dados. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens."
+        "body": "A Vercel hospeda o app e o Neon guarda os dados. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens. Se você ativa os avisos no aparelho, o serviço do navegador (Google, Apple, Mozilla ou Microsoft) entrega um aviso cifrado: sabe quando ele chegou, não o que diz."
       },
       "rules": {
         "title": "Regras de uso",
@@ -865,5 +874,25 @@
     "report": "Denunciar",
     "close": "Fechar",
     "paused": "A atualização automática parou. Suas mensagens continuam sendo salvas."
+  },
+  "notifications": {
+    "body": "O aviso só diz que há novidade. Na tela bloqueada, ele não cita nome, título nem mensagem.",
+    "off": "Os avisos no aparelho estão desligados neste ambiente.",
+    "device": {
+      "title": "Neste aparelho",
+      "label": "Receber avisos aqui",
+      "hint": "Valem até você desligar ou sair da conta neste aparelho.",
+      "unsupported": "Este navegador não recebe avisos. Os contadores dentro do app continuam funcionando.",
+      "install": "No iPhone e no iPad, abra o Orbitu no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra por lá e volte a esta tela.",
+      "blocked": "Os avisos do Orbitu estão bloqueados neste navegador. Libere nas configurações do site e recarregue a página."
+    },
+    "categories": "O que avisar",
+    "notifyMatches": "Novo match",
+    "notifyMessages": "Mensagens, planos e convites",
+    "categoriesHint": "Vale para todos os seus aparelhos, na hora.",
+    "push": {
+      "title": "Orbitu",
+      "body": "Tem novidade em uma das suas órbitas."
+    }
   }
 }

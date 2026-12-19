@@ -61,7 +61,7 @@ erDiagram
   MATCH ||--o{ MESSAGE : "vira card"
   MESSAGE ||--o{ MESSAGE_REACTION : recebe
   ORBIT ||--o{ OUTBOX_EVENT : publica
-  USER ||--o{ NOTIFICATION : recebe
+  SESSION ||--o| PUSH_SUBSCRIPTION : avisa
   USER ||--o{ BLOCK : bloqueia
   USER ||--o{ REPORT : denuncia
 ```
@@ -82,7 +82,7 @@ erDiagram
 | MESSAGE | Posição única na órbita; código do cliente único por pessoa, para reenvio seguro; campos conferidos por tipo; um só card por match ([ADR 0025](adr/0025-conversa.md)) | 03 |
 | MESSAGE_REACTION | Uma por pessoa em cada mensagem, entre seis | 03 |
 | REPORT_EXCERPT | Cópia do texto no momento da denúncia | 03 |
-| NOTIFICATION | Entrega 3.4 | 03 |
+| PUSH_SUBSCRIPTION | Uma por sessão; sai com ela. Não há tabela de avisos: a conversa já os guarda ([ADR 0027](adr/0027-notificacoes.md)) | 03 |
 
 Guardar só o voto atual elimina um histórico sensível que o produto não usa.
 
@@ -173,6 +173,7 @@ Conferidos na documentação oficial em 17/12/2026.
 | Serviço | Comportamento |
 |---|---|
 | Ably | Votos e mensagens continuam salvos. O app avisa que a atualização automática parou e oferece atualizar |
+| Serviço de push | O aviso se perde, sem nova tentativa; os contadores no app continuam |
 | Resend | O cadastro por senha informa que o envio está indisponível; Google continua |
 | TMDB | Usa o catálogo já sincronizado e registra a falha |
 | Neon | O app fica indisponível, com mensagem clara e sem simular dados |

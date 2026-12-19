@@ -7,6 +7,7 @@ import { Avatar } from '@/ui/avatar'
 const AREAS = [
   ['/voce/perfil', 'profile'],
   ['/voce/preferencias', 'preferences'],
+  ['/voce/notificacoes', 'notifications'],
   ['/voce/seguranca', 'security'],
   ['/treino', 'training'],
 ] as const

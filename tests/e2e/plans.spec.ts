@@ -92,7 +92,8 @@ for (const colorScheme of ['light', 'dark'] as const)
     await shot(page, 'detalhe')
 
     // Na lista, o planejado vem primeiro e os filtros ficam no endereço.
-    await link(page, 'Nossos').click()
+    // O outro match da dupla ainda não foi aberto por ele.
+    await link(page, /^Nossos.*1 match novo$/).click()
     await expect(page.getByRole('listitem').first()).toContainText(title)
     await expect(row(page, title).getByText('Planejado')).toBeVisible()
     const favorite = button(page, `Favorito: ${title}`)

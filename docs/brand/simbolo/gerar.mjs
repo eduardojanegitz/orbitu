@@ -47,6 +47,22 @@ await shoot(
   'src/app/apple-icon.png',
 )
 
+// Instalação no celular. O Android recorta o `maskable`: o símbolo fica na área segura.
+for (const [name, size, scale] of [
+  ['icon-192', 192, 0.92],
+  ['icon-512', 512, 0.92],
+  ['icon-maskable', 512, 0.7],
+])
+  await shoot(
+    svg(
+      `<rect width="100" height="100" fill="${YELLOW}"/>${symbol({ scale })}`,
+      ` width="${size}"`,
+    ),
+    size,
+    size,
+    `public/${name}.png`,
+  )
+
 // O ICO aceita um PNG dentro: cabeçalho de 22 bytes e a imagem.
 const png = await shoot(svg(symbol({ small: true }), ' width="32"'), 32, 32)
 const header = Buffer.alloc(22)

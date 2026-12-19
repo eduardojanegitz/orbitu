@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
+import { getDeviceEndpoint } from '@/modules/notifications/devices'
+import { DeviceSwitch } from '@/modules/notifications/ui/device-switch'
 import type { OrbitAccess } from '@/modules/orbits/access'
+import type { CurrentUser } from '@/modules/identity/current-user'
 import { getOpenInvite } from '@/modules/orbits/invites'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
@@ -8,6 +11,7 @@ import { formatCode } from '@/modules/orbits/rules'
 import { InvitePanel, RenewInviteButton } from '@/modules/orbits/ui/invite-panel'
 import { BlockButton, DiscardButton, EndButton } from '@/modules/orbits/ui/orbit-actions'
 import { readEnv } from '@/platform/env'
+import { isPushOn, pushPublicKey } from '@/platform/push'
 import { buttonClass } from '@/ui/button'
 import { BackToOrbits } from '@/modules/orbits/ui/back-to-orbits'
 
@@ -17,7 +21,9 @@ export async function generateMetadata() {
 
 type Orbit = Awaited<ReturnType<typeof getOrbit>>
 
-async function Pending({ access, orbit }: { access: OrbitAccess; orbit: Orbit }) {
+type PendingProps = { access: OrbitAccess; orbit: Orbit; user: CurrentUser }
+
+async function Pending({ access, orbit, user }: PendingProps) {
   const t = await getTranslations('orbits.invite')
   const format = await getFormatter()
   const invite = await getOpenInvite(access)
@@ -37,6 +43,15 @@ async function Pending({ access, orbit }: { access: OrbitAccess; orbit: Orbit })
               date: format.dateTime(invite.expiresAt, { dateStyle: 'long', timeStyle: 'short' }),
             })}
           />
+          {/* Com a categoria desligada, a chave prometeria um aviso que não viria. */}
+          {isPushOn() && user.notifyMessages && (
+            <DeviceSwitch
+              label={t('notify')}
+              hint={t('notifyHint')}
+              publicKey={pushPublicKey()}
+              saved={await getDeviceEndpoint(user)}
+            />
+          )}
         </>
       ) : (
         <>
@@ -96,13 +111,17 @@ async function Active({ orbit }: { orbit: Orbit }) {
 }
 
 export default async function OrbitPage({ params }: PageProps<'/orbitas/[id]'>) {
-  const { access } = await requirePageOrbit((await params).id)
+  const { access, user } = await requirePageOrbit((await params).id)
   const orbit = await getOrbit(access)
   return (
     <>
       <BackToOrbits />
       <div className="grid gap-6">
-        {orbit.active ? <Active orbit={orbit} /> : <Pending access={access} orbit={orbit} />}
+        {orbit.active ? (
+          <Active orbit={orbit} />
+        ) : (
+          <Pending access={access} orbit={orbit} user={user} />
+        )}
       </div>
     </>
   )

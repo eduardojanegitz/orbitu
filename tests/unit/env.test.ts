@@ -24,10 +24,12 @@ it.each([
   ['GOOGLE_CLIENT_SECRET', { GOOGLE_CLIENT_ID: 'id' }],
   ['RESEND_API_KEY, EMAIL_FROM', { EMAIL_TRANSPORT: 'resend' }],
   ['ABLY_API_KEY', { ABLY_API_KEY: 'sem-segredo' }],
+  ['VAPID_PRIVATE_KEY', { VAPID_PRIVATE_KEY: 'curta' }],
   [
-    'ABLY_TEST_PORT',
+    'ABLY_TEST_PORT, PUSH_TEST_PORT',
     {
       ABLY_TEST_PORT: '3199',
+      PUSH_TEST_PORT: '3199',
       VERCEL: '1',
       APP_URL: 'https://orbitu.example',
       CRON_SECRET: 'x'.repeat(32),

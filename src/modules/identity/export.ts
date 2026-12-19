@@ -1,5 +1,6 @@
 import { exportConversations } from '@/modules/chat/export'
 import { exportVotes } from '@/modules/discovery/votes'
+import { exportDevices } from '@/modules/notifications/devices'
 import { exportOrbitData, KEEP_ENDED_DAYS } from '@/modules/orbits/departure'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
@@ -20,6 +21,8 @@ export async function exportAccount(userId: string) {
       theme: true,
       reduceMotion: true,
       hideSpoilers: true,
+      notifyMatches: true,
+      notifyMessages: true,
       twoFactorEnabled: true,
       createdAt: true,
       ageConfirmedAt: true,
@@ -49,5 +52,6 @@ export async function exportAccount(userId: string) {
     ...(await exportOrbitData(userId)),
     ...(await exportVotes(userId)),
     ...(await exportConversations(userId)),
+    ...(await exportDevices(userId)),
   }
 }

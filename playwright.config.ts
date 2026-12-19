@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 import { FAKE_KEY, FAKE_PORT } from './tests/support/fake-ably'
+import { TEST_VAPID_KEY } from './tests/support/push-device'
 import { testEnv } from './tests/support/test-env'
 
 const port = 3100
@@ -29,6 +30,8 @@ export default defineConfig({
         APP_URL: baseURL,
         ABLY_API_KEY: FAKE_KEY,
         ABLY_TEST_PORT: String(FAKE_PORT),
+        VAPID_PRIVATE_KEY: TEST_VAPID_KEY,
+        PUSH_TEST_PORT: String(FAKE_PORT),
       },
     },
   ],

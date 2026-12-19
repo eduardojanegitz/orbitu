@@ -48,13 +48,13 @@ export async function getMatches({ orbitId }: OrbitAccess) {
 }
 
 /** Sem match, a resposta é a mesma de um item que não existe: não diz se alguém já votou. */
-export async function getMatch({ orbitId }: OrbitAccess, itemId: string) {
+export async function getMatch({ orbitId, slot }: OrbitAccess, itemId: string) {
   const row = await getDb().match.findUnique({
     where: { orbitId_itemId: { orbitId, itemId } },
-    select: shared,
+    select: { ...shared, unseen: true },
   })
   if (!row) return null
-  const { item, ...match } = row
+  const { item, unseen, ...match } = row
   return {
     id: item.id,
     ...presentTexts(item),
@@ -62,6 +62,8 @@ export async function getMatch({ orbitId }: OrbitAccess, itemId: string) {
     episode: item.episode,
     minutes: item.runtimeMinutes,
     image: imageUrl(item.imagePath),
+    /** Só o de quem pergunta. */
+    isNew: unseen.includes(slot),
     ...presentShared(match),
   }
 }
@@ -71,3 +73,25 @@ export type MatchDetail = NonNullable<Awaited<ReturnType<typeof getMatch>>>
 /** Só o módulo `planning` muda a experiência, e sempre com a órbita travada. */
 export const setExperience = (tx: Tx, id: string, experience: ExperienceStatus) =>
   tx.match.update({ where: { id }, data: { experience } })
+
+/** Matches ainda válidos que a pessoa não encontrou em Nossos, por órbita. Só ela recebe isto. */
+export async function countNewMatches(userId: string, orbitId?: string) {
+  const rows = await getDb().$queryRaw<{ orbit_id: string; count: number }[]>`
+    SELECT m.orbit_id, count(*)::int AS count
+    FROM orbit_member me
+    JOIN match m ON m.orbit_id = me.orbit_id AND m.status = 'ACTIVE' AND me.slot = ANY(m.unseen)
+    WHERE me.user_id = ${userId}
+      AND (${orbitId ?? null}::uuid IS NULL OR me.orbit_id = ${orbitId ?? null}::uuid)
+    GROUP BY m.orbit_id`
+  return new Map(rows.map(({ orbit_id, count }) => [orbit_id, count]))
+}
+
+export const getNewMatches = async ({ userId, orbitId }: OrbitAccess) =>
+  (await countNewMatches(userId, orbitId)).get(orbitId) ?? 0
+
+/** Fica com quem abriu a lista ou o match: a outra pessoa não sabe. */
+export const markMatchesSeen = ({ orbitId, slot }: OrbitAccess, itemId?: string) =>
+  getDb().$executeRaw`
+    UPDATE match SET unseen = array_remove(unseen, ${slot}::slot)
+    WHERE orbit_id = ${orbitId}::uuid AND ${slot}::slot = ANY(unseen)
+      AND (${itemId ?? null}::uuid IS NULL OR item_id = ${itemId ?? null}::uuid)`

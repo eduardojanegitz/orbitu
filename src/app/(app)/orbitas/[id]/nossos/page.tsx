@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { getFavorites } from '@/modules/discovery/favorites'
-import { getMatches } from '@/modules/discovery/matches'
+import { getMatches, getNewMatches } from '@/modules/discovery/matches'
 import { FavoriteButton } from '@/modules/discovery/ui/favorite-button'
 import { ItemRow } from '@/modules/discovery/ui/item-row'
+import { MatchesSeen } from '@/modules/discovery/ui/matches-seen'
 import { RefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
@@ -25,12 +26,13 @@ export default async function OursPage({
   searchParams,
 }: PageProps<'/orbitas/[id]/nossos'>) {
   const { user, access } = await requirePageOrbit((await params).id)
-  const [t, tp, orbit, matches, favorites] = await Promise.all([
+  const [t, tp, orbit, matches, favorites, fresh] = await Promise.all([
     getTranslations('discover'),
     getTranslations('planning'),
     getOrbit(access),
     getMatches(access),
     getFavorites(access),
+    getNewMatches(access),
   ])
   const path = `/orbitas/${orbit.id}`
   const view = parseView((await searchParams).ver)
@@ -72,6 +74,7 @@ export default async function OursPage({
   return (
     <div className="grid gap-4">
       <RefreshOnReturn />
+      <MatchesSeen orbitId={orbit.id} count={fresh} />
       <h1 className="text-(length:--text-heading)">{t('ours.title')}</h1>
       {matches.length > 0 && (
         <>

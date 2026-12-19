@@ -26,11 +26,14 @@ model User {
   termsVersion    String?   @map("terms_version")
 
   // Desenho pronto, pelo nome. Sem escolha, aparece a inicial.
-  avatar       String?
+  avatar         String?
   // Vazio: a pessoa nunca escolheu, e vale o que o aparelho já usa.
-  theme        String?
-  reduceMotion Boolean? @map("reduce_motion")
-  hideSpoilers Boolean  @default(false) @map("hide_spoilers")
+  theme          String?
+  reduceMotion   Boolean? @map("reduce_motion")
+  hideSpoilers   Boolean  @default(false) @map("hide_spoilers")
+  // Categorias dos avisos. Só têm efeito em aparelho que a pessoa ativou.
+  notifyMatches  Boolean  @default(true) @map("notify_matches")
+  notifyMessages Boolean  @default(true) @map("notify_messages")
 
   sessions  Session[]
   accounts  Account[]
@@ -55,6 +58,8 @@ model Session {
   expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  push PushSubscription?
 
   @@index([userId])
   @@map("session")
@@ -405,6 +410,8 @@ model Match {
   // Separado da validade: desativar não apaga o que a dupla já viveu. PLANNED só com plano.
   experience  ExperienceStatus @default(PENDING)
   activatedAt DateTime         @default(now()) @map("activated_at") @db.Timestamptz(3)
+  // Quem ainda não abriu Nossos desde que ele nasceu. Começa com os dois, para não dizer quem completou.
+  unseen      Slot[]           @default([A, B])
 
   orbit     Orbit         @relation(fields: [orbitId], references: [id], onDelete: Cascade)
   item      Item          @relation(fields: [itemId], references: [id], onDelete: Restrict)
@@ -533,13 +540,29 @@ model OutboxEvent {
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
 
-  orbit Orbit @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  orbit Orbit  @relation(fields: [orbitId], references: [id], onDelete: Cascade)
   match Match? @relation(fields: [matchId], references: [id], onDelete: Cascade)
 
   @@index([orbitId, publishedAt])
   @@index([matchId])
   @@index([createdAt])
   @@map("outbox_event")
+}
+
+// --- notifications
+
+// Uma por sessão: sair, encerrar a sessão ou excluir a conta apaga a inscrição junto.
+model PushSubscription {
+  sessionId String   @id @map("session_id")
+  // Endereço que o navegador criou. Quem o tem, com as chaves, alcança o aparelho.
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("push_subscription")
 }
 
 // --- platform

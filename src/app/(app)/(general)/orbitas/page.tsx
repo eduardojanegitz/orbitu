@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { countUnread } from '@/modules/chat/unread'
+import { countNewMatches } from '@/modules/discovery/matches'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { listOrbits } from '@/modules/orbits/orbits'
 import { listEnded } from '@/modules/orbits/safety'
@@ -15,9 +16,10 @@ export async function generateMetadata() {
 export default async function OrbitsPage() {
   const user = await requirePageUser()
   const t = await getTranslations('orbits')
-  const [orbits, unread, ended] = await Promise.all([
+  const [orbits, unread, fresh, ended] = await Promise.all([
     listOrbits(user.id),
     countUnread(user.id),
+    countNewMatches(user.id),
     listEnded(user.id),
   ])
   return (
@@ -45,6 +47,9 @@ export default async function OrbitsPage() {
                   people={[user, { name: other, avatar: otherAvatar }]}
                 />
                 <span className="text-muted">{active ? t(`types.${type}`) : t('pending')}</span>
+                {fresh.has(id) && (
+                  <span className="font-bold">{t('newMatches', { count: fresh.get(id)! })}</span>
+                )}
                 {unread.has(id) && (
                   <span className="font-bold">{t('unread', { count: unread.get(id)! })}</span>
                 )}

@@ -30,3 +30,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0024 | [Nossos, planos e favoritos](0024-nossos-e-planos.md) | Aceita em 18/12/2026 |
 | 0025 | [Conversa da órbita](0025-conversa.md) | Aceita em 18/12/2026 |
 | 0026 | [Tempo real](0026-tempo-real.md) | Aceita em 18/12/2026 |
+| 0027 | [Notificações](0027-notificacoes.md) | Aceita em 18/12/2026 |

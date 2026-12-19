@@ -30,6 +30,15 @@ const schema = z
     ),
     // Porta do servidor falso dos testes, em localhost. Proibida na Vercel.
     ABLY_TEST_PORT: optional.pipe(z.string().regex(/^\d+$/).optional()),
+    // Assina os avisos no aparelho. Sem ela, o app não os oferece. A chave pública sai dela.
+    VAPID_PRIVATE_KEY: optional.pipe(
+      z
+        .string()
+        .regex(/^[\w-]{43}$/)
+        .optional(),
+    ),
+    // Porta do serviço de push falso dos testes, em localhost. Proibida na Vercel.
+    PUSH_TEST_PORT: optional.pipe(z.string().regex(/^\d+$/).optional()),
     // Autentica o cron diário. Na Vercel é obrigatório.
     CRON_SECRET: optional.pipe(z.string().min(32).optional()),
     VERCEL: optional,
@@ -47,6 +56,7 @@ const schema = z
       if (!env.APP_URL.startsWith('https://')) fail('APP_URL')
       if (!env.CRON_SECRET) fail('CRON_SECRET')
       if (env.ABLY_TEST_PORT) fail('ABLY_TEST_PORT')
+      if (env.PUSH_TEST_PORT) fail('PUSH_TEST_PORT')
     }
   })
 

@@ -1,6 +1,7 @@
 import type { MessageKind } from '@/generated/prisma/enums'
 import type { Prisma } from '@/generated/prisma/client'
 import type { OrbitAccess, Tx } from '@/modules/orbits/access'
+import { notifyOther } from '@/modules/notifications/notify'
 import { announce } from '@/modules/orbits/events'
 
 type NewMessage = Omit<Prisma.MessageUncheckedCreateInput, 'orbitId' | 'seq'>
@@ -9,6 +10,8 @@ type NewMessage = Omit<Prisma.MessageUncheckedCreateInput, 'orbitId' | 'seq'>
 export async function append(tx: Tx, orbitId: string, message: NewMessage) {
   const { _max } = await tx.message.aggregate({ where: { orbitId }, _max: { seq: true } })
   await announce(tx, orbitId)
+  // O card de match não tem autor: quem cuida do aviso dele é o voto que o criou.
+  if (message.slot) notifyOther(tx, message.slot, 'messages')
   return tx.message.create({ data: { ...message, orbitId, seq: (_max.seq ?? 0) + 1 } })
 }
 

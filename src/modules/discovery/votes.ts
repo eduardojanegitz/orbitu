@@ -2,6 +2,7 @@ import type { Prisma } from '@/generated/prisma/client'
 import { addMatchCard } from '@/modules/chat/cards'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { exportCutoff } from '@/modules/orbits/departure'
+import { notifyOther } from '@/modules/notifications/notify'
 import { announce } from '@/modules/orbits/events'
 import { dropPlan } from '@/modules/planning/plans'
 import { getDb } from '@/platform/db'
@@ -41,6 +42,8 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       })
       await addMatchCard(tx, orbitId, id)
       await announce(tx, orbitId, id)
+      // Refeito não avisa no aparelho: contaria que alguém mudou de ideia.
+      if (!match) notifyOther(tx, slot, 'matches')
       return { match: { id, isNew: true } }
     }
     if (!mutual && active) {

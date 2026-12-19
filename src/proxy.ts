@@ -25,6 +25,7 @@ export function buildCsp(nonce: string, isDev: boolean, connect: string[] = []):
     `img-src 'self' data: blob: https://image.tmdb.org`,
     `font-src 'self'`,
     ['connect-src', `'self'`, ...connect].join(' '),
+    `worker-src 'self'`,
     `object-src 'none'`,
     `base-uri 'none'`,
     `form-action 'self'`,

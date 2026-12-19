@@ -82,6 +82,13 @@ Cada cliente só recebe permissão de leitura no canal da órbita em que está. 
 - O token dura até 1 hora e leva um código que só o nosso servidor liga à pessoa. A chave principal fica no servidor.
 - Se a chave vazar: crie outra no painel do Ably, troque `ABLY_API_KEY` e revogue a antiga. Com ela, alguém poderia ouvir e enviar avisos, mas não ler conversas nem votos.
 
+## Notificações
+
+- O texto é um só para qualquer novidade e vai cifrado até o aparelho.
+- A inscrição pertence à sessão: termina com ela, no banco, mesmo que o navegador guarde a cópia dele.
+- O servidor só envia a endereços dos serviços de push conhecidos. Com o endereço e as chaves de um aparelho não se envia nada sem a nossa chave privada.
+- Se `VAPID_PRIVATE_KEY` vazar: gere outra. Todos precisam ativar os avisos de novo.
+
 ## Arquivos
 
 Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem na lista, sem envio de fotos. Só quem divide a órbita recebe o avatar; preferências nunca saem da própria conta. O treino não envia nem guarda nenhum voto. Quando houver envio (Fase 05): tipo real conferido, imagem recodificada no servidor para remover metadados e código escondido, limite de tamanho e dimensões, bucket privado, URL assinada de curta duração e cota por pessoa.
@@ -103,7 +110,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | Votos, favoritos, matches, planos (com o fuso de quem marcou), mensagens, reações e posição de leitura | Funcionamento do produto | Neon |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
 | IP e código da pessoa com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
-| Inscrição de push | Avisos escolhidos pela pessoa | Serviço de push do navegador |
+| Inscrição de push e hora de cada aviso | Avisos escolhidos pela pessoa | Neon; serviço de push do navegador (Google, Apple, Mozilla ou Microsoft) |
 
 As bases legais serão definidas na consulta jurídica.
 

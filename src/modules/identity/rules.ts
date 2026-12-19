@@ -38,6 +38,8 @@ export const preferencesSchema = z
     theme: z.enum(THEME_PREFERENCES),
     reduceMotion: z.boolean(),
     hideSpoilers: z.boolean(),
+    notifyMatches: z.boolean(),
+    notifyMessages: z.boolean(),
   })
   .partial()
   .refine((changes) => Object.keys(changes).length > 0)

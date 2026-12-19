@@ -25,14 +25,27 @@
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Do cliente OAuth deste ambiente |
 | `TMDB_API_TOKEN` | O token do TMDB |
 | `ABLY_API_KEY` | A chave do app novo do Ably |
+| `VAPID_PRIVATE_KEY` | Uma chave nova, gerada abaixo. Opcional: sem ela, não há avisos no aparelho |
 
-Não cadastre `EMAIL_TRANSPORT`: sem ela, o cadastro por senha fica desligado. Não cadastre `ABLY_TEST_PORT` nem `DATABASE_URL_UNPOOLED`. Variável nova só vale depois de um novo deploy.
+Não cadastre `EMAIL_TRANSPORT`: sem ela, o cadastro por senha fica desligado. Não cadastre `ABLY_TEST_PORT`, `PUSH_TEST_PORT` nem `DATABASE_URL_UNPOOLED`. Variável nova só vale depois de um novo deploy.
 
 Para gerar um segredo:
 
 ```powershell
 node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
 ```
+
+Para gerar a `VAPID_PRIVATE_KEY`:
+
+```powershell
+node -e "console.log(require('web-push').generateVAPIDKeys().privateKey)"
+```
+
+## Ao publicar uma versão com migration nova
+
+Aplique a migration **antes** de enviar o código. Elas só acrescentam, então a versão no ar continua funcionando; ao contrário, o código novo procuraria colunas que não existem e o site cairia.
+
+O endereço direto do Neon só deve ficar no terminal, pelo tempo do comando, e nunca no `.env.local`, que é do banco local.
 
 ## Se `/api/health` responder `unavailable`
 

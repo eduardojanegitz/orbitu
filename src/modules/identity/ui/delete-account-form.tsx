@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { forgetDevice } from '@/modules/notifications/ui/device'
 import { Button, buttonClass } from '@/ui/button'
 import { callApi, goTo } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
@@ -11,8 +12,10 @@ import { useForm } from './use-form'
 
 const remove = async (body: object) => {
   const { code } = await callApi('/account/delete', body)
+  if (code) return code
+  await forgetDevice()
   // Página nova por completo: nada da conta fica em memória.
-  return code ?? goTo('/conta-excluida')
+  return goTo('/conta-excluida')
 }
 
 export function DeleteAccountForm({

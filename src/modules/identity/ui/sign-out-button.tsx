@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { forgetDevice } from '@/modules/notifications/ui/device'
 import { Button } from '@/ui/button'
 import { callApi, goTo } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
@@ -13,7 +14,10 @@ export function SignOutButton() {
   const signOut = async () => {
     setBusy(true)
     const { code } = await callApi('/auth/sign-out')
-    if (!code) await goTo('/')
+    if (!code) {
+      await forgetDevice()
+      await goTo('/')
+    }
     setFailure(code)
     setBusy(false)
   }

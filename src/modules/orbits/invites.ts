@@ -1,3 +1,5 @@
+import { deliver } from '@/modules/notifications/notify'
+import { runInBackground } from '@/platform/background'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -163,6 +165,7 @@ export async function acceptInvite(token: string | undefined, inviteId: string, 
       data: { status: 'ACTIVE', activatedAt: new Date(), pairKey: key, nickname: null },
     })
   })
+  runInBackground(deliver(orbitId, { to: 'A', category: 'messages' }))
   return orbitId
 }
 

@@ -18,3 +18,6 @@ export const favoriteSchema = z.object({ itemId: z.uuid(), favorite: z.boolean()
 /** Ao convidar outra pessoa com votos já dados (regra 9). */
 export const renewSchema = z.object({ votes: z.enum(['keep', 'delete']).optional() })
 export type VotesChoice = z.infer<typeof renewSchema>['votes']
+
+/** Sem item: todos os da lista. */
+export const seenSchema = z.strictObject({ itemId: z.uuid().optional() })

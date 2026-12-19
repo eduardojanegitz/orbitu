@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { Prisma } from '@/generated/prisma/client'
 import type { OrbitStatus, Slot } from '@/generated/prisma/enums'
 import { getDb } from '@/platform/db'
+import { deliver, noticesOf } from '@/modules/notifications/notify'
 import { runInBackground } from '@/platform/background'
 import { HttpError } from '@/platform/http'
 import { hasAnnounced, publishPending } from './events'
@@ -54,14 +55,17 @@ export async function changeOrbit<T>(
   change: (tx: Tx, status: OrbitStatus) => Promise<T>,
 ) {
   let told = false
+  let notices: ReturnType<typeof noticesOf> = []
   const result = await getDb().$transaction(async (tx) => {
     const status = await lockOrbit(tx, orbitId)
     await findMembership(tx, userId, orbitId)
     const changed = await change(tx, status!)
     told = hasAnnounced(tx)
+    notices = noticesOf(tx)
     return changed
   })
   if (told) runInBackground(publishPending(orbitId))
+  for (const notice of notices) runInBackground(deliver(orbitId, notice))
   return result
 }
 

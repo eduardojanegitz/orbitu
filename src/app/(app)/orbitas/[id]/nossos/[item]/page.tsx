@@ -6,6 +6,7 @@ import { getFavorites } from '@/modules/discovery/favorites'
 import { getMatch } from '@/modules/discovery/matches'
 import { EpisodeDetail } from '@/modules/discovery/ui/episode-detail'
 import { FavoriteButton } from '@/modules/discovery/ui/favorite-button'
+import { MatchesSeen } from '@/modules/discovery/ui/matches-seen'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { PlanPanel } from '@/modules/planning/ui/plan-panel'
@@ -25,6 +26,7 @@ export default async function MatchPage({ params }: PageProps<'/orbitas/[id]/nos
   const [orbit, favorites] = await Promise.all([getOrbit(access), getFavorites(access)])
   return (
     <div className="grid gap-8">
+      <MatchesSeen orbitId={orbit.id} itemId={match.id} count={Number(match.isNew)} />
       <Link className="justify-self-start py-1" href={`/orbitas/${orbit.id}/nossos`}>
         {t('back')}
       </Link>

@@ -38,11 +38,19 @@ export function OrbitNav({ orbitId }: { orbitId: string }) {
   const path = usePathname()
   const orbit = `/orbitas/${orbitId}`
   const chat = `${orbit}/chat`
-  const unread = useUnread(orbitId, chat)
-  const areas = [
+  const ours = `${orbit}/nossos`
+  const { unread, matches } = useUnread(orbitId, { chat, ours })
+  type Area = {
+    href: string
+    label: string
+    Icon: typeof ChatIcon
+    count?: number
+    news?: 'unread' | 'newMatches'
+  }
+  const areas: Area[] = [
     { href: `${orbit}/descobrir`, label: t('discover'), Icon: DiscoverIcon },
-    { href: `${orbit}/nossos`, label: t('ours'), Icon: OursIcon },
-    { href: chat, label: t('chat'), Icon: ChatIcon, count: unread },
+    { href: ours, label: t('ours'), Icon: OursIcon, count: matches, news: 'newMatches' },
+    { href: chat, label: t('chat'), Icon: ChatIcon, count: unread, news: 'unread' },
     { href: '/voce', label: t('you'), Icon: YouIcon },
   ]
   const here = ['talvez', 'votos'].some((review) => inside(path, `${orbit}/${review}`))
@@ -50,14 +58,14 @@ export function OrbitNav({ orbitId }: { orbitId: string }) {
     : path
   return (
     <nav aria-label={t('label')} className="nav nav-orbit">
-      {areas.map(({ href, label, Icon, count = 0 }) => (
+      {areas.map(({ href, label, Icon, count = 0, news = 'unread' }) => (
         <Link key={href} href={href} aria-current={inside(here, href) ? 'page' : undefined}>
           <Icon />
           {label}
           {count > 0 && (
             <span className="count">
               <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
-              <span className="sr-only">{t('unread', { count })}</span>
+              <span className="sr-only">{t(news, { count })}</span>
             </span>
           )}
         </Link>

@@ -4,7 +4,7 @@ import { WebSocketServer, type WebSocket } from 'ws'
 
 /**
  * O mínimo do Ably, em localhost: confere chave e token de verdade, entrega avisos e sabe falhar.
- * Nenhum teste fala com o serviço real.
+ * Em `/push`, faz também o papel do serviço de push do navegador. Nenhum teste fala com os reais.
  */
 export const FAKE_KEY = 'teste.chave:segredo-do-ably-falso'
 export const FAKE_PORT = 3199
@@ -45,6 +45,9 @@ export async function startFakeAbly(port = FAKE_PORT) {
   const cut = new Set<string>()
   const failing = new Set<string>()
   let published = 0
+  /** O que cada aparelho recebeu, ainda cifrado, e a resposta que ele dá. */
+  const pushes: Record<string, { headers: IncomingMessage['headers']; data: Buffer }[]> = {}
+  const pushStatus: Record<string, number> = {}
 
   const body = async (request: IncomingMessage) => {
     let text = ''
@@ -73,7 +76,14 @@ export async function startFakeAbly(port = FAKE_PORT) {
       }
       return reply(201)
     }
+    if (area === 'push') {
+      const chunks: Buffer[] = []
+      for await (const chunk of request) chunks.push(chunk as Buffer)
+      ;(pushes[name!] ??= []).push({ headers: request.headers, data: Buffer.concat(chunks) })
+      return reply(pushStatus[name!] ?? 201)
+    }
     // Controles dos testes.
+    if (area === 'test' && action === 'pushes') return reply(200, pushes[name!]?.length ?? 0)
     if (area === 'test') {
       if (action === 'notices') return reply(200, notices[name!] ?? [])
       if (action === 'listeners')
@@ -136,6 +146,8 @@ export async function startFakeAbly(port = FAKE_PORT) {
   return {
     notices,
     failing,
+    pushes,
+    pushStatus,
     stop: () => {
       for (const { socket } of clients) socket.terminate()
       sockets.close()
