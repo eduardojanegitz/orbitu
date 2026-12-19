@@ -9,7 +9,10 @@ const row = (page: Page, text: string) => page.locator('.message').filter({ hasT
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Áreas do app' })
 const ably = async (orbit: string, action: string) =>
   (await fetch(`http://localhost:${FAKE_PORT}/test/orbit:${orbit}/${action}`)).json()
-/** Espera as conexões: antes disso, um aviso se perderia e a prova seria outra. */
+/**
+ * Espera as conexões: antes disso, um aviso se perderia e a prova seria outra. Depois de `makePair`,
+ * Lia também está em uma tela da órbita.
+ */
 const listening = (orbit: string, count: number) =>
   expect.poll(() => ably(orbit, 'listeners'), { timeout: 15_000 }).toBe(count)
 
@@ -99,7 +102,7 @@ test('o que acontece durante a queda aparece ao reconectar, e o voto não gera a
   test.slow()
   const { guest: lia, orbit } = await makePair(teo, browser)
   await open(teo, orbit)
-  await listening(orbit, 1)
+  await listening(orbit, 2)
   await ably(orbit, 'cut')
   for (let n = 1; n <= 5; n++) await say(lia, orbit, `durante a queda ${n}.`)
   await expect(teo.getByText(/A atualização automática parou/)).toBeVisible({ timeout: 20_000 })
@@ -140,7 +143,7 @@ test('quem lê mais acima não é puxado, e um botão leva às novas', async ({
   for (let n = 1; n <= 25; n++) await say(lia, orbit, `linha ${n}.`)
   await post(teo, orbit, 'read', { seq: 25 })
   await open(teo, orbit)
-  await listening(orbit, 1)
+  await listening(orbit, 2)
   await expect(row(teo, 'linha 25.')).toBeInViewport()
   await teo.evaluate(() => scrollTo({ top: 200, behavior: 'instant' }))
   const height = await teo.evaluate(() => scrollY)
@@ -167,7 +170,7 @@ test('encerrada a órbita, os avisos param na hora', async ({ page: teo, browser
   test.slow()
   const { guest: lia, orbit } = await makePair(teo, browser)
   await open(teo, orbit)
-  await listening(orbit, 1)
+  await listening(orbit, 2)
   await say(lia, orbit, 'antes do fim')
   await expect(row(teo, 'antes do fim')).toBeVisible()
   const before = await ably(orbit, 'notices')
@@ -191,7 +194,7 @@ test('uma atualização que saiu antes do voto não desfaz o voto na tela', asyn
   await post(teo, orbit, 'votes', { itemId: id, value: 'LIKE' })
   await teo.goto(`/orbitas/${orbit}/votos`)
   await expect(heading(teo, title)).toBeVisible()
-  await listening(orbit, 1)
+  await listening(orbit, 2)
   await teo.waitForLoadState('networkidle')
 
   // A resposta sai do servidor com o voto antigo e só chega depois do novo.

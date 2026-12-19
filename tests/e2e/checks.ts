@@ -19,9 +19,17 @@ export async function expectAccessible(page: Page) {
     scrollTo(0, document.documentElement.scrollHeight)
     return before
   })
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  const analyze = () =>
+    new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze()
+  let results = await analyze()
+  // Em máquina lenta, o título da tela anterior sai depois da espera acima e antes do novo chegar.
+  // Uma tela que nunca recebe título continua reprovada aqui.
+  if (results.violations.some(({ id }) => id === 'document-title')) {
+    await expect(page).toHaveTitle(/\S/)
+    results = await analyze()
+  }
   await page.evaluate((y) => scrollTo(0, y), top)
   expect(results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([])
   const overflow = await page.evaluate(
