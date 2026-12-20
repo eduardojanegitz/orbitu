@@ -96,6 +96,25 @@ export async function acceptInvite(guest: Page, inviter: string) {
   }).toPass({ timeout: 20_000 })
 }
 
+/**
+ * Ao abrir um endereço, o conteúdo chega em um bloco oculto e é encaixado em até 150 ms. Nesse
+ * instante ele pode existir duas vezes no HTML, e só uma é visível.
+ */
+function waitForContent(page: Page) {
+  const settled = () => expect(page.locator('div[hidden][id^="S:"]')).toHaveCount(0)
+  const { goto, reload } = page
+  page.goto = async (...args) => {
+    const response = await goto.apply(page, args)
+    await settled()
+    return response
+  }
+  page.reload = async (...args) => {
+    const response = await reload.apply(page, args)
+    await settled()
+    return response
+  }
+}
+
 /** Duas contas na mesma órbita. Devolve a página da outra pessoa e o id da órbita. */
 export async function makePair(page: Page, browser: Browser) {
   await skipMoments(page)
@@ -103,6 +122,8 @@ export async function makePair(page: Page, browser: Browser) {
   await createOrbit(page)
   const url = await inviteLink(page)
   const guest = await otherDevice(browser)
+  waitForContent(page)
+  waitForContent(guest)
   await guest.goto(url)
   await link(guest, 'Criar conta e continuar').waitFor()
   await register(guest, { name: 'Lia', destination: '/convite/aceitar' })

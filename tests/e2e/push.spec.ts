@@ -69,7 +69,8 @@ test('a mensagem chega ao aparelho, e o service worker mostra só o texto genér
     self.dispatchEvent(event)
   }, url)
   await expect(teo).toHaveURL(new RegExp(`${url}$`))
-  await expect(teo.getByText('segredo da conversa')).toBeVisible()
+  // Sem a cópia oculta que existe enquanto a página se encaixa.
+  await expect(teo.getByText('segredo da conversa').filter({ visible: true })).toBeVisible()
   expect(await shown()).toEqual([])
 
   // Com a própria órbita na tela, não interrompe.

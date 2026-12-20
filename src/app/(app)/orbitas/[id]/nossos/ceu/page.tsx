@@ -8,6 +8,7 @@ import { buildSky } from '@/modules/planning/sky'
 import { OursViews } from '@/modules/planning/ui/ours-views'
 import { SkyMap } from '@/modules/planning/ui/sky-map'
 import { buttonClass } from '@/ui/button'
+import { LinkPending } from '@/ui/link-pending'
 import { Mascot } from '@/ui/mascots/mascot'
 
 export async function generateMetadata() {
@@ -67,6 +68,7 @@ export default async function SkyPage({
                   scroll={false}
                 >
                   {number}
+                  <LinkPending />
                 </Link>
               ))}
             </nav>

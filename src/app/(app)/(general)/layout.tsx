@@ -1,8 +1,14 @@
 import type { ReactNode } from 'react'
 import { SiteHeader } from '@/app/site-header'
+import { requirePageUser } from '@/modules/identity/current-user'
 import { AreaNav } from '../area-nav'
 
-export default function GeneralLayout({ children }: { children: ReactNode }) {
+/**
+ * Confere a pessoa antes do esqueleto: sem sessão, a resposta ainda é um redirecionamento. Cada
+ * página confere de novo, porque o layout não roda outra vez ao trocar de tela.
+ */
+export default async function GeneralLayout({ children }: { children: ReactNode }) {
+  await requirePageUser()
   return (
     <div className="mx-auto min-h-dvh max-w-3xl px-5 py-5">
       <div className="flex items-center justify-between gap-4 border-b-3 border-line">

@@ -44,17 +44,36 @@ const places = (orbit: string, items: string[]) =>
     )
     .map((path) => path.replace('[id]', orbit))
 
+/** O que o React usa para encaixar cada bloco no lugar, e o contorno de carregamento, sempre igual. */
+const PLUMBING =
+  /^<(!--|\/|template id="[BP]:|div hidden="" id="S:|div hidden id="S:|[^>]*class="(bone|page-skeleton))/
+const PLUMBING_SCRIPT =
+  /<script nonce="NONCE">(\$R[A-Z]|requestAnimationFrame\(function\(\)\{\$RT)[\s\S]*?<\/script>/g
+
 /**
- * Cabeçalho da órbita e página são montados ao mesmo tempo, e o Next envia primeiro o que ficar
- * pronto. Os blocos viram uma lista ordenada e sem a numeração de envio: nenhum conteúdo se perde.
+ * Moldura e página são montadas ao mesmo tempo, e o Next envia primeiro o que ficar pronto: o mesmo
+ * conteúdo pode vir no lugar ou em um bloco depois. Os dados enviados viram uma lista ordenada e
+ * completa, com repetições. Da parte em HTML, que repete esses dados, ficam as etiquetas e os textos.
  */
-const unordered = (html: string) =>
-  html
-    .replaceAll('"])</script><script nonce="NONCE">self.__next_f.push([1,"', '')
-    .split('\\n')
+function unordered(page: string) {
+  let data = ''
+  const html = page.replace(
+    /<script nonce="NONCE">self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)<\/script>/g,
+    (_, piece: string) => {
+      data += JSON.parse(piece) as string
+      return ''
+    },
+  )
+  expect(data.length).toBeGreaterThan(1000)
+  const blocks = data
+    .split('\n')
     .map((block) => block.replace(/^[0-9a-f]+:/, '').replace(/\$([A-Z@]?)[0-9a-f]+\b/g, '$$$1#'))
-    .sort()
-    .join('\n')
+  const tags = html
+    .replace(PLUMBING_SCRIPT, '')
+    .split(/(?=<)/)
+    .filter((tag) => !PLUMBING.test(tag))
+  return [...blocks.sort(), ...[...new Set(tags)].sort()].join('\n')
+}
 
 /** Tudo o que sai do servidor para a pessoa, com cabeçalhos. Fica de fora só o que muda sempre. */
 async function observe(page: Page, orbit: string, items: string[]) {

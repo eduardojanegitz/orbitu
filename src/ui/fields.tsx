@@ -42,17 +42,22 @@ export function TextField({ label, hint, error, action, multiline, ...props }: T
   )
 }
 
-type SelectFieldProps = Omit<ComponentProps<'select'>, 'id'> & { label: string }
+type SelectFieldProps = Omit<ComponentProps<'select'>, 'id'> & {
+  label: string
+  /** A escolha já vale e o resultado está a caminho. */
+  busy?: boolean
+}
 
 /** Lista nativa, com o rótulo ao lado. */
-export function SelectField({ label, ...props }: SelectFieldProps) {
+export function SelectField({ label, busy, ...props }: SelectFieldProps) {
   const id = useId()
   return (
     <div className="field flex max-w-full shrink-0 flex-wrap items-center gap-3">
       <label htmlFor={id} className="wrap-normal">
         {label}
       </label>
-      <select id={id} {...props} />
+      <select id={id} aria-busy={busy || undefined} {...props} />
+      {busy && <span className="link-pending" data-pending aria-hidden="true" />}
     </div>
   )
 }

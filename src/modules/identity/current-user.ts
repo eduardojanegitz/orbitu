@@ -9,27 +9,32 @@ import { getAuth } from './auth'
 export async function findCurrentUser(requestHeaders: Headers) {
   const session = await getAuth().api.getSession({ headers: requestHeaders })
   if (!session) return null
-  const user = await getDb().user.findUnique({
-    where: { id: session.user.id },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      avatar: true,
-      theme: true,
-      reduceMotion: true,
-      hideSpoilers: true,
-      notifyMatches: true,
-      notifyMessages: true,
-      notifyReminders: true,
-      twoFactorEnabled: true,
-      ageConfirmedAt: true,
-      termsAcceptedAt: true,
-      accounts: { select: { providerId: true } },
-    },
-  })
+  const db = getDb()
+  const userId = session.user.id
+  // Juntas: cada ida ao banco em fila atrasa todas as telas.
+  const [user, accounts] = await Promise.all([
+    db.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        avatar: true,
+        theme: true,
+        reduceMotion: true,
+        hideSpoilers: true,
+        notifyMatches: true,
+        notifyMessages: true,
+        notifyReminders: true,
+        twoFactorEnabled: true,
+        ageConfirmedAt: true,
+        termsAcceptedAt: true,
+      },
+    }),
+    db.account.findMany({ where: { userId }, select: { providerId: true } }),
+  ])
   if (!user) return null
-  const providers = user.accounts.map((account) => account.providerId)
+  const providers = accounts.map((account) => account.providerId)
   return {
     id: user.id,
     name: user.name,

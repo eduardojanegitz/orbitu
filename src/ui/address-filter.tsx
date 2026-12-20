@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useOptimistic, useTransition } from 'react'
 import { SelectField } from './fields'
 
 type AddressFilterProps = {
@@ -14,12 +15,21 @@ type AddressFilterProps = {
 /** Fica no endereço, para o botão voltar e recarregar manterem a escolha. Vazio: sem filtro. */
 export function AddressFilter({ label, path, param, value, options }: AddressFilterProps) {
   const router = useRouter()
+  const [pending, start] = useTransition()
+  // A escolha aparece na hora, antes de a lista chegar.
+  const [shown, show] = useOptimistic(value)
   return (
     <SelectField
       label={label}
-      value={value}
+      value={shown}
+      busy={pending}
       onChange={({ target }) =>
-        router.replace(target.value ? `${path}?${param}=${target.value}` : path, { scroll: false })
+        start(() => {
+          show(target.value)
+          router.replace(target.value ? `${path}?${param}=${target.value}` : path, {
+            scroll: false,
+          })
+        })
       }
     >
       {options.map((option) => (

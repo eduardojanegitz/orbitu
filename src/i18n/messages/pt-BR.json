@@ -1,6 +1,7 @@
 {
   "common": {
     "close": "Fechar",
+    "loading": "Carregando",
     "onlyThisDevice": "Mudou só neste aparelho. Não conseguimos guardar na sua conta."
   },
   "errors": {

@@ -848,6 +848,106 @@
     animation: orbit 3s linear infinite;
     color: var(--color-text-muted);
   }
+  /* O contorno da tela que está chegando. As medidas em rem acompanham a letra. */
+  .page-skeleton {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .bone {
+    display: block;
+    height: 1.1rem;
+    border-radius: var(--radius-round);
+    background: var(--color-halo);
+    animation: twinkle 900ms ease-in-out infinite alternate;
+  }
+  /* No escuro, o halo some sobre a superfície do card. */
+  [data-theme='night'] .bone {
+    background: var(--color-under);
+  }
+  .bone-title {
+    height: 2.4rem;
+    width: min(60%, 16rem);
+  }
+  .bone-row,
+  .bone-item {
+    display: grid;
+    gap: var(--space-3) var(--space-4);
+    border-top: var(--stroke) solid var(--color-under);
+    padding-top: var(--space-4);
+  }
+  .bone-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+  }
+  .bone-thumb {
+    height: 64px;
+    border-radius: var(--radius-field);
+  }
+  .bone-deck {
+    display: grid;
+    gap: var(--space-6);
+    width: min(100%, 26rem);
+    margin-inline: auto;
+  }
+  .bone-card {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: var(--stroke) solid var(--color-under);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+  .bone-art {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-field);
+  }
+  .bone-lines {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .bone-votes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+  }
+  .bone-round {
+    width: 62px;
+    height: 62px;
+  }
+  .bone-bubble {
+    height: 3.4rem;
+    border-radius: var(--radius-field);
+  }
+  .bone-board {
+    height: min(60dvh, 26rem);
+    border-radius: var(--radius-card);
+  }
+  /* Na lista e nas temporadas, ocupa o lugar desde o começo: nada pula quando aparece. */
+  .link-pending {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid currentColor;
+    border-right-color: transparent;
+    visibility: hidden;
+  }
+  .link-pending[data-pending] {
+    visibility: visible;
+    animation: orbit 900ms linear infinite;
+  }
+  .pills a {
+    position: relative;
+  }
+  .pills .link-pending {
+    position: absolute;
+    inset: auto 4px 4px auto;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+  }
   @keyframes twinkle {
     to {
       opacity: 0.55;

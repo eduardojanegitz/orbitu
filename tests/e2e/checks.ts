@@ -13,6 +13,17 @@ export const watchErrors = (page: Page) => {
 export async function expectAccessible(page: Page) {
   // Ao trocar de tela, o Next entrega o título um instante depois do conteúdo.
   await expect(page).toHaveTitle(/\S/)
+  // A tela já ligou: é quando um texto que não cabe passa a rolar também pelo teclado.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll('button')].filter(
+            (each) => !Object.keys(each).some((key) => key.startsWith('__reactProps$')),
+          ).length,
+      ),
+    )
+    .toBe(0)
   // No fim da página, a barra fixa do celular está no lugar dela e não cobre nenhum botão.
   const top = await page.evaluate(() => {
     const before = scrollY

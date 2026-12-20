@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import type { OrbitType } from '@/generated/prisma/enums'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
@@ -58,10 +59,12 @@ export async function listOrbits(userId: string) {
   return rows.map(present)
 }
 
-export const getOrbit = async ({ orbitId, userId }: OrbitAccess) =>
+/** Layout e página perguntam a mesma coisa no mesmo pedido: só a primeira vai ao banco. */
+export const getOrbit = cache(async ({ orbitId, userId }: OrbitAccess) =>
   present(
     await getDb().orbit.findUniqueOrThrow({ where: { id: orbitId }, select: summary(userId) }),
-  )
+  ),
+)
 
 export const endOrbit = (access: OrbitAccess) =>
   changeOrbit(access, (tx) => endLocked(tx, access.orbitId))

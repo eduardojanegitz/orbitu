@@ -6,6 +6,7 @@ import { requirePageUser } from '@/modules/identity/current-user'
 import { listOrbits } from '@/modules/orbits/orbits'
 import { listEnded } from '@/modules/orbits/safety'
 import { buttonClass } from '@/ui/button'
+import { LinkPending } from '@/ui/link-pending'
 import { Mascot } from '@/ui/mascots/mascot'
 import { OrbitChip } from '@/ui/navigation'
 
@@ -40,6 +41,8 @@ export default async function OrbitsPage() {
             <li key={id} className="border-t-2 border-under first:border-t-0">
               <Link
                 href={`/orbitas/${id}`}
+                // O topo da órbita viria adiantado e ficaria velho se o convite fosse aceito.
+                prefetch={false}
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4 no-underline hover:underline"
               >
                 <OrbitChip
@@ -53,6 +56,7 @@ export default async function OrbitsPage() {
                 {unread.has(id) && (
                   <span className="font-bold">{t('unread', { count: unread.get(id)! })}</span>
                 )}
+                <LinkPending />
               </Link>
             </li>
           ))}

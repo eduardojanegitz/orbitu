@@ -8,7 +8,6 @@ import { readEnv } from '@/platform/env'
 import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { EARLY_TAP_SCRIPT } from '@/ui/early-tap'
-import { EarlyTapReplay } from '@/ui/early-tap-replay'
 import { ToastProvider } from '@/ui/feedback'
 import { ThemeFollower } from '@/ui/theme-follower'
 import './globals.css'
@@ -72,7 +71,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <ToastProvider>
             <MomentProvider>{children}</MomentProvider>
           </ToastProvider>
-          <EarlyTapReplay />
         </NextIntlClientProvider>
       </body>
     </html>
