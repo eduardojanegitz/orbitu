@@ -1,6 +1,6 @@
 # ADR 0034: Sons e segredos
 
-- **Status:** Proposta
+- **Status:** Aceita em 20/12/2026
 - **Data:** 2026-12-20
 - **Complementa:** [plano da Fase 04](../planos/fase-04.md), decisões 7 e 8
 

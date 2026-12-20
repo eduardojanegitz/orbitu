@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 a 4.3 aprovadas e no ar. A 4.4 (sons e segredos) espera aprovação, só no computador: a migration `sound` ainda não foi aplicada no site. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 a 4.4 aprovadas e no ar (4.4 publicada em 20/12/2026). Próxima: 4.5, prova final. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
