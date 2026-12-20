@@ -1,6 +1,6 @@
 # ADR 0032: Planeta e conquistas
 
-- **Status:** Proposta
+- **Status:** Aceita em 19/12/2026
 - **Data:** 2026-12-19
 - **Complementa:** [ADR 0019](0019-votos-e-matches.md) e [ADR 0031](0031-ceu-da-orbita.md)
 
