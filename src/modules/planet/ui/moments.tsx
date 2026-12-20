@@ -17,6 +17,7 @@ import { callApi } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
 import { useToast } from '@/ui/feedback'
 import { isStill } from '@/ui/motion'
+import { cue } from '@/ui/sound'
 import { PieceBurst } from '@/ui/planet'
 import { PIECES, type AchievementKey } from '../rules'
 
@@ -60,6 +61,7 @@ function Moment({ keys, onClose }: MomentProps) {
 
   useEffect(() => {
     if (!dialog.current!.open) dialog.current!.showModal()
+    cue('award')
     if (isStill()) return
     art.current!.animate([{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'none' }], {
       duration: 520,

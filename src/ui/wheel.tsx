@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { sparkle } from './icons'
 import { isStill } from './motion'
+import { cue } from './sound'
 
 const COLORS = [
   'var(--color-highlight)',
@@ -58,9 +59,13 @@ export function Wheel({ slices, winner = 0, spinning, onPass, onEnd }: WheelProp
     }
     const stop = 360 * (TURNS + 1) - (winner + 0.5) * size
     if (!spinning) return turn(slices ? stop : 0)
+    const end = () => {
+      cue('spun')
+      calls.current.onEnd?.()
+    }
     if (isStill()) {
       turn(stop)
-      return calls.current.onEnd?.()
+      return end()
     }
     let frame = 0
     let passing = -1
@@ -71,9 +76,12 @@ export function Wheel({ slices, winner = 0, spinning, onPass, onEnd }: WheelProp
       const angle = stop * ease(t)
       turn(angle)
       const index = Math.floor((360 - (angle % 360)) / size) % count
-      if (index !== passing) calls.current.onPass?.((passing = index))
+      if (index !== passing) {
+        cue('pass')
+        calls.current.onPass?.((passing = index))
+      }
       if (t < 1) frame = requestAnimationFrame(step)
-      else calls.current.onEnd?.()
+      else end()
     }
     frame = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frame)

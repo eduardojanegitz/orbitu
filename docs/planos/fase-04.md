@@ -20,7 +20,7 @@ Não volta à discussão: cada match é uma estrela, e match desfeito vira estre
 
 A roleta vem primeiro porque responde à pergunta que deu origem ao produto: "o que a gente faz hoje?". As entregas são independentes, e a ordem pode mudar.
 
-O céu (4.2) e o planeta (4.3) começam por um desenho para você aprovar, antes do código. Para o céu, o escolhido foi o A, "Prancha"; para o planeta, o B, "Álbum".
+O céu (4.2) e o planeta (4.3) começam por um desenho para você aprovar, antes do código. Para o céu, o escolhido foi o A, "Prancha"; para o planeta, o B, "Álbum". Para os sons (4.4), o timbre A, "Caixinha" ([ADR 0034](../adr/0034-sons-e-segredos.md)).
 
 ## Decisões aprovadas
 

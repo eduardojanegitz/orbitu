@@ -15,6 +15,7 @@ import { cx } from './cx'
 import { Mascot } from './mascots/mascot'
 import type { MascotPose } from './mascots/rig'
 import { isStill } from './motion'
+import { cue } from './sound'
 
 export type StageCard = {
   id: string
@@ -138,6 +139,8 @@ export function VoteStage({
       ).onfinish = () => setLeaving((last) => last.filter((card) => card !== gone))
     }
     setReaction(choice)
+    // O mesmo som para os três votos.
+    cue('vote')
     const next = cards[1]
     setSaid(
       next

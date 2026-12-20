@@ -174,7 +174,7 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
     [
       'muda as próprias preferências e liga e desliga avisos',
       async () => {
-        await prefer(teo, { hideSpoilers: true })
+        await prefer(teo, { hideSpoilers: true, sound: true, haptics: true })
         for (const category of ['notifyMatches', 'notifyMessages', 'notifyReminders'])
           await prefer(teo, { [category]: false })
       },

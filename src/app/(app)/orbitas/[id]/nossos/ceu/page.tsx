@@ -9,7 +9,7 @@ import { OursViews } from '@/modules/planning/ui/ours-views'
 import { SkyMap } from '@/modules/planning/ui/sky-map'
 import { buttonClass } from '@/ui/button'
 import { LinkPending } from '@/ui/link-pending'
-import { Mascot } from '@/ui/mascots/mascot'
+import { Duo } from '@/ui/poke'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('sky'))('title') }
@@ -40,10 +40,7 @@ export default async function SkyPage({
       {season === undefined ? (
         <div className="empty">
           <RefreshOnReturn />
-          <div className="duo">
-            <Mascot kind="planet" pose="wait" />
-            <Mascot kind="star" pose="wait" />
-          </div>
+          <Duo className="duo" pose="wait" />
           <p className="max-w-[52ch]">{t('empty')}</p>
           <Link className={buttonClass('primary')} href={`${path}/descobrir`}>
             {td('discover')}

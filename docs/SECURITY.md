@@ -112,6 +112,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | Confirmação de idade e aceite dos termos | Regras de acesso | Neon |
 | Votos, favoritos, matches, planos (com o fuso de quem marcou), mensagens, reações e posição de leitura | Funcionamento do produto | Neon |
 | Superfície e cor do planeta, conquistas e peças, sem data nem órbita | Funcionamento do produto | Neon |
+| Escolha de som e vibração, ligados ou não | Funcionamento do produto. Os três votos soam iguais e o som nunca diz qual foi o voto | Neon e cookie no aparelho |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
 | IP e código da pessoa com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
 | Código e hora do lembrete | Avisar perto do horário | Neon; Cloudflare, sem ligação com a conta |

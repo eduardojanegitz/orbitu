@@ -5,7 +5,7 @@ import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { eligible } from '@/modules/planning/surprise'
 import { Surprise } from '@/modules/planning/ui/surprise'
 import { buttonClass } from '@/ui/button'
-import { Mascot } from '@/ui/mascots/mascot'
+import { Duo } from '@/ui/poke'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('surprise'))('title') }
@@ -40,10 +40,7 @@ export default async function SurprisePage({ params }: PageProps<'/orbitas/[id]/
         />
       ) : (
         <div className="empty">
-          <div className="duo">
-            <Mascot kind="planet" pose="wait" />
-            <Mascot kind="star" pose="wait" />
-          </div>
+          <Duo className="duo" pose="wait" />
           <p className="max-w-[52ch]">
             {t(matches.some(({ active }) => active) ? 'allPlanned' : 'empty')}
           </p>

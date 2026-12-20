@@ -73,7 +73,7 @@ type SkyChartProps = {
 }
 
 /** Um ao lado do outro no horizonte, com tamanhos diferentes. */
-const PLACES = [
+export const PLACES = [
   [-34, 0, 0.9],
   [46, 8, 0.74],
 ] as const

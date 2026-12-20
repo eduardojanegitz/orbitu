@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useRefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { isStill } from '@/ui/motion'
 import type { PlanetLook } from '@/ui/planet-names'
-import { SkyChart, Star, type StarState } from '@/ui/sky'
+import { PLACES, SkyChart, Star, type StarState } from '@/ui/sky'
+import { cue } from '@/ui/sound'
 import { noise, SKY_WIDTH, type Sky } from '../sky'
 import { PlanTime } from './plan-time'
 
@@ -26,6 +27,8 @@ export function SkyMap({ path, season, height, stars, lines, planets }: SkyMapPr
   const tp = useTranslations('planning')
   const info = useRef<HTMLDivElement>(null)
   const [chosenId, choose] = useState<string>()
+  // Surpresa escondida (ADR 0034): cutucar um planeta faz passar uma estrela cadente.
+  const [comets, setComets] = useState(0)
   useRefreshOnReturn()
   const chosen = stars.find(({ id }) => id === chosenId)
   // No celular, o nome pode nascer atrás da barra de baixo.
@@ -66,6 +69,20 @@ export function SkyMap({ path, season, height, stars, lines, planets }: SkyMapPr
           dust={dust}
           planets={planets}
         />
+        {/* Antes das estrelas: do fim da lista, o teclado segue direto para o match escolhido. */}
+        {planets.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            className="sky-planet"
+            style={{ left: `${50 + (PLACES[i]![0] / SKY_WIDTH) * 100}%` }}
+            aria-label={t('pokePlanet', { number: i + 1 })}
+            onClick={() => {
+              cue('comet')
+              if (!isStill()) setComets((count) => count + 1)
+            }}
+          />
+        ))}
         {stars.map((star, i) => (
           <button
             key={star.id}
@@ -78,6 +95,7 @@ export function SkyMap({ path, season, height, stars, lines, planets }: SkyMapPr
             onClick={() => choose(star.id)}
           />
         ))}
+        {comets > 0 && <span key={comets} className="comet" aria-hidden="true" />}
       </div>
       <div className="grid content-start gap-6">
         <div ref={info} className="sky-info" aria-live="polite">

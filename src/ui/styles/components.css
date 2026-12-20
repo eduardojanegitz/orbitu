@@ -460,6 +460,45 @@
     outline: 4px solid var(--color-highlight);
     outline-offset: 9px;
   }
+  /* Os planetas do horizonte, para cutucar. Pela metade, porque o horizonte corta o desenho. */
+  .sky-planet {
+    position: absolute;
+    bottom: 0;
+    width: 64px;
+    height: 48px;
+    translate: -50% 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50% 50% 0 0;
+    background: none;
+    cursor: pointer;
+  }
+  .sky-planet:focus-visible {
+    outline: 4px solid var(--color-highlight);
+    outline-offset: -4px;
+  }
+  .comet {
+    position: absolute;
+    top: 12%;
+    left: 85%;
+    width: 90px;
+    height: 3px;
+    border-radius: var(--radius-round);
+    background: linear-gradient(90deg, var(--color-highlight), transparent);
+    rotate: -24deg;
+    opacity: 0;
+    pointer-events: none;
+    animation: comet 1100ms ease-in forwards;
+  }
+  @keyframes comet {
+    10% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      translate: -320px 140px;
+    }
+  }
   /* Altura reservada: escolher não empurra o que vem depois. */
   .sky-info {
     display: grid;
@@ -954,6 +993,40 @@
     }
   }
 
+  /* Os mascotes que se pode cutucar. Cinco vezes seguidas, o Planeta fica tonto. */
+  .poke {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .dizzy > div {
+    animation: dizzy 1300ms cubic-bezier(0.3, 1.2, 0.5, 1);
+  }
+  @keyframes dizzy {
+    to {
+      rotate: 3turn;
+    }
+  }
+  .poke-say:not(:empty) {
+    /* Ao lado da Estrela, na altura dos olhos: acima dela pode haver texto. */
+    position: absolute;
+    top: 30%;
+    right: 72%;
+    z-index: 1;
+    width: max-content;
+    max-width: 10rem;
+    padding: var(--space-2) var(--space-3);
+    border: var(--stroke) solid var(--color-line);
+    border-radius: var(--radius-field);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-align: left;
+  }
   /* Navegação e órbita ativa */
   .nav {
     display: flex;

@@ -10,7 +10,7 @@ import { Mascot } from '@/ui/mascots/mascot'
 import { parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { ThemeControl } from '@/ui/theme-control'
 import { Meeting } from './_landing/meeting'
-import { Poke } from './_landing/poke'
+import { Duo } from '@/ui/poke'
 import { TryIt } from './_landing/try-it'
 import EPISODES from './fictional-episodes.json'
 import './_landing/landing.css'
@@ -50,8 +50,7 @@ export default async function Landing() {
             {action}
             <p className="text-(length:--text-sm)">{t('status')}</p>
           </div>
-          <Poke kind="planet" label={t('pokePlanet')} className="hero-planet" />
-          <Poke kind="star" label={t('pokeStar')} className="hero-star" />
+          <Duo planetClassName="hero-planet" starClassName="hero-star" />
         </div>
       </div>
 

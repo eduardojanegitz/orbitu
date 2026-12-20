@@ -9,6 +9,7 @@ import { Mascot } from './mascots/mascot'
 import type { MascotPose } from './mascots/rig'
 import { MatchLettering } from './match-lettering'
 import { isStill } from './motion'
+import { cue } from './sound'
 
 const FALL = [
   { transform: 'translateY(-1500px) scale(.8,1.3)', easing: 'cubic-bezier(.5,0,.9,.6)' },
@@ -90,8 +91,9 @@ export function MatchCelebration(props: MatchCelebrationProps) {
   useEffect(() => {
     const box = boom.current!
     if (!dialog.current!.open) dialog.current!.showModal()
+    // Som e vibração não são movimento: valem também com a animação reduzida.
+    cue('match')
     if (isStill()) return
-    navigator.vibrate?.([40, 60, 120])
     box.animate([{ clipPath: 'circle(0% at 50% 46%)' }, { clipPath: 'circle(120% at 50% 46%)' }], {
       duration: 520,
       easing: 'cubic-bezier(.3,0,.2,1)',

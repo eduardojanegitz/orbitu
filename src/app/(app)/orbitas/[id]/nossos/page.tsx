@@ -14,7 +14,7 @@ import { PlanTime } from '@/modules/planning/ui/plan-time'
 import { AddressFilter } from '@/ui/address-filter'
 import { buttonClass } from '@/ui/button'
 import { Status } from '@/ui/content'
-import { Mascot } from '@/ui/mascots/mascot'
+import { Duo } from '@/ui/poke'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('discover'))('ours.title') }
@@ -113,10 +113,7 @@ export default async function OursPage({
       {view && !shown.length && <p>{tp('filter.empty')}</p>}
       {!view && !active.length && (
         <div className="empty">
-          <div className="duo">
-            <Mascot kind="planet" />
-            <Mascot kind="star" />
-          </div>
+          <Duo className="duo" />
           <p className="max-w-[52ch]">{t(orbit.active ? 'ours.empty' : 'ours.pending')}</p>
         </div>
       )}

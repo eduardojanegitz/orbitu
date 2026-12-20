@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { MomentProvider } from '@/modules/planet/ui/moments'
 import { readEnv } from '@/platform/env'
 import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
+import { HAPTICS_COOKIE, onValue, parseOn, SOUND_COOKIE } from '@/ui/sound'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { EARLY_TAP_SCRIPT } from '@/ui/early-tap'
 import { ToastProvider } from '@/ui/feedback'
@@ -49,6 +50,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${bricolage.variable} ${dmSans.variable}`}
       data-theme={preference === 'auto' ? 'day' : preference}
       data-motion={motionValue(reduceMotion)}
+      data-sound={onValue(parseOn(jar.get(SOUND_COOKIE)?.value))}
+      data-haptics={onValue(parseOn(jar.get(HAPTICS_COOKIE)?.value))}
       suppressHydrationWarning
     >
       <head>

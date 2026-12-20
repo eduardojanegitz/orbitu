@@ -7,7 +7,7 @@ import { listOrbits } from '@/modules/orbits/orbits'
 import { listEnded } from '@/modules/orbits/safety'
 import { buttonClass } from '@/ui/button'
 import { LinkPending } from '@/ui/link-pending'
-import { Mascot } from '@/ui/mascots/mascot'
+import { Duo } from '@/ui/poke'
 import { OrbitChip } from '@/ui/navigation'
 
 export async function generateMetadata() {
@@ -28,10 +28,7 @@ export default async function OrbitsPage() {
       <h1 className="text-(length:--text-heading)">{t('title')}</h1>
       {orbits.length === 0 ? (
         <div className="empty">
-          <div className="duo">
-            <Mascot kind="planet" pose="wait" />
-            <Mascot kind="star" pose="wait" />
-          </div>
+          <Duo className="duo" pose="wait" />
           <h2 className="text-(length:--text-title)">{t('emptyTitle')}</h2>
           <p className="max-w-[52ch]">{t('emptyBody')}</p>
         </div>

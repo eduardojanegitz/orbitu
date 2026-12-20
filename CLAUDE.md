@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 a 4.3 aprovadas, com publicação autorizada em 19/12/2026. Próxima: 4.4, sons e segredos. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 a 4.3 aprovadas e no ar. A 4.4 (sons e segredos) espera aprovação, só no computador: a migration `sound` ainda não foi aplicada no site. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -91,6 +91,7 @@ npm run check
 - Notificações ([ADR 0027](docs/adr/0027-notificacoes.md)): `notifyOther` anota o aviso na transação e `changeOrbit` o envia depois. Um texto só para tudo, menos o lembrete. Inscrição é da sessão. Chave nova em `VAPID_PRIVATE_KEY`; testes usam `PUSH_TEST_PORT`. `public/sw.js` nunca guarda página nem resposta.
 - Lembretes ([ADR 0028](docs/adr/0028-lembretes.md)): `src/modules/planning/reminders.ts` e o Worker em `workers/reminders`, pacote separado, testado por `npm run test:scheduler`. O código do alarme é a `revision` do plano, e o agendador nunca recebe outro dado. Toda gravação de plano cria uma versão nova.
 - Carregamento ([ADR 0033](docs/adr/0033-velocidade-e-carregamento.md)): `loading.tsx` aponta para `PageSkeleton` (`src/ui/page-skeleton.tsx`). O layout confere o acesso antes, para 307 e 404 não virarem 200. Consultas independentes vão juntas em `Promise.all`. Servidor e banco ficam em São Paulo (`vercel.json`).
+- Sons e vibração ([ADR 0034](docs/adr/0034-sons-e-segredos.md)): só por `cue` (`src/ui/sound.ts`), que toca apenas com a chave ligada. Os três votos são o mesmo `cue('vote')`: nunca passe o voto para lá. Som novo só para quem agiu.
 - Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
 - Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.

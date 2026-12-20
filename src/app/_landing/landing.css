@@ -106,14 +106,25 @@
   .meeting svg {
     overflow: visible;
   }
-  .meeting > svg {
+  .meeting > .meeting-symbol {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  .meeting-symbol > svg {
+    display: block;
     width: 100%;
   }
   @media (max-width: 47.99rem) {
     .meeting {
       grid-template-columns: 1fr 1fr;
     }
-    .meeting > svg {
+    .meeting > .meeting-symbol {
       grid-area: 1 / 1 / 2 / 3;
     }
     .meeting > div {

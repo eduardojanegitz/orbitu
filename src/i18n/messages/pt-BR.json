@@ -53,6 +53,9 @@
   },
   "mascots": {
     "label": "{name}, {mood}",
+    "pokePlanet": "Cutucar o Planeta",
+    "pokeStar": "Cutucar a Estrela",
+    "dizzy": "Assim ele fica tonto.",
     "names": {
       "planet": "Planeta",
       "star": "Estrela"
@@ -76,8 +79,7 @@
     "signIn": "Entrar",
     "account": "Ver minhas órbitas",
     "status": "Em construção: já dá para formar órbitas e votar em Friends.",
-    "pokePlanet": "Cutucar o Planeta",
-    "pokeStar": "Cutucar a Estrela",
+    "meeting": "Símbolo do Orbitu: dois mundos que se encontram",
     "you": {
       "title": "Você vota do seu lado",
       "body": "Curtir, Talvez ou não curtir. Sem explicar nada."
@@ -643,7 +645,11 @@
     "spoilers": "Spoilers",
     "hideSpoilers": "Esconder possíveis spoilers",
     "spoilersHint": "Esconde a sinopse e a imagem dos episódios até você tocar em Mostrar. Os títulos continuam visíveis. Vale só para você.",
-    "notSaved": "A mudança não foi salva. Tente de novo."
+    "notSaved": "A mudança não foi salva. Tente de novo.",
+    "soundTitle": "Som e vibração",
+    "sound": "Sons",
+    "haptics": "Vibração",
+    "soundHint": "Toques curtos ao votar, no match, na roleta e nas conquistas. Curtir, Talvez e Não curtir têm o mesmo som, para ninguém ao lado saber qual foi o voto."
   },
   "deleteAccount": {
     "title": "Excluir sua conta",
@@ -948,7 +954,8 @@
       "completed": "Realizado",
       "inactive": "Não está mais ativo"
     },
-    "empty": "O céu ainda está vazio. Cada match de vocês acende uma estrela."
+    "empty": "O céu ainda está vazio. Cada match de vocês acende uma estrela.",
+    "pokePlanet": "Cutucar o planeta {number} do horizonte"
   },
   "planet": {
     "title": "Seu planeta",

@@ -22,6 +22,8 @@ export async function exportAccount(userId: string) {
       theme: true,
       reduceMotion: true,
       hideSpoilers: true,
+      sound: true,
+      haptics: true,
       notifyMatches: true,
       notifyMessages: true,
       notifyReminders: true,

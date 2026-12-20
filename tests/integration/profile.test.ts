@@ -89,11 +89,23 @@ describe('preferências', () => {
     })
   })
 
+  it('som e vibração começam desligados e mudam um de cada vez', async () => {
+    const lia = await new Person().register()
+    expect(await whoIs(lia)).toMatchObject({ sound: false, haptics: false })
+    await preferences(lia, { sound: true })
+    expect(await whoIs(lia)).toMatchObject({ sound: true, haptics: false })
+    await preferences(lia, { haptics: true })
+    await preferences(lia, { sound: false })
+    expect(await whoIs(lia)).toMatchObject({ sound: false, haptics: true })
+  })
+
   it.each([
     {},
     { theme: 'neon' },
     { reduceMotion: 'sim' },
     { hideSpoilers: 1 },
+    { sound: 'on' },
+    { haptics: null },
     { theme: 'day', name: 'Outro' },
   ])('recusa %j', async (body) => {
     const lia = await new Person().register()
@@ -133,5 +145,14 @@ describe('destino depois de entrar', () => {
     await preferences(lia, { reduceMotion: true })
     await goOn(lia)
     expect(lia.cookies.get('motion')).toBe('reduce')
+  })
+
+  it('som e vibração sempre seguem a conta, para não herdar os de outra pessoa', async () => {
+    const lia = await new Person().register()
+    await goOn(lia)
+    expect([lia.cookies.get('sound'), lia.cookies.get('haptics')]).toEqual(['off', 'off'])
+    await preferences(lia, { sound: true, haptics: true })
+    await goOn(lia)
+    expect([lia.cookies.get('sound'), lia.cookies.get('haptics')]).toEqual(['on', 'on'])
   })
 })

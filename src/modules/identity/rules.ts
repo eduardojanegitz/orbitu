@@ -38,6 +38,8 @@ export const preferencesSchema = z
     theme: z.enum(THEME_PREFERENCES),
     reduceMotion: z.boolean(),
     hideSpoilers: z.boolean(),
+    sound: z.boolean(),
+    haptics: z.boolean(),
     notifyMatches: z.boolean(),
     notifyMessages: z.boolean(),
     notifyReminders: z.boolean(),

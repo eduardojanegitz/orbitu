@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { MOTION_COOKIE, parseReduceMotion } from '@/ui/motion'
 import { MotionControl } from '@/ui/motion-control'
+import { SoundControl } from '@/ui/sound-control'
 import { SpoilerControl } from '@/ui/spoiler-control'
 import { parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { ThemeControl } from '@/ui/theme-control'
@@ -37,6 +38,10 @@ export default async function PreferencesPage() {
         <MotionControl initial={parseReduceMotion(jar.get(MOTION_COOKIE)?.value)} />
         <p className="text-muted">{t('preferences.motionHint')}</p>
         <p className="hidden motion-reduce:block">{t('preferences.system')}</p>
+      </Section>
+      <Section title={t('preferences.soundTitle')}>
+        <SoundControl sound={user.sound} haptics={user.haptics} />
+        <p className="text-muted">{t('preferences.soundHint')}</p>
       </Section>
       <Section title={t('preferences.spoilers')}>
         <SpoilerControl initial={user.hideSpoilers} />

@@ -8,7 +8,7 @@ import { getMatch } from '@/modules/discovery/matches'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { buttonClass } from '@/ui/button'
-import { Mascot } from '@/ui/mascots/mascot'
+import { Duo } from '@/ui/poke'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('chat'))('title') }
@@ -21,10 +21,7 @@ export default async function ChatPage({ params, searchParams }: PageProps<'/orb
   if (!orbit.active)
     return (
       <div className="empty">
-        <div className="duo">
-          <Mascot kind="planet" pose="wait" />
-          <Mascot kind="star" pose="wait" />
-        </div>
+        <Duo className="duo" pose="wait" />
         <h1 className="text-(length:--text-title)">{t('title')}</h1>
         <p>{t('pending')}</p>
         <Link className={buttonClass('primary')} href={`/orbitas/${orbit.id}`}>

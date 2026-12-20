@@ -31,6 +31,9 @@ model User {
   theme           String?
   reduceMotion    Boolean? @map("reduce_motion")
   hideSpoilers    Boolean  @default(false) @map("hide_spoilers")
+  // Desligados até a pessoa ligar em Preferências (ADR 0034).
+  sound           Boolean  @default(false)
+  haptics         Boolean  @default(false)
   // Categorias dos avisos. Só têm efeito em aparelho que a pessoa ativou.
   notifyMatches   Boolean  @default(true) @map("notify_matches")
   notifyMessages  Boolean  @default(true) @map("notify_messages")
