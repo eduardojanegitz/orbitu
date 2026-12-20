@@ -2,6 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { announce, publishLate, publishPending } from '@/modules/orbits/events'
 import { toWall } from '@/modules/planning/time'
 import { getDb } from '@/platform/db'
+import { backgroundDone } from '../support/background'
 import { FAKE_KEY, readToken, startFakeAbly } from '../support/fake-ably'
 import { makeItems } from '../support/items'
 import { linked, Member, people } from '../support/member'
@@ -54,7 +55,7 @@ async function tells(act: () => Promise<unknown>) {
   await act()
   await settled()
   // Um aviso indevido também sairia depois da resposta.
-  await new Promise((resolve) => setTimeout(resolve, 80))
+  await backgroundDone()
   return sent().length > before
 }
 
@@ -109,7 +110,7 @@ describe('falha na publicação', () => {
 
     // Se um voto secreto soltasse o aviso parado, a outra pessoa saberia que alguém votou.
     await vote(lia, item!.id, 'LIKE')
-    await new Promise((resolve) => setTimeout(resolve, 200))
+    await backgroundDone()
     expect(sent()).toHaveLength(0)
     await say(teo, 'segunda')
     await settled()

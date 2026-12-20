@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Todas estão no ar desde 19/12/2026. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 e 4.2 aprovadas. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 e 4.2 aprovadas. Tudo isso está no ar desde 19/12/2026. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -69,6 +69,7 @@ npm run check
 
 `check` repete o CI: formatação, lint, tipos, unidade, integração, agendador, build e navegador. Antes da primeira vez, `npm ci --prefix workers/reminders`. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
 
+- Teste de integração que conta avisos espera com `backgroundDone` (`tests/support/background.ts`), nunca com tempo fixo: no GitHub a máquina é mais lenta.
 - Testes usam o banco `orbitu_test` e gravam e-mails em `.mail-test/`. Localmente, os e-mails ficam em `.mail/` e em http://localhost:3000/dev/emails.
 - Rota do Better Auth só existe se estiver na lista de `src/modules/identity/auth-routes.ts`, com os campos que pode devolver. Ao atualizar a biblioteca, releia o ADR 0013.
 - Páginas usam `requirePageUser`; a API usa `requireApiUser`. Escrita própria passa por `readJson` ou `assertSameOrigin`.

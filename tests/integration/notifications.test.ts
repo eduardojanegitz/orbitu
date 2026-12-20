@@ -5,6 +5,7 @@ import { DELETE as disable, POST as enable } from '@/app/api/account/push/route'
 import { DELETE as endSessionRoute } from '@/app/api/account/sessions/[id]/route'
 import { toWall } from '@/modules/planning/time'
 import { getDb } from '@/platform/db'
+import { backgroundDone } from '../support/background'
 import { startFakeAbly } from '../support/fake-ably'
 import { makeItems } from '../support/items'
 import { linked, Member, people } from '../support/member'
@@ -33,11 +34,12 @@ const vote = (who: Member, itemId: string, value: string, rest = {}) =>
   post(who, 'votes', { itemId, value, ...rest })
 const prefer = (who: Member, body: object) =>
   who.send(preferences, '/api/account/preferences', { body })
-/** O envio acontece depois da resposta: espera o suficiente para um aviso indevido também sair. */
+/** O envio acontece depois da resposta: espera tudo terminar, inclusive um aviso indevido. */
 async function buzzes(act: () => Promise<unknown>) {
+  await backgroundDone()
   const before = [liaPhone, teoPhone].map((device) => received(device).length)
   await act()
-  await new Promise((resolve) => setTimeout(resolve, 350))
+  await backgroundDone()
   const [l, t] = [liaPhone, teoPhone].map((device, i) => received(device).length - before[i]!)
   return { lia: l, teo: t }
 }

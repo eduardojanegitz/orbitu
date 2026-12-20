@@ -5,6 +5,7 @@ import { POST as alarmRoute } from '@/app/api/reminders/route'
 import { fireReminder, reminderTime, scheduleLate } from '@/modules/planning/reminders'
 import { toWall } from '@/modules/planning/time'
 import { getDb } from '@/platform/db'
+import { backgroundDone } from '../support/background'
 import { SCHEDULER_SECRET, startFakeAbly } from '../support/fake-ably'
 import { makeItems } from '../support/items'
 import { linked, Member, people } from '../support/member'
@@ -53,9 +54,11 @@ const ring = (code: unknown, secret = SCHEDULER_SECRET) =>
   ).then(({ status }) => status)
 async function buzzes(act: () => Promise<unknown>) {
   const count = () => [liaPhone, teoPhone].map(({ name }) => service.pushes[name]?.length ?? 0)
+  // O que veio antes pode ainda estar saindo, e não é desta ação.
+  await backgroundDone()
   const before = count()
   await act()
-  await new Promise((resolve) => setTimeout(resolve, 200))
+  await backgroundDone()
   return count().map((now, i) => now - before[i]!)
 }
 
@@ -80,7 +83,7 @@ beforeEach(async () => {
     [teo, teoPhone],
   ] as const)
     await who.send(enable, '/api/account/push', { body: device.body })
-  await new Promise((resolve) => setTimeout(resolve, 100))
+  await backgroundDone()
 }, 30_000)
 afterEach(() => vi.unstubAllEnvs())
 afterAll(async () => {
@@ -195,7 +198,6 @@ describe('lembrar', () => {
     await save(lia, 2 * DAY)
     const { revision } = await scheduled()
     await act()
-    await new Promise((resolve) => setTimeout(resolve, 200))
     expect(await buzzes(async () => expect(await ring(revision)).toBe(200))).toEqual([0, 0])
   })
 
