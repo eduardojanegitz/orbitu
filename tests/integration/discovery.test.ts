@@ -32,7 +32,8 @@ afterAll(() => db.$disconnect())
 
 describe('match', () => {
   it('só nasce de LIKE com LIKE, em qualquer ordem', async () => {
-    const items = await makeItems(18)
+    // Um a mais: votar em tudo renderia uma conquista à própria pessoa.
+    const items = await makeItems(19)
     let i = 0
     for (const [first, second] of [
       [lia, teo],
@@ -41,7 +42,7 @@ describe('match', () => {
       for (const a of VOTE_VALUES)
         for (const b of VOTE_VALUES) {
           const { id } = items[i++]!
-          expect((await vote(first, orbit, id, a)).text).toBe('{"match":null}')
+          expect((await vote(first, orbit, id, a)).text).toBe('{"match":null,"earned":[]}')
           const { data } = await vote(second, orbit, id, b)
           const mutual = a === 'LIKE' && b === 'LIKE'
           expect(data.match, `${a} e ${b}`).toEqual(
@@ -103,7 +104,7 @@ describe('match', () => {
       data: { code: 'MATCH_WOULD_END' },
     })
     expect((await matchOf(orbit, id))!.status).toBe('ACTIVE')
-    expect((await vote(lia, orbit, id, 'MAYBE', true)).text).toBe('{"match":null}')
+    expect((await vote(lia, orbit, id, 'MAYBE', true)).text).toBe('{"match":null,"earned":[]}')
     expect(await matchOf(orbit, id)).toMatchObject({ status: 'INACTIVE', experience: 'COMPLETED' })
     // Desistir não gera aviso: ele mostraria o instante em que alguém mudou de ideia.
     await vote(lia, orbit, id, 'DISLIKE')

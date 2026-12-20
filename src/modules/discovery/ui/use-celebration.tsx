@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import type { AchievementKey } from '@/modules/planet/rules'
+import { useMoments } from '@/modules/planet/ui/moments'
 import { SpoilerVeil, Tag } from '@/ui/content'
 import { MatchCelebration } from '@/ui/match-celebration'
 import { EpisodeArt } from './episode-art'
@@ -20,13 +22,29 @@ type CelebrationProps = { orbitId: string; other: string }
 
 /**
  * Só se chama `celebrate` com a resposta do servidor em mãos (regra 17). Votos rápidos podem
- * render dois matches quase juntos: cada um tem a sua vez.
+ * render dois matches quase juntos: cada um tem a sua vez. As conquistas de quem votou esperam o
+ * último match fechar.
  */
 export function useCelebration({ orbitId, other }: CelebrationProps) {
   const t = useTranslations('discover')
   const [queue, setQueue] = useState<Matched[]>([])
+  const showMoments = useMoments()
+  const open = useRef(0)
+  const held = useRef<AchievementKey[]>([])
   const now = queue[0]
-  const celebrate = (matched: Matched) => setQueue((waiting) => [...waiting, matched])
+  const settle = () => {
+    if (open.current) return
+    showMoments(held.current)
+    held.current = []
+  }
+  const celebrate = (matched: Matched | null, earned: readonly AchievementKey[]) => {
+    held.current.push(...earned)
+    if (matched) {
+      open.current++
+      setQueue((waiting) => [...waiting, matched])
+    }
+    settle()
+  }
   const celebration = now && (
     <MatchCelebration
       key={now.id}
@@ -40,7 +58,11 @@ export function useCelebration({ orbitId, other }: CelebrationProps) {
           {t('match.plan')}
         </Link>
       }
-      onClose={() => setQueue(([, ...rest]) => rest)}
+      onClose={() => {
+        open.current--
+        setQueue(([, ...rest]) => rest)
+        settle()
+      }}
     >
       <p className="max-w-[44ch] font-medium">{t('match.body', { name: other })}</p>
     </MatchCelebration>

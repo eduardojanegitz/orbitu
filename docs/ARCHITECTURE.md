@@ -30,6 +30,7 @@ src/
     catalog/           universos, itens, sincronização TMDB
     discovery/         votos e matches
     planning/          planos, realizado e a lista Nossos
+    planet/            planeta da pessoa e conquistas
     chat/              conversa, cards, reações, não lidas e trechos de denúncia
     notifications/ moderation/    próximas entregas e fases
   platform/            banco, outbox, limites, logs, e-mail, tempo real
@@ -63,6 +64,7 @@ erDiagram
   ORBIT ||--o{ OUTBOX_EVENT : publica
   SESSION ||--o| PUSH_SUBSCRIPTION : avisa
   USER ||--o{ BLOCK : bloqueia
+  USER ||--o{ ACHIEVEMENT : conquista
   USER ||--o{ REPORT : denuncia
 ```
 
@@ -83,6 +85,7 @@ erDiagram
 | MESSAGE_REACTION | Uma por pessoa em cada mensagem, entre seis | 03 |
 | REPORT_EXCERPT | Cópia do texto no momento da denúncia | 03 |
 | PUSH_SUBSCRIPTION | Uma por sessão; sai com ela. Não há tabela de avisos: a conversa já os guarda ([ADR 0027](adr/0027-notificacoes.md)) | 03 |
+| ACHIEVEMENT | Única (pessoa, conquista); sem data nem órbita. Sai com a conta ([ADR 0032](adr/0032-planeta-e-conquistas.md)) | 04 |
 
 Guardar só o voto atual elimina um histórico sensível que o produto não usa.
 

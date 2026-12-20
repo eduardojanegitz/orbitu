@@ -1,4 +1,6 @@
 import { sparkle } from './icons'
+import { Planet } from './planet'
+import type { PlanetLook } from './planet-names'
 
 const INK = 'var(--color-on-sky)'
 
@@ -67,10 +69,17 @@ type SkyChartProps = {
   lines: readonly (readonly number[])[]
   /** Poeira ao fundo: x, y e raio. */
   dust: readonly (readonly [number, number, number])[]
+  planets: readonly PlanetLook[]
 }
 
+/** Um ao lado do outro no horizonte, com tamanhos diferentes. */
+const PLACES = [
+  [-34, 0, 0.9],
+  [46, 8, 0.74],
+] as const
+
 /** A prancha do almanaque. Decoração: nomes e estados ficam nos botões por cima. */
-export function SkyChart({ width, height, stars, lines, dust }: SkyChartProps) {
+export function SkyChart({ width, height, stars, lines, dust, planets }: SkyChartProps) {
   let ruler = ''
   for (let i = 1; i * 25 < width; i++) {
     const tick = i % 2 ? 7 : 12
@@ -95,12 +104,22 @@ export function SkyChart({ width, height, stars, lines, dust }: SkyChartProps) {
           <circle key={i} cx={cx} cy={cy} r={r} />
         ))}
       </g>
-      {/* Os dois planetas da dupla: só forma e cor. */}
-      <g stroke={INK} strokeWidth="3.5">
-        <circle cx={width / 2 - 27} cy={ground} r="62" fill="var(--color-accent)" />
-        <circle cx={width / 2 + 39} cy={ground + 8} r="50" fill="var(--color-companion)" />
-      </g>
-      <path d={sparkle(width / 2 + 11, height - 16, 10, 8)} fill="var(--color-highlight)" />
+      {/* Os dois planetas da dupla: só superfície e cor, nunca as peças. */}
+      {PLACES.map(
+        ([x, y, scale], i) =>
+          planets[i] && (
+            <g key={x} transform={`translate(${width / 2 + x} ${ground + y}) scale(${scale})`}>
+              <Planet {...planets[i]} edge={INK} />
+            </g>
+          ),
+      )}
+      <path
+        d={sparkle(width / 2 + 11, height - 16, 10, 8)}
+        fill="var(--color-highlight)"
+        stroke="var(--color-sky)"
+        strokeWidth="5"
+        paintOrder="stroke"
+      />
       <g stroke="var(--color-companion)" strokeWidth="2.5" strokeLinecap="round">
         {lines.map(([x1, y1, x2, y2]) => (
           <path key={`${x1} ${y1} ${x2} ${y2}`} d={`M${x1} ${y1}L${x2} ${y2}`} />

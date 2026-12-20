@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import type { AchievementKey } from '@/modules/planet/rules'
 import { callApi } from '@/ui/client-api'
 import { useToast } from '@/ui/feedback'
 import type { OwnVote } from '../own-votes'
@@ -63,9 +64,10 @@ export function useOwnVotes({ orbitId, other, active, hideSpoilers, votes }: Own
     if (code) return code
     const matched = !!data.match
     setSaved((held) => ({ ...held, [vote.id]: { value, matched } }))
-    if (!matched) return
+    const earned = data.earned as AchievementKey[]
+    if (!matched) return celebrate(null, earned)
     // Depois que a lista mudar e o foco achar a nova linha, para onde ele volta ao fechar.
-    requestAnimationFrame(() => celebrate({ ...vote, hidden: hideSpoilers }))
+    requestAnimationFrame(() => celebrate({ ...vote, hidden: hideSpoilers }, earned))
     // O convite foi aceito com esta tela aberta.
     if (!active) router.refresh()
   }

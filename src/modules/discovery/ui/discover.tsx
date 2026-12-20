@@ -9,6 +9,7 @@ import { callApi } from '@/ui/client-api'
 import { SpoilerVeil } from '@/ui/content'
 import { Failure } from '@/ui/failure'
 import { Skeleton, useToast } from '@/ui/feedback'
+import type { AchievementKey } from '@/modules/planet/rules'
 import { languageName } from '@/ui/language'
 import { VoteStage, type StageCard } from '@/ui/vote-stage'
 import type { Deck, DeckCard } from '../deck'
@@ -110,10 +111,12 @@ export function Discover({
     const { code, data } = await saving
     pending.current--
     if (!code) {
-      if (!data.match) return
+      const earned = data.earned as AchievementKey[]
+      if (!data.match && !earned.length) return
       // Vale também para uma nova tentativa, cuja primeira resposta se perdeu (ADR 0019).
       await gone
-      celebrate({ ...card, hidden: isHidden(card.id) })
+      celebrate(data.match ? { ...card, hidden: isHidden(card.id) } : null, earned)
+      if (!data.match) return
       // O convite foi aceito com esta tela aberta: busca o estado atual da órbita.
       if (!active) router.refresh()
       return

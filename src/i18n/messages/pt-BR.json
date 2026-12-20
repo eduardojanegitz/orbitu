@@ -405,7 +405,10 @@
     "notificationsBody": "Avisos neste aparelho e categorias",
     "training": "Rever o treino",
     "trainingBody": "Os três votos e como seus votos ficam guardados",
-    "back": "Você"
+    "back": "Você",
+    "planet": "Seu planeta",
+    "planetBody": "Superfície, cor e figurinhas",
+    "planetNew": "{count, plural, one {# figurinha nova} other {# figurinhas novas}}"
   },
   "security": {
     "title": "Segurança",
@@ -479,11 +482,11 @@
     "sections": {
       "sees": {
         "title": "O que a outra pessoa vê",
-        "body": "Seu nome, seu avatar, os matches, as mensagens e os planos da órbita que vocês dividem."
+        "body": "Seu nome, seu avatar, a superfície e a cor do seu planeta, os matches, as mensagens e os planos da órbita que vocês dividem."
       },
       "hidden": {
         "title": "O que a outra pessoa não vê",
-        "body": "Seus votos, sua lista de Talvez, seus favoritos, seu progresso e suas outras órbitas."
+        "body": "Seus votos, sua lista de Talvez, seus favoritos, seu progresso, suas conquistas e as peças do seu planeta, e suas outras órbitas."
       },
       "limits": {
         "title": "Bom saber",
@@ -491,7 +494,7 @@
       },
       "data": {
         "title": "O que guardamos da sua conta",
-        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, os avisos que você escolheu, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, os avisos que você escolheu, o seu planeta e as conquistas que você ganhou, sem data, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
@@ -945,5 +948,86 @@
       "inactive": "Não está mais ativo"
     },
     "empty": "O céu ainda está vazio. Cada match de vocês acende uma estrela."
+  },
+  "planet": {
+    "title": "Seu planeta",
+    "art": "Seu planeta. Superfície: {surface}. Cor: {color}.",
+    "shared": "Na órbita, aparecem só a superfície e a cor, no horizonte do céu de vocês. As figurinhas são só suas.",
+    "surface": "Superfície",
+    "color": "Cor",
+    "surfaces": {
+      "plain": "Liso",
+      "bands": "Faixas",
+      "craters": "Crateras",
+      "islands": "Ilhas"
+    },
+    "colors": {
+      "coral": "Coral",
+      "lavender": "Lavanda",
+      "yellow": "Amarelo",
+      "cream": "Creme"
+    },
+    "stickers": "Figurinhas",
+    "hint": "Toque em uma figurinha para colocar a peça no planeta ou tirar. Anéis e asteroides usam o mesmo lugar, um de cada vez.",
+    "worn": "No planeta",
+    "new": "Nova",
+    "achievements": {
+      "takeoff": {
+        "name": "Decolagem",
+        "how": "Formar a primeira órbita",
+        "piece": "Anel simples",
+        "told": "Sua primeira órbita está formada. Você ganhou um anel simples."
+      },
+      "contact": {
+        "name": "Primeiro contato",
+        "how": "Ter o primeiro match",
+        "piece": "Lua",
+        "told": "O primeiro match de vocês aconteceu. Você ganhou uma lua."
+      },
+      "done": {
+        "name": "Saiu do papel",
+        "how": "Realizar o primeiro match",
+        "piece": "Bandeirinha",
+        "told": "Vocês realizaram o primeiro match. Você ganhou uma bandeirinha."
+      },
+      "handful": {
+        "name": "Punhado de estrelas",
+        "how": "Juntar 5 matches na mesma órbita",
+        "piece": "Anel duplo",
+        "told": "Vocês juntaram 5 matches. Você ganhou um anel duplo."
+      },
+      "fullSky": {
+        "name": "Céu cheio",
+        "how": "Juntar 25 matches na mesma órbita",
+        "piece": "Poeira de estrelas",
+        "told": "Vocês juntaram 25 matches. Você ganhou poeira de estrelas."
+      },
+      "marathon": {
+        "name": "Maratona",
+        "how": "Realizar 10 matches na mesma órbita",
+        "piece": "Cometa",
+        "told": "Vocês realizaram 10 matches. Você ganhou um cometa."
+      },
+      "season": {
+        "name": "Temporada inteira",
+        "how": "Votar em todos os episódios de uma temporada",
+        "piece": "Selo",
+        "told": "Você votou em uma temporada inteira. Ganhou um selo."
+      },
+      "universe": {
+        "name": "Volta completa",
+        "how": "Votar em todos os episódios de um universo",
+        "piece": "Coroa de asteroides",
+        "told": "Você votou em um universo inteiro. Ganhou uma coroa de asteroides."
+      }
+    },
+    "moment": {
+      "many": "{count, plural, one {# figurinha nova} other {# figurinhas novas}}",
+      "manyBody": "Elas já estão no seu álbum.",
+      "wear": "Colocar no planeta",
+      "album": "Abrir o álbum",
+      "close": "Continuar",
+      "placed": "A peça está no seu planeta."
+    }
   }
 }

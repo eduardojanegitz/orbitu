@@ -27,5 +27,5 @@ Cada match vira uma estrela. O [plano da fase](../planos/fase-04.md) já definia
 - As linhas podem mudar quando entra uma estrela nova; os lugares, nunca.
 - Mudar o cálculo em `src/modules/planning/sky.ts` redesenha o céu de todas as duplas.
 - Abrir o céu não marca os matches novos como vistos, porque ele mostra uma temporada de cada vez. Quem faz isso é a lista.
-- Os planetas têm cor fixa até a entrega 4.3, quando cada pessoa escolhe a sua.
+- Os planetas têm cor fixa até a entrega 4.3, quando cada pessoa escolhe a sua ([ADR 0032](0032-planeta-e-conquistas.md)).
 - Item sem temporada ou episódio não aparece no céu. Hoje não existe nenhum; um universo de filmes vai precisar de outra regra.

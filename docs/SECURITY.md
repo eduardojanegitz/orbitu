@@ -55,6 +55,8 @@ O GitHub só oferece varredura de segredos gratuita em repositórios públicos. 
 | Ação | Dono do dado | Outra pessoa da órbita | Ex-participante | Administrador |
 |---|---|---|---|---|
 | Ver votos, Talvez, favoritos e progresso | Sim | Não | Não | Não |
+| Ver conquistas e peças do planeta | Sim | Não | Não | Não |
+| Ver superfície e cor do planeta | Sim | Sim | Não | Não |
 | Ver matches, planos e chat | Sim | Sim | Só na exportação, por 30 dias | Não |
 | Denunciar e bloquear | Sim | Sim | Por 30 dias. O formulário mostra até 20 mensagens da outra pessoa, para escolher | Não |
 | Saber até onde leu a conversa | Sim | Não | Não | Não |
@@ -109,6 +111,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | E-mail, nome, senha protegida por hash ou id do Google | Conta | Neon, Resend (e-mail), Google |
 | Confirmação de idade e aceite dos termos | Regras de acesso | Neon |
 | Votos, favoritos, matches, planos (com o fuso de quem marcou), mensagens, reações e posição de leitura | Funcionamento do produto | Neon |
+| Superfície e cor do planeta, conquistas e peças, sem data nem órbita | Funcionamento do produto | Neon |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
 | IP e código da pessoa com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
 | Código e hora do lembrete | Avisar perto do horário | Neon; Cloudflare, sem ligação com a conta |

@@ -2,9 +2,12 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { SignOutButton } from '@/modules/identity/ui/sign-out-button'
+import { countNewPieces } from '@/modules/planet/planet'
 import { Avatar } from '@/ui/avatar'
+import { Tag } from '@/ui/content'
 
 const AREAS = [
+  ['/voce/planeta', 'planet'],
   ['/voce/perfil', 'profile'],
   ['/voce/preferencias', 'preferences'],
   ['/voce/notificacoes', 'notifications'],
@@ -18,7 +21,7 @@ export async function generateMetadata() {
 
 export default async function YouPage() {
   const user = await requirePageUser()
-  const t = await getTranslations('you')
+  const [t, news] = await Promise.all([getTranslations('you'), countNewPieces(user.id)])
   return (
     <div className="grid gap-8">
       <div>
@@ -37,6 +40,11 @@ export default async function YouPage() {
           <li key={href} className="border-t-2 border-under first:border-t-0">
             <Link href={href} className="block py-4 no-underline hover:underline">
               <b>{t(area)}</b>
+              {area === 'planet' && news > 0 && (
+                <span className="ml-3">
+                  <Tag>{t('planetNew', { count: news })}</Tag>
+                </span>
+              )}
               <br />
               <span className="text-muted">{t(`${area}Body`)}</span>
             </Link>

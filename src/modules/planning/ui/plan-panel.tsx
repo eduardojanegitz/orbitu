@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 import type { MatchDetail } from '@/modules/discovery/matches'
 import { useRefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
+import type { AchievementKey } from '@/modules/planet/rules'
+import { useMoments } from '@/modules/planet/ui/moments'
 import { Button } from '@/ui/button'
 import { callApi } from '@/ui/client-api'
 import { Status } from '@/ui/content'
@@ -44,12 +46,16 @@ export function PlanPanel({ orbitId, other, match, past, reminders, startOpen }:
   const [failure, setFailure] = useState<string>()
   const { plan, active, experience } = match
   const completed = experience === 'COMPLETED'
+  const showMoments = useMoments()
   useRefreshOnReturn()
 
   const focusTitle = () => title.current?.focus({ preventScroll: true })
   const send = async (path: string, body: object) => {
     setBusy(true)
-    const { code } = await callApi(`/orbits/${orbitId}/${path}`, { itemId: match.id, ...body })
+    const { code, data } = await callApi(`/orbits/${orbitId}/${path}`, {
+      itemId: match.id,
+      ...body,
+    })
     setBusy(false)
     // Em conflito também: a pessoa precisa ver como ficou antes de decidir de novo.
     router.refresh()
@@ -57,6 +63,7 @@ export function PlanPanel({ orbitId, other, match, past, reminders, startOpen }:
     // O botão tocado dá lugar a outros. Sem aviso flutuante: ele cobriria estes botões, e o novo
     // estado já aparece logo abaixo do título, em uma área que o leitor de tela anuncia.
     focusTitle()
+    showMoments((data.earned ?? []) as AchievementKey[])
   }
   const act = async (...args: Parameters<typeof send>) => setFailure(await send(...args))
   const now = { revision: plan?.revision ?? null }

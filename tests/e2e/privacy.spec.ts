@@ -118,6 +118,7 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   const post = (who: Page, action: string, body: object) =>
     send(who, `/api/orbits/${orbit}/${action}`, body)
   const prefer = (who: Page, body: object) => send(who, '/api/account/preferences', body)
+  const planet = (who: Page, body: object) => send(who, '/api/account/planet', body)
   const vote = async (who: Page, item: number, value: Value, endMatch = false) =>
     (await post(who, 'votes', { itemId: ids[item], value, endMatch })).match as null | {
       id: string
@@ -156,6 +157,15 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
           await prefer(teo, { [category]: false })
       },
     ],
+    // Votar em tudo acabou de dar a Téo duas conquistas, que Lia também não pode perceber.
+    [
+      'coloca no planeta o que ganhou por votar',
+      async () => {
+        await planet(teo, { key: 'season', worn: true })
+        await planet(teo, { key: 'universe', worn: true })
+        await planet(teo, { seen: ['takeoff', 'season', 'universe'] })
+      },
+    ],
     [
       'abre a conversa ao vivo e os matches',
       () => Promise.all([post(teo, 'live', {}), post(teo, 'seen', {})]),
@@ -184,6 +194,23 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   await post(teo, 'read', { seq: 1 })
   await post(teo, 'seen', { itemId: ids[3] })
   expect(await look(lia), 'Téo lê a conversa e vê o match').toEqual(matched)
+
+  // A superfície e a cor são dos dois, e só no céu. As peças continuam só de Téo.
+  await planet(teo, { key: 'contact', worn: true })
+  expect(await look(lia), 'Téo coloca a Lua').toEqual(matched)
+  await allowExports(orbit)
+  const { planet: now } = await (await teo.request.get('/api/account/export')).json()
+  await planet(teo, { surface: now.surface === 'bands' ? 'plain' : 'bands', color: now.color })
+  const repainted = await look(lia)
+  const sky = `/orbitas/${orbit}/nossos/ceu`
+  expect(
+    Object.keys(repainted)
+      .filter((path) => repainted[path] !== matched[path])
+      .sort(),
+  ).toEqual([sky, `${sky}?temporada=1`])
+  expect(await signals()).toEqual(told)
+  await planet(teo, now)
+  expect(await look(lia)).toEqual(matched)
 
   // O sorteio é só de quem girou.
   expect((await post(teo, 'surprise', {})).pick.id).toBe(ids[3])

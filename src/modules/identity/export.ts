@@ -2,6 +2,7 @@ import { exportConversations } from '@/modules/chat/export'
 import { exportVotes } from '@/modules/discovery/votes'
 import { exportDevices } from '@/modules/notifications/devices'
 import { exportOrbitData, KEEP_ENDED_DAYS } from '@/modules/orbits/departure'
+import { exportPlanet } from '@/modules/planet/planet'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -50,6 +51,7 @@ export async function exportAccount(userId: string) {
       })),
     },
     sessions,
+    ...(await exportPlanet(userId)),
     ...(await exportOrbitData(userId)),
     ...(await exportVotes(userId)),
     ...(await exportConversations(userId)),

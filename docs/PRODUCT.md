@@ -80,6 +80,14 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 - A estrela mostra o estado: sem data, planejado, realizado ou não mais ativo.
 - O resumo usa só matches: quantos são, quantos já foram vistos e qual temporada mais rendeu.
 
+### Planeta e conquistas
+
+- Cada pessoa tem um planeta em Você, com 4 superfícies e 4 cores livres desde o início. Não é o mascote.
+- Oito conquistas, cada uma com uma figurinha que coloca uma peça no planeta. A lista e os critérios estão no [plano](planos/fase-04.md).
+- Conquista não se repete nem se perde. Sem prazo, sequência, ranking nem contagem do que falta, e nenhuma pede curtidas.
+- A outra pessoa vê só a superfície e a cor, no horizonte do céu. Conquistas e peças são só do dono.
+- O aviso aparece uma vez, dentro do app, para quem agiu. A outra pessoa encontra as dela em Você.
+
 ### Modo surpresa
 
 - Sorteia entre os matches ativos e sem data, ou entre os já realizados, para rever. Dá para escolher a temporada.

@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import type { AchievementKey } from '@/modules/planet/rules'
+import { useMoments } from '@/modules/planet/ui/moments'
 import { Button, buttonClass } from '@/ui/button'
 import { callApi, tokenInAddress } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
@@ -60,12 +62,14 @@ export function InviteDecision({ inviteId, signedIn }: DecisionProps) {
   const router = useRouter()
   const [busy, setBusy] = useState<'accept' | 'decline'>()
   const [failure, setFailure] = useState<string>()
+  const showMoments = useMoments()
   const decide = async (choice: 'accept' | 'decline') => {
     if (busy) return
     setBusy(choice)
     const { code, data } = await callApi(`/invites/${choice}`, { inviteId })
     setBusy(undefined)
     if (code) return setFailure(code)
+    showMoments((data.earned ?? []) as AchievementKey[])
     router.replace(choice === 'accept' ? `/orbitas/${data.id}` : '/convite/recusado')
   }
   return (

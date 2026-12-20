@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { getMatches } from '@/modules/discovery/matches'
 import { RefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
+import { getPlanets } from '@/modules/planet/planet'
 import { buildSky } from '@/modules/planning/sky'
 import { OursViews } from '@/modules/planning/ui/ours-views'
 import { SkyMap } from '@/modules/planning/ui/sky-map'
@@ -18,10 +19,11 @@ export default async function SkyPage({
   searchParams,
 }: PageProps<'/orbitas/[id]/nossos/ceu'>) {
   const { access } = await requirePageOrbit((await params).id)
-  const [t, td, matches] = await Promise.all([
+  const [t, td, matches, planets] = await Promise.all([
     getTranslations('sky'),
     getTranslations('discover'),
     getMatches(access),
+    getPlanets(access),
   ])
   const path = `/orbitas/${access.orbitId}`
   const { summary, seasons, season, ...sky } = buildSky(
@@ -69,7 +71,7 @@ export default async function SkyPage({
               ))}
             </nav>
           )}
-          <SkyMap key={season} path={`${path}/nossos`} season={season} {...sky} />
+          <SkyMap key={season} path={`${path}/nossos`} season={season} planets={planets} {...sky} />
         </>
       )}
     </div>

@@ -4,15 +4,37 @@ import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { exportCutoff } from '@/modules/orbits/departure'
 import { notifyOther } from '@/modules/notifications/notify'
 import { announce } from '@/modules/orbits/events'
+import { grant } from '@/modules/planet/achievements'
+import type { AchievementKey } from '@/modules/planet/rules'
 import { dropPlan } from '@/modules/planning/plans'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import type { VoteInput, VotesChoice } from './rules'
 
 /**
+ * Votou em toda a temporada do item, ou em todo o universo dele? Olha só os votos da própria
+ * pessoa, e qualquer voto conta: nenhuma conquista premia curtir.
+ */
+async function finishedBy(tx: Tx, { orbitId, slot }: OrbitAccess, itemId: string) {
+  const [done] = await tx.$queryRaw<{ season: boolean | null; universe: boolean }[]>`
+    SELECT count(v.item_id) = count(*) AS universe,
+      bool_and(v.item_id IS NOT NULL) FILTER (WHERE i.season = this.season) AS season
+    FROM item this JOIN item i ON i.universe_id = this.universe_id
+    LEFT JOIN vote v
+      ON v.orbit_id = ${orbitId}::uuid AND v.slot = ${slot}::slot AND v.item_id = i.id
+    WHERE this.id = ${itemId}::uuid`
+  const keys: AchievementKey[] = []
+  // Sem temporada, como em um filme, não há temporada para completar.
+  if (done?.season) keys.push('season')
+  if (done?.universe) keys.push('universe')
+  return keys
+}
+
+/**
  * Grava o voto e acerta o match na mesma transação, com a órbita travada (ADR 0003).
  * A resposta só fala do match, que os dois podem ver. Sem match, ela é sempre igual: não distingue
  * se a outra pessoa não votou, não curtiu, marcou Talvez ou nem entrou na órbita.
+ * `earned` são as conquistas novas de quem votou, que dependem só dos votos dela e de matches.
  */
 export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan }: VoteInput) =>
   changeOrbit(access, async (tx) => {
@@ -32,6 +54,7 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       create: { ...key, slot, value },
       update: { value },
     })
+    const own = await finishedBy(tx, access, itemId)
     const mutual = (await tx.vote.count({ where: { ...key, value: 'LIKE' } })) === 2
 
     if (mutual && !active) {
@@ -44,7 +67,8 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       await announce(tx, orbitId, id)
       // Refeito não avisa no aparelho: contaria que alguém mudou de ideia.
       if (!match) notifyOther(tx, slot, 'matches')
-      return { match: { id, isNew: true } }
+      const earned = await grant(tx, access, { together: true, own })
+      return { match: { id, isNew: true }, earned }
     }
     if (!mutual && active) {
       await tx.match.update({ where: { id: match.id }, data: { status: 'INACTIVE' } })
@@ -53,7 +77,10 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       // Sem aviso: ao vivo, ele mostraria o instante em que alguém mudou de ideia.
     }
     // Repetir um like já combinado, como em uma nova tentativa de rede, devolve o mesmo match.
-    return { match: mutual ? { id: match!.id, isNew: false } : null }
+    return {
+      match: mutual ? { id: match!.id, isNew: false } : null,
+      earned: await grant(tx, access, { own }),
+    }
   })
 
 /**

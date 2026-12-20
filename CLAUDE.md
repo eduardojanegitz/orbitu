@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 e 4.2 aprovadas. Tudo isso está no ar desde 19/12/2026. A 4.3 espera a escolha entre os três desenhos de `docs/prototipos/planeta`: não escreva código dela antes. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 e 4.2 aprovadas. Tudo isso está no ar desde 19/12/2026. A 4.3 (planeta e conquistas) espera aprovação, só no computador: a migration `planet` ainda não foi aplicada no site. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -85,6 +85,7 @@ npm run check
 - Planos passam por `src/modules/planning/plans.ts`: versão (`revision`) contra mudança simultânea, e o fuso de quem marcou nunca sai do servidor. Hora na tela é com `PlanTime` ([ADR 0024](docs/adr/0024-nossos-e-planos.md)).
 - Modo surpresa ([ADR 0030](docs/adr/0030-modo-surpresa.md)): o sorteio é de `src/modules/planning/surprise.ts`, com `randomInt`. A roda (`src/ui/wheel.tsx`) só mostra o resultado recebido, e nada é gravado.
 - Céu ([ADR 0031](docs/adr/0031-ceu-da-orbita.md)): `src/modules/planning/sky.ts` calcula o lugar de cada estrela só da temporada e do episódio. Mudar o cálculo redesenha o céu de todos.
+- Planeta e conquistas ([ADR 0032](docs/adr/0032-planeta-e-conquistas.md)): módulo `planet`. Conquista nasce só por `grant`, na transação do que foi cumprido, e a resposta leva só as de quem agiu. A outra pessoa recebe só superfície e cor, por `getPlanets`. No navegador, `makePair` e `acceptInvite` fecham o aviso sozinhos; `keepMoments` o mantém.
 - Conversa: módulo `chat` ([ADR 0025](docs/adr/0025-conversa.md)). Mensagem nova só por `append` (`cards.ts`), com a órbita travada. Card nasce na transação do match ou do plano; plano que cai por mudança de voto não gera card. Hora do card de match e posição de leitura nunca saem do servidor.
 - Tempo real ([ADR 0026](docs/adr/0026-tempo-real.md)): `announce` (`src/modules/orbits/events.ts`) grava o aviso na transação, só para o que os dois podem ver, e `changeOrbit` publica depois. Voto sem match, favorito, leitura e match desfeito nunca avisam. Tela que precisa se atualizar usa `useLiveNotice` ou `useRefreshOnReturn` e relê a API. Testes usam `tests/support/fake-ably.ts`; só `npm run test:ably`, a pedido, usa o Ably real.
 - Notificações ([ADR 0027](docs/adr/0027-notificacoes.md)): `notifyOther` anota o aviso na transação e `changeOrbit` o envia depois. Um texto só para tudo, menos o lembrete. Inscrição é da sessão. Chave nova em `VAPID_PRIVATE_KEY`; testes usam `PUSH_TEST_PORT`. `public/sw.js` nunca guarda página nem resposta.

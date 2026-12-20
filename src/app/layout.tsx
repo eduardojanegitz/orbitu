@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { MomentProvider } from '@/modules/planet/ui/moments'
 import { readEnv } from '@/platform/env'
 import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
@@ -68,7 +69,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <NextIntlClientProvider>
           <ThemeFollower />
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            <MomentProvider>{children}</MomentProvider>
+          </ToastProvider>
           <EarlyTapReplay />
         </NextIntlClientProvider>
       </body>

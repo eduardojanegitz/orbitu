@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useRefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { isStill } from '@/ui/motion'
+import type { PlanetLook } from '@/ui/planet-names'
 import { SkyChart, Star, type StarState } from '@/ui/sky'
 import { noise, SKY_WIDTH, type Sky } from '../sky'
 import { PlanTime } from './plan-time'
@@ -12,10 +13,14 @@ import { PlanTime } from './plan-time'
 const STATE = { PENDING: 'pending', PLANNED: 'planned', COMPLETED: 'completed' } as const
 const round = (n: number) => Math.round(n * 10) / 10
 
-type SkyMapProps = Pick<Sky, 'height' | 'stars' | 'lines'> & { path: string; season: number }
+type SkyMapProps = Pick<Sky, 'height' | 'stars' | 'lines'> & {
+  path: string
+  season: number
+  planets: readonly PlanetLook[]
+}
 
 /** Cada estrela é um botão: escolher mostra qual é, e o link abre o match. */
-export function SkyMap({ path, season, height, stars, lines }: SkyMapProps) {
+export function SkyMap({ path, season, height, stars, lines, planets }: SkyMapProps) {
   const t = useTranslations('sky')
   const td = useTranslations('discover')
   const tp = useTranslations('planning')
@@ -53,7 +58,14 @@ export function SkyMap({ path, season, height, stars, lines }: SkyMapProps) {
   return (
     <div className="sky-layout">
       <div className="sky" role="group" aria-label={t('stars', { season })}>
-        <SkyChart width={SKY_WIDTH} height={height} stars={drawn} lines={lines} dust={dust} />
+        <SkyChart
+          width={SKY_WIDTH}
+          height={height}
+          stars={drawn}
+          lines={lines}
+          dust={dust}
+          planets={planets}
+        />
         {stars.map((star, i) => (
           <button
             key={star.id}

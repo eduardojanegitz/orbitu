@@ -1,5 +1,6 @@
 import { deliver } from '@/modules/notifications/notify'
 import { runInBackground } from '@/platform/background'
+import { grant } from '@/modules/planet/achievements'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -146,7 +147,7 @@ export async function acceptInvite(token: string | undefined, inviteId: string, 
   const { host, invite } = found
   const { orbitId } = invite
   if (host.id === userId) throw new HttpError(409, 'OWN_INVITE')
-  await getDb().$transaction(async (tx) => {
+  const earned = await getDb().$transaction(async (tx) => {
     if ((await lockOrbit(tx, orbitId)) !== 'PENDING') throw unavailable()
     await lockPair(tx, host.id, userId)
     if (await isBlocked(tx, host.id, userId)) throw unavailable()
@@ -164,9 +165,10 @@ export async function acceptInvite(token: string | undefined, inviteId: string, 
       where: { id: orbitId },
       data: { status: 'ACTIVE', activatedAt: new Date(), pairKey: key, nickname: null },
     })
+    return grant(tx, { orbitId, userId }, { together: true })
   })
   runInBackground(deliver(orbitId, { to: 'A', category: 'messages' }))
-  return orbitId
+  return { id: orbitId, earned }
 }
 
 /** Vale também sem conta: quem tem o link pode dizer que não conhece a pessoa. */

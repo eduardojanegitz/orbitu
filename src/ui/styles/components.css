@@ -387,7 +387,8 @@
   .pills > span {
     margin-right: var(--space-1);
   }
-  .pills a {
+  .pills a,
+  .pills label > span {
     display: grid;
     place-items: center;
     min-width: var(--target);
@@ -399,10 +400,12 @@
     font-weight: 500;
     text-decoration: none;
   }
-  .pills a:hover {
+  .pills a:hover,
+  .pills label:hover > span {
     text-decoration: underline;
   }
-  .pills [aria-current] {
+  .pills [aria-current],
+  .pills input:checked + span {
     background: var(--color-highlight);
     color: var(--color-on-vivid);
     font-weight: 700;
@@ -490,6 +493,139 @@
     }
     .sky-legend {
       display: grid;
+    }
+  }
+  .pills label {
+    position: relative;
+  }
+  .pills input,
+  .swatches input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .pills input:focus-visible + span,
+  .swatches label:has(:focus-visible) {
+    outline: 4px solid var(--color-line);
+    outline-offset: 3px;
+  }
+  /* Seu planeta: o desenho e os controles, e ao lado ou embaixo o álbum. */
+  .planet-layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .planet-side {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    max-width: 27rem;
+  }
+  .planet-side legend {
+    margin-bottom: var(--space-2);
+    font-weight: 700;
+  }
+  .planet-stage {
+    border: var(--stroke-strong) solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-under);
+    overflow: hidden;
+  }
+  .planet-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: 6px;
+  }
+  .swatches label {
+    position: relative;
+    width: var(--target);
+    height: var(--target);
+    border: var(--stroke) solid var(--color-line);
+    border-radius: 50%;
+    /* A cor é a informação: no alto contraste ela continua. */
+    forced-color-adjust: none;
+  }
+  .swatches label:has(:checked) {
+    box-shadow:
+      0 0 0 3px var(--color-bg),
+      0 0 0 6px var(--color-line);
+  }
+  .swatches label:has(:checked:focus-visible) {
+    outline-offset: 8px;
+  }
+  .album {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    gap: var(--space-4);
+  }
+  .album > li {
+    display: grid;
+  }
+  .album > li:nth-child(odd) > button {
+    rotate: -1.5deg;
+  }
+  .album > li:nth-child(even) > button {
+    rotate: 1.2deg;
+  }
+  .sticker {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: 12px 8px 14px;
+    border: var(--stroke) solid var(--color-line);
+    border-radius: 18px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    line-height: 1.25;
+    text-align: center;
+  }
+  .sticker svg {
+    width: 92px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    background: var(--color-companion);
+  }
+  .sticker > span:not(.tag) {
+    font-size: var(--text-sm);
+  }
+  .sticker > .tag {
+    position: absolute;
+    top: -10px;
+    right: -6px;
+  }
+  button.sticker {
+    box-shadow: var(--shadow-control);
+    cursor: pointer;
+  }
+  button.sticker[aria-pressed='true'] {
+    background: var(--color-highlight);
+    color: var(--color-on-vivid);
+  }
+  button.sticker:focus-visible {
+    outline: 4px solid var(--color-line);
+    outline-offset: 4px;
+  }
+  .sticker-empty {
+    border-style: dashed;
+    background: none;
+  }
+  .sticker-empty svg {
+    background: none;
+    opacity: 0.55;
+  }
+  @media (min-width: 48rem) {
+    .planet-layout {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
     }
   }
   /* Modo surpresa: a roda e, ao lado ou embaixo, o resultado em texto. */
@@ -1165,6 +1301,40 @@
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-top: var(--space-6);
+  }
+
+  /* A peça que acabou de ser conquistada */
+  dialog.moment[open] {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0 var(--space-4);
+    width: min(540px, 100% - 32px);
+    background: var(--color-accent);
+    color: var(--color-on-vivid);
+    /* O fundo é coral nos dois temas: os botões também não mudam. */
+    --color-line: var(--color-on-vivid);
+    --color-text: var(--color-on-vivid);
+    --color-surface: var(--color-on-sky);
+  }
+  dialog.moment h2 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-title);
+  }
+  dialog.moment ul {
+    margin-bottom: var(--space-2);
+  }
+  dialog.moment .actions {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 26rem) {
+    dialog.moment[open] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dialog.moment svg {
+      width: 8.5rem;
+      margin-inline: auto;
+    }
   }
 
   /* Palco da votação */

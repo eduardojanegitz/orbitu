@@ -133,6 +133,7 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
           .click(),
     ],
     ['notificacoes', '/voce/notificacoes'],
+    ['planeta', '/voce/planeta'],
     ['denunciar', `${at}/denunciar`],
   ]
   for (const [mode, adjust] of Object.entries(ADJUST)) {

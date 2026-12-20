@@ -2,6 +2,8 @@ import { addPlanCard } from '@/modules/chat/cards'
 import { setExperience } from '@/modules/discovery/matches'
 import { changeOrbit, type OrbitAccess, type Tx } from '@/modules/orbits/access'
 import { announce } from '@/modules/orbits/events'
+import { grant } from '@/modules/planet/achievements'
+import type { AchievementKey } from '@/modules/planet/rules'
 import { runInBackground } from '@/platform/background'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -81,16 +83,20 @@ export const cancelPlan = (
     await addPlanCard(tx, access, id, 'PLAN_CANCELLED', plan.startsAt)
   })
 
-/** Desfazer o realizado devolve o plano que havia. */
-export const setCompleted = (
+/** Desfazer o realizado devolve o plano que havia. Responde com as conquistas novas de quem marcou. */
+export async function setCompleted(
   access: OrbitAccess,
   { itemId, completed }: { itemId: string; completed: boolean },
-) =>
-  change(access, itemId, async (tx, { id, experience, plan }) => {
+) {
+  let earned: AchievementKey[] = []
+  await change(access, itemId, async (tx, { id, experience, plan }) => {
     if ((experience === 'COMPLETED') === completed) return
     await setExperience(tx, id, completed ? 'COMPLETED' : plan ? 'PLANNED' : 'PENDING')
     await addPlanCard(tx, access, id, completed ? 'COMPLETED' : 'REOPENED')
+    if (completed) earned = await grant(tx, access, { together: true })
   })
+  return { earned }
+}
 
 /**
  * Com a órbita travada: ao desmarcar, ou quando o match deixa de valer. Neste caso nada entra na

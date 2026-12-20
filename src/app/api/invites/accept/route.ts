@@ -10,6 +10,6 @@ export const POST = (request: Request) =>
   handle(async () => {
     const { inviteId } = await readJson(request, input)
     const user = await requireApiUser(request)
-    const id = await acceptInvite(readInviteCookie(request), inviteId, user.id)
-    return json({ id }, { headers: new Headers({ 'Set-Cookie': inviteCookie('') }) })
+    const accepted = await acceptInvite(readInviteCookie(request), inviteId, user.id)
+    return json(accepted, { headers: new Headers({ 'Set-Cookie': inviteCookie('') }) })
   })

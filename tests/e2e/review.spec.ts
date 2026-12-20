@@ -55,6 +55,10 @@ for (const colorScheme of ['light', 'dark'] as const)
     await expect(page.getByText('Nenhuma indecisão por aqui.')).toBeVisible()
 
     await voteSeasonTwo(page, orbit, 'Talvez')
+    // Votar em tudo, mesmo sem par e só com Talvez, rende a figurinha da temporada.
+    const won = page.getByRole('dialog', { name: 'Temporada inteira' })
+    await won.getByRole('button', { name: 'Continuar' }).click()
+    await expect(won).toHaveCount(0)
     await link(page, 'Talvez').click()
     await expect(row(page, ONE)).toBeVisible()
     await expect(row(page, TWO)).toBeVisible()

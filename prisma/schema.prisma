@@ -35,11 +35,15 @@ model User {
   notifyMatches   Boolean  @default(true) @map("notify_matches")
   notifyMessages  Boolean  @default(true) @map("notify_messages")
   notifyReminders Boolean  @default(true) @map("notify_reminders")
+  // O planeta que a outra pessoa vê. Sem escolha, sai do id (src/modules/planet/rules.ts).
+  planetSurface   String?  @map("planet_surface")
+  planetColor     String?  @map("planet_color")
 
   sessions  Session[]
   accounts  Account[]
   twoFactor TwoFactor?
 
+  achievements    Achievement[]
   memberships     OrbitMember[]
   blocksMade      Block[]       @relation("blocker")
   blocksReceived  Block[]       @relation("blocked")
@@ -438,6 +442,23 @@ model Favorite {
   @@id([matchId, slot])
   @@index([orbitId, slot])
   @@map("favorite")
+}
+
+// --- planet
+
+// De uma pessoa só: ninguém mais recebe, nem a outra da órbita. Sem data nem órbita, de propósito:
+// diriam quando e com quem. Nunca é apagada enquanto a conta existir.
+model Achievement {
+  userId String  @map("user_id")
+  key    String
+  // A peça está no planeta.
+  worn   Boolean @default(false)
+  seen   Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+  @@map("achievement")
 }
 
 // --- planning

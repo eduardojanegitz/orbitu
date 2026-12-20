@@ -74,11 +74,21 @@ export async function inviteLink(page: Page) {
   return page.title()
 }
 
+const moment = (page: Page) => page.locator('dialog.moment')
+
+/** O aviso de conquista cobre a tela. Quem testa outra coisa o fecha, como uma pessoa faria. */
+export const skipMoments = (page: Page) =>
+  page.addLocatorHandler(moment(page), (dialog) =>
+    dialog.getByRole('button', { name: 'Continuar' }).click(),
+  )
+export const keepMoments = (page: Page) => page.removeLocatorHandler(moment(page))
+
 /**
  * Com a máquina carregada, o toque pode chegar antes de o JavaScript ligar o botão, e se perde.
  * Como uma pessoa faria, toca de novo. Aceitar duas vezes não tem efeito extra.
  */
 export async function acceptInvite(guest: Page, inviter: string) {
+  await skipMoments(guest)
   await expect(async () => {
     const accept = button(guest, 'Aceitar convite')
     if (await accept.isVisible()) await accept.click({ timeout: 1000 })
@@ -88,6 +98,7 @@ export async function acceptInvite(guest: Page, inviter: string) {
 
 /** Duas contas na mesma órbita. Devolve a página da outra pessoa e o id da órbita. */
 export async function makePair(page: Page, browser: Browser) {
+  await skipMoments(page)
   await register(page, { name: 'Téo' })
   await createOrbit(page)
   const url = await inviteLink(page)
