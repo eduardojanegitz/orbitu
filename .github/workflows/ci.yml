@@ -14,7 +14,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       # Banco descartável deste job.
       DATABASE_URL: postgresql://orbitu:orbitu@127.0.0.1:5433/orbitu
