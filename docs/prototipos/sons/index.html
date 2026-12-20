@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, estudo dos sons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+:root{--ink:#282139;--cream:#f8efdc}
+*{box-sizing:border-box;margin:0}
+body{background:var(--color-bg);color:var(--color-text);font:400 1.0625rem/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.in{width:min(1240px,100% - 40px);margin:auto}
+header{padding:40px 0 24px}header h1{font-size:clamp(2rem,4.5vw,3.4rem)}header p{max-width:66ch;margin-top:12px}
+.bar{position:sticky;top:0;z-index:9;background:var(--color-bg);border-block:3px solid var(--color-line);padding:10px 0}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.pill{font-weight:500;min-height:44px;min-width:44px;padding:4px 16px;border:3px solid var(--color-line);border-radius:999px;background:var(--color-surface)}
+.pill[aria-pressed=true]{background:var(--color-highlight);color:var(--ink);font-weight:700}
+.pill:active{translate:2px 3px}
+:focus-visible{outline:4px solid var(--color-line);outline-offset:3px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:48px 40px;padding:40px 0 64px;align-items:start}
+section>h2{font-size:1.65rem}
+section>p{margin:8px 0 18px;min-height:4lh}
+.board{border:3px solid var(--color-line);border-radius:26px;padding:20px;display:grid;gap:18px;background:var(--color-surface)}
+.row{display:grid;gap:8px}
+.row>b{font-size:.95rem}
+.row>div{display:flex;flex-wrap:wrap;gap:8px}
+small{color:var(--color-text-muted);font-size:.875rem;line-height:1.35;display:block}
+.eggs{border-top:3px solid var(--color-line);padding:40px 0 64px;display:grid;gap:16px}
+.eggs ul{display:grid;gap:10px;max-width:70ch;padding-left:1.2em}
+.note{border:3px solid var(--color-line);border-radius:18px;padding:14px 18px;max-width:70ch;background:var(--color-halo)}
+</style>
+</head>
+<body>
+<header class="in">
+  <h1>Sons do Orbitu: três timbres</h1>
+  <p>Estudo para a entrega 4.4, com dados fictícios. Todos os sons são gerados pelo navegador na hora: originais, sem arquivo e sem licença. No app, som e vibração ficam desligados até a pessoa ligar em Preferências.</p>
+  <p>Toque nos botões para ouvir. Os três votos têm exatamente o mesmo som em cada timbre: quem está ao lado não descobre o voto pelo ouvido.</p>
+</header>
+<div class="bar"><div class="in">
+  <b>Volume</b>
+  <div role="group" aria-label="Volume" style="display:flex;gap:6px">
+    <button class="pill" data-volume=".35" aria-pressed="false">Baixo</button>
+    <button class="pill" data-volume=".6" aria-pressed="true">Médio</button>
+  </div>
+  <button class="pill" id="theme" aria-pressed="false">Ver em Night</button>
+  <small id="buzz"></small>
+</div></div>
+<main class="in options" id="options"></main>
+<div class="in eggs">
+  <h2>Os três segredos, nos três timbres</h2>
+  <ul>
+    <li>Cutucar o Planeta cinco vezes: o anel dispara, ele fica tonto e a Estrela comenta.</li>
+    <li>Segurar o símbolo do Orbitu: os dois lados se encontram de novo.</li>
+    <li>Cutucar um dos planetas no céu: passa uma estrela cadente.</li>
+  </ul>
+  <p class="note">Recomendação: <b>A, Caixinha</b>. O voto se repete dezenas de vezes por sessão, e um toque curto e redondo cansa menos que um bipe. A comemoração fica no match e na conquista, como na regra visual: "o Almanaque organiza, o Gibi comemora".</p>
+</div>
+<script>
+const AC = window.AudioContext || window.webkitAudioContext
+let ctx, master, volume = .6
+function audio() {
+  ctx ??= new AC()
+  if (!master) { master = ctx.createGain(); master.connect(ctx.destination) }
+  master.gain.value = volume
+  if (ctx.state === 'suspended') ctx.resume()
+  return ctx
+}
+/** Uma nota: forma de onda, frequência (com deslize opcional), início, duração e volume. */
+function tone({ type = 'sine', f, to, at = 0, d = .15, g = .3, a = .005, q }) {
+  const c = audio(), t = c.currentTime + at
+  const o = c.createOscillator(), v = c.createGain()
+  o.type = type; o.frequency.setValueAtTime(f, t)
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + d)
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + a)
+  v.gain.exponentialRampToValueAtTime(.0001, t + d)
+  let out = v
+  if (q) { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = q; v.connect(fl); out = fl }
+  o.connect(v); out.connect(master); o.start(t); o.stop(t + d + .02)
+}
+/** Ruído filtrado, para sopros e passagens. */
+function air({ at = 0, d = .4, g = .2, from = 400, to = 3000 }) {
+  const c = audio(), t = c.currentTime + at
+  const b = c.createBuffer(1, c.sampleRate * d, c.sampleRate), data = b.getChannelData(0)
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+  const s = c.createBufferSource(); s.buffer = b
+  const fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = 2
+  fl.frequency.setValueAtTime(from, t); fl.frequency.exponentialRampToValueAtTime(to, t + d)
+  const v = c.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + d * .3)
+  v.gain.exponentialRampToValueAtTime(.0001, t + d)
+  s.connect(fl); fl.connect(v); v.connect(master); s.start(t)
+}
+const bell = (f, at, d = .9, g = .22) => { tone({ f, at, d, g }); tone({ f: f * 2, at, d: d * .5, g: g * .25 }); tone({ f: f * 3.01, at, d: d * .25, g: g * .1 }) }
+const ticks = (make, n = 14) => { let at = 0; for (let i = 0; i < n; i++) { make(at, i); at += .05 + i * i * .0022 } return at }
+
+const PALETTES = [
+  { key: 'A', name: 'A, Caixinha', about: 'Sinos pequenos, como uma caixinha de música. Redondo e baixo no voto, festivo no match. O mais calmo para usar por muito tempo.',
+    vote: () => { tone({ f: 660, d: .12, g: .22, q: 2400 }); tone({ f: 1320, d: .06, g: .05 }) },
+    match: () => [523, 659, 784, 1047].forEach((f, i) => bell(f, i * .09, 1.1)),
+    spin: () => { const end = ticks((at) => tone({ type: 'triangle', f: 1800, at, d: .03, g: .08, q: 3000 })); bell(784, end + .05, 1.2); bell(1175, end + .12, 1.2, .14) },
+    award: () => { bell(880, 0, .6); bell(1319, .14, 1.4); [2093, 2637, 3136].forEach((f, i) => tone({ f, at: .3 + i * .06, d: .3, g: .05 })) },
+    egg: [() => { for (let i = 0; i < 6; i++) bell(1047 - i * 70, i * .07, .4, .12) }, () => { bell(523, 0, .8); bell(523 * 1.5, .22, 1.2) }, () => { tone({ f: 2400, to: 900, d: .7, g: .1 }); bell(1568, .6, .8, .08) }] },
+  { key: 'B', name: 'B, Fliperama', about: 'Ondas quadradas de videogame antigo. Combina com o lado Gibi, mas o bipe do voto se destaca mais, e cansa antes.',
+    vote: () => tone({ type: 'square', f: 440, to: 660, d: .07, g: .09 }),
+    match: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone({ type: 'square', f, at: i * .07, d: .16, g: .1 })),
+    spin: () => { const end = ticks((at) => tone({ type: 'square', f: 220, at, d: .025, g: .06 })); tone({ type: 'square', f: 988, at: end, d: .1, g: .1 }); tone({ type: 'square', f: 1319, at: end + .1, d: .4, g: .1 }) },
+    award: () => [392, 523, 659, 784].forEach((f, i) => tone({ type: 'square', f, at: i * .1, d: i === 3 ? .5 : .12, g: .1 })),
+    egg: [() => tone({ type: 'square', f: 900, to: 150, d: .6, g: .09 }), () => { tone({ type: 'square', f: 330, d: .12, g: .09 }); tone({ type: 'square', f: 660, at: .14, d: .3, g: .09 }) }, () => tone({ type: 'sawtooth', f: 1800, to: 300, d: .5, g: .05, q: 2500 })] },
+  { key: 'C', name: 'C, Espaço macio', about: 'Sopros e notas graves, como passar por um planeta. O mais atmosférico; no celular, os graves somem no alto-falante.',
+    vote: () => { tone({ f: 420, to: 170, d: .14, g: .35 }); air({ d: .12, g: .05, from: 900, to: 400 }) },
+    match: () => { air({ d: .7, g: .14 }); [262, 330, 392, 523].forEach((f) => tone({ f, at: .25, d: 1.6, g: .09, a: .25 })) },
+    spin: () => { const end = ticks((at, i) => tone({ f: 300 + i * 30, at, d: .05, g: .12 })); air({ at: end - .1, d: .5, g: .1, from: 600, to: 2400 }); tone({ f: 523, at: end + .2, d: 1.2, g: .14, a: .1 }) },
+    award: () => { air({ d: .5, g: .1, from: 2000, to: 6000 }); [784, 988, 1175].forEach((f, i) => tone({ f, at: .15 + i * .1, d: 1, g: .08, a: .05 })) },
+    egg: [() => tone({ f: 600, to: 120, d: .9, g: .2 }), () => { tone({ f: 196, d: 1, g: .2, a: .2 }); tone({ f: 294, at: .3, d: 1, g: .14, a: .2 }) }, () => air({ d: .8, g: .14, from: 5000, to: 800 })] },
+]
+const VIBRATE = { vote: [12], match: [30, 60, 30, 60, 90], spin: [8, 40, 8, 40, 8, 80, 60], award: [20, 50, 60] }
+const canBuzz = 'vibrate' in navigator
+document.getElementById('buzz').textContent = canBuzz
+  ? 'Este aparelho também vibra junto com o som.'
+  : 'Este navegador não vibra, como o Safari e os computadores. No app, a chave de vibração nem aparece nele.'
+
+const play = (palette, what, buzz) => { palette[what](); if (canBuzz && buzz) navigator.vibrate(buzz) }
+const btn = (label, onClick) => { const b = document.createElement('button'); b.className = 'pill'; b.textContent = label; b.onclick = onClick; return b }
+const row = (title, hint, buttons) => {
+  const r = document.createElement('div'); r.className = 'row'
+  r.innerHTML = `<b>${title}</b>`; const box = document.createElement('div'); buttons.forEach((b) => box.append(b)); r.append(box)
+  if (hint) { const s = document.createElement('small'); s.textContent = hint; r.append(s) }
+  return r
+}
+for (const p of PALETTES) {
+  const s = document.createElement('section')
+  s.innerHTML = `<h2>${p.name}</h2><p>${p.about}</p>`
+  const board = document.createElement('div'); board.className = 'board'
+  board.append(
+    row('Voto', 'O mesmo som e a mesma vibração nos três.', ['Não curtir', 'Talvez', 'Curtir'].map((l) => btn(l, () => play(p, 'vote', VIBRATE.vote)))),
+    row('Match', 'Só depois que o servidor confirma.', [btn('Deu match!', () => play(p, 'match', VIBRATE.match))]),
+    row('Roleta', 'Giro e resultado.', [btn('Girar', () => play(p, 'spin', VIBRATE.spin))]),
+    row('Conquista', null, [btn('Ganhou uma peça', () => play(p, 'award', VIBRATE.award))]),
+    row('Segredos', null, ['Planeta tonto', 'Símbolo', 'Estrela cadente'].map((l, i) => btn(l, () => p.egg[i]()))),
+  )
+  s.append(board); document.getElementById('options').append(s)
+}
+document.querySelectorAll('[data-volume]').forEach((b) => b.onclick = () => {
+  volume = +b.dataset.volume; if (master) master.gain.value = volume
+  document.querySelectorAll('[data-volume]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)))
+})
+document.getElementById('theme').onclick = (e) => {
+  const night = document.documentElement.dataset.theme !== 'night'
+  document.documentElement.dataset.theme = night ? 'night' : 'day'
+  e.currentTarget.setAttribute('aria-pressed', String(night))
+}
+</script>
+</body>
+</html>
