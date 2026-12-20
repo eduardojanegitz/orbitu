@@ -44,9 +44,12 @@ const places = (orbit: string, items: string[]) =>
     )
     .map((path) => path.replace('[id]', orbit))
 
-/** O que o React usa para encaixar cada bloco no lugar, e o contorno de carregamento, sempre igual. */
+/**
+ * O que o React usa para encaixar cada bloco no lugar, e o contorno de carregamento, sempre igual.
+ * Uma tela de não encontrado enviada depois do contorno vem com uma marca própria, sem dado nenhum.
+ */
 const PLUMBING =
-  /^<(!--|\/|template id="[BP]:|div hidden="" id="S:|div hidden id="S:|[^>]*class="(bone|page-skeleton))/
+  /^<(!--|\/|template data-dgst="NEXT_HTTP_ERROR_FALLBACK;404"|template id="[BP]:|div hidden="" id="S:|div hidden id="S:|[^>]*class="(bone|page-skeleton))/
 const PLUMBING_SCRIPT =
   /<script nonce="NONCE">(\$R[A-Z]|requestAnimationFrame\(function\(\)\{\$RT)[\s\S]*?<\/script>/g
 
