@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, estudo do planeta e das conquistas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+:root{--font-bricolage:'Bricolage Grotesque';--font-dm-sans:'DM Sans';--ink:#282139;--cream:#f8efdc}
+*{box-sizing:border-box;margin:0}
+body{background:var(--color-bg);color:var(--color-text);font:400 1.0625rem/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.in{width:min(1240px,100% - 40px);margin:auto}
+header{padding:40px 0 24px}header h1{font-size:clamp(2rem,4.5vw,3.4rem)}header p{max-width:66ch;margin-top:12px}
+.bar{position:sticky;top:0;z-index:9;background:var(--color-bg);border-block:3px solid var(--color-line);padding:10px 0}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+.set{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.set b{margin-right:4px}
+.pill{font-weight:500;min-height:44px;min-width:44px;padding:4px 14px;border:3px solid var(--color-line);border-radius:999px;background:var(--color-surface)}
+.pill[aria-pressed=true]{background:var(--color-highlight);color:var(--ink);font-weight:700}
+:focus-visible{outline:4px solid var(--color-line);outline-offset:3px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:48px 40px;padding:40px 0 64px;align-items:start}
+.options>section>h2,.wide h2{font-size:1.65rem}
+.options>section>p{margin:8px 0 18px;min-height:5lh}
+.phone{border:3px solid var(--color-line);border-radius:26px;padding:20px;max-width:390px;display:grid;gap:16px}
+.phone h3{font-size:2rem}.phone h4{font:800 1.25rem/1.15 'Bricolage Grotesque';letter-spacing:-.03em}
+.stage{border:3.5px solid var(--color-line);border-radius:26px;overflow:hidden;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--color-line);padding:0}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--color-bg),0 0 0 6px var(--color-line)}
+small{color:var(--color-text-muted);font-size:.875rem;line-height:1.35;display:block}
+/* A */
+.rows{list-style:none;padding:0;border-top:3px solid var(--color-line)}
+.rows li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:2px solid var(--color-under)}
+.rows svg{width:52px;height:52px;border-radius:14px;background:var(--ink)}
+.off svg{opacity:.45}
+/* B */
+.album{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sticker{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;padding:10px 8px 12px;border-radius:18px;min-height:190px;border:3px solid var(--color-line);background:var(--color-surface);box-shadow:3px 4px 0 var(--color-shade)}
+.sticker:nth-child(odd){rotate:-1.5deg}.sticker:nth-child(even){rotate:1.2deg}
+.sticker svg{width:92px;height:92px;border-radius:50%;background:var(--color-companion)}
+.sticker b{line-height:1.2}
+.sticker[aria-pressed=true]{background:var(--color-highlight);color:var(--ink)}
+.sticker[aria-pressed=true] small{color:var(--ink)}
+.sticker.empty{border-style:dashed;background:none;box-shadow:none;rotate:none}
+.sticker.empty svg{background:none;opacity:.55}
+/* C */
+.spot{cursor:pointer}.spot:focus{outline:none}.spot:focus-visible .hit,.spot.on .hit{stroke:var(--cream);stroke-width:3.5}
+.info{min-height:104px}
+.wide{border-top:3px solid var(--color-line);padding:40px 0 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+.wide p{margin:8px 0 18px;max-width:56ch}
+.wide .stage{max-width:520px}
+.moment{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;border:3.5px solid var(--color-line);border-radius:26px;background:var(--color-accent);color:var(--ink);padding:18px;box-shadow:6px 7px 0 var(--color-shade);max-width:520px;overflow:hidden}
+.moment h3{font-size:1.65rem}.moment svg{width:100%;height:auto}
+.moment .pill{background:var(--cream);border-color:var(--ink);margin-top:10px}
+@media(max-width:420px){.moment{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<header class="in"><h1>O planeta e as conquistas</h1>
+<p>Três direções para a mesma tela, em Você. Forma e cor são livres desde o início. Cada conquista dá uma peça, e só o dono vê as dele. Toque nas peças para colocar e tirar. Os anéis e os asteroides ocupam o mesmo lugar, um de cada vez.</p></header>
+<div class="bar"><div class="in">
+<div class="set" id="count"><b>Conquistas</b><button class="pill" data-v="0">Nenhuma</button><button class="pill" data-v="4" aria-pressed="true">4</button><button class="pill" data-v="8">Todas</button></div>
+<div class="set" id="theme"><b>Tema</b><button class="pill" data-v="day" aria-pressed="true">Day</button><button class="pill" data-v="night">Night</button></div>
+</div></div>
+<main class="in options">
+<section><h2>A. Ficha</h2><p>Uma ficha de almanaque: o planeta na mesma prancha escura do céu, com o nome de cada peça apontado por uma linha. As conquistas são uma lista sóbria. Com muitas peças, os nomes ficam apertados.</p><div class="phone" data-kind="plate"></div></section>
+<section><h2>B. Álbum</h2><p>Um álbum de figurinhas: cada conquista é uma figurinha que você cola no planeta. É a mais alegre e a mais fácil de entender. Os espaços vazios mostram o que falta, sem contar.</p><div class="phone" data-kind="album"></div></section>
+<section><h2>C. Sistema</h2><p>As peças giram em volta do planeta, e tocar em uma mostra o que é. É a mais bonita e compacta, mas esconde os critérios: é preciso tocar em cada peça para ler.</p><div class="phone" data-kind="system"></div></section>
+</main>
+<div class="in wide">
+<section><h2>O que a outra pessoa vê</h2><p>Só a forma e a cor, no horizonte do céu de vocês. Nenhuma peça aparece, nem para você ali: assim ninguém estranha a diferença ao olhar a mesma tela.</p><div class="stage" id="horizon"></div></section>
+<section><h2>Na hora da conquista</h2><p>Aparece dentro do app, uma vez, só para quem conquistou. Se um match acontecer junto, a comemoração dele vem primeiro.</p><div class="moment" id="moment"></div></section>
+</div>
+<script>
+const INK='#282139',CREAM='#f8efdc',CORAL='#ff7656',LAV='#b7a1ed',YEL='#fbcb48'
+const f=n=>n.toFixed(1)
+const spark=(x,y,h,w=h*.78,k=.2)=>`M${f(x)} ${f(y-h)}Q${f(x+w*k)} ${f(y-h*k)} ${f(x+w)} ${f(y)}Q${f(x+w*k)} ${f(y+h*k)} ${f(x)} ${f(y+h)}Q${f(x-w*k)} ${f(y+h*k)} ${f(x-w)} ${f(y)}Q${f(x-w*k)} ${f(y-h*k)} ${f(x)} ${f(y-h)}Z`
+const COLORS={coral:[CORAL,YEL],lavanda:[LAV,CREAM],amarelo:[YEL,CORAL],creme:[CREAM,LAV]}
+const FORMS={liso:'Liso',faixas:'Faixas',crateras:'Crateras',ilhas:'Ilhas'}
+const LIST=[
+ ['ring','Decolagem','Formou a primeira órbita','Anel simples'],
+ ['moon','Primeiro contato','Teve o primeiro match','Lua'],
+ ['flag','Saiu do papel','Realizou o primeiro match','Bandeirinha'],
+ ['double','Punhado de estrelas','5 matches na mesma órbita','Anel duplo'],
+ ['dust','Céu cheio','25 matches na mesma órbita','Poeira de estrelas'],
+ ['comet','Maratona','10 realizados na mesma órbita','Cometa'],
+ ['seal','Temporada inteira','Votou em uma temporada inteira','Selo'],
+ ['crown','Volta completa','Votou em um universo inteiro','Coroa de asteroides']]
+let uid=0
+function surface(form,c){const id='c'+ ++uid
+ const mark={liso:`<path d="M-58 -30Q-40 -60 -8 -64" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`,
+  faixas:`<g fill="none" stroke="${c}"><path d="M-90 -34Q0 -12 90 -38" stroke-width="13"/><path d="M-90 6Q0 30 90 2" stroke-width="20"/><path d="M-90 46Q0 64 90 40" stroke-width="9"/></g>`,
+  crateras:`<g fill="${c}" stroke="${INK}" stroke-width="3"><circle cx="-30" cy="-28" r="17"/><circle cx="26" cy="20" r="23"/><circle cx="-38" cy="34" r="10"/><circle cx="30" cy="-44" r="9"/></g>`,
+  ilhas:`<g fill="${c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path d="M-86 -20C-60 -50 -40 -30 -22 -44S14 -34 -4 -14 -40 -2 -52 12 -90 14 -86 -20Z"/><path d="M14 34C20 10 46 22 60 4S98 20 80 44 8 66 14 34Z"/></g>`}[form]
+ return `<clipPath id="${id}"><circle r="70"/></clipPath><g clip-path="url(#${id})">${mark}</g>`}
+const arc=(rx,ry,front)=>`M${-rx} 0A${rx} ${ry} 0 0 ${front?0:1} ${rx} 0`
+const band=(rx,ry,w,front,color)=>`<path d="${arc(rx,ry,front)}" fill="none" stroke="${INK}" stroke-width="${w+7}"/><path d="${arc(rx,ry,front)}" fill="none" stroke="${color}" stroke-width="${w}"/>`
+const rock=(x,y,r,c)=>`<path d="M${f(x-r)} ${f(y+r*.2)}L${f(x-r*.5)} ${f(y-r*.8)}L${f(x+r*.5)} ${f(y-r*.9)}L${f(x+r)} ${f(y)}L${f(x+r*.4)} ${f(y+r*.8)}L${f(x-r*.5)} ${f(y+r*.8)}Z" fill="${c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`
+const crown=front=>{let s='';for(let i=0;i<9;i++){const a=i/9*Math.PI*2+.2,y=Math.sin(a);if((y>0)===front)s+=rock(Math.cos(a)*128,y*40,i%3?11:15,i%2?CREAM:LAV)}return `<g transform="rotate(14)">${s}</g>`}
+const PIECE={
+ moon:()=>`<circle cx="92" cy="-82" r="20" fill="${CREAM}" stroke="${INK}" stroke-width="3.5"/><circle cx="86" cy="-87" r="5" fill="${LAV}"/><circle cx="98" cy="-76" r="3.5" fill="${LAV}"/>`,
+ flag:()=>`<path d="M-14 -66L-22 -124" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-14 -66L-22 -124" stroke="${CREAM}" stroke-width="3.5" stroke-linecap="round"/><path d="M-22 -124L24 -118L8 -105L26 -90L-18 -94Z" fill="${YEL}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`,
+ dust:()=>[[-118,-70,12],[-92,-108,7],[-134,-30,6],[126,44,12],[100,86,7],[134,8,6],[-104,88,9],[52,-128,8]].map(([x,y,h])=>`<path d="${spark(x,y,h)}" fill="${YEL}" stroke="${INK}" stroke-width="2"/>`).join(''),
+ comet:()=>`<g transform="translate(-96 -76) rotate(38)"><path d="M0 -13Q-34 -10 -62 -2L-40 1L-66 8L-34 9Q-16 14 0 13Z" fill="${CREAM}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><circle r="15" fill="${CORAL}" stroke="${INK}" stroke-width="3.5"/></g>`,
+ seal:()=>{let d='';for(let i=0;i<20;i++){const a=i/20*Math.PI*2,r=i%2?19:24;d+=(i?'L':'M')+f(Math.cos(a)*r)+' '+f(Math.sin(a)*r)}return `<g transform="translate(62 66)"><path d="${d}Z" fill="${YEL}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-9 0L-2 7L10 -7" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`}}
+function planet({form,color},on,edge=INK){const[a,b]=COLORS[color],has=k=>on.has(k)
+ const rings=front=>has('double')?`<g transform="rotate(-16)">${band(130,34,6,front,YEL)}${band(106,25,9,front,CREAM)}</g>`:has('ring')?`<g transform="rotate(-16)">${band(116,28,10,front,CREAM)}</g>`:''
+ return `${has('dust')?PIECE.dust():''}${has('crown')?crown(false):''}${has('flag')?PIECE.flag():''}${rings(false)}
+ <circle r="72" fill="${a}" stroke="${edge}" stroke-width="3.5"/>${surface(form,b)}<circle r="72" fill="none" stroke="${edge}" stroke-width="3.5"/>
+ ${rings(true)}${has('crown')?crown(true):''}${has('moon')?PIECE.moon():''}${has('comet')?PIECE.comet():''}${has('seal')?PIECE.seal():''}`}
+/** A peça sozinha, para a lista, o álbum e as órbitas. */
+const icon=k=>({ring:`<g transform="rotate(-16) scale(.95)">${band(100,30,12,false,CREAM)}${band(100,30,12,true,CREAM)}</g>`,
+ double:`<g transform="rotate(-16) scale(.9)">${band(112,36,8,false,YEL)}${band(78,20,9,false,CREAM)}${band(78,20,9,true,CREAM)}${band(112,36,8,true,YEL)}</g>`,
+ crown:`<g transform="scale(.82)">${crown(false)}${crown(true)}</g>`,
+ moon:`<g transform="scale(2.9) translate(-92 82)">${PIECE.moon()}</g>`,flag:`<g transform="scale(1.8) translate(0 96)">${PIECE.flag()}</g>`,
+ dust:`<path d="${spark(-22,8,62)}" fill="${YEL}" stroke="${INK}" stroke-width="4"/><path d="${spark(50,-44,36)}" fill="${YEL}" stroke="${INK}" stroke-width="4"/><path d="${spark(54,48,26)}" fill="${CREAM}" stroke="${INK}" stroke-width="4"/>`,
+ comet:`<g transform="scale(1.7) translate(114 90)">${PIECE.comet()}</g>`,seal:`<g transform="scale(2.8) translate(-62 -66)">${PIECE.seal()}</g>`})[k]
+const tile=k=>`<svg viewBox="-115 -115 230 230" aria-hidden="true">${icon(k)}</svg>`
+function ruler(w,h){let t='';for(let i=1;i*25<w;i++)t+=`M${i*25} 0v${i%2?7:12}M${i*25} ${h}v-${i%2?7:12}`;for(let i=1;i*25<h;i++)t+=`M0 ${i*25}h${i%2?7:12}M${w} ${i*25}h-${i%2?7:12}`;return `<path d="${t}" stroke="${CREAM}" stroke-width="2" opacity=".5"/>`}
+let count=4,look={form:'faixas',color:'coral'},worn=new Set(['moon','flag','double']),picked='moon'
+const earned=()=>LIST.slice(0,count).map(x=>x[0])
+const on=()=>new Set([...worn].filter(k=>earned().includes(k)))
+// Os três ocupam a cintura do planeta: um de cada vez.
+const BELT=['ring','double','crown']
+function toggle(k){if(worn.has(k))worn.delete(k);else{if(BELT.includes(k))BELT.forEach(b=>worn.delete(b));worn.add(k)}}
+const controls=()=>`<div class="set"><b>Superfície</b>${Object.entries(FORMS).map(([k,t])=>`<button class="pill" data-form="${k}" aria-pressed="${look.form===k}">${t}</button>`).join('')}</div>
+<div class="set"><b>Cor</b>${Object.entries(COLORS).map(([k,[c]])=>`<button class="swatch" style="background:${c}" data-color="${k}" aria-label="${k}" aria-pressed="${look.color===k}"></button>`).join('')}</div>`
+const LABEL={ring:[-92,28,-150,96,'start'],double:[-92,34,-150,100,'start'],moon:[106,-98,146,-126,'end'],flag:[-24,-118,-52,-134,'end'],dust:[103,90,146,112,'end'],comet:[-104,-58,-148,-16,'start'],seal:[58,90,40,124,'middle'],crown:[-118,-8,-148,64,'start']}
+const SHORT={ring:'anel',double:'anel duplo',moon:'lua',flag:'bandeirinha',dust:'poeira',comet:'cometa',seal:'selo',crown:'asteroides'}
+const RENDER={
+ plate(){const w=on()
+  return `<h3>Seu planeta</h3><div class="stage" style="background:${INK}"><svg viewBox="0 0 350 330" role="img" aria-label="Seu planeta">${ruler(350,330)}<g transform="translate(175 168)">${planet(look,w,CREAM)}
+  ${[...w].map(k=>{const[x,y,lx,ly,a]=LABEL[k];return `<path d="M${x} ${y}L${lx} ${ly}" stroke="${CREAM}" stroke-width="1.8"/><text x="${lx}" y="${ly+(ly>0?16:-6)}" text-anchor="${a}" fill="${CREAM}" font-size="14" font-weight="500" font-family="DM Sans">${SHORT[k]}</text>`}).join('')}</g></svg></div>
+  ${controls()}<h4>Conquistas</h4><ul class="rows">${LIST.map(([k,n,c,p],i)=>`<li class="${i<count?'':'off'}">${tile(k)}<span><b>${n}</b><small>${c}. ${p}.</small></span>${i<count?`<button class="pill" data-piece="${k}" aria-pressed="${w.has(k)}" aria-label="${p}">${w.has(k)?'Tirar':'Usar'}</button>`:''}</li>`).join('')}</ul>`},
+ album(){const w=on()
+  return `<h3>Seu planeta</h3><div class="stage" style="background:var(--color-under)"><svg viewBox="0 0 350 330" role="img" aria-label="Seu planeta"><circle cx="330" cy="310" r="150" fill="var(--color-companion)" opacity=".5"/><circle cx="20" cy="20" r="90" fill="var(--color-companion)" opacity=".5"/><g transform="translate(175 170)"><circle cx="6" cy="8" r="76" fill="${INK}"/>${planet(look,w)}</g></svg></div>
+  ${controls()}<h4>Figurinhas</h4><div class="album">${LIST.map(([k,n,c,p],i)=>i<count?`<button class="sticker" data-piece="${k}" aria-pressed="${w.has(k)}">${tile(k)}<b>${n}</b><small>${w.has(k)?'No planeta':p}</small></button>`:`<div class="sticker empty">${tile(k)}<b>${n}</b><small>${c}</small></div>`).join('')}</div>`},
+ system(){const w=on(),has=earned(),cur=LIST.find(x=>x[0]===picked)
+  const pos=i=>{const a=(i/8)*Math.PI*2-Math.PI/2+.39;return[175+Math.cos(a)*137,205+Math.sin(a)*166]}
+  return `<h3>Seu planeta</h3><div class="stage" style="background:${INK}"><svg viewBox="0 0 350 410" role="group" aria-label="Seu planeta e as peças"><ellipse cx="175" cy="205" rx="137" ry="166" fill="none" stroke="${LAV}" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/><g transform="translate(175 205) scale(.72)">${planet(look,w,CREAM)}</g>
+  ${LIST.map(([k,n],i)=>{const[x,y]=pos(i),got=has.includes(k);return `<g class="spot ${picked===k?'on':''}" tabindex="0" role="button" data-spot="${k}" aria-label="${n}"><circle class="hit" cx="${f(x)}" cy="${f(y)}" r="28" fill="${got?(w.has(k)?CORAL:'#4a3f66'):INK}" stroke="${got?'none':LAV}" stroke-width="2" ${got?'':'stroke-dasharray="4 5"'}/><g transform="translate(${f(x)} ${f(y)}) scale(.19)" opacity="${got?1:.5}">${icon(k)}</g></g>`}).join('')}</svg></div>
+  <div class="info"><h4>${cur[1]}</h4><small>${cur[2]}. ${cur[3]}.</small>${has.includes(picked)?`<button class="pill" style="margin-top:8px" data-piece="${picked}" aria-pressed="${w.has(picked)}">${w.has(picked)?'Tirar':'Usar'}</button>`:''}</div>${controls()}`}}
+function draw(){
+ document.querySelectorAll('[data-kind]').forEach(el=>{el.innerHTML=RENDER[el.dataset.kind]()})
+ const none=new Set()
+ document.getElementById('horizon').style.background=INK
+ document.getElementById('horizon').innerHTML=`<svg viewBox="0 0 350 190" role="img" aria-label="Os dois planetas no horizonte">${ruler(350,190)}<g fill="none" stroke="${LAV}" stroke-width="2.5"><path d="M60 60L130 40L190 78L270 50"/></g>${[[60,60],[130,40],[190,78],[270,50]].map(([x,y])=>`<path d="${spark(x,y,15)}" fill="${YEL}"/>`).join('')}<g transform="translate(132 186) scale(.92)">${planet(look,none,CREAM)}</g><g transform="translate(226 196) scale(.74)">${planet({form:'crateras',color:look.color==='lavanda'?'amarelo':'lavanda'},none,CREAM)}</g><path d="${spark(184,150,10)}" fill="${YEL}"/></svg>`
+ let rays='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,b=a+.2;rays+=`<path d="M0 0L${f(Math.cos(a)*170)} ${f(Math.sin(a)*170)}L${f(Math.cos(b)*170)} ${f(Math.sin(b)*170)}Z" fill="${YEL}"/>`}
+ document.getElementById('moment').innerHTML=`<svg viewBox="-115 -115 230 230" aria-hidden="true">${rays}<circle r="86" fill="${LAV}" stroke="${INK}" stroke-width="5"/><g transform="scale(.66)">${icon('double')}</g></svg><div><h3>Punhado de estrelas</h3><p style="margin:6px 0 0">Vocês juntaram 5 matches. Você ganhou um anel duplo.</p><button class="pill">Colocar no planeta</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-piece],[data-form],[data-color],[data-spot]');if(!b)return
+ const d={...b.dataset},kind=b.closest('[data-kind]').dataset.kind
+ if(d.piece)toggle(d.piece);if(d.form)look.form=d.form;if(d.color)look.color=d.color;if(d.spot)picked=d.spot
+ draw();const[key,v]=Object.entries(d)[0];document.querySelector(`[data-kind=${kind}] [data-${key}="${v}"]`)?.focus()})
+document.addEventListener('keydown',e=>{const s=e.target.closest?.('[data-spot]');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();s.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
+const choose=(id,fn)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(o=>o.setAttribute('aria-pressed',o===b));fn(b.dataset.v)})
+choose('count',v=>{count=+v;worn=new Set(v==8?['moon','flag','dust','comet','seal','crown']:['moon','flag','double']);draw()})
+choose('theme',v=>{document.documentElement.dataset.theme=v})
+draw()
+</script>
+</body>
+</html>
