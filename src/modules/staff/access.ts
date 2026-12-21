@@ -41,15 +41,30 @@ export const getPanelVisitor = cache(async () => {
   return { staff, entered: await entered(staff.sessionId) }
 })
 
+/** O layout da seção e a página rodam juntos: a recusa é anotada uma vez por pedido. */
+const denyOnce = cache((actorId: string, permission: Permission) =>
+  audit({ actorId, action: 'panel.denied', detail: permission, refused: true }),
+)
+
 /** Para cada página do painel: 404 sem o código ou sem a permissão. */
 export async function requireStaffPage(permission: Permission = 'panel') {
   const { staff, entered } = await getPanelVisitor()
   if (!entered) notFound()
   if (!can(staff.roles, permission)) {
-    await audit({ actorId: staff.id, action: 'panel.denied', detail: permission, refused: true })
+    await denyOnce(staff.id, permission)
     notFound()
   }
   return staff
+}
+
+/**
+ * Layout de cada seção: confere a permissão antes do esqueleto de carregamento, para a recusa sair
+ * como 404 de verdade, e não como 200 com a tela de "não encontrado" (ADR 0041). Sem o código da
+ * entrada, o layout do painel já mostra a porta.
+ */
+export async function guardSection(permission: Permission) {
+  const { entered } = await getPanelVisitor()
+  if (entered) await requireStaffPage(permission)
 }
 
 /** Os papéis entram na exportação da própria conta. O registro, não: ele cita outras pessoas. */

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { LinkPending } from '@/ui/link-pending'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { LIST_ITEMS_MAX } from '@/modules/catalog/orbit-rules'
@@ -39,6 +40,7 @@ export default async function UniversePage({
       <div className="grid gap-4">
         <Link className="justify-self-start py-1" href={path}>
           {t('all')}
+          <LinkPending />
         </Link>
         <div className="flex flex-wrap items-center gap-5">
           <UniverseCover name={universe.cover} className="universe-tile-cover" />

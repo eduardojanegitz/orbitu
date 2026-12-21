@@ -200,7 +200,11 @@ test('catálogo: universos, histórico e categorias, só para o Editor', async (
   await page.goto('/admin/registro')
   await expect(page.getByText('Categoria criada').first()).toBeVisible()
   await expect(page.getByText('Categoria movida').first()).toBeVisible()
-  expect(errors).toEqual([expect.stringMatching(/status of 503/)])
+  // O 404 é a tela sem permissão do começo: desde a 5.6, a recusa responde 404 de verdade.
+  expect(errors).toEqual([
+    expect.stringMatching(/status of 404/),
+    expect.stringMatching(/status of 503/),
+  ])
 })
 
 test('operação vê métricas e saúde, só em números da plataforma', async ({ page }) => {

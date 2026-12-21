@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { LinkPending } from '@/ui/link-pending'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { getDeviceEndpoint } from '@/modules/notifications/devices'
 import { DeviceSwitch } from '@/modules/notifications/ui/device-switch'
@@ -96,6 +97,7 @@ async function Active({ orbit }: { orbit: Orbit }) {
         </Link>
         <Link className="py-3" href={`/orbitas/${id}/universos`}>
           {t('active.universes')}
+          <LinkPending />
         </Link>
         <Link className="py-3" href="/treino">
           {t('active.training')}

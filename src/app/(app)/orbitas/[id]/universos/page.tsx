@@ -23,6 +23,7 @@ export default async function UniversesPage({ params }: PageProps<'/orbitas/[id]
       <div className="grid gap-4">
         <Link className="justify-self-start py-1" href={`${path}/descobrir`}>
           {t('back')}
+          <LinkPending />
         </Link>
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
         <p className="max-w-[60ch]">{t('body', { name: orbit.other })}</p>

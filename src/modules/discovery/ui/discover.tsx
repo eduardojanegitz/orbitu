@@ -2,6 +2,7 @@
 
 import { tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
+import { LinkPending } from '@/ui/link-pending'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -183,12 +184,15 @@ export function Discover({
       <nav aria-label={t('review')} className="flex flex-wrap justify-center gap-x-6">
         <Link className="py-2" href={`${path}/talvez`}>
           {t('maybe.title')}
+          <LinkPending />
         </Link>
         <Link className="py-2" href={`${path}/votos`}>
           {t('votes.page')}
+          <LinkPending />
         </Link>
         <Link className="py-2" href={`${path}/universos`}>
           {t('ownUniverses')}
+          <LinkPending />
         </Link>
       </nav>
       <Failure code={failure?.code} />
