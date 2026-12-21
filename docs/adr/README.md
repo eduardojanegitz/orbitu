@@ -41,4 +41,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0035 | [Prova da Fase 04](0035-prova-da-fase-04.md) | Aceita em 21/12/2026 |
 | 0036 | [Papéis e entrada do painel](0036-papeis-e-entrada-do-painel.md) | Aceita |
 | 0037 | [Moderação](0037-moderacao.md) | Aceita |
-| 0038 | [Catálogo e categorias](0038-catalogo-e-categorias.md) | Proposta |
+| 0038 | [Catálogo e categorias](0038-catalogo-e-categorias.md) | Aceita |
