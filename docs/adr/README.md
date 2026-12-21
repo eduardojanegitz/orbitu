@@ -42,4 +42,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0036 | [Papéis e entrada do painel](0036-papeis-e-entrada-do-painel.md) | Aceita |
 | 0037 | [Moderação](0037-moderacao.md) | Aceita |
 | 0038 | [Catálogo e categorias](0038-catalogo-e-categorias.md) | Aceita |
-| 0039 | [Universos da órbita](0039-universos-da-orbita.md) | Proposta |
+| 0039 | [Universos da órbita](0039-universos-da-orbita.md) | Aceita |

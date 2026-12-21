@@ -1,6 +1,6 @@
 # ADR 0039: Universos da órbita
 
-- **Status:** Proposta
+- **Status:** Aceita em 21/12/2026
 - **Data:** 2026-12-21
 - **Complementa:** [plano da Fase 05](../planos/fase-05.md), [ADR 0019](0019-votos-e-matches.md), [ADR 0025](0025-conversa.md), [ADR 0037](0037-moderacao.md) e [ADR 0038](0038-catalogo-e-categorias.md)
 
