@@ -1,6 +1,6 @@
 # ADR 0040: Métricas e monitoramento
 
-- **Status:** Proposta
+- **Status:** Aceita em 21/12/2026
 - **Data:** 2026-12-21
 - **Complementa:** [plano da Fase 05](../planos/fase-05.md), [ADR 0027](0027-notificacoes.md), [ADR 0032](0032-planeta-e-conquistas.md) e [ADR 0036](0036-papeis-e-entrada-do-painel.md)
 
