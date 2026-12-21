@@ -86,6 +86,12 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
 }) => {
   await listen(page)
   await page.context().addCookies([{ name: 'sound', value: 'on', url: 'http://localhost:3100' }])
+  // Som sem rastro: tocar não pede nada ao servidor.
+  const sent: string[] = []
+  page.on('request', (request) => {
+    if (request.method() !== 'GET' || new URL(request.url()).pathname.startsWith('/api/'))
+      sent.push(`${request.method()} ${request.url()}`)
+  })
   // Cinco cutucadas seguidas no Planeta.
   await page.goto('/')
   const planet = button(page, 'Cutucar o Planeta')
@@ -115,6 +121,7 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
     .toBeGreaterThan(0)
   // Com o som ligado, cada segredo tem o seu.
   expect((await heard(page)).heard.length).toBeGreaterThan(10)
+  expect(sent).toEqual([])
 
   // Um dos planetas do horizonte do céu.
   const { guest, orbit } = await makePair(page, browser)

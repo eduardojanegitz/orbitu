@@ -38,3 +38,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0032 | [Planeta e conquistas](0032-planeta-e-conquistas.md) | Aceita em 19/12/2026 |
 | 0033 | [Velocidade e carregamento](0033-velocidade-e-carregamento.md) | Aceita em 20/12/2026 |
 | 0034 | [Sons e segredos](0034-sons-e-segredos.md) | Aceita em 20/12/2026 |
+| 0035 | [Prova da Fase 04](0035-prova-da-fase-04.md) | Proposta |

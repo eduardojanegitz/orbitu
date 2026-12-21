@@ -977,10 +977,12 @@
     visibility: visible;
     animation: orbit 900ms linear infinite;
   }
-  .pills a {
+  .pills a,
+  a:has(> .link-pending-corner) {
     position: relative;
   }
-  .pills .link-pending {
+  .pills .link-pending,
+  .link-pending-corner {
     position: absolute;
     inset: auto 4px 4px auto;
     width: 12px;

@@ -3,7 +3,18 @@ import { expect, test, type Page } from '@playwright/test'
 import { FAKE_PORT } from '../support/fake-ably'
 import { allowExports } from '../support/limits'
 import { fakeSubscription, toggle } from './device'
-import { button, ip, link, makePair } from './journey'
+import {
+  acceptInvite,
+  button,
+  createOrbit,
+  inviteLink,
+  ip,
+  link,
+  makePair,
+  otherDevice,
+  register,
+  skipMoments,
+} from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
@@ -103,7 +114,7 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   browser,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'as respostas não dependem do tamanho da tela')
-  test.setTimeout(240_000)
+  test.setTimeout(300_000)
   const { guest: lia, orbit } = await makePair(teo, browser)
   // O aparelho de Lia recebe avisos: um push também é algo que chega a ela.
   const pushes = await fakeSubscription(lia.context())
@@ -260,6 +271,31 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   expect(await signals()).toEqual(last)
   await vote(teo, 3, 'LIKE')
   expect((await signals()).pushes).toBe(last.pushes)
+
+  // Uma conquista ganha em outra órbita não chega: Téo forma o Punhado de estrelas com Mara,
+  // coloca a peça e confere o álbum. Lia não pode descobrir nem que essa órbita existe.
+  const settled = await look(lia)
+  const calm = await signals()
+  await createOrbit(teo, 'Mara')
+  const invite = await inviteLink(teo)
+  const mara = await otherDevice(browser)
+  await skipMoments(mara)
+  await mara.goto(invite)
+  await link(mara, 'Criar conta e continuar').waitFor()
+  await register(mara, { name: 'Mara', destination: '/convite/aceitar' })
+  await acceptInvite(mara, 'Téo')
+  const other = new URL(mara.url()).pathname.split('/')[2]!
+  for (const who of [mara, teo])
+    for (const itemId of ids.slice(0, 5))
+      await send(who, `/api/orbits/${other}/votes`, { itemId, value: 'LIKE' })
+  await allowExports(orbit)
+  const album = await (await teo.request.get('/api/account/export')).json()
+  expect(JSON.stringify(album)).toContain('"handful"')
+  await planet(teo, { key: 'handful', worn: true })
+  await planet(teo, { seen: ['handful'] })
+  expect(await look(lia), 'Téo ganha e usa uma conquista de outra órbita').toEqual(settled)
+  expect(await signals()).toEqual(calm)
+  await mara.context().close()
 })
 
 test('depois de sair, voltar não mostra votos no aparelho', async ({ page, browser }) => {

@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 a 4.4 aprovadas e no ar (4.4 publicada em 20/12/2026). Próxima: 4.5, prova final. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 ([plano aprovado](docs/planos/fase-04.md)): 4.1 a 4.4 aprovadas e no ar (4.4 publicada em 20/12/2026). A 4.5 (prova final) espera aprovação, só no computador. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -92,6 +92,7 @@ npm run check
 - Lembretes ([ADR 0028](docs/adr/0028-lembretes.md)): `src/modules/planning/reminders.ts` e o Worker em `workers/reminders`, pacote separado, testado por `npm run test:scheduler`. O código do alarme é a `revision` do plano, e o agendador nunca recebe outro dado. Toda gravação de plano cria uma versão nova.
 - Carregamento ([ADR 0033](docs/adr/0033-velocidade-e-carregamento.md)): `loading.tsx` aponta para `PageSkeleton` (`src/ui/page-skeleton.tsx`). O layout confere o acesso antes, para 307 e 404 não virarem 200. Consultas independentes vão juntas em `Promise.all`. Servidor e banco ficam em São Paulo (`vercel.json`).
 - Sons e vibração ([ADR 0034](docs/adr/0034-sons-e-segredos.md)): só por `cue` (`src/ui/sound.ts`), que toca apenas com a chave ligada. Os três votos são o mesmo `cue('vote')`: nunca passe o voto para lá. Som novo só para quem agiu.
+- Velocidade ([ADR 0035](docs/adr/0035-prova-da-fase-04.md)): em celular lento simulado, todo toque mostra um sinal em até 200 ms (`tests/e2e/speed.spec.ts`). Link que troca de tela leva `LinkPending`.
 - Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
 - Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.

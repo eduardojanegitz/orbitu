@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useUnread } from '@/modules/chat/ui/use-unread'
+import { LinkPending } from '@/ui/link-pending'
 import { ChatIcon, DiscoverIcon, OursIcon, YouIcon } from '@/ui/icons'
 
 const inside = (path: string, root: string) => path === root || path.startsWith(`${root}/`)
@@ -26,6 +27,7 @@ export function AreaNav() {
           className="-mb-[3px] border-b-3 border-transparent py-3 font-bold no-underline hover:underline aria-[current=page]:border-accent"
         >
           {label}
+          <LinkPending corner />
         </Link>
       ))}
     </nav>
@@ -68,6 +70,7 @@ export function OrbitNav({ orbitId }: { orbitId: string }) {
               <span className="sr-only">{t(news, { count })}</span>
             </span>
           )}
+          <LinkPending corner />
         </Link>
       ))}
     </nav>

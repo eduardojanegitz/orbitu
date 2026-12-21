@@ -1,10 +1,29 @@
 import { afterAll, describe, expect, it } from 'vitest'
+import { metTogether } from '@/modules/planet/rules'
 import { getDb } from '@/platform/db'
 import { linked, people, type Member } from '../support/member'
 import { expectCoherent, storm } from '../support/storm'
 
 const db = getDb()
 afterAll(() => db.$disconnect())
+
+/**
+ * Conquista não se repete nem se perde: cada um tem cada chave uma vez, e no mínimo tudo o que o
+ * estado final da órbita daria. O que foi desfeito no caminho, como um realizado, pode ficar.
+ */
+async function expectAchievements(orbitId: string, pair: Member[]) {
+  const count = (where: object) => db.match.count({ where: { orbitId, ...where } })
+  const owed = metTogether({
+    matches: await count({}),
+    active: await count({ status: 'ACTIVE' }),
+    completed: await count({ experience: 'COMPLETED' }),
+  })
+  for (const { id } of pair) {
+    const keys = (await db.achievement.findMany({ where: { userId: id } })).map(({ key }) => key)
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys).toEqual(expect.arrayContaining(owed))
+  }
+}
 
 /** 409: alguém mudou antes. 404 do realizado e do favorito: ainda não há match. */
 const EXPECTED = [200, 404, 409]
@@ -25,6 +44,7 @@ describe('a dupla usando tudo ao mesmo tempo', () => {
       const { messages, matches } = await expectCoherent(orbit, sent)
       expect(messages).toBeGreaterThan(20)
       expect(matches).toBeGreaterThan(0)
+      await expectAchievements(orbit, pair)
     }
   }, 120_000)
 
@@ -41,6 +61,7 @@ describe('a dupla usando tudo ao mesmo tempo', () => {
       ).toEqual([])
       const { endedAt } = await db.orbit.findUniqueOrThrow({ where: { id: orbit } })
       await expectCoherent(orbit, sent)
+      await expectAchievements(orbit, pair)
       expect(
         await db.message.count({ where: { orbitId: orbit, createdAt: { gt: endedAt! } } }),
       ).toBe(0)

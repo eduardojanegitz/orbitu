@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { LinkPending } from '@/ui/link-pending'
 import { getTranslations } from 'next-intl/server'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { SignOutButton } from '@/modules/identity/ui/sign-out-button'
@@ -47,6 +48,7 @@ export default async function YouPage() {
               )}
               <br />
               <span className="text-muted">{t(`${area}Body`)}</span>
+              <LinkPending corner />
             </Link>
           </li>
         ))}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { LinkPending } from '@/ui/link-pending'
 import { getTranslations } from 'next-intl/server'
 import { getFavorites } from '@/modules/discovery/favorites'
 import { getMatches, getNewMatches } from '@/modules/discovery/matches'
@@ -98,6 +99,7 @@ export default async function OursPage({
             {matches.some((match) => match.active) && (
               <Link className={buttonClass()} href={`${path}/nossos/surpresa`}>
                 {ts('title')}
+                <LinkPending corner />
               </Link>
             )}
           </div>
