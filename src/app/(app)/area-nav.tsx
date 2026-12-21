@@ -55,7 +55,7 @@ export function OrbitNav({ orbitId }: { orbitId: string }) {
     { href: chat, label: t('chat'), Icon: ChatIcon, count: unread, news: 'unread' },
     { href: '/voce', label: t('you'), Icon: YouIcon },
   ]
-  const here = ['talvez', 'votos'].some((review) => inside(path, `${orbit}/${review}`))
+  const here = ['talvez', 'votos', 'universos'].some((review) => inside(path, `${orbit}/${review}`))
     ? `${orbit}/descobrir`
     : path
   return (

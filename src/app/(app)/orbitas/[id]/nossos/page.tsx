@@ -86,7 +86,7 @@ export default async function OursPage({
         {matches.length > 0 && <OursViews path={`${path}/nossos`} view="list" />}
       </div>
       {universe && (
-        <div className="justify-self-start">
+        <div className="max-w-full min-w-0 justify-self-start">
           <UniversePicker
             orbitId={orbit.id}
             path={`${path}/nossos`}

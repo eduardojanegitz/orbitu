@@ -18,8 +18,15 @@ const last = {
   select: { status: true, startedAt: true },
 } as const
 
+/**
+ * Só o TMDB: universos de órbita nunca chegam ao painel (ADR 0039). Um id deles responde como
+ * inexistente em todas as funções daqui.
+ */
+const PUBLIC = { source: 'TMDB' } as const
+
 export async function listCatalog() {
   const rows = await getDb().universe.findMany({
+    where: PUBLIC,
     select: {
       id: true,
       kind: true,
@@ -45,7 +52,7 @@ export async function listCatalog() {
 export async function getCatalogUniverse(id: string) {
   const universe = await getDb()
     .universe.findUnique({
-      where: { id },
+      where: { id, ...PUBLIC },
       select: {
         id: true,
         slug: true,
@@ -132,7 +139,7 @@ export async function searchTmdb(kind: UniverseKind, query: string, client: Tmdb
 /** Publicar exige sincronização completa, itens e categoria. Ocultar não apaga voto nem match. */
 export async function setPublished(tx: Tx, id: string, published: boolean) {
   const universe = await tx.universe.findUnique({
-    where: { id },
+    where: { id, ...PUBLIC },
     select: {
       syncedAt: true,
       categoryId: true,
@@ -150,7 +157,7 @@ export async function setPublished(tx: Tx, id: string, published: boolean) {
 export async function setCategory(tx: Tx, id: string, categoryId: string | null) {
   if (categoryId && !(await tx.category.findUnique({ where: { id: categoryId } })))
     throw new HttpError(404, 'NOT_FOUND')
-  const { count } = await tx.universe.updateMany({ where: { id }, data: { categoryId } })
+  const { count } = await tx.universe.updateMany({ where: { id, ...PUBLIC }, data: { categoryId } })
   if (!count) throw new HttpError(404, 'NOT_FOUND')
 }
 

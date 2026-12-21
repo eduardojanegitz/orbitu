@@ -28,9 +28,16 @@ export function UniversePicker({ orbitId, path, current, choices, asTitle }: Uni
   const [shown, show] = useOptimistic(current)
   const [failure, setFailure] = useState<string>()
   if (choices.length < 2) return null
-  const groups = Map.groupBy(choices, ({ category }) => category ?? t('otherUniverses'))
+  const groups = Map.groupBy(choices, ({ category, own }) =>
+    own ? t('ownUniverses') : (category ?? t('otherUniverses')),
+  )
   return (
-    <div className={asTitle ? 'grid min-w-0 gap-2 sm:w-64' : 'grid gap-2'}>
+    // Um nome comprido de universo não pode alargar a tela: o seletor encolhe com a página.
+    <div
+      className={
+        asTitle ? 'grid max-w-full min-w-0 gap-2 sm:w-64' : 'grid max-w-full min-w-0 gap-2'
+      }
+    >
       <SelectField
         label={t('universe')}
         hideLabel={asTitle}

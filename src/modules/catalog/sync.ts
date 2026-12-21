@@ -116,7 +116,7 @@ const fetchUniverse = (kind: UniverseKind, client: TmdbClient, tmdbId: number) =
 export async function syncUniverse(universeId: string, client: TmdbClient) {
   const db = getDb()
   const universe = await db.universe.findUniqueOrThrow({
-    where: { id: universeId },
+    where: { id: universeId, source: 'TMDB' },
     select: { slug: true, kind: true, externalId: true },
   })
   const { slug } = universe

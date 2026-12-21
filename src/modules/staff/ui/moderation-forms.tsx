@@ -93,7 +93,7 @@ export function ResolveForm({ path }: { path: string }) {
   )
 }
 
-type Excerpt = { text: string; sentAt: string }
+type Excerpt = { kind: 'MESSAGE' | 'UNIVERSE' | 'ITEM'; text: string; sentAt: string }
 
 /** Os trechos chegam só na resposta do pedido com motivo; não ficam na página nem em cache. */
 export function ExcerptReader({ path }: { path: string }) {
@@ -120,6 +120,7 @@ export function ExcerptReader({ path }: { path: string }) {
             {excerpts.map((excerpt, index) => (
               <li key={index} className="grid gap-1">
                 <span className="text-muted">
+                  {t('report.excerpts.from', { kind: excerpt.kind })}{' '}
                   {format.dateTime(new Date(excerpt.sentAt), {
                     dateStyle: 'short',
                     timeStyle: 'short',

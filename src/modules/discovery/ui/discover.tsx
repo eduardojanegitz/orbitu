@@ -1,5 +1,6 @@
 'use client'
 
+import { tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
@@ -136,10 +137,10 @@ export function Discover({
     const language = card.titleLanguage ?? (hidden ? null : card.overviewLanguage)
     return {
       id: card.id,
-      tag: t('tag', { season: card.season ?? 0, episode: card.episode ?? 0 }),
+      tag: t('tag', tagOf(card)),
       title: card.title,
       titleLang: card.titleLanguage ?? undefined,
-      text: hidden ? t('hidden') : (card.overview ?? t('noOverview')),
+      text: hidden ? t('hidden') : (card.overview ?? t('noOverview', { kind: tagOf(card).kind })),
       textLang: hidden ? undefined : (card.overviewLanguage ?? undefined),
       note: language ? t('original', { language: languageName(language) }) : undefined,
       // Oculta, a imagem nem é pedida.
@@ -185,6 +186,9 @@ export function Discover({
         </Link>
         <Link className="py-2" href={`${path}/votos`}>
           {t('votes.page')}
+        </Link>
+        <Link className="py-2" href={`${path}/universos`}>
+          {t('ownUniverses')}
         </Link>
       </nav>
       <Failure code={failure?.code} />

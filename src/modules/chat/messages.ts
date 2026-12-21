@@ -42,7 +42,9 @@ function presentItem({ item, ...match }: NonNullable<Row['match']>) {
   const { title, titleLanguage } = presentTexts(item)
   const { id, season, episode, imagePath } = item
   const image = imageUrl(imagePath, 300)
-  return { id, title, titleLanguage, season, episode, image, active, experience }
+  // Apagado de um universo da órbita: sem texto nem link, só o aviso de que não vale mais.
+  const removed = item.removedAt !== null
+  return { id, title, titleLanguage, season, episode, image, active, experience, removed }
 }
 
 /** O plano citado no card ainda é o que vale? Realizado não desmente a data. */

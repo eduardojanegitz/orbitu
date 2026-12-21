@@ -190,6 +190,7 @@ describe('disputas', () => {
 
 describe('isolamento', () => {
   const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+  const HANDLERS = import.meta.glob('../../src/app/api/orbits/*/**/route.ts')
   const routes = readdirSync('src/app/api/orbits/[id]', { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('route.ts'))
     .map((file) => file.replaceAll('\\', '/').replace('/route.ts', ''))
@@ -202,7 +203,10 @@ describe('isolamento', () => {
     expect(routes.length).toBeGreaterThanOrEqual(4)
     let checked = 0
     for (const route of routes) {
-      const handlers = await import(`../../src/app/api/orbits/[id]/${route}/route.ts`)
+      // O import com variável do Vite só desce um nível; as rotas aninhadas vêm do glob.
+      const handlers = (await HANDLERS[
+        `../../src/app/api/orbits/[id]/${route}/route.ts`
+      ]!()) as Record<string, unknown>
       for (const method of METHODS.filter((name) => handlers[name])) {
         const call = (who: Member, id: string) =>
           who.orbit(id, route, { method, body: { reason: 'OTHER' } })
@@ -221,7 +225,7 @@ describe('isolamento', () => {
     expect(checked).toBeGreaterThanOrEqual(5)
     expect((await db.orbit.findUniqueOrThrow({ where: { id: active } })).status).toBe('ACTIVE')
     await expect(requireOrbitAccess(eva.id, active)).rejects.toMatchObject({ status: 404 })
-  }, 30_000)
+  }, 60_000)
 
   it('recusa escrita vinda de outro site', async () => {
     const id = await lia.createOrbit()

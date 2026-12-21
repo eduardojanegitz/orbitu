@@ -1,5 +1,6 @@
 'use client'
 
+import { tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
@@ -51,7 +52,7 @@ export function useCelebration({ orbitId, other }: CelebrationProps) {
       wide
       art={now.hidden ? <SpoilerVeil label={t('hiddenImage')} /> : <EpisodeArt src={now.image} />}
       title={now.title}
-      tag={<Tag>{t('tag', { season: now.season ?? 0, episode: now.episode ?? 0 })}</Tag>}
+      tag={<Tag>{t('tag', tagOf(now))}</Tag>}
       action={t('match.action')}
       after={
         <Link className="py-2 font-medium" href={`/orbitas/${orbitId}/nossos/${now.id}`}>
@@ -64,7 +65,9 @@ export function useCelebration({ orbitId, other }: CelebrationProps) {
         settle()
       }}
     >
-      <p className="max-w-[44ch] font-medium">{t('match.body', { name: other })}</p>
+      <p className="max-w-[44ch] font-medium">
+        {t('match.body', { name: other, kind: tagOf(now).kind })}
+      </p>
     </MatchCelebration>
   )
   return { celebrate, celebration }

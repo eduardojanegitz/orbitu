@@ -1,5 +1,6 @@
 'use client'
 
+import { tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { EpisodeArt } from '@/modules/discovery/ui/episode-art'
@@ -18,18 +19,35 @@ type MessageCardProps = {
 
 const STATE = { PENDING: 'pending', PLANNED: 'planned', COMPLETED: 'completed' } as const
 
+/** Universo da órbita criado ou apagado, com o nome daquele momento. */
+function UniverseCard({ message, other }: Pick<MessageCardProps, 'message' | 'other'>) {
+  const t = useTranslations('chat')
+  return (
+    <div className="chat-card">
+      <p>
+        {t(`cards.${message.kind as 'UNIVERSE_CREATED'}`, {
+          who: message.mine ? 'me' : 'other',
+          name: other,
+          universe: message.text ?? '',
+        })}
+      </p>
+    </div>
+  )
+}
+
 /** Nasce no servidor. O de match não tem hora: ela diria quando alguém votou. */
 export function MessageCard({ message, other, orbit, hideSpoilers }: MessageCardProps) {
   const t = useTranslations('chat')
   const ts = useTranslations('planning.states')
   const td = useTranslations('discover')
   const { kind, mine, plan } = message
-  const item = message.item!
+  if (!message.item) return <UniverseCard message={message} other={other} />
+  const item = message.item
   const isMatch = kind === 'MATCH'
   const stale = item.active && plan && !plan.current && kind !== 'PLAN_CANCELLED'
   return (
     <div className={cx('chat-card', isMatch && 'match', !item.active && 'inactive')}>
-      {isMatch && !hideSpoilers && (
+      {isMatch && !hideSpoilers && !item.removed && (
         <div className="thumb">
           <EpisodeArt src={item.image} lazy />
         </div>
@@ -40,17 +58,21 @@ export function MessageCard({ message, other, orbit, hideSpoilers }: MessageCard
         ) : (
           <p>{t(`cards.${kind as 'PLAN_SET'}`, { who: mine ? 'me' : 'other', name: other })}</p>
         )}
-        <Link
-          className="inline-flex min-h-12 items-center text-(length:--text-lg) font-bold"
-          href={`${orbit}/nossos/${item.id}`}
-          lang={item.titleLanguage ?? undefined}
-        >
-          {item.title}
-        </Link>
-        {isMatch && (
-          <p className="text-(length:--text-sm)">
-            {td('tag', { season: item.season ?? 0, episode: item.episode ?? 0 })}
+        {item.removed ? (
+          <p className="min-h-12 content-center text-(length:--text-lg) font-bold">
+            {t('removedItem')}
           </p>
+        ) : (
+          <Link
+            className="inline-flex min-h-12 items-center text-(length:--text-lg) font-bold"
+            href={`${orbit}/nossos/${item.id}`}
+            lang={item.titleLanguage ?? undefined}
+          >
+            {item.title}
+          </Link>
+        )}
+        {isMatch && !item.removed && (
+          <p className="text-(length:--text-sm)">{td('tag', tagOf(item))}</p>
         )}
         {plan && (
           <p className={cx('font-bold', !plan.current && 'line-through')}>

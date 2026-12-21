@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 concluída e no ar. Fase 05 ([plano aprovado](docs/planos/fase-05.md)): 5.1 (papéis e entrada do painel), 5.2 (moderação) e 5.3 (catálogo e categorias) aprovadas e no ar. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 concluída e no ar. Fase 05 ([plano aprovado](docs/planos/fase-05.md)): 5.1 (papéis e entrada do painel), 5.2 (moderação) e 5.3 (catálogo e categorias) aprovadas e no ar; 5.4 (universos da órbita) pronta, esperando aprovação. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -103,6 +103,7 @@ npm run check
 - Log de produção passa por `guardConsole` (`src/platform/log.ts`): mensagem de erro do Prisma repete valores da consulta e nunca pode sair.
 - Toque dado antes de a tela ligar é guardado por `src/ui/early-tap.ts` e entregue uma vez.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md) e [0038](docs/adr/0038-catalogo-e-categorias.md)). Universo é série ou coleção de filmes, nasce oculto e entra pelo painel (`staff/catalog.ts`). Telas da órbita leem o universo da pessoa por `currentUniverse` (`catalog/choice.ts`), nunca um slug fixo. Com o app rodando, `npm run catalog:sync` sincroniza todos agora. Testes usam respostas fictícias, nunca o TMDB, e o servidor do navegador recebe o token vazio.
+- Universos da órbita ([ADR 0039](docs/adr/0039-universos-da-orbita.md)): só por `catalog/orbit-universes.ts`, com a órbita travada. Item apagado sai por `retireItem` (`discovery/retire.ts`). O painel e a sincronização olham só `source: 'TMDB'`. Capa desenhada vai em `imagePath` como `cover:<nome>`, e a etiqueta do item sai de `tagOf`. Rota aninhada em `/api/orbits/[id]` funciona nos testes com `member.orbit(id, 'universes/items')`.
 - Migration: `npx prisma migrate dev --name <nome>`, só no banco local; `prisma.config.ts` recusa em outro servidor.
 - Teste fechado: [roteiro](docs/planos/teste-fechado.md). Cópias e atendimento manual ficam em `scripts/ops` e leem `.env.beta`, que nunca se abre nem se mostra.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.

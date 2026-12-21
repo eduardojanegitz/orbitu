@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { Slot } from '@/generated/prisma/enums'
+import type { ExcerptKind, Slot } from '@/generated/prisma/enums'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -100,7 +100,7 @@ export async function reportPerson(
   orbitId: string,
   { reason, details }: z.infer<typeof reportSchema>,
   /** Já conferidos por `copyExcerpts`, no módulo chat. */
-  excerpts: { text: string; sentAt: Date }[] = [],
+  excerpts: { kind: ExcerptKind; text: string; sentAt: Date }[] = [],
 ) {
   if (!(await consumeLimit(REPORTS, userId))) throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
   await getDb().report.create({

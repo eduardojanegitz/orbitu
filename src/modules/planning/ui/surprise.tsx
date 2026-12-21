@@ -1,5 +1,6 @@
 'use client'
 
+import { tagOf } from '@/modules/catalog/present'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -142,7 +143,7 @@ export function Surprise({ orbitId, hideSpoilers, fresh, seen }: SurpriseProps) 
               )}
             </div>
             <div className="card-copy">
-              <Tag>{td('tag', { season: pick.season ?? 0, episode: pick.episode ?? 0 })}</Tag>
+              <Tag>{td('tag', tagOf(pick))}</Tag>
               <h2 id="surprise-title" lang={pick.titleLanguage ?? undefined}>
                 {pick.title}
               </h2>

@@ -29,8 +29,9 @@ const shared = {
  */
 export async function getMatches({ orbitId }: OrbitAccess, universeId?: string) {
   const rows = await getDb().match.findMany({
-    // O universo é escolha de quem olha; a lista de cada universo é igual para os dois.
-    where: { orbitId, ...(universeId && { item: { universeId } }) },
+    // O universo é escolha de quem olha; a lista de cada universo é igual para os dois. Item
+    // apagado de um universo da órbita sai daqui; o card da conversa continua.
+    where: { orbitId, item: { removedAt: null, ...(universeId && { universeId }) } },
     select: shared,
     orderBy: [{ activatedAt: 'desc' }, { id: 'asc' }],
   })
@@ -51,7 +52,7 @@ export async function getMatches({ orbitId }: OrbitAccess, universeId?: string) 
 /** Sem match, a resposta é a mesma de um item que não existe: não diz se alguém já votou. */
 export async function getMatch({ orbitId, slot }: OrbitAccess, itemId: string) {
   const row = await getDb().match.findUnique({
-    where: { orbitId_itemId: { orbitId, itemId } },
+    where: { orbitId_itemId: { orbitId, itemId }, item: { removedAt: null } },
     select: { ...shared, unseen: true },
   })
   if (!row) return null

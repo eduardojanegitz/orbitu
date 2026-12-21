@@ -18,8 +18,8 @@ type ReportFormProps = {
   /** Base da API: a órbita dividida ou o convite recebido. */
   path: string
   back: string
-  /** Mensagens que podem acompanhar a denúncia. */
-  messages?: { id: string; text: string; sentAt: Date }[]
+  /** Mensagens e textos dos universos da órbita que podem acompanhar a denúncia. */
+  messages?: { id: string; kind: 'MESSAGE' | 'UNIVERSE' | 'ITEM'; text: string; sentAt: Date }[]
   /** A que levou até aqui, já marcada. */
   chosen?: string
 }
@@ -78,7 +78,7 @@ export function ReportForm({ name, path, back, messages = [], chosen }: ReportFo
             <legend className="mb-1 font-bold">{t('messages', { name })}</legend>
             <p className="hint">{t('messagesHint', { max: EXCERPTS_MAX })}</p>
             <div className="excerpts">
-              {messages.map(({ id, text, sentAt }) => (
+              {messages.map(({ id, kind, text, sentAt }) => (
                 <Checkbox
                   key={id}
                   checked={picked.includes(id)}
@@ -91,6 +91,7 @@ export function ReportForm({ name, path, back, messages = [], chosen }: ReportFo
                 >
                   <span className="excerpt">{text}</span>
                   <span className="text-(length:--text-sm) text-muted">
+                    {t('from', { kind })}{' '}
                     {format.dateTime(sentAt, { dateStyle: 'short', timeStyle: 'short', timeZone })}
                   </span>
                 </Checkbox>

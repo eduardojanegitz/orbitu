@@ -43,8 +43,12 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
   changeOrbit(access, async (tx) => {
     const { orbitId, slot } = access
     const key = { orbitId, itemId }
-    if (!(await tx.item.count({ where: { id: itemId } })))
-      throw new HttpError(404, 'ITEM_NOT_FOUND')
+    // Item de universo de outra órbita, ou apagado, é como um que não existe (ADR 0039).
+    const item = await tx.item.findFirst({
+      where: { id: itemId, removedAt: null, universe: { OR: [{ orbitId: null }, { orbitId }] } },
+      select: { universe: { select: { source: true } } },
+    })
+    if (!item) throw new HttpError(404, 'ITEM_NOT_FOUND')
     const match = await tx.match.findUnique({ where: { orbitId_itemId: key } })
     const active = match?.status === 'ACTIVE'
     // Cobre também o match que nasceu enquanto a tela mostrava dados antigos.
@@ -57,7 +61,8 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       create: { ...key, slot, value },
       update: { value },
     })
-    const own = await finishedBy(tx, access, itemId)
+    // Universo da órbita não conta: com 3 itens, a conquista sairia de graça.
+    const own = item.universe.source === 'TMDB' ? await finishedBy(tx, access, itemId) : []
     const mutual = (await tx.vote.count({ where: { ...key, value: 'LIKE' } })) === 2
 
     if (mutual && !active) {

@@ -34,7 +34,23 @@ async function scene(teo: Page, browser: Parameters<typeof makePair>[1]) {
   await act(lia, 'plan', { ...plan, date: `${year}-03-10`, remind: true })
   for (const text of ['Pipoca doce ou salgada?', `k${'kkkkkkkkkk'.repeat(8)}`])
     await act(lia, 'messages', { clientId: crypto.randomUUID(), text })
-  return { lia, orbit, id, title }
+  // Um universo da órbita com nome no limite, um item de cada pessoa.
+  const created = await post(lia, `/api/orbits/${orbit}/universes`, {
+    name: `Restaurantes para ir ${'juntos '.repeat(8)}`.slice(0, 80),
+    description: 'Lugares que a gente sempre fala e nunca vai.',
+    cover: 'plate',
+  })
+  expect(created).toBe(200)
+  const universe = (await (await teo.request.get(`/orbitas/${orbit}/universos`)).text()).match(
+    /universos\/([0-9a-f-]{36})/,
+  )![1]!
+  await act(lia, 'universes/items', { universeId: universe, title: 'Cantina', description: '' })
+  await act(teo, 'universes/items', {
+    universeId: universe,
+    title: 'Pastelaria da feira de domingo',
+    description: 'Pastel de queijo, caldo de cana e uma conversa comprida.',
+  })
+  return { lia, orbit, id, title, universe }
 }
 
 /** Texto que sai da própria caixa, cortado ou por cima do vizinho, e peças que se cobrem. */
@@ -106,7 +122,7 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
   browser,
 }, info) => {
   test.setTimeout(240_000)
-  const { orbit, id } = await scene(teo, browser)
+  const { orbit, id, universe } = await scene(teo, browser)
   const at = `/orbitas/${orbit}`
   const screens: [string, string, ((page: Page) => Promise<unknown>)?][] = [
     ['orbitas', '/orbitas'],
@@ -138,6 +154,9 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
     ['planeta', '/voce/planeta'],
     ['preferencias', '/voce/preferencias'],
     ['denunciar', `${at}/denunciar`],
+    ['universos', `${at}/universos`],
+    ['universo', `${at}/universos/${universe}`],
+    ['editar-item', `${at}/universos/${universe}`, (page) => button(page, 'Editar').click()],
   ]
   for (const [mode, adjust] of Object.entries(ADJUST)) {
     for (const [name, path, act] of screens) {

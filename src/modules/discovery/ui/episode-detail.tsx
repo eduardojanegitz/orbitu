@@ -1,5 +1,6 @@
 'use client'
 
+import { tagOf } from '@/modules/catalog/present'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/ui/button'
@@ -22,7 +23,7 @@ export function EpisodeDetail({ match, hideSpoilers, children }: EpisodeDetailPr
         {hidden ? <SpoilerVeil label={t('hiddenImage')} /> : <EpisodeArt src={match.image} />}
       </div>
       <div className="card-copy">
-        <Tag>{t('tag', { season: match.season ?? 0, episode: match.episode ?? 0 })}</Tag>
+        <Tag>{t('tag', tagOf(match))}</Tag>
         <div className="-mr-2 flex items-center justify-between gap-2">
           <h1 className="text-(length:--text-title)" lang={match.titleLanguage ?? undefined}>
             {match.title}
@@ -30,7 +31,7 @@ export function EpisodeDetail({ match, hideSpoilers, children }: EpisodeDetailPr
           {children}
         </div>
         <p lang={hidden ? undefined : (match.overviewLanguage ?? undefined)}>
-          {hidden ? t('hidden') : (match.overview ?? t('noOverview'))}
+          {hidden ? t('hidden') : (match.overview ?? t('noOverview', { kind: tagOf(match).kind }))}
         </p>
         {language && (
           <p className="text-(length:--text-sm) text-muted">

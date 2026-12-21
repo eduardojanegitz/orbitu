@@ -51,7 +51,10 @@
     "NOT_READY": "Para publicar, o universo precisa estar sincronizado, ter itens e uma categoria.",
     "CATEGORY_EXISTS": "Já existe uma categoria com esse nome.",
     "SYNC_FAILED": "A sincronização falhou. O catálogo anterior continua valendo.",
-    "TMDB_NOT_CONFIGURED": "O token do TMDB não está configurado neste ambiente."
+    "TMDB_NOT_CONFIGURED": "O token do TMDB não está configurado neste ambiente.",
+    "NOT_YOURS": "Só quem criou pode mudar ou apagar.",
+    "TOO_MANY_UNIVERSES": "Esta órbita já tem 10 universos. Apague um para criar outro.",
+    "UNIVERSE_FULL": "Este universo já tem 500 itens. Apague um para adicionar outro."
   },
   "meta": {
     "title": "Orbitu",
@@ -325,7 +328,8 @@
       "training": "Ver como a votação funciona",
       "discover": "Descobrir episódios",
       "ours": "Nossos matches",
-      "chat": "Abrir a conversa"
+      "chat": "Abrir a conversa",
+      "universes": "Universos da órbita"
     },
     "end": {
       "open": "Encerrar órbita",
@@ -362,8 +366,9 @@
       "doneTitle": "Denúncia registrada",
       "done": "O Orbitu não avisa {name}. Você também pode bloquear essa pessoa agora.",
       "cancel": "Voltar",
-      "messages": "Incluir mensagens de {name}? (opcional)",
-      "messagesHint": "Quem analisa recebe uma cópia só das que você marcar, até {max}. A denúncia não abre o resto da conversa."
+      "messages": "Incluir o que {name} escreveu? (opcional)",
+      "messagesHint": "Mensagens e textos dos universos da órbita. Quem analisa recebe uma cópia só do que você marcar, até {max}. A denúncia não abre o resto da conversa.",
+      "from": "{kind, select, UNIVERSE {Universo,} ITEM {Item de universo,} other {Mensagem,}}"
     },
     "code": {
       "title": "Digite o código do convite",
@@ -722,14 +727,14 @@
     "allSeasons": "Todas",
     "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
     "seeInvite": "Ver convite",
-    "tag": "{season, plural, =0 {Filme} other {Temporada {season}, episódio {episode}}}",
-    "noOverview": "Este episódio não tem sinopse.",
+    "tag": "{kind, select, own {Da órbita} other {{season, plural, =0 {Filme} other {Temporada {season}, episódio {episode}}}}}",
+    "noOverview": "{kind, select, own {Sem detalhes.} other {Este episódio não tem sinopse.}}",
     "original": "Texto original em {language}, ainda sem tradução.",
     "noImage": "Imagem indisponível",
     "progress": "{voted} de {total} votados",
     "private": "Só você vê seus votos e seu progresso no app.",
     "match": {
-      "body": "Você e {name} querem ver este episódio.",
+      "body": "{kind, select, own {Você e {name} curtiram este item.} other {Você e {name} querem ver este episódio.}}",
       "action": "Continuar",
       "plan": "Marcar quando ver"
     },
@@ -808,7 +813,8 @@
     "universe": "Universo",
     "otherUniverses": "Outros",
     "everySeason": "Todas as temporadas",
-    "seasonNumber": "Temporada {season}"
+    "seasonNumber": "Temporada {season}",
+    "ownUniverses": "Universos da órbita"
   },
   "planning": {
     "page": "Detalhes do match",
@@ -893,7 +899,9 @@
       "PLAN_CHANGED": "{who, select, me {Você mudou} other {{name} mudou}} o plano",
       "PLAN_CANCELLED": "{who, select, me {Você desmarcou} other {{name} desmarcou}} o plano",
       "COMPLETED": "{who, select, me {Você marcou} other {{name} marcou}} como realizado",
-      "REOPENED": "{who, select, me {Você desfez} other {{name} desfez}} o realizado"
+      "REOPENED": "{who, select, me {Você desfez} other {{name} desfez}} o realizado",
+      "UNIVERSE_CREATED": "{who, select, me {Você criou} other {{name} criou}} o universo {universe}",
+      "UNIVERSE_REMOVED": "{who, select, me {Você apagou} other {{name} apagou}} o universo {universe}"
     },
     "react": "Reagir",
     "reactions": {
@@ -917,7 +925,8 @@
     "report": "Denunciar",
     "close": "Fechar",
     "paused": "A atualização automática parou. Suas mensagens continuam sendo salvas.",
-    "suggestion": "A roleta escolheu \"{title}\". Topa ver?"
+    "suggestion": "A roleta escolheu \"{title}\". Topa ver?",
+    "removedItem": "Item apagado"
   },
   "notifications": {
     "body": "O aviso só diz que há novidade. Na tela bloqueada, ele não cita nome, título nem mensagem.",
@@ -1225,7 +1234,8 @@
         "title": "Trechos da conversa",
         "body": "Cópias feitas na hora da denúncia. Para ler, escreva o motivo: ele fica no registro.",
         "read": "Ler os trechos",
-        "none": "Esta denúncia não tem trechos."
+        "none": "Esta denúncia não tem trechos.",
+        "from": "{kind, select, UNIVERSE {Universo da órbita,} ITEM {Item de universo,} other {Mensagem,}}"
       },
       "endOrbit": {
         "title": "Encerrar a órbita",
@@ -1293,7 +1303,8 @@
       "empty": "Nenhum universo ainda.",
       "kinds": {
         "TV_SERIES": "Série",
-        "MOVIE_COLLECTION": "Coleção de filmes"
+        "MOVIE_COLLECTION": "Coleção de filmes",
+        "LIST": "Universo de órbita"
       },
       "published": "Publicado",
       "hidden": "Oculto",
@@ -1349,6 +1360,75 @@
       "noCategory": "Sem categoria",
       "saveCategory": "Salvar categoria",
       "categorySaved": "Categoria salva."
+    }
+  },
+  "universes": {
+    "title": "Universos da órbita",
+    "one": "Universo da órbita",
+    "back": "Voltar para Descobrir",
+    "all": "Todos os universos da órbita",
+    "body": "Listas que só você e {name} veem: restaurantes, passeios, livros, o que quiserem. Os dois adicionam itens e votam como em uma série.",
+    "empty": "Vocês ainda não criaram nenhum universo.",
+    "count": "{count, plural, =0 {Nenhum item} one {1 item} other {# itens}}",
+    "byMe": "Criado por você",
+    "byOther": "Criado por {name}",
+    "new": "Criar um universo",
+    "full": "Esta órbita chegou ao limite de {max} universos. Apague um para criar outro.",
+    "fields": {
+      "name": "Nome",
+      "nameHint": "Até {max} caracteres.",
+      "nameError": "Escreva um nome de até {max} caracteres.",
+      "description": "Descrição (opcional)",
+      "descriptionHint": "Até {max} caracteres.",
+      "descriptionError": "O texto passou de {max} caracteres.",
+      "cover": "Capa"
+    },
+    "covers": {
+      "popcorn": "Pipoca",
+      "plate": "Prato",
+      "map": "Mapa",
+      "book": "Livro",
+      "headphones": "Fone",
+      "gamepad": "Controle",
+      "suitcase": "Mala",
+      "star": "Estrela"
+    },
+    "create": "Criar universo",
+    "save": "Salvar",
+    "busy": "Salvando…",
+    "cancel": "Cancelar",
+    "keep": "Manter",
+    "saved": "Universo salvo.",
+    "edit": "Editar nome e capa",
+    "report": "Denunciar este universo",
+    "manage": "Apagar este universo",
+    "remove": "Apagar universo",
+    "removeTitle": "Apagar {name}?",
+    "removeBody": "{others, plural, =0 {Todos os itens saem junto.} one {Todos os itens saem junto, inclusive 1 item criado pela outra pessoa.} other {Todos os itens saem junto, inclusive # itens criados pela outra pessoa.}} Os matches deste universo deixam de valer para os dois. Isso não pode ser desfeito.",
+    "removeConfirm": "Apagar universo",
+    "removed": "Universo apagado.",
+    "items": {
+      "heading": "{count, plural, =0 {Itens} one {1 item} other {# itens}}",
+      "empty": "Nenhum item ainda. Adicione o primeiro logo abaixo.",
+      "new": "Adicionar item",
+      "title": "Nome do item",
+      "description": "Detalhes (opcional)",
+      "add": "Adicionar item",
+      "added": "Item adicionado.",
+      "saved": "Item salvo.",
+      "byMe": "Adicionado por você",
+      "byOther": "Adicionado por {name}",
+      "up": "Subir {title}",
+      "down": "Descer {title}",
+      "upShort": "Subir",
+      "downShort": "Descer",
+      "edit": "Editar",
+      "remove": "Apagar",
+      "removeTitle": "Apagar {title}?",
+      "removeBody": "O item sai da lista dos dois. Se ele tiver um match, o match deixa de valer. Isso não pode ser desfeito.",
+      "removeConfirm": "Apagar item",
+      "report": "Denunciar",
+      "full": "Este universo chegou ao limite de {max} itens."
     }
   }
 }

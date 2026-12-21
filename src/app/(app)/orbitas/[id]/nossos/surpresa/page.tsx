@@ -35,7 +35,7 @@ export default async function SurprisePage({ params }: PageProps<'/orbitas/[id]/
         <p className="max-w-[60ch]">{t('about')}</p>
       </div>
       {universe && (
-        <div className="justify-self-start">
+        <div className="max-w-full min-w-0 justify-self-start">
           <UniversePicker
             orbitId={access.orbitId}
             path={`${path}/nossos/surpresa`}

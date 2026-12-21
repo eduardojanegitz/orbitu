@@ -42,7 +42,7 @@ const reads = find('route.ts')
   .filter((path) => !['/api/health', '/api/cron/daily'].includes(path))
 
 /** Toda tela e toda leitura que a pessoa alcança. As novas entram sozinhas. */
-const places = (orbit: string, items: string[]) =>
+const places = (orbit: string, items: string[], universe: string) =>
   [
     ...pages,
     ...reads,
@@ -54,7 +54,7 @@ const places = (orbit: string, items: string[]) =>
     .flatMap((path) =>
       path.includes('[item]') ? items.map((id) => path.replace('[item]', id)) : path,
     )
-    .map((path) => path.replace('[id]', orbit))
+    .map((path) => path.replace('[id]', orbit).replace('[universeId]', universe))
 
 /**
  * O que o React usa para encaixar cada bloco no lugar, e o contorno de carregamento, sempre igual.
@@ -91,10 +91,10 @@ function unordered(page: string) {
 }
 
 /** Tudo o que sai do servidor para a pessoa, com cabeçalhos. Fica de fora só o que muda sempre. */
-async function observe(page: Page, orbit: string, items: string[]) {
+async function observe(page: Page, orbit: string, items: string[], universe: string) {
   const seen: Record<string, string> = {}
   await allowExports(orbit)
-  for (const path of places(orbit, items)) {
+  for (const path of places(orbit, items, universe)) {
     const response = await page.request.get(path)
     const headers = response.headers()
     expect(response.status(), path).not.toBe(429)
@@ -126,8 +126,26 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
     cards: { id: string; title: string }[]
   }
   const ids = deck.cards.map(({ id }) => id)
+  // Um universo da órbita, com itens dos dois, já existe antes da comparação (ADR 0039).
+  const created = await lia.evaluate(async (orbit) => {
+    const call = async (path: string, body: object) =>
+      (
+        await fetch(`/api/orbits/${orbit}/${path}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+      ).json()
+    const { id } = await call('universes', { name: 'Passeios', description: '', cover: 'map' })
+    const praia = await call('universes/items', {
+      universeId: id,
+      title: 'Praia',
+      description: 'Domingo',
+    })
+    return { universe: id as string, praia: praia.id as string }
+  }, orbit)
   // Só curtido, curtido pelos dois e desistido: o detalhe de cada um também é comparado.
-  const look = (who: Page) => observe(who, orbit, [ids[0]!, ids[3]!, ids[4]!])
+  const look = (who: Page) => observe(who, orbit, [ids[0]!, ids[3]!, ids[4]!], created.universe)
   /** O que sai sem ela pedir: avisos ao vivo e no aparelho. Os dois saem depois da resposta. */
   const signals = async () => {
     await lia.waitForTimeout(300)
@@ -160,6 +178,12 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
   // Lia já votou em parte: o que Téo fizer nesses itens também não pode aparecer.
   await vote(lia, 0, 'DISLIKE')
   await vote(lia, 1, 'MAYBE')
+  // Téo põe dois itens no universo da órbita; Lia vota no dela.
+  const add = async (title: string) =>
+    (await post(teo, 'universes/items', { universeId: created.universe, title, description: '' }))
+      .id as string
+  const [cinema, museu] = [await add('Cinema'), await add('Museu')]
+  await post(lia, 'votes', { itemId: created.praia, value: 'MAYBE' })
 
   const before = await look(lia)
   const quiet = await signals()
@@ -214,6 +238,17 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
       },
     ],
     [
+      'vota nos itens do universo da órbita, inclusive no que Lia deixou em Talvez',
+      async () => {
+        await post(teo, 'votes', { itemId: created.praia, value: 'LIKE' })
+        await post(teo, 'votes', { itemId: cinema, value: 'LIKE' })
+      },
+    ],
+    [
+      'edita o item em que votou',
+      () => post(teo, 'universes/items/edit', { itemId: cinema, title: 'Cinema', description: '' }),
+    ],
+    [
       'abre a conversa ao vivo e os matches',
       () => Promise.all([post(teo, 'live', {}), post(teo, 'seen', {})]),
     ],
@@ -223,6 +258,20 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
     expect(await look(lia), `Téo ${name}`).toEqual(before)
     expect(await signals(), `Téo ${name}`).toEqual(quiet)
   }
+
+  // Apagar um item em que Téo votou muda para Lia exatamente as mesmas telas que apagar um sem voto.
+  const removal = async (itemId: string) => {
+    const was = await look(lia)
+    await post(teo, 'universes/items/remove', { itemId })
+    const now = await look(lia)
+    return Object.keys(now)
+      .filter((path) => now[path] !== was[path])
+      .sort()
+  }
+  const afterVoted = await removal(cinema)
+  expect(afterVoted.length).toBeGreaterThan(0)
+  expect(await removal(museu)).toEqual(afterVoted)
+  expect(await signals()).toEqual(quiet)
 
   // A prova enxerga o que é dos dois: o match muda a lista e o arquivo exportado.
   expect(await vote(lia, 3, 'LIKE')).toBeNull()

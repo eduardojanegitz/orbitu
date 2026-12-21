@@ -13,7 +13,7 @@ export const orbitSchema = z.object({ type: z.enum(ORBIT_TYPES), nickname: nameS
 export const reportSchema = z.object({
   reason: z.enum(REPORT_REASONS),
   details: plainText(DETAILS_MAX).default(''),
-  /** Mensagens da outra pessoa, escolhidas uma a uma. */
+  /** Mensagens e textos dos universos da outra pessoa, escolhidos um a um. */
   messages: z.array(z.uuid()).max(EXCERPTS_MAX).default([]),
 })
 

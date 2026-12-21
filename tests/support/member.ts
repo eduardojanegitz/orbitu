@@ -8,6 +8,9 @@ import { requireOrbitAccess } from '@/modules/orbits/access'
 import { getOpenInvite, previewInvite } from '@/modules/orbits/invites'
 import { Person } from './person'
 
+// O import com variável do Vite só desce um nível; rotas como `universes/items` precisam do glob.
+const ORBIT_ROUTES = import.meta.glob('../../src/app/api/orbits/*/**/route.ts')
+
 /** Alguém com conta e as ações de órbita, sempre pelas rotas reais. */
 export class Member extends Person {
   id = ''
@@ -25,9 +28,15 @@ export class Member extends Person {
     return data.id as string
   }
   async orbit(id: string, action: string, { method = 'POST', body = {} as object } = {}) {
-    const route = await import(`../../src/app/api/orbits/[id]/${action}/route.ts`)
+    type Handler = (
+      request: Request,
+      context: { params: Promise<{ id: string }> },
+    ) => Promise<Response>
+    const load = ORBIT_ROUTES[`../../src/app/api/orbits/[id]/${action}/route.ts`]
+    if (!load) throw new Error(`Rota de órbita inexistente: ${action}`)
+    const handler = ((await load()) as Record<string, Handler>)[method]!
     return this.send(
-      (request) => route[method](request, { params: Promise.resolve({ id }) }),
+      (request) => handler(request, { params: Promise.resolve({ id }) }),
       `/api/orbits/${id}/${action}`,
       { method, body: method === 'GET' ? undefined : body },
     )

@@ -61,10 +61,27 @@ export async function exportOrbitData(userId: string) {
         members: {
           select: {
             userId: true,
+            slot: true,
             joinedAt: true,
             user: { select: { name: true } },
             universe: { select: { slug: true, title: true, originalTitle: true } },
           },
+        },
+        // Os universos da órbita são dos dois e entram no arquivo de cada um (ADR 0039).
+        universes: {
+          where: { source: 'ORBIT', removedAt: null },
+          select: {
+            title: true,
+            description: true,
+            createdBy: true,
+            createdAt: true,
+            items: {
+              where: { removedAt: null },
+              select: { title: true, overview: true, createdBy: true },
+              orderBy: [{ position: 'asc' }, { id: 'asc' }],
+            },
+          },
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
         },
       },
       orderBy: { createdAt: 'asc' },
@@ -87,7 +104,7 @@ export async function exportOrbitData(userId: string) {
     }),
   ])
   return {
-    orbits: orbits.map(({ members, ...orbit }) => {
+    orbits: orbits.map(({ members, universes, ...orbit }) => {
       const me = members.find((member) => member.userId === userId)!
       const other = members.find((member) => member.userId !== userId)
       return {
@@ -100,6 +117,17 @@ export async function exportOrbitData(userId: string) {
         },
         // Sem a outra pessoa: ainda não aceitou, ou excluiu a conta.
         otherPerson: other ? { name: other.user.name } : null,
+        universes: universes.map(({ title, description, createdBy, createdAt, items }) => ({
+          name: title,
+          description,
+          createdByMe: createdBy === me.slot,
+          createdAt,
+          items: items.map((item) => ({
+            title: item.title,
+            details: item.overview,
+            addedByMe: item.createdBy === me.slot,
+          })),
+        })),
       }
     }),
     blocksMade: blocks.map(({ createdAt, blocked }) => ({ name: blocked.name, createdAt })),

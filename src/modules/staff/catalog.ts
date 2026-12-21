@@ -59,7 +59,7 @@ export async function add(staff: Staff, { kind, tmdbId }: z.infer<typeof addSche
 export async function sync(staff: Staff, id: string) {
   const tmdb = client()
   const exists = await getDb()
-    .universe.findUnique({ where: { id }, select: { id: true } })
+    .universe.findUnique({ where: { id, source: 'TMDB' }, select: { id: true } })
     .catch(() => null)
   if (!exists) throw new HttpError(404, 'NOT_FOUND')
   const result = await syncUniverse(id, tmdb).then(

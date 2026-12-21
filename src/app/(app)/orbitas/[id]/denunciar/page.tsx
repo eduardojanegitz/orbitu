@@ -17,12 +17,14 @@ export default async function ReportPage({
   const { access } = await requirePageOrbit((await params).id)
   const orbit = await getOrbit(access)
   if (!orbit.active) notFound()
-  const chosen = z.uuid().safeParse((await searchParams).mensagem).data
+  const { mensagem, trecho } = await searchParams
+  // Uma mensagem da conversa, ou um texto de universo da órbita.
+  const chosen = z.uuid().safeParse(mensagem ?? trecho).data
   return (
     <ReportForm
       name={orbit.other}
       path={`/orbits/${orbit.id}`}
-      back={`/orbitas/${orbit.id}${chosen ? '/chat' : ''}`}
+      back={`/orbitas/${orbit.id}${mensagem ? '/chat' : ''}`}
       messages={await getReportable(access, chosen)}
       chosen={chosen}
     />

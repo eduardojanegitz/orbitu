@@ -21,7 +21,8 @@ type Row = {
 
 /**
  * Os próximos cards da pessoa. A ordem vem de um hash da pessoa, da órbita e do item: parece
- * aleatória, é igual em qualquer aparelho e não precisa ser guardada. Como só entram itens sem
+ * aleatória, é igual em qualquer aparelho e não precisa ser guardada. Num universo da órbita,
+ * vale antes a ordem que a dupla montou, igual para os dois (ADR 0039). Como só entram itens sem
  * voto, não há página para errar: votar em um card é o que faz o próximo aparecer.
  * A contagem é só da própria pessoa.
  */
@@ -31,9 +32,12 @@ export async function getDeck(
   season?: number,
 ) {
   const db = getDb()
-  const scope = Prisma.sql`i.universe_id = ${universeId}::uuid ${
-    season === undefined ? Prisma.empty : Prisma.sql`AND i.season = ${season}`
-  }`
+  // O universo já vem conferido por `currentUniverse`; a dona é conferida de novo aqui mesmo assim.
+  const scope = Prisma.sql`i.universe_id = ${universeId}::uuid AND i.removed_at IS NULL
+    AND EXISTS (SELECT 1 FROM universe u WHERE u.id = i.universe_id
+      AND (u.orbit_id IS NULL OR u.orbit_id = ${orbitId}::uuid)) ${
+        season === undefined ? Prisma.empty : Prisma.sql`AND i.season = ${season}`
+      }`
   const mine = Prisma.sql`v.orbit_id = ${orbitId}::uuid AND v.slot = ${slot}::slot AND v.item_id = i.id`
   const [rows, counts] = await Promise.all([
     db.$queryRaw<Row[]>`
@@ -43,7 +47,7 @@ export async function getDeck(
         i.runtime_minutes AS minutes, i.image_path AS "imagePath"
       FROM item i
       WHERE ${scope} AND NOT EXISTS (SELECT 1 FROM vote v WHERE ${mine})
-      ORDER BY md5(${`${userId}:${orbitId}:`} || i.id::text)
+      ORDER BY i.position, md5(${`${userId}:${orbitId}:`} || i.id::text)
       LIMIT ${BATCH}`,
     db.$queryRaw<{ total: number; voted: number }[]>`
       SELECT count(*)::int AS total, count(v.item_id)::int AS voted

@@ -19,8 +19,9 @@ export async function getOwnVotes(
     db.vote.findMany({
       where: { orbitId, slot, value, item: { universeId, season } },
       select: { value: true, item: true },
-      // Filmes não têm temporada: ficam na ordem de lançamento.
+      // Filmes não têm temporada: ficam na ordem de lançamento. Os da órbita, na da dupla.
       orderBy: [
+        { item: { position: 'asc' } },
         { item: { season: 'asc' } },
         { item: { episode: 'asc' } },
         { item: { airDate: 'asc' } },

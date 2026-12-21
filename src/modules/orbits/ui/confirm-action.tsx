@@ -9,13 +9,15 @@ import { Dialog } from '@/ui/feedback'
 type ConfirmActionProps = {
   texts: { open: string; title: string; body: string; confirm: string; keep: string }
   path: string
+  /** O que vai junto do pedido, como o id do que se apaga. */
+  payload?: object
   method?: 'POST' | 'DELETE'
   quiet?: boolean
   onDone: () => void
 }
 
 /** Ação séria: diz o que se perde e pede confirmação. O foco começa na opção segura. */
-export function ConfirmAction({ texts, path, method, quiet, onDone }: ConfirmActionProps) {
+export function ConfirmAction({ texts, path, payload, method, quiet, onDone }: ConfirmActionProps) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string>()
@@ -25,7 +27,7 @@ export function ConfirmAction({ texts, path, method, quiet, onDone }: ConfirmAct
   }
   const confirm = async () => {
     setBusy(true)
-    const { code } = await callApi(path, {}, method)
+    const { code } = await callApi(path, payload, method)
     setBusy(false)
     if (code) return setFailure(code)
     close()

@@ -1,5 +1,6 @@
 'use client'
 
+import { tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -59,9 +60,7 @@ export function ItemRow({
         <Title lang={item.titleLanguage ?? undefined}>
           {href ? <Link href={href}>{item.title}</Link> : item.title}
         </Title>
-        <p className="text-(length:--text-sm) text-muted">
-          {t('tag', { season: item.season ?? 0, episode: item.episode ?? 0 })}
-        </p>
+        <p className="text-(length:--text-sm) text-muted">{t('tag', tagOf(item))}</p>
       </div>
       {children && <div className="row-actions">{children}</div>}
     </li>

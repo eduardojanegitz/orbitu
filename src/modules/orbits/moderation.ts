@@ -51,7 +51,7 @@ export const getReport = (id: string) =>
 export const reportExcerpts = (reportId: string) =>
   getDb().reportExcerpt.findMany({
     where: { reportId },
-    select: { text: true, sentAt: true },
+    select: { kind: true, text: true, sentAt: true },
     orderBy: { sentAt: 'asc' },
   })
 

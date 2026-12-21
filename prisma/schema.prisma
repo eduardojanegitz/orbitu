@@ -174,12 +174,13 @@ model Orbit {
   activatedAt DateTime?   @map("activated_at") @db.Timestamptz(3)
   endedAt     DateTime?   @map("ended_at") @db.Timestamptz(3)
 
-  members  OrbitMember[]
-  invites  Invite[]
-  reports  Report[]
-  matches  Match[]
-  events   OutboxEvent[]
-  messages Message[]
+  members   OrbitMember[]
+  invites   Invite[]
+  reports   Report[]
+  matches   Match[]
+  events    OutboxEvent[]
+  messages  Message[]
+  universes Universe[]
 
   @@map("orbit")
 }
@@ -283,12 +284,22 @@ model Report {
   @@map("report")
 }
 
+// De onde veio o trecho: uma mensagem ou o que a pessoa escreveu num universo da órbita.
+enum ExcerptKind {
+  MESSAGE
+  UNIVERSE
+  ITEM
+
+  @@map("excerpt_kind")
+}
+
 // Cópia da mensagem no momento da denúncia: apagar a original não desfaz a prova.
 model ReportExcerpt {
-  id       String   @id @default(uuid()) @db.Uuid
-  reportId String   @map("report_id") @db.Uuid
+  id       String      @id @default(uuid()) @db.Uuid
+  reportId String      @map("report_id") @db.Uuid
+  kind     ExcerptKind @default(MESSAGE)
   text     String
-  sentAt   DateTime @map("sent_at") @db.Timestamptz(3)
+  sentAt   DateTime    @map("sent_at") @db.Timestamptz(3)
 
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
@@ -296,10 +307,12 @@ model ReportExcerpt {
   @@map("report_excerpt")
 }
 
-// --- catalog: dados públicos, iguais para todas as órbitas. Nada aqui é da pessoa.
+// --- catalog: dados públicos do TMDB, iguais para todas as órbitas, e os universos que cada
+// órbita cria para si (ADR 0039), que só a própria órbita enxerga.
 
 enum CatalogSource {
   TMDB
+  ORBIT
 
   @@map("catalog_source")
 }
@@ -307,6 +320,8 @@ enum CatalogSource {
 enum UniverseKind {
   TV_SERIES
   MOVIE_COLLECTION
+  // Criado pela dupla: itens livres, na ordem que ela montou.
+  LIST
 
   @@map("universe_kind")
 }
@@ -325,7 +340,7 @@ model Category {
 
 model Universe {
   id            String        @id @default(uuid()) @db.Uuid
-  // Nome estável: "friends", ou o tipo e o id do TMDB, como "tv-1668".
+  // Nome estável: "friends", o tipo e o id do TMDB, como "tv-1668", ou "orbita-" e o id.
   slug          String        @unique
   kind          UniverseKind
   source        CatalogSource
@@ -339,13 +354,22 @@ model Universe {
   // Última sincronização completa. O TMDB pede renovação em até 6 meses.
   syncedAt      DateTime?     @map("synced_at") @db.Timestamptz(3)
   createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  // Só nos universos da órbita (ADR 0039): a dona, quem criou, a descrição e a capa desenhada.
+  orbitId       String?       @map("orbit_id") @db.Uuid
+  createdBy     Slot?         @map("created_by")
+  description   String?
+  cover         String?
+  // Apagado com matches de pé: o texto sai, a linha fica para o card da conversa.
+  removedAt     DateTime?     @map("removed_at") @db.Timestamptz(3)
 
+  orbit    Orbit?        @relation(fields: [orbitId], references: [id], onDelete: Cascade)
   category Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   items    Item[]
   syncs    CatalogSync[]
   chosenBy OrbitMember[]
 
   @@unique([source, externalId])
+  @@index([orbitId])
   @@map("universe")
 }
 
@@ -364,12 +388,18 @@ model Item {
   episode          Int?
   airDate          DateTime? @map("air_date") @db.Date
   runtimeMinutes   Int?      @map("runtime_minutes")
-  // Caminho no servidor de imagens do TMDB. O arquivo não é copiado.
+  // Caminho no servidor de imagens do TMDB, que não é copiado, ou "cover:" e a capa desenhada.
   imagePath        String?   @map("image_path")
+  // Só nos universos da órbita: quem criou e o lugar na lista que a dupla montou.
+  createdBy        Slot?     @map("created_by")
+  position         Int?
+  // Apagado com match: o texto sai do banco e a linha fica, para o match desfeito continuar.
+  removedAt        DateTime? @map("removed_at") @db.Timestamptz(3)
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  universe Universe @relation(fields: [universeId], references: [id], onDelete: Restrict)
+  // Em cascata só quando a órbita dona sai: os votos e matches dela saem no mesmo comando.
+  universe Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
   votes    Vote[]
   matches  Match[]
 
@@ -426,7 +456,8 @@ model Vote {
   value   VoteValue
 
   member OrbitMember @relation(fields: [orbitId, slot], references: [orbitId, slot], onDelete: Cascade)
-  item   Item        @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  // Conferido no fim do comando: a órbita que sai leva itens e votos juntos.
+  item   Item        @relation(fields: [itemId], references: [id], onDelete: NoAction)
 
   @@id([orbitId, itemId, slot])
   @@index([orbitId, slot])
@@ -462,7 +493,7 @@ model Match {
   unseen      Slot[]           @default([A, B])
 
   orbit     Orbit         @relation(fields: [orbitId], references: [id], onDelete: Cascade)
-  item      Item          @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  item      Item          @relation(fields: [itemId], references: [id], onDelete: NoAction)
   events    OutboxEvent[]
   plan      Plan?
   favorites Favorite[]
@@ -537,6 +568,9 @@ enum MessageKind {
   PLAN_CANCELLED
   COMPLETED
   REOPENED
+  // Universo da órbita criado ou apagado, com o nome do momento em `text`.
+  UNIVERSE_CREATED
+  UNIVERSE_REMOVED
 
   @@map("message_kind")
 }

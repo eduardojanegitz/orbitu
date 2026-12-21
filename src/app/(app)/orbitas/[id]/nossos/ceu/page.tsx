@@ -43,7 +43,7 @@ export default async function SkyPage({
         <OursViews path={`${path}/nossos`} view="sky" />
       </div>
       {universe && (
-        <div className="justify-self-start">
+        <div className="max-w-full min-w-0 justify-self-start">
           <UniversePicker
             orbitId={access.orbitId}
             path={`${path}/nossos/ceu`}

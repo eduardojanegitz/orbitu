@@ -25,7 +25,7 @@ export default async function MaybePage({ params }: PageProps<'/orbitas/[id]/tal
       <h1 className="text-(length:--text-heading)">{t('maybe.title')}</h1>
       <p>{t('maybe.body')}</p>
       {universe && (
-        <div className="justify-self-start">
+        <div className="max-w-full min-w-0 justify-self-start">
           <UniversePicker
             orbitId={orbit.id}
             path={`/orbitas/${orbit.id}/talvez`}
