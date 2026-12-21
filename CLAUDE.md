@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 concluída e no ar. Fase 05 ([plano aprovado](docs/planos/fase-05.md)): 5.1 (papéis e entrada do painel), 5.2 (moderação), 5.3 (catálogo e categorias), 5.4 (universos da órbita) e 5.5 (métricas e monitoramento) aprovadas e no ar; 5.6 (prova da fase) pronta, esperando aprovação e o roteiro no site. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 concluída e no ar. Fase 05 ([plano aprovado](docs/planos/fase-05.md)): 5.1 (papéis e entrada do painel), 5.2 (moderação), 5.3 (catálogo e categorias), 5.4 (universos da órbita) e 5.5 (métricas e monitoramento) aprovadas e no ar; 5.6 (prova da fase) aprovada e no ar, e a fase se encerra depois do roteiro no site (ADR 0041). O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 

@@ -1,6 +1,6 @@
 # ADR 0041: Prova da Fase 05
 
-- **Status:** Proposta
+- **Status:** Aceita em 21/12/2026
 - **Data:** 2026-12-21
 - **Complementa:** [plano da Fase 05](../planos/fase-05.md), [ADR 0035](0035-prova-da-fase-04.md) e ADRs [0036](0036-papeis-e-entrada-do-painel.md) a [0040](0040-metricas-e-monitoramento.md)
 
