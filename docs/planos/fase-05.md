@@ -1,6 +1,6 @@
 # Plano da Fase 05, Infinite Worlds
 
-> **Status:** aprovado em 21/12/2026, com as nove recomendações. Cada publicação ainda pede autorização própria.
+> **Status:** aprovado em 21/12/2026, com as nove recomendações. Concluído em 21/12/2026: as seis entregas estão no ar, e a prova está no [ADR 0041](../adr/0041-prova-da-fase-05.md).
 
 **Objetivo:** a dupla pode criar o próprio universo, e quem opera o Orbitu ganha um painel para cuidar do catálogo, das denúncias e da saúde do serviço sem enxergar o que é privado.
 

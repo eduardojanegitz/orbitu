@@ -81,9 +81,9 @@ Feito por você, no celular, com duas contas da lista do teste:
 4. No painel, abra Métricas e Saúde.
 5. Numa conta sem papel, abra `/admin`: a resposta é a página de "não encontrado".
 
-Resultado: a preencher depois do roteiro.
+Resultado: feito em 21/12/2026 no site, com duas contas da lista do teste. Os cinco passos deram o esperado.
 
 ## Consequências
 
-- A Fase 05 fica pronta para encerrar depois do roteiro no site.
+- A Fase 05 foi encerrada em 21/12/2026, depois do roteiro no site.
 - Seção nova do painel precisa de um `layout.tsx` com `guardSection`, além do `requireStaffPage` na página. A matriz de papéis acusa se faltar.
