@@ -14,6 +14,7 @@ import {
   makePair,
   otherDevice,
   register,
+  skipMoments,
 } from './journey'
 
 const card = (page: Page) => page.locator('[data-position="0"]')
@@ -34,6 +35,9 @@ async function voteOn(page: Page, name: 'Curtir' | 'Não curtir' | 'Talvez') {
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
 test('vota antes do aceite, retoma de onde parou, filtra e chega ao fim', async ({ page }) => {
+  // A ordem é sorteada por órbita: às vezes os dois primeiros votos fecham a temporada 2, e a
+  // conquista abre por cima do baralho.
+  await skipMoments(page)
   const errors = watchErrors(page)
   const referers = await fakeImages(page.context())
   await register(page)
@@ -62,7 +66,7 @@ test('vota antes do aceite, retoma de onde parou, filtra e chega ao fim', async 
   await expect.poll(() => title(page)).not.toBe(next)
 
   // A ordem é sorteada: só a temporada 1 tem mais cards que os dois votos já dados.
-  await page.getByLabel('Temporada').selectOption('1')
+  await page.getByLabel('Temporada', { exact: true }).selectOption('1')
   await expect(page).toHaveURL(/temporada=1$/)
   await expect(card(page).getByText(/Temporada 1, episódio/)).toBeVisible()
   while (await card(page).count()) seen.push(await voteOn(page, 'Talvez'))
@@ -86,7 +90,7 @@ test('voto que falha devolve o card, e votar de novo funciona', async ({ page })
   await register(page)
   await createOrbit(page)
   await link(page, 'Começar a votar').click()
-  await page.getByLabel('Temporada').selectOption('2')
+  await page.getByLabel('Temporada', { exact: true }).selectOption('2')
   await voted(page, '0 de 2 votados')
   // Vota no primeiro, para a falha acontecer no último card.
   await voteOn(page, 'Talvez')
@@ -172,7 +176,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     await register(page)
     await createOrbit(page)
     await link(page, 'Começar a votar').click()
-    await page.getByLabel('Temporada').selectOption('2')
+    await page.getByLabel('Temporada', { exact: true }).selectOption('2')
     await voted(page, '0 de 2 votados')
     // A sinopse longa rola dentro do card, sem esconder texto nem votar.
     const long = page.locator('.deck-text').filter({ hasText: 'O do elevador parado' })

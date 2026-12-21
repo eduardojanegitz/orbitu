@@ -74,7 +74,7 @@ O GitHub só oferece varredura de segredos gratuita em repositórios públicos. 
 - Quem for bloqueado não recebe aviso, mas pode deduzir: um convite que abre sem conta e aparece como indisponível depois de entrar.
 - Depois que uma órbita termina, ela responde 404 a todos. Por 30 dias, as rotas em `/api/ended/[id]` ainda aceitam denúncia e bloqueio, sem devolver dados.
 - Se a outra pessoa excluir a conta, não dá mais para denunciá-la. O que já foi denunciado fica guardado.
-- No teste fechado, denúncias e desbloqueios são atendidos à mão, com `npm run moderation` ([roteiro](planos/teste-fechado.md)). **Uma tela própria precisa existir antes da abertura ao público.**
+- Denúncias são atendidas no painel, em `/admin/denuncias` ([ADR 0037](adr/0037-moderacao.md)). Ler trechos pede motivo a cada vez, e tudo fica no registro. Suspender recusa sessão nova, por senha ou Google, sem mudar nada para a outra pessoa das órbitas.
 
 ## Tempo real
 

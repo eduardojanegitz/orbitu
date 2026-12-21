@@ -39,13 +39,13 @@ const run = (script: string, args: string[], extra = {}) =>
   )
 const moderation = (...args: string[]) => run('moderation', args)
 
-let lia: Member, teo: Member, orbit: string
+let lia: Member, teo: Member
 const emailOf = async (who: Member) =>
   (await db.user.findUniqueOrThrow({ where: { id: who.id } })).email
 
 beforeAll(async () => {
   ;[lia, teo] = (await people(2)) as [Member, Member]
-  orbit = await linked(lia, teo)
+  await linked(lia, teo)
   await db.$executeRawUnsafe(`CREATE DATABASE ${restored}`)
 }, 60_000)
 afterAll(async () => {
@@ -109,40 +109,41 @@ describe('cópia de segurança', () => {
 })
 
 describe('atendimento manual', () => {
-  it('mostra a denúncia com os trechos, sem deixar o texto mexer no terminal', async () => {
-    await db.report.create({
-      data: {
-        reporterId: lia.id,
-        reportedId: teo.id,
-        orbitId: orbit,
-        reason: 'HARASSMENT',
-        details: 'relato \u001b[2Jda Lia',
-        excerpts: { create: [{ text: 'trecho ofensivo', sentAt: new Date() }] },
-      },
-    })
-    const { text } = await moderation('reports')
-    expect(text).toContain('relato [2Jda Lia')
-    expect(text).toContain('trecho ofensivo')
-    expect(text).toContain(await emailOf(teo))
+  const why = 'pedido feito por e-mail'
+  const lastEntry = () => db.auditEntry.findFirst({ orderBy: { createdAt: 'desc' } })
+
+  it('não lê denúncias: elas só se leem pelo painel, com motivo', async () => {
+    const { code, text } = await moderation('reports')
+    expect(code).toBe(1)
+    expect(text).toContain('painel')
   })
 
-  it('desbloqueia só com confirmação e só no sentido pedido', async () => {
+  it('desbloqueia só com motivo e confirmação, no sentido pedido, e registra', async () => {
     await db.block.create({ data: { blockerId: lia.id, blockedId: teo.id } })
     const [from, to] = [await emailOf(lia), await emailOf(teo)]
     const left = () => db.block.count({ where: { blockerId: lia.id } })
-    expect((await moderation('unblock', to, from, '--confirm')).code).toBe(1)
-    expect((await moderation('unblock', from, to)).text).toContain('Nada mudou')
+    expect((await moderation('unblock', from, to, '--confirm')).code).toBe(1)
+    expect((await moderation('unblock', to, from, why, '--confirm')).code).toBe(1)
+    expect((await moderation('unblock', from, to, why)).text).toContain('Nada mudou')
     expect(await left()).toBe(1)
-    expect((await moderation('unblock', from, to, '--confirm')).text).toContain('Desbloqueado')
+    expect((await moderation('unblock', from, to, why, '--confirm')).text).toContain('Desbloqueado')
     expect(await left()).toBe(0)
+    expect(await lastEntry()).toMatchObject({
+      actorId: null,
+      action: 'block.remove',
+      targetId: lia.id,
+      detail: teo.id,
+      reason: why,
+    })
   })
 
-  it('encerra as sessões de uma pessoa e de mais ninguém', async () => {
+  it('encerra as sessões de uma pessoa e de mais ninguém, e registra', async () => {
     const open = (who: Member) => db.session.count({ where: { userId: who.id } })
-    await moderation('logout', await emailOf(teo))
+    await moderation('logout', await emailOf(teo), why)
     expect(await open(teo)).toBe(1)
-    await moderation('logout', await emailOf(teo), '--confirm')
+    await moderation('logout', await emailOf(teo), why, '--confirm')
     expect([await open(teo), await open(lia)]).toEqual([0, 1])
+    expect(await lastEntry()).toMatchObject({ action: 'account.logout', targetId: teo.id })
   })
 })
 
@@ -162,7 +163,7 @@ describe('papéis pelo terminal', () => {
     await staff('revoke', email, 'ADMINISTRATION', 'teste terminado', '--confirm')
     expect(await roles()).toBe(0)
     const entries = await db.auditEntry.findMany({
-      where: { targetId: lia.id },
+      where: { targetId: lia.id, action: { startsWith: 'role.' } },
       orderBy: { createdAt: 'asc' },
     })
     expect(entries.map(({ actorId, action, reason }) => [actorId, action, reason])).toEqual([

@@ -9,6 +9,8 @@ export default async function PanelPage() {
   const t = await getTranslations('staff')
   const roles = new Intl.ListFormat('pt-BR').format(staff.roles.map((role) => t(`roles.${role}`)))
   const sections = [
+    ...(can(staff.roles, 'moderate') ? (['denuncias'] as const) : []),
+    ...(can(staff.roles, 'accounts') ? (['contas'] as const) : []),
     ...(can(staff.roles, 'manageRoles') ? (['papeis'] as const) : []),
     'registro' as const,
   ]

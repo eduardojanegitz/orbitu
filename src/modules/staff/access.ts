@@ -67,10 +67,10 @@ export const exportStaff = async (userId: string) => ({
 export const staffRoute =
   (
     permission: Permission,
-    action: (staff: Staff, request: Request) => Promise<unknown>,
+    action: (staff: Staff, request: Request, params: Record<string, string>) => Promise<unknown>,
     { entry = false } = {},
   ) =>
-  (request: Request) =>
+  (request: Request, context?: { params: Promise<Record<string, string>> }) =>
     handle(async () => {
       if (request.method !== 'GET') assertSameOrigin(request)
       const user = await requireApiUser(request).catch(() => null)
@@ -86,7 +86,7 @@ export const staffRoute =
         })
         throw new HttpError(404, 'NOT_FOUND')
       }
-      const result = await action(staff, request)
+      const result = await action(staff, request, (await context?.params) ?? {})
       return result instanceof Response ? result : json(result ?? {})
     })
 

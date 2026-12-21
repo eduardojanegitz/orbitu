@@ -103,23 +103,21 @@ Só mostra o que faria. Para fazer, repita com `--confirm`. A partir daí, os ou
 
 ## Denúncias e bloqueios
 
-```powershell
-npm run moderation -- reports
-```
+Abra `/admin/denuncias` uma vez por dia; é preciso o papel de Moderação. Ler trechos, encerrar órbita, suspender e desfazer bloqueio pedem motivo e ficam no registro. Bloqueio se desfaz só a pedido de quem bloqueou, na tela da conta dessa pessoa.
 
-Leia uma vez por dia. A saída traz dados pessoais: não copie para outro lugar. Para desfazer um bloqueio, só a pedido de quem bloqueou:
+Para tirar alguém do teste, remova o e-mail da lista do Google e suspenda a conta pelo painel.
 
-```powershell
-npm run moderation -- unblock quem-bloqueou@exemplo.com bloqueado@exemplo.com
-```
-
-Para tirar alguém do teste, remova o e-mail da lista do Google e encerre as sessões:
+Se o painel não abrir, o terminal tem uma reserva, que também pede motivo e deixa registro:
 
 ```powershell
-npm run moderation -- logout pessoa@exemplo.com
+npm run moderation -- unblock quem-bloqueou@exemplo.com bloqueado@exemplo.com "pedido por e-mail em 21/12"
 ```
 
-Os dois últimos só mostram o que fariam. Para fazer, repita com `--confirm`.
+```powershell
+npm run moderation -- logout pessoa@exemplo.com "motivo do encerramento"
+```
+
+Os dois só mostram o que fariam. Para fazer, repita com `--confirm`.
 
 ## Mensagem aos convidados
 

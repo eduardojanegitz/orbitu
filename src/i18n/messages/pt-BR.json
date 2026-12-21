@@ -39,7 +39,13 @@
     "PUSH_UNSUPPORTED": "Este navegador usa um serviço de avisos que o Orbitu ainda não aceita.",
     "PUSH_FAILED": "Não foi possível ativar os avisos neste aparelho. Tente de novo.",
     "OWN_ROLE": "Ninguém muda os próprios papéis. Peça a outra pessoa da Administração.",
-    "UNKNOWN_ACCOUNT": "Não há conta com esse e-mail."
+    "UNKNOWN_ACCOUNT": "Não há conta com esse e-mail.",
+    "ACCOUNT_SUSPENDED": "Esta conta está suspensa.",
+    "HAS_ROLE": "Esta conta tem papel no painel. A Administração precisa tirar os papéis antes.",
+    "ALREADY_RESOLVED": "Esta denúncia já foi resolvida.",
+    "ORBIT_ALREADY_ENDED": "Esta órbita já foi encerrada.",
+    "NOT_BLOCKED": "Este bloqueio já não existe.",
+    "NOTHING_TO_CHANGE": "A conta já está nessa situação."
   },
   "meta": {
     "title": "Orbitu",
@@ -503,7 +509,7 @@
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
-        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches, os planos com data, hora e o fuso de quem marcou, as mensagens, as reações, até onde você leu a conversa, seus favoritos e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, com cópia das mensagens que você escolher na denúncia, e o Orbitu não avisa a pessoa."
+        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches, os planos com data, hora e o fuso de quem marcou, as mensagens, as reações, até onde você leu a conversa, seus favoritos e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, com cópia das mensagens que você escolher na denúncia, e o Orbitu não avisa a pessoa. Se a moderação suspender uma conta, guardamos a data."
       },
       "services": {
         "title": "Serviços que usamos",
@@ -570,6 +576,18 @@
       "body": "Sua conta e seus dados foram apagados e suas órbitas foram encerradas. Cópias de segurança são apagadas em até 14 dias.",
       "action": "Abrir o Orbitu",
       "footer": "Enviamos este aviso porque a exclusão não pode ser desfeita."
+    },
+    "suspended": {
+      "subject": "Sua conta no Orbitu foi suspensa",
+      "body": "A moderação do Orbitu suspendeu esta conta. Enquanto durar a suspensão, não é possível entrar.",
+      "action": "Ver a página de privacidade",
+      "footer": "Seus dados continuam guardados como descrito na página de privacidade."
+    },
+    "reactivated": {
+      "subject": "Sua conta no Orbitu voltou a funcionar",
+      "body": "A suspensão terminou. Você já pode entrar de novo.",
+      "action": "Entrar",
+      "footer": "Se não esperava este e-mail, ignore-o."
     }
   },
   "voting": {
@@ -1071,6 +1089,14 @@
       "registro": {
         "title": "Registro",
         "body": "Tudo o que foi feito no painel, do mais recente ao mais antigo."
+      },
+      "denuncias": {
+        "title": "Denúncias",
+        "body": "A fila, os trechos com motivo e o que foi decidido."
+      },
+      "contas": {
+        "title": "Contas",
+        "body": "Situação, sessões e bloqueios de uma conta."
       }
     },
     "people": {
@@ -1106,14 +1132,128 @@
         "panel_enter": "Entrada no painel",
         "panel_denied": "Acesso a uma área sem permissão",
         "role_grant": "Papel dado",
-        "role_revoke": "Papel retirado"
+        "role_revoke": "Papel retirado",
+        "report_read": "Trechos lidos",
+        "report_resolve": "Denúncia resolvida",
+        "orbit_end": "Órbita encerrada",
+        "account_view": "Conta aberta",
+        "account_suspend": "Conta suspensa",
+        "account_reactivate": "Conta reativada",
+        "account_logout": "Sessões encerradas",
+        "block_remove": "Bloqueio desfeito"
       },
       "details": {
         "code": "código errado",
         "limit": "tentativas demais",
         "self": "o próprio papel",
         "unknown": "conta inexistente",
-        "twoFactorOff": "segundo fator desligado"
+        "twoFactorOff": "segundo fator desligado",
+        "hasRole": "tem papel no painel"
+      }
+    },
+    "reasons": {
+      "HARASSMENT": "Assédio ou ameaça",
+      "CONTENT": "Conteúdo impróprio",
+      "IMPERSONATION": "Alguém se passando por outra pessoa",
+      "OTHER": "Outro motivo"
+    },
+    "resolutions": {
+      "NO_ACTION": "Sem ação",
+      "ACCOUNT_SUSPENDED": "Conta suspensa",
+      "ORBIT_ENDED": "Órbita encerrada",
+      "BLOCK_REMOVED": "Bloqueio desfeito"
+    },
+    "reason": {
+      "label": "Motivo",
+      "hint": "Entre 10 e 300 caracteres. Fica no registro com o seu nome."
+    },
+    "reports": {
+      "title": "Denúncias",
+      "body": "As abertas primeiro, da mais antiga à mais nova. Depois, as 100 resolvidas mais recentes.",
+      "open": "Abertas",
+      "resolved": "Resolvidas",
+      "noneOpen": "Nenhuma denúncia aberta.",
+      "noneResolved": "Nenhuma denúncia resolvida ainda.",
+      "from": "De {name}",
+      "about": "sobre {name}",
+      "deleted": "conta excluída",
+      "deletedReported": "{name}, conta excluída",
+      "excerptCount": "{count, plural, =0 {sem trechos} one {# trecho} other {# trechos}}",
+      "orbitActive": "Órbita ativa",
+      "orbitEnded": "Órbita encerrada",
+      "orbitGone": "Órbita já apagada",
+      "open1": "Abrir denúncia"
+    },
+    "report": {
+      "title": "Denúncia",
+      "reported": "Denunciada",
+      "reporter": "Quem denunciou",
+      "details": "Relato",
+      "noDetails": "Sem relato.",
+      "openAccount": "Ver conta",
+      "excerpts": {
+        "title": "Trechos da conversa",
+        "body": "Cópias feitas na hora da denúncia. Para ler, escreva o motivo: ele fica no registro.",
+        "read": "Ler os trechos",
+        "none": "Esta denúncia não tem trechos."
+      },
+      "endOrbit": {
+        "title": "Encerrar a órbita",
+        "body": "Os dois veem o fim comum, sem motivo. Por 30 dias, ainda podem exportar, denunciar e bloquear.",
+        "action": "Encerrar a órbita",
+        "done": "Órbita encerrada."
+      },
+      "resolve": {
+        "title": "Resolver",
+        "body": "Escolha o que foi feito. Faça antes as ações na conta ou na órbita.",
+        "decision": "Decisão",
+        "action": "Resolver denúncia",
+        "done": "Denúncia resolvida."
+      },
+      "resolvedAt": "Resolvida em {date}: {resolution}."
+    },
+    "accounts": {
+      "title": "Contas",
+      "body": "Procure pelo e-mail. A Moderação só encontra quem está numa denúncia.",
+      "email": "E-mail da conta",
+      "find": "Procurar",
+      "created": "Criada em {date}",
+      "lastEntry": "Última entrada: {date}",
+      "noEntry": "Nenhuma sessão aberta",
+      "sessions": "{count, plural, =0 {Nenhuma sessão aberta} one {# sessão aberta} other {# sessões abertas}}",
+      "active": "Ativa",
+      "suspended": "Suspensa desde {date}",
+      "hasRole": "Tem papel no painel",
+      "logout": {
+        "title": "Encerrar sessões",
+        "body": "A pessoa sai de todos os aparelhos e pode entrar de novo.",
+        "action": "Encerrar sessões",
+        "done": "Sessões encerradas."
+      },
+      "suspend": {
+        "title": "Suspender",
+        "body": "Encerra as sessões, fecha os convites e impede entrar. As órbitas continuam, e a outra pessoa não vê nada diferente. A pessoa recebe um e-mail.",
+        "action": "Suspender conta",
+        "done": "Conta suspensa."
+      },
+      "reactivate": {
+        "title": "Reativar",
+        "body": "A pessoa volta a poder entrar e recebe um e-mail.",
+        "action": "Reativar conta",
+        "done": "Conta reativada."
+      },
+      "blocks": {
+        "title": "Bloqueios feitos por esta conta",
+        "body": "Desfaça só a pedido de quem bloqueou. A órbita antiga não volta.",
+        "none": "Esta conta não bloqueou ninguém.",
+        "since": "desde {date}",
+        "action": "Desfazer bloqueio de {name}",
+        "done": "Bloqueio desfeito."
+      },
+      "reports": {
+        "title": "Denúncias com esta conta",
+        "made": "Feita por esta conta",
+        "received": "Contra esta conta"
       }
     }
   }

@@ -2,6 +2,7 @@ import { purgeExpiredAccess } from '@/modules/identity/deletion'
 import { syncStale } from '@/modules/catalog/sync'
 import { purgeOldOrbits } from '@/modules/orbits/departure'
 import { publishLate, purgeOldEvents } from '@/modules/orbits/events'
+import { purgeResolvedReports } from '@/modules/orbits/moderation'
 import { scheduleLate } from '@/modules/planning/reminders'
 import { purgeOldAudit } from '@/modules/staff/audit'
 import { requireCron } from '@/platform/cron'
@@ -22,6 +23,7 @@ export const GET = (request: Request) =>
       reminders: await scheduleLate(),
       limits: await purgeExpiredLimits(),
       audit: await purgeOldAudit(),
+      reports: await purgeResolvedReports(),
       catalog: await syncStale(),
     })
   })

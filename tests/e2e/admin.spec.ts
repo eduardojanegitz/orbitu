@@ -1,24 +1,11 @@
-import { expect, test, type Page } from '@playwright/test'
-import { grantRole } from '../support/staff'
+import { expect, test } from '@playwright/test'
+import { fileReport, grantRole } from '../support/staff'
 import { totp } from '../support/totp'
 import { expectAccessible, watchErrors } from './checks'
-import { button, heading, ip, link, otherDevice, PASSWORD, password, register } from './journey'
+import { turnOnTwoFactor } from './panel'
+import { button, heading, ip, link, makePair, otherDevice, register, signIn } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
-
-/** Liga o segundo fator pela tela de Segurança e devolve o endereço do código. */
-async function turnOnTwoFactor(page: Page) {
-  await page.goto('/voce/seguranca')
-  await button(page, 'Ativar duas etapas').click()
-  await password(page, 'Senha atual').fill(PASSWORD)
-  await button(page, 'Continuar').click()
-  const uri = (await page.getByRole('link', { name: /Abrir no aplicativo/ }).getAttribute('href'))!
-  await page.getByLabel('Código de 6 dígitos').fill(totp(uri))
-  await button(page, 'Confirmar código').click()
-  await button(page, 'Já guardei').click()
-  await expect(page.getByText(/Ativada/)).toBeVisible()
-  return uri
-}
 
 const SCREENS = ['/admin', '/admin/papeis', '/admin/registro']
 
@@ -102,4 +89,72 @@ test('da porta ao registro: código, papéis e o que ficou anotado', async ({ pa
     'Failed to load resource: the server responded with a status of 400 (Bad Request)',
     'Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)',
   ])
+})
+
+test('moderação: fila, trechos com motivo, fim da órbita e suspensão', async ({
+  page,
+  browser,
+}) => {
+  test.slow()
+  const { orbit } = await makePair(page, browser)
+  const { report, teoEmail } = await fileReport(orbit)
+  const mod = await otherDevice(browser)
+  const errors = watchErrors(mod)
+  const email = await register(mod, { name: 'Moderação' })
+  const uri = await turnOnTwoFactor(mod)
+  await grantRole(email, 'MODERATION')
+  await mod.goto('/admin')
+  await mod.getByLabel('Código de 6 dígitos').fill(totp(uri))
+  await button(mod, 'Entrar no painel').click()
+  await expect(heading(mod, 'Painel')).toBeVisible()
+  await expect(mod.getByRole('navigation', { name: 'Seções do painel' })).not.toContainText(
+    'Papéis',
+  )
+
+  await mod
+    .getByRole('navigation', { name: 'Seções do painel' })
+    .getByRole('link', { name: 'Denúncias' })
+    .click()
+  await expect(heading(mod, 'Denúncias')).toBeVisible()
+  await expectAccessible(mod)
+  await mod.locator(`a[href="/admin/denuncias/${report}"]`).click()
+  await expect(heading(mod, 'Assédio ou ameaça')).toBeVisible()
+  await expect(mod.getByText('Ele me ameaçou na conversa.')).toBeVisible()
+  // O trecho não vem com a página.
+  await expect(mod.getByText('trecho ofensivo copiado')).toHaveCount(0)
+  expect(await mod.content()).not.toContain('trecho ofensivo copiado')
+  await expectAccessible(mod)
+
+  const excerpts = mod.getByRole('region', { name: 'Trechos da conversa' })
+  await excerpts.getByLabel('Motivo').fill('conferir a ameaça relatada')
+  await excerpts.getByRole('button', { name: 'Ler os trechos' }).click()
+  await expect(excerpts.getByText('trecho ofensivo copiado')).toBeVisible()
+
+  const end = mod.getByRole('region', { name: 'Encerrar a órbita' })
+  await end.getByLabel('Motivo').fill('ameaça confirmada nos trechos')
+  await end.getByRole('button', { name: 'Encerrar a órbita' }).click()
+  await expect(mod.getByText('Órbita encerrada.').first()).toBeVisible()
+  await expect(mod.getByRole('region', { name: 'Encerrar a órbita' })).toHaveCount(0)
+
+  await mod.getByRole('link', { name: 'Ver conta' }).first().click()
+  await expect(mod.getByText(teoEmail)).toBeVisible()
+  await expectAccessible(mod)
+  const suspend = mod.getByRole('region', { name: 'Suspender' })
+  await suspend.getByLabel('Motivo').fill('ameaça confirmada nos trechos')
+  await suspend.getByRole('button', { name: 'Suspender conta' }).click()
+  await expect(mod.getByText(/^Suspensa desde/)).toBeVisible()
+
+  await mod.goto(`/admin/denuncias/${report}`)
+  const resolve = mod.getByRole('region', { name: 'Resolver' })
+  await resolve.getByLabel('Decisão').selectOption({ label: 'Conta suspensa' })
+  await resolve.getByLabel('Motivo').fill('órbita encerrada e conta suspensa')
+  await resolve.getByRole('button', { name: 'Resolver denúncia' }).click()
+  await expect(mod.getByText(/^Resolvida em .*: Conta suspensa\.$/)).toBeVisible()
+  expect(errors).toEqual([])
+
+  // Téo perdeu a sessão e não entra de novo.
+  await page.goto('/orbitas')
+  await expect(page).toHaveURL(/\/entrar/)
+  await signIn(page, teoEmail)
+  await expect(page.getByText('Esta conta está suspensa.')).toBeVisible()
 })

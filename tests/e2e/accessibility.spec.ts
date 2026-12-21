@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
+import { fileReport, grantRole } from '../support/staff'
 import { expectAccessible, watchErrors } from './checks'
 import { button, heading, ip, link, makePair } from './journey'
+import { enterPanel, turnOnTwoFactor } from './panel'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
@@ -149,6 +151,46 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
           await teo.screenshot({
             path: `${process.env.SHOTS}/${info.project.name}-${mode.replaceAll(' ', '-')}-${name}.png`,
           })
+      })
+    }
+    if (mode === 'tela de 320 px' && info.project.use.viewport)
+      await teo.setViewportSize(info.project.use.viewport)
+  }
+})
+
+test('o painel cabe em tela estreita, com texto ampliado e espaçado', async ({
+  page: teo,
+  browser,
+}, info) => {
+  test.setTimeout(240_000)
+  const { orbit } = await makePair(teo, browser)
+  const { report, teoEmail, liaId } = await fileReport(orbit)
+  const uri = await turnOnTwoFactor(teo)
+  for (const role of ['MODERATION', 'ADMINISTRATION']) await grantRole(teoEmail, role)
+  await enterPanel(teo, uri)
+  const read = async (page: Page) => {
+    const excerpts = page.getByRole('region', { name: 'Trechos da conversa' })
+    await excerpts.getByLabel('Motivo').fill('conferir o que foi relatado')
+    await excerpts.getByRole('button', { name: 'Ler os trechos' }).click()
+    await expect(excerpts.getByText('trecho ofensivo copiado')).toBeVisible()
+  }
+  const screens: [string, ((page: Page) => Promise<unknown>)?][] = [
+    ['/admin'],
+    ['/admin/papeis'],
+    ['/admin/registro'],
+    ['/admin/denuncias'],
+    [`/admin/denuncias/${report}`, read],
+    ['/admin/contas'],
+    [`/admin/contas/${liaId}`],
+  ]
+  for (const [mode, adjust] of Object.entries(ADJUST)) {
+    for (const [path, act] of screens) {
+      await test.step(`${path}, ${mode}`, async () => {
+        await teo.goto(path)
+        await adjust(teo)
+        await act?.(teo)
+        await expectAccessible(teo)
+        expect(await broken(teo), `${path}, ${mode}`).toEqual([])
       })
     }
     if (mode === 'tela de 320 px' && info.project.use.viewport)

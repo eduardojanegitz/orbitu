@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 concluída e no ar. Fase 05 ([plano aprovado](docs/planos/fase-05.md)): a 5.1 (papéis e entrada do painel) aprovada e no ar. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fase 04 concluída e no ar. Fase 05 ([plano aprovado](docs/planos/fase-05.md)): 5.1 aprovada e no ar; a 5.2 (moderação) espera aprovação, só no computador: a migration `moderation` ainda não foi aplicada no site. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -94,6 +94,7 @@ npm run check
 - Sons e vibração ([ADR 0034](docs/adr/0034-sons-e-segredos.md)): só por `cue` (`src/ui/sound.ts`), que toca apenas com a chave ligada. Os três votos são o mesmo `cue('vote')`: nunca passe o voto para lá. Som novo só para quem agiu.
 - Velocidade ([ADR 0035](docs/adr/0035-prova-da-fase-04.md)): em celular lento simulado, todo toque mostra um sinal em até 200 ms (`tests/e2e/speed.spec.ts`). Link que troca de tela leva `LinkPending`.
 - Painel ([ADR 0036](docs/adr/0036-papeis-e-entrada-do-painel.md)): módulo `staff`, em `/admin`. Rota nova usa `staffRoute` com uma permissão de `src/modules/staff/rules.ts`; página usa `requireStaffPage`. Sem papel, senha, segundo fator ou o código da entrada, tudo responde 404. Toda ação, inclusive recusada, passa por `audit`, na mesma transação quando há uma; recusa fica fora dela. O registro é só de acréscimo: o banco recusa alterar. Nada no painel lê votos, favoritos ou conversas.
+- Moderação ([ADR 0037](docs/adr/0037-moderacao.md)): `src/modules/staff/moderation.ts` confere o alcance e registra; as mudanças ficam em `orbits/moderation.ts` e `identity/suspension.ts`. Trechos só chegam pelo pedido com motivo, nunca no HTML. Conta suspensa não ganha sessão (gancho em `auth.ts`) e `findCurrentUser` a recusa. Testes do painel usam `tests/support/staffer.ts`, e no navegador `tests/e2e/panel.ts`.
 - Depois do fim, só `endedRoute` e `requireEndedAccess` alcançam a órbita, para denunciar e bloquear.
 - Efeito do React nunca devolve `scrollTo`: no Chrome atual ela devolve uma promessa e quebra a tela.
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.

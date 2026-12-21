@@ -4,7 +4,19 @@ import { getDb } from '@/platform/db'
 type Client = Pick<Prisma.TransactionClient, 'auditEntry'>
 
 /** Nomes estáveis: o registro é lido por pessoas, e um nome antigo continua valendo. */
-export type AuditAction = 'panel.enter' | 'panel.denied' | 'role.grant' | 'role.revoke'
+export type AuditAction =
+  | 'panel.enter'
+  | 'panel.denied'
+  | 'role.grant'
+  | 'role.revoke'
+  | 'report.read'
+  | 'report.resolve'
+  | 'orbit.end'
+  | 'account.view'
+  | 'account.suspend'
+  | 'account.reactivate'
+  | 'account.logout'
+  | 'block.remove'
 
 type Entry = {
   actorId: string | null

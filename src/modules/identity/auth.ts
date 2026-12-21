@@ -161,6 +161,19 @@ function createAuth() {
           }),
         },
       },
+      // Conta suspensa não ganha sessão, nem por senha nem pelo Google (ADR 0037).
+      session: {
+        create: {
+          before: async (session) => {
+            const user = await getDb().user.findUnique({
+              where: { id: session.userId },
+              select: { suspendedAt: true },
+            })
+            if (user?.suspendedAt)
+              throw new APIError('FORBIDDEN', { code: 'ACCOUNT_SUSPENDED', message: 'suspended' })
+          },
+        },
+      },
       account: {
         create: { before: async (account) => withoutTokens(account) },
         update: { before: async (account) => withoutTokens(account) },

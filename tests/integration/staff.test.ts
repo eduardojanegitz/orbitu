@@ -1,31 +1,16 @@
 import { readdirSync } from 'node:fs'
 import { afterAll, describe, expect, it } from 'vitest'
 import { GET as exportRoute } from '@/app/api/account/export/route'
-import { POST as enterRoute } from '@/app/api/admin/enter/route'
 import { POST as rolesRoute } from '@/app/api/admin/roles/route'
 import { purgeOldAudit } from '@/modules/staff/audit'
-import type { Role } from '@/modules/staff/rules'
 import { getDb } from '@/platform/db'
 import { Member } from '../support/member'
+import { enter, staffer } from '../support/staffer'
 import { PASSWORD, totp } from '../support/person'
 
 const db = getDb()
 afterAll(() => db.$disconnect())
 
-type Staffer = Member & { uri: string }
-/** Conta com papéis e, se pedido, segundo fator ligado pelas rotas reais. */
-async function staffer(roles: Role[], { twoFactor = true } = {}) {
-  const person = (await Member.create()) as Staffer
-  if (twoFactor) {
-    const { data } = await person.auth('/two-factor/enable', { password: PASSWORD })
-    await person.auth('/two-factor/verify-totp', { code: totp(data.totpURI) })
-    person.uri = data.totpURI
-  }
-  await db.staffRole.createMany({ data: roles.map((role) => ({ userId: person.id, role })) })
-  return person
-}
-const enter = (who: Member, code: string) =>
-  who.send(enterRoute, '/api/admin/enter', { body: { code } })
 const change = (who: Member, body: object) => who.send(rolesRoute, '/api/admin/roles', { body })
 const entriesOf = (actorId: string) =>
   db.auditEntry.findMany({ where: { actorId }, orderBy: { createdAt: 'asc' } })

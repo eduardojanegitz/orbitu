@@ -31,11 +31,13 @@ export async function findCurrentUser(requestHeaders: Headers) {
         twoFactorEnabled: true,
         ageConfirmedAt: true,
         termsAcceptedAt: true,
+        suspendedAt: true,
       },
     }),
     db.account.findMany({ where: { userId }, select: { providerId: true } }),
   ])
-  if (!user) return null
+  // Suspender apaga as sessões; isto cobre uma que nascesse no mesmo instante.
+  if (!user || user.suspendedAt) return null
   const providers = accounts.map((account) => account.providerId)
   return {
     id: user.id,

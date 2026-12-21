@@ -52,6 +52,8 @@ model User {
   blocksReceived  Block[]       @relation("blocked")
   reportsMade     Report[]      @relation("reporter")
   reportsReceived Report[]      @relation("reported")
+  // Suspensa pela moderação: nenhuma sessão nova nasce enquanto houver data (ADR 0037).
+  suspendedAt     DateTime?     @map("suspended_at") @db.Timestamptz(3)
   staffRoles      StaffRole[]   @relation("holder")
 
   @@map("user")
@@ -241,18 +243,30 @@ enum ReportReason {
   @@map("report_reason")
 }
 
+enum ReportResolution {
+  NO_ACTION
+  ACCOUNT_SUSPENDED
+  ORBIT_ENDED
+  BLOCK_REMOVED
+
+  @@map("report_resolution")
+}
+
 // Sobrevive à exclusão das contas: sem quem denunciou e, de quem foi denunciado, só nome e e-mail.
 model Report {
-  id            String       @id @default(uuid()) @db.Uuid
-  reporterId    String?      @map("reporter_id")
-  reportedId    String?      @map("reported_id")
+  id            String            @id @default(uuid()) @db.Uuid
+  reporterId    String?           @map("reporter_id")
+  reportedId    String?           @map("reported_id")
   // Preenchidos só quando a conta denunciada é excluída.
-  reportedName  String?      @map("reported_name")
-  reportedEmail String?      @map("reported_email")
-  orbitId       String?      @map("orbit_id") @db.Uuid
+  reportedName  String?           @map("reported_name")
+  reportedEmail String?           @map("reported_email")
+  orbitId       String?           @map("orbit_id") @db.Uuid
   reason        ReportReason
   details       String?
-  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  // Analisada pela moderação. A denúncia sai 180 dias depois (ADR 0017).
+  resolvedAt    DateTime?         @map("resolved_at") @db.Timestamptz(3)
+  resolution    ReportResolution?
 
   reporter User?           @relation("reporter", fields: [reporterId], references: [id], onDelete: Restrict)
   reported User?           @relation("reported", fields: [reportedId], references: [id], onDelete: Restrict)
@@ -261,6 +275,7 @@ model Report {
 
   @@index([reporterId])
   @@index([reportedId])
+  @@index([resolvedAt])
   @@index([orbitId])
   @@map("report")
 }
