@@ -1,6 +1,6 @@
 # ADR 0035: Prova da Fase 04
 
-- **Status:** Proposta
+- **Status:** Aceita em 21/12/2026
 - **Data:** 2026-12-21
 - **Complementa:** [ADR 0029](0029-prova-da-fase-03.md), [ADR 0033](0033-velocidade-e-carregamento.md) e [plano da Fase 04](../planos/fase-04.md)
 
