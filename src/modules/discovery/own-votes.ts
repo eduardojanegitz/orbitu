@@ -11,15 +11,20 @@ type Filter = { season?: number; value?: VoteInput['value'] }
  */
 export async function getOwnVotes(
   { orbitId, slot }: OrbitAccess,
-  slug: string,
+  universeId: string,
   { season, value }: Filter = {},
 ) {
   const db = getDb()
   const [votes, matches] = await Promise.all([
     db.vote.findMany({
-      where: { orbitId, slot, value, item: { universe: { slug }, season } },
+      where: { orbitId, slot, value, item: { universeId, season } },
       select: { value: true, item: true },
-      orderBy: [{ item: { season: 'asc' } }, { item: { episode: 'asc' } }],
+      // Filmes não têm temporada: ficam na ordem de lançamento.
+      orderBy: [
+        { item: { season: 'asc' } },
+        { item: { episode: 'asc' } },
+        { item: { airDate: 'asc' } },
+      ],
     }),
     db.match.findMany({
       where: { orbitId, status: 'ACTIVE' },

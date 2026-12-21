@@ -11,6 +11,7 @@ export default async function PanelPage() {
   const sections = [
     ...(can(staff.roles, 'moderate') ? (['denuncias'] as const) : []),
     ...(can(staff.roles, 'accounts') ? (['contas'] as const) : []),
+    ...(can(staff.roles, 'catalog') ? (['catalogo'] as const) : []),
     ...(can(staff.roles, 'manageRoles') ? (['papeis'] as const) : []),
     'registro' as const,
   ]

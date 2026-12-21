@@ -166,8 +166,10 @@ test('o painel cabe em tela estreita, com texto ampliado e espaçado', async ({
   const { orbit } = await makePair(teo, browser)
   const { report, teoEmail, liaId } = await fileReport(orbit)
   const uri = await turnOnTwoFactor(teo)
-  for (const role of ['MODERATION', 'ADMINISTRATION']) await grantRole(teoEmail, role)
+  for (const role of ['MODERATION', 'ADMINISTRATION', 'EDITOR']) await grantRole(teoEmail, role)
   await enterPanel(teo, uri)
+  await teo.goto('/admin/catalogo')
+  const universe = await teo.getByRole('link', { name: /Série de teste/ }).getAttribute('href')
   const read = async (page: Page) => {
     const excerpts = page.getByRole('region', { name: 'Trechos da conversa' })
     await excerpts.getByLabel('Motivo').fill('conferir o que foi relatado')
@@ -182,6 +184,8 @@ test('o painel cabe em tela estreita, com texto ampliado e espaçado', async ({
     [`/admin/denuncias/${report}`, read],
     ['/admin/contas'],
     [`/admin/contas/${liaId}`],
+    ['/admin/catalogo'],
+    [universe!],
   ]
   for (const [mode, adjust] of Object.entries(ADJUST)) {
     for (const [path, act] of screens) {

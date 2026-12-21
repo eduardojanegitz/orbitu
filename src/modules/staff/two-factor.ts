@@ -9,7 +9,11 @@ import { audit } from './audit'
 export async function dropRolesWithoutTwoFactor(userId: string) {
   const db = getDb()
   await db.$transaction(async (tx) => {
-    const removed = await tx.staffRole.findMany({ where: { userId }, select: { role: true } })
+    const removed = await tx.staffRole.findMany({
+      where: { userId },
+      select: { role: true },
+      orderBy: { role: 'asc' },
+    })
     if (!removed.length) return
     await tx.staffRole.deleteMany({ where: { userId } })
     for (const { role } of removed)

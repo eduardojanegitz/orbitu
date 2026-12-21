@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { fileReport, grantRole } from '../support/staff'
 import { totp } from '../support/totp'
 import { expectAccessible, watchErrors } from './checks'
-import { turnOnTwoFactor } from './panel'
+import { enterPanel, turnOnTwoFactor } from './panel'
 import { button, heading, ip, link, makePair, otherDevice, register, signIn } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
@@ -157,4 +157,48 @@ test('moderação: fila, trechos com motivo, fim da órbita e suspensão', async
   await expect(page).toHaveURL(/\/entrar/)
   await signIn(page, teoEmail)
   await expect(page.getByText('Esta conta está suspensa.')).toBeVisible()
+})
+
+test('catálogo: universos, histórico e categorias, só para o Editor', async ({ page }) => {
+  test.slow()
+  const errors = watchErrors(page)
+  const email = await register(page)
+  const uri = await turnOnTwoFactor(page)
+  await grantRole(email, 'MODERATION')
+  await enterPanel(page, uri)
+  // Dentro do painel, a tela sem permissão é a de página inexistente.
+  await page.goto('/admin/catalogo')
+  await expect(heading(page, 'Esta página saiu de órbita')).toBeVisible()
+  await page.goto('/admin')
+  await expect(page.getByRole('link', { name: 'Catálogo' })).toHaveCount(0)
+
+  await grantRole(email, 'EDITOR')
+  await page.goto('/admin')
+  await link(page, 'Catálogo').first().click()
+  await expect(heading(page, 'Catálogo')).toBeVisible()
+  await expectAccessible(page)
+
+  // O universo de teste está publicado, com categoria, e mostra a última sincronização.
+  await page.getByRole('link', { name: /Série de teste/ }).click()
+  await expect(heading(page, 'Série de teste')).toBeVisible()
+  await expect(button(page, 'Ocultar')).toBeVisible()
+  await expect(page.getByLabel('Categoria')).toHaveValue(/.+/)
+  await link(page, 'Catálogo').first().click()
+
+  // Sem o token do TMDB neste ambiente, a busca diz o motivo em vez de falhar calada.
+  await page.getByLabel('Série', { exact: true }).check()
+  await page.getByLabel('Nome', { exact: true }).fill('qualquer')
+  await button(page, 'Buscar no TMDB').click()
+  await expect(page.getByText('O token do TMDB não está configurado neste ambiente.')).toBeVisible()
+
+  const name = `Clássicos ${crypto.randomUUID().slice(0, 6)}`
+  await page.getByLabel('Nova categoria').fill(name)
+  await button(page, 'Criar categoria').click()
+  await expect(page.getByText(name, { exact: true })).toBeVisible()
+  await button(page, `Subir ${name}`).click()
+  await expect(page.getByRole('status').getByText('Ordem atualizada.')).toBeVisible()
+  await page.goto('/admin/registro')
+  await expect(page.getByText('Categoria criada').first()).toBeVisible()
+  await expect(page.getByText('Categoria movida').first()).toBeVisible()
+  expect(errors).toEqual([expect.stringMatching(/status of 503/)])
 })

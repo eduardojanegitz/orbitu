@@ -17,6 +17,14 @@ export type AuditAction =
   | 'account.reactivate'
   | 'account.logout'
   | 'block.remove'
+  | 'catalog.add'
+  | 'catalog.sync'
+  | 'catalog.publish'
+  | 'catalog.hide'
+  | 'catalog.category'
+  | 'category.create'
+  | 'category.rename'
+  | 'category.move'
 
 type Entry = {
   actorId: string | null

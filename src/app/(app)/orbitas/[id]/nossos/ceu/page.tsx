@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { currentUniverse } from '@/modules/catalog/choice'
+import { UniversePicker } from '@/modules/catalog/ui/universe-picker'
 import { getMatches } from '@/modules/discovery/matches'
 import { RefreshOnReturn } from '@/modules/discovery/ui/refresh-on-return'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
@@ -20,12 +22,15 @@ export default async function SkyPage({
   searchParams,
 }: PageProps<'/orbitas/[id]/nossos/ceu'>) {
   const { access } = await requirePageOrbit((await params).id)
-  const [t, td, matches, planets] = await Promise.all([
+  const [t, td, universe, planets] = await Promise.all([
     getTranslations('sky'),
     getTranslations('discover'),
-    getMatches(access),
+    currentUniverse(access),
     getPlanets(access),
   ])
+  // O céu é de temporadas e episódios: só existe para séries.
+  const series = universe?.kind === 'TV_SERIES'
+  const matches = universe && series ? await getMatches(access, universe.id) : []
   const path = `/orbitas/${access.orbitId}`
   const { summary, seasons, season, ...sky } = buildSky(
     matches,
@@ -37,7 +42,19 @@ export default async function SkyPage({
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
         <OursViews path={`${path}/nossos`} view="sky" />
       </div>
-      {season === undefined ? (
+      {universe && (
+        <div className="justify-self-start">
+          <UniversePicker
+            orbitId={access.orbitId}
+            path={`${path}/nossos/ceu`}
+            current={universe.id}
+            choices={universe.choices}
+          />
+        </div>
+      )}
+      {universe && !series ? (
+        <p className="max-w-[52ch]">{t('onlySeries')}</p>
+      ) : season === undefined ? (
         <div className="empty">
           <RefreshOnReturn />
           <Duo className="duo" pose="wait" />

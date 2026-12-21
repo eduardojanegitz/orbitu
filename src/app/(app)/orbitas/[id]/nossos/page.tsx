@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { LinkPending } from '@/ui/link-pending'
 import { getTranslations } from 'next-intl/server'
+import { currentUniverse } from '@/modules/catalog/choice'
+import { UniversePicker } from '@/modules/catalog/ui/universe-picker'
 import { getFavorites } from '@/modules/discovery/favorites'
 import { getMatches, getNewMatches } from '@/modules/discovery/matches'
 import { FavoriteButton } from '@/modules/discovery/ui/favorite-button'
@@ -28,12 +30,13 @@ export default async function OursPage({
   searchParams,
 }: PageProps<'/orbitas/[id]/nossos'>) {
   const { user, access } = await requirePageOrbit((await params).id)
+  const universe = await currentUniverse(access)
   const [t, tp, ts, orbit, matches, favorites, fresh] = await Promise.all([
     getTranslations('discover'),
     getTranslations('planning'),
     getTranslations('surprise'),
     getOrbit(access),
-    getMatches(access),
+    getMatches(access, universe?.id),
     getFavorites(access),
     getNewMatches(access),
   ])
@@ -82,6 +85,16 @@ export default async function OursPage({
         <h1 className="text-(length:--text-heading)">{t('ours.title')}</h1>
         {matches.length > 0 && <OursViews path={`${path}/nossos`} view="list" />}
       </div>
+      {universe && (
+        <div className="justify-self-start">
+          <UniversePicker
+            orbitId={orbit.id}
+            path={`${path}/nossos`}
+            current={universe.id}
+            choices={universe.choices}
+          />
+        </div>
+      )}
       {matches.length > 0 && (
         <>
           <p>{t('ours.body')}</p>

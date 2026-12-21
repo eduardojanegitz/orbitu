@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
-import { getUniverse } from '@/modules/catalog/universes'
+import { currentUniverse } from '@/modules/catalog/choice'
+import { UniversePicker } from '@/modules/catalog/ui/universe-picker'
 import { getOwnVotes } from '@/modules/discovery/own-votes'
 import { SeasonFilter } from '@/modules/discovery/ui/season-filter'
 import { VoteList } from '@/modules/discovery/ui/vote-list'
@@ -18,11 +19,11 @@ export default async function VotesPage({
 }: PageProps<'/orbitas/[id]/votos'>) {
   const { user, access } = await requirePageOrbit((await params).id)
   const t = await getTranslations('discover')
-  const [orbit, universe] = await Promise.all([getOrbit(access), getUniverse('friends')])
+  const [orbit, universe] = await Promise.all([getOrbit(access), currentUniverse(access)])
   const seasons = universe?.seasons ?? []
   const asked = Number((await searchParams).temporada)
   const season = seasons.includes(asked) ? asked : undefined
-  const votes = await getOwnVotes(access, 'friends', { season })
+  const votes = universe ? await getOwnVotes(access, universe.id, { season }) : []
   const orbitPath = `/orbitas/${orbit.id}`
   const none = !votes.length && season === undefined
   return (
@@ -32,11 +33,19 @@ export default async function VotesPage({
       </Link>
       <h1 className="text-(length:--text-heading)">{t('votes.page')}</h1>
       <p>{t('votes.body')}</p>
-      {!none && (
-        <div className="justify-self-start">
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
+        {universe && (
+          <UniversePicker
+            orbitId={orbit.id}
+            path={`${orbitPath}/votos`}
+            current={universe.id}
+            choices={universe.choices}
+          />
+        )}
+        {!none && seasons.length > 0 && (
           <SeasonFilter path={`${orbitPath}/votos`} seasons={seasons} season={season} />
-        </div>
-      )}
+        )}
+      </div>
       {votes.length ? (
         <VoteList
           orbitId={orbit.id}

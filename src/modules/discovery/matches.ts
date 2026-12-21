@@ -27,9 +27,10 @@ const shared = {
  * Os matches da órbita, iguais para as duas pessoas. Os mais novos vêm primeiro, mas a hora não
  * sai daqui: ela diria quando alguém votou. Um match desfeito não diz quem o desfez.
  */
-export async function getMatches({ orbitId }: OrbitAccess) {
+export async function getMatches({ orbitId }: OrbitAccess, universeId?: string) {
   const rows = await getDb().match.findMany({
-    where: { orbitId },
+    // O universo é escolha de quem olha; a lista de cada universo é igual para os dois.
+    where: { orbitId, ...(universeId && { item: { universeId } }) },
     select: shared,
     orderBy: [{ activatedAt: 'desc' }, { id: 'asc' }],
   })

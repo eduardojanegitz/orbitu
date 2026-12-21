@@ -1,18 +1,31 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { POST as catalogRoute } from '@/app/api/cron/catalog/route'
-import { syncStale, syncUniverse, UNIVERSES } from '@/modules/catalog/sync'
+import { listPublished } from '@/modules/catalog/universes'
+import {
+  addUniverse,
+  MAX_ITEMS,
+  nextDue,
+  syncStale,
+  syncUniverse,
+  RESYNC_AFTER_DAYS,
+} from '@/modules/catalog/sync'
 import { tmdbClient } from '@/modules/catalog/tmdb'
 import { getDb } from '@/platform/db'
 import { testEnv } from '../support/test-env'
 
 const db = getDb()
 const TOKEN = 'token-ficticio-dos-testes'
-const ID = UNIVERSES.friends.tmdbId
-const FRIENDS = { universe: { slug: 'friends' } }
+// Números que nenhum outro teste usa: este arquivo apaga e recria só estes universos.
+const SERIES = 990001
+const COLLECTION = 990002
+const OURS = { externalId: { in: [String(SERIES), String(COLLECTION)] } }
+const SERIES_ITEMS = { universe: { externalId: String(SERIES) } }
+const DAY = 24 * 60 * 60 * 1000
 
 /**
- * Série fictícia, no formato das respostas do TMDB: nenhum texto aqui é de Friends.
- * Temporada 0 de especiais, duas temporadas, e um episódio sem tradução.
+ * Série e coleção fictícias, no formato das respostas do TMDB: nenhum texto aqui é real.
+ * A série tem temporada 0 de especiais, duas temporadas e um episódio sem tradução.
+ * A coleção tem três filmes, um deles sem título traduzido.
  */
 function fakeTmdb() {
   const episode = (season: number, number: number) => ({
@@ -25,6 +38,15 @@ function fakeTmdb() {
     runtime: 22,
     still_path: `/imagem-${season}-${number}.jpg`,
   })
+  const part = (id: number, title: string, original: string) => ({
+    id,
+    title,
+    original_title: original,
+    original_language: 'en',
+    overview: `Sinopse de ${title}`,
+    release_date: `200${id % 10}-05-01`,
+    backdrop_path: `/filme-${id}.jpg`,
+  })
   const state = {
     seasons: {
       0: [episode(0, 1)],
@@ -32,6 +54,12 @@ function fakeTmdb() {
       2: [episode(2, 1)],
     } as Record<number, ReturnType<typeof episode>[]>,
     untranslated: new Set(['2x1']),
+    parts: [
+      part(7003, 'O terceiro', 'The Third'),
+      part(7001, 'O primeiro', 'The First'),
+      part(7002, 'The Second', 'The Second'),
+    ],
+    episodes: 3,
     calls: [] as string[],
     tooMany: 0,
     status: 200,
@@ -47,13 +75,24 @@ function fakeTmdb() {
       return reply({}, 429, { 'retry-after': '0' })
     }
     if (state.status !== 200) return reply({ status_message: 'falhou' }, state.status)
-    if (path === `/tv/${ID}`)
+    if (path === `/tv/${SERIES}?language=pt-BR`)
       return reply({
-        id: ID,
+        id: SERIES,
+        name: 'Série de teste traduzida',
         original_name: 'Série de teste',
         original_language: 'en',
+        first_air_date: '1990-01-10',
+        number_of_episodes: state.episodes,
         seasons: Object.keys(state.seasons).map((n) => ({ season_number: Number(n) })),
       })
+    if (path === `/collection/${COLLECTION}?language=pt-BR`)
+      return reply({ id: COLLECTION, name: 'Coleção de teste', parts: state.parts })
+    const film = path.match(/^\/movie\/(\d+)\?language=en$/)
+    if (film) return reply({ id: Number(film[1]), overview: `Original ${film[1]}`, runtime: 100 })
+    if (path.startsWith('/search/tv?query=s%C3%A9rie%20de%20teste&'))
+      return reply({ results: [{ id: SERIES, name: 'Série de teste traduzida' }] })
+    if (path.startsWith('/search/collection?'))
+      return reply({ results: [{ id: COLLECTION, name: 'Coleção de teste' }] })
     const season = path.match(/^\/tv\/\d+\/season\/(\d+)\?language=en$/)
     if (season) return reply({ episodes: state.seasons[Number(season[1])] })
     const [, s, e] = path.match(/season\/(\d+)\/episode\/(\d+)\/translations$/)!
@@ -72,27 +111,26 @@ function fakeTmdb() {
   return { state, client: tmdbClient(TOKEN, fetcher as typeof fetch) }
 }
 
-const items = () =>
+const items = (externalId: number) =>
   db.item.findMany({
-    where: FRIENDS,
-    orderBy: [{ season: 'asc' }, { episode: 'asc' }],
+    where: { universe: { externalId: String(externalId) } },
+    orderBy: [{ season: 'asc' }, { episode: 'asc' }, { airDate: 'asc' }],
     include: { universe: true },
   })
+const series = async () => (await addUniverse('TV_SERIES', SERIES, fakeTmdb().client)).id
 
 beforeEach(async () => {
-  // Só o universo deste arquivo: outros testes criam os seus no mesmo banco.
-  await db.vote.deleteMany({ where: { item: FRIENDS } })
-  await db.match.deleteMany({ where: { item: FRIENDS } })
-  await db.item.deleteMany({ where: FRIENDS })
-  await db.universe.deleteMany({ where: { slug: 'friends' } })
+  await db.vote.deleteMany({ where: { item: { universe: OURS } } })
+  await db.match.deleteMany({ where: { item: { universe: OURS } } })
+  await db.item.deleteMany({ where: { universe: OURS } })
+  await db.universe.deleteMany({ where: OURS })
 })
 afterAll(() => db.$disconnect())
 
 describe('sincronização do catálogo', () => {
-  it('traz todos os episódios das temporadas, sem os especiais', async () => {
-    const { client } = fakeTmdb()
-    expect(await syncUniverse('friends', client)).toMatchObject({ created: 3, updated: 0 })
-    const saved = await items()
+  it('uma série chega oculta, com todos os episódios das temporadas e sem os especiais', async () => {
+    await series()
+    const saved = await items(SERIES)
     expect(saved.map((i) => [i.season, i.episode])).toEqual([
       [1, 1],
       [1, 2],
@@ -107,18 +145,61 @@ describe('sincronização do catálogo', () => {
       runtimeMinutes: 22,
       imagePath: '/imagem-1-1.jpg',
       universe: {
-        slug: 'friends',
+        slug: `tv-${SERIES}`,
+        kind: 'TV_SERIES',
         source: 'TMDB',
-        externalId: String(ID),
+        externalId: String(SERIES),
         originalTitle: 'Série de teste',
+        title: 'Série de teste traduzida',
+        publishedAt: null,
       },
     })
     expect(saved[0]!.airDate!.toISOString()).toBe('1990-01-11T00:00:00.000Z')
+    expect((await listPublished()).map(({ slug }) => slug)).not.toContain(`tv-${SERIES}`)
+  })
+
+  it('uma coleção traz os filmes em ordem de lançamento, sem temporada', async () => {
+    const { id } = await addUniverse('MOVIE_COLLECTION', COLLECTION, fakeTmdb().client)
+    const saved = await items(COLLECTION)
+    expect(saved.map((i) => [i.title, i.season, i.episode])).toEqual([
+      ['O primeiro', null, null],
+      [null, null, null], // sem tradução, fica vazio e a tela mostra o original
+      ['O terceiro', null, null],
+    ])
+    expect(saved[1]).toMatchObject({
+      originalTitle: 'The Second',
+      originalOverview: 'Original 7002',
+      runtimeMinutes: 100,
+      imagePath: '/filme-7002.jpg',
+    })
+    expect(await db.universe.findUnique({ where: { id } })).toMatchObject({
+      kind: 'MOVIE_COLLECTION',
+      slug: `collection-${COLLECTION}`,
+      originalTitle: 'Coleção de teste',
+    })
+  })
+
+  it('o mesmo universo não entra duas vezes', async () => {
+    await series()
+    await expect(addUniverse('TV_SERIES', SERIES, fakeTmdb().client)).rejects.toMatchObject({
+      code: 'ALREADY_IN_CATALOG',
+    })
+  })
+
+  it(`acima de ${MAX_ITEMS} itens, nada é gravado`, async () => {
+    const { state, client } = fakeTmdb()
+    state.episodes = MAX_ITEMS + 1
+    const { id } = await addUniverse('TV_SERIES', SERIES, client)
+    expect(await db.item.count({ where: SERIES_ITEMS })).toBe(0)
+    expect(await db.catalogSync.findFirst({ where: { universeId: id } })).toMatchObject({
+      status: 'FAILED',
+      errorCode: 'UNIVERSE_TOO_BIG',
+    })
   })
 
   it('sem tradução, guarda vazio em vez de inventar', async () => {
-    await syncUniverse('friends', fakeTmdb().client)
-    expect((await items())[2]).toMatchObject({
+    await series()
+    expect((await items(SERIES))[2]).toMatchObject({
       title: null,
       overview: null,
       originalTitle: 'Original 2x1',
@@ -126,48 +207,42 @@ describe('sincronização do catálogo', () => {
   })
 
   it('rodar de novo não cria nem altera nada; só o que mudou é atualizado', async () => {
+    const id = await series()
     const { state, client } = fakeTmdb()
-    await syncUniverse('friends', client)
-    const before = await items()
-    expect(await syncUniverse('friends', client)).toMatchObject({
-      created: 0,
-      updated: 0,
-      unchanged: 3,
-    })
-    expect((await items()).map((i) => i.updatedAt)).toEqual(before.map((i) => i.updatedAt))
+    const before = await items(SERIES)
+    expect(await syncUniverse(id, client)).toMatchObject({ created: 0, updated: 0, unchanged: 3 })
+    expect((await items(SERIES)).map((i) => i.updatedAt)).toEqual(before.map((i) => i.updatedAt))
 
     state.seasons[1]![1]!.overview = 'Sinopse original corrigida'
     state.seasons[2]!.push({ ...state.seasons[2]![0]!, id: 202, episode_number: 2 })
-    expect(await syncUniverse('friends', client)).toMatchObject({
-      created: 1,
-      updated: 1,
-      unchanged: 2,
-    })
-    expect(await db.item.count({ where: FRIENDS })).toBe(4)
-    expect(await db.universe.count({ where: { slug: 'friends' } })).toBe(1)
+    expect(await syncUniverse(id, client)).toMatchObject({ created: 1, updated: 1, unchanged: 2 })
+    expect(await db.item.count({ where: SERIES_ITEMS })).toBe(4)
   })
 
   it('duas sincronizações ao mesmo tempo não duplicam', async () => {
+    const id = await series()
+    await db.item.deleteMany({ where: SERIES_ITEMS })
     const { client } = fakeTmdb()
-    await Promise.all([syncUniverse('friends', client), syncUniverse('friends', client)])
-    expect(await db.item.count({ where: FRIENDS })).toBe(3)
+    await Promise.all([syncUniverse(id, client), syncUniverse(id, client)])
+    expect(await db.item.count({ where: SERIES_ITEMS })).toBe(3)
   })
 
   it('espera quando o TMDB pede calma', async () => {
     const { state, client } = fakeTmdb()
     state.tooMany = 2
-    expect(await syncUniverse('friends', client)).toMatchObject({ created: 3 })
+    await addUniverse('TV_SERIES', SERIES, client)
+    expect(await db.item.count({ where: SERIES_ITEMS })).toBe(3)
   })
 
   it('falha registrada, catálogo anterior intacto e sem o token no log', async () => {
+    const id = await series()
     const { state, client } = fakeTmdb()
-    await syncUniverse('friends', client)
     const log = vi.spyOn(console, 'error').mockImplementation(() => {})
     state.status = 401
-    await expect(syncUniverse('friends', client)).rejects.toMatchObject({ code: 401 })
-    expect(await db.item.count({ where: FRIENDS })).toBe(3)
+    await expect(syncUniverse(id, client)).rejects.toMatchObject({ code: 401 })
+    expect(await db.item.count({ where: SERIES_ITEMS })).toBe(3)
     const run = await db.catalogSync.findFirst({
-      where: { slug: 'friends' },
+      where: { universeId: id },
       orderBy: { startedAt: 'desc' },
     })
     expect(run).toMatchObject({ status: 'FAILED', errorKind: 'TmdbError', errorCode: '401' })
@@ -175,16 +250,27 @@ describe('sincronização do catálogo', () => {
     log.mockRestore()
   })
 
-  it('o cron só sincroniza o que passou do prazo', async () => {
-    const { state, client } = fakeTmdb()
+  it('o próximo a renovar é o nunca sincronizado, depois o mais antigo além do prazo', async () => {
+    const scope = OURS
+    const tv = await series()
+    const { client } = fakeTmdb()
+    const films = (await addUniverse('MOVIE_COLLECTION', COLLECTION, client)).id
+    expect(await nextDue(Date.now(), scope)).toBeNull()
+    const later = Date.now() + (RESYNC_AFTER_DAYS + 1) * DAY
+    const ago = (days: number) => ({ syncedAt: new Date(Date.now() - days * DAY) })
+    await db.universe.update({ where: { id: films }, data: ago(1) })
+    expect((await nextDue(later, scope))?.id).toBe(films)
+    await db.universe.update({ where: { id: tv }, data: ago(2) })
+    expect((await nextDue(later, scope))?.id).toBe(tv)
+    await db.universe.update({ where: { id: films }, data: { syncedAt: null } })
+    expect((await nextDue(Date.now(), scope))?.id).toBe(films)
+  })
+
+  it('o cron renova no máximo um universo por vez', async () => {
     expect(await syncStale(undefined)).toEqual({ skipped: 'NO_TOKEN' })
-    expect(await syncStale(client)).toMatchObject({ friends: { created: 3 } })
-    state.calls.length = 0
-    expect(await syncStale(client)).toEqual({})
-    expect(state.calls).toEqual([])
-    expect(await syncStale(client, Date.now() + 31 * 24 * 60 * 60 * 1000)).toMatchObject({
-      friends: { unchanged: 3 },
-    })
+    const { client } = fakeTmdb()
+    const result = await syncStale(client, Date.now() + 365 * DAY)
+    expect(Object.keys(result).length).toBeLessThanOrEqual(1)
   })
 
   it('a rota manual exige o segredo do cron e o token', async () => {

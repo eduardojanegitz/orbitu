@@ -18,6 +18,8 @@ export const PERMISSIONS = {
   /** Ver conta e encerrar sessões. A Moderação só alcança quem está numa denúncia. */
   accounts: ['MODERATION', 'ADMINISTRATION'],
   anyAccount: ['ADMINISTRATION'],
+  /** Universos do TMDB, sincronização, publicação e categorias (ADR 0038). */
+  catalog: ['EDITOR'],
 } as const satisfies Record<string, readonly Role[]>
 export type Permission = keyof typeof PERMISSIONS
 
@@ -49,6 +51,19 @@ export const resolveSchema = z.object({ resolution: z.enum(RESOLUTIONS), reason 
 export const suspendSchema = z.object({ suspended: z.boolean(), reason })
 export const unblockSchema = z.object({ blockedId: z.string().min(1).max(100), reason })
 export const findSchema = z.object({ email: z.string().trim().toLowerCase().pipe(z.email()) })
+
+export const KINDS = ['TV_SERIES', 'MOVIE_COLLECTION'] as const
+const name = z.string().trim().min(2).max(40)
+
+export const searchSchema = z.object({
+  kind: z.enum(KINDS),
+  query: z.string().trim().min(2).max(80),
+})
+export const addSchema = z.object({ kind: z.enum(KINDS), tmdbId: z.number().int().positive() })
+export const publishSchema = z.object({ published: z.boolean() })
+export const assignSchema = z.object({ categoryId: z.uuid().nullable() })
+export const categorySchema = z.object({ name })
+export const moveSchema = z.object({ direction: z.enum(['up', 'down']) })
 
 export const roleChangeSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email()),

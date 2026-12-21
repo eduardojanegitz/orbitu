@@ -198,7 +198,9 @@ it('desligar o segundo fator tira todos os papéis e fecha a porta na hora', asy
   expect(
     (await entriesOf(lia.id))
       .slice(-2)
-      .map(({ action, detail, targetId }) => [action, detail, targetId]),
+      .map(({ action, detail, targetId }) => [action, detail, targetId])
+      // As duas nascem na mesma transação, com a mesma hora: a ordem entre elas não importa.
+      .toSorted(([, a], [, b]) => String(a).localeCompare(String(b))),
   ).toEqual([
     ['role.revoke', 'ADMINISTRATION:twoFactorOff', lia.id],
     ['role.revoke', 'MODERATION:twoFactorOff', lia.id],

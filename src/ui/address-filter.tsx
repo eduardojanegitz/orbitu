@@ -10,10 +10,19 @@ type AddressFilterProps = {
   param: string
   value: string
   options: readonly { value: string; label: string }[]
+  /** Só quando cada opção já diz o que é, como "Temporada 2". */
+  hideLabel?: boolean
 }
 
 /** Fica no endereço, para o botão voltar e recarregar manterem a escolha. Vazio: sem filtro. */
-export function AddressFilter({ label, path, param, value, options }: AddressFilterProps) {
+export function AddressFilter({
+  label,
+  path,
+  param,
+  value,
+  options,
+  hideLabel,
+}: AddressFilterProps) {
   const router = useRouter()
   const [pending, start] = useTransition()
   // A escolha aparece na hora, antes de a lista chegar.
@@ -21,6 +30,7 @@ export function AddressFilter({ label, path, param, value, options }: AddressFil
   return (
     <SelectField
       label={label}
+      hideLabel={hideLabel}
       value={shown}
       busy={pending}
       onChange={({ target }) =>

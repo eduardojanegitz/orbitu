@@ -11,13 +11,16 @@ import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import type { VoteInput, VotesChoice } from './rules'
 
+/** Com menos itens, a Volta completa sairia em poucos votos, como numa coleção de 3 filmes. */
+export const FULL_ROUND_MIN = 20
+
 /**
  * Votou em toda a temporada do item, ou em todo o universo dele? Olha só os votos da própria
  * pessoa, e qualquer voto conta: nenhuma conquista premia curtir.
  */
 async function finishedBy(tx: Tx, { orbitId, slot }: OrbitAccess, itemId: string) {
   const [done] = await tx.$queryRaw<{ season: boolean | null; universe: boolean }[]>`
-    SELECT count(v.item_id) = count(*) AS universe,
+    SELECT count(v.item_id) = count(*) AND count(*) >= ${FULL_ROUND_MIN} AS universe,
       bool_and(v.item_id IS NOT NULL) FILTER (WHERE i.season = this.season) AS season
     FROM item this JOIN item i ON i.universe_id = this.universe_id
     LEFT JOIN vote v

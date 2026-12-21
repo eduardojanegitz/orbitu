@@ -27,11 +27,11 @@ type Row = {
  */
 export async function getDeck(
   { orbitId, userId, slot }: OrbitAccess,
-  slug: string,
+  universeId: string,
   season?: number,
 ) {
   const db = getDb()
-  const scope = Prisma.sql`u.slug = ${slug} ${
+  const scope = Prisma.sql`i.universe_id = ${universeId}::uuid ${
     season === undefined ? Prisma.empty : Prisma.sql`AND i.season = ${season}`
   }`
   const mine = Prisma.sql`v.orbit_id = ${orbitId}::uuid AND v.slot = ${slot}::slot AND v.item_id = i.id`
@@ -41,13 +41,13 @@ export async function getDeck(
         i.original_overview AS "originalOverview", i.original_language AS "originalLanguage",
         i.season, i.episode, extract(year FROM i.air_date)::int AS year,
         i.runtime_minutes AS minutes, i.image_path AS "imagePath"
-      FROM item i JOIN universe u ON u.id = i.universe_id
+      FROM item i
       WHERE ${scope} AND NOT EXISTS (SELECT 1 FROM vote v WHERE ${mine})
       ORDER BY md5(${`${userId}:${orbitId}:`} || i.id::text)
       LIMIT ${BATCH}`,
     db.$queryRaw<{ total: number; voted: number }[]>`
       SELECT count(*)::int AS total, count(v.item_id)::int AS voted
-      FROM item i JOIN universe u ON u.id = i.universe_id LEFT JOIN vote v ON ${mine}
+      FROM item i LEFT JOIN vote v ON ${mine}
       WHERE ${scope}`,
   ])
   return {

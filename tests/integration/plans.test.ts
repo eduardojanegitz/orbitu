@@ -175,8 +175,7 @@ describe('planos', () => {
 
 describe('match desfeito', () => {
   const planned = async () => (await getOwnVotes(asLia, (await slug())!))[0]!.planned
-  const slug = async () =>
-    (await db.item.findUnique({ where: { id: item }, include: { universe: true } }))?.universe.slug
+  const slug = async () => (await db.item.findUnique({ where: { id: item } }))?.universeId
 
   it('com plano, pede a segunda confirmação e desmarca', async () => {
     expect(await planned()).toBe(false)

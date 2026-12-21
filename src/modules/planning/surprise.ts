@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import type { z } from 'zod'
+import { currentUniverse } from '@/modules/catalog/choice'
 import { getMatches } from '@/modules/discovery/matches'
 import type { OrbitAccess } from '@/modules/orbits/access'
 import type { drawSchema } from './rules'
@@ -50,7 +51,8 @@ export async function drawMatch(
   access: OrbitAccess,
   { drawn, ...filter }: z.infer<typeof drawSchema>,
 ) {
-  const pool = eligible(await getMatches(access), filter)
+  const universe = await currentUniverse(access)
+  const pool = universe ? eligible(await getMatches(access, universe.id), filter) : []
   const result = drawFrom(pool, drawn)
   if (!result) return { count: 0, pick: null, wheel: [], restarted: false }
   const { id, title, titleLanguage, season, episode, image } = result.pick

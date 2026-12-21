@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import { getDb } from '@/platform/db'
-import { makeItems } from '../support/items'
+import { makeItems, publishUniverseOf } from '../support/items'
 import { linked, Member, people } from '../support/member'
 
 const db = getDb()
@@ -23,6 +23,10 @@ beforeEach(async () => {
   ;[lia, teo] = (await people(2)) as [Member, Member]
   orbit = await linked(lia, teo)
   ids = (await makeItems(7)).map(({ id }) => id)
+  // A roleta é do universo em que cada pessoa está.
+  const universeId = await publishUniverseOf(ids[0]!)
+  for (const who of [lia, teo])
+    expect((await who.orbit(orbit, 'universe', { body: { universeId } })).status).toBe(200)
   await db.item.updateMany({ where: { id: { in: ids.slice(0, 2) } }, data: { season: 3 } })
   for (const id of ids.slice(0, 5)) {
     await vote(lia, id, 'LIKE')

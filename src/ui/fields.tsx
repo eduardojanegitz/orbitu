@@ -46,17 +46,25 @@ type SelectFieldProps = Omit<ComponentProps<'select'>, 'id'> & {
   label: string
   /** A escolha já vale e o resultado está a caminho. */
   busy?: boolean
+  /** Só onde o valor mostrado já diz o que é, como o nome do universo no lugar do título. */
+  hideLabel?: boolean
 }
 
 /** Lista nativa, com o rótulo ao lado. */
-export function SelectField({ label, busy, ...props }: SelectFieldProps) {
+export function SelectField({ label, busy, hideLabel, ...props }: SelectFieldProps) {
   const id = useId()
   return (
     <div className="field flex max-w-full shrink-0 flex-wrap items-center gap-3">
-      <label htmlFor={id} className="wrap-normal">
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'wrap-normal'}>
         {label}
       </label>
-      <select id={id} aria-busy={busy || undefined} {...props} />
+      <select
+        id={id}
+        aria-busy={busy || undefined}
+        {...props}
+        // Opção longa não empurra a tela. Sem rótulo visível, a lista ocupa o espaço que recebe.
+        className={`max-w-full min-w-0 ${hideLabel ? 'w-full' : ''} ${props.className ?? ''}`}
+      />
       {busy && <span className="link-pending" data-pending aria-hidden="true" />}
     </div>
   )

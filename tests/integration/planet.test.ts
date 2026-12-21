@@ -1,3 +1,4 @@
+import { FULL_ROUND_MIN } from '@/modules/discovery/votes'
 import { readdirSync, readFileSync } from 'node:fs'
 import { afterAll, describe, expect, it } from 'vitest'
 import { GET as exportRoute } from '@/app/api/account/export/route'
@@ -98,14 +99,16 @@ describe('conquistas', () => {
 
   it('temporada e universo são de quem votou, com qualquer voto, e só dela', async () => {
     const { lia, teo, orbit } = await pair()
-    const items = await makeItems(5)
+    // A Volta completa pede um universo de pelo menos 20 itens (ADR 0038).
+    const items = await makeItems(FULL_ROUND_MIN)
     for (const [i, { id }] of items.entries())
       await db.item.update({ where: { id }, data: { season: i < 3 ? 1 : 2, episode: i + 1 } })
-    const values = ['DISLIKE', 'MAYBE', 'DISLIKE', 'MAYBE', 'DISLIKE']
     const earned = []
     for (const [i, { id }] of items.entries())
-      earned.push((await vote(teo, orbit, id, values[i])).earned)
-    expect(earned).toEqual([[], [], ['season'], [], ['universe']])
+      earned.push((await vote(teo, orbit, id, i % 2 ? 'MAYBE' : 'DISLIKE')).earned)
+    expect(earned[2]).toEqual(['season'])
+    expect(earned.at(-1)).toEqual(['universe'])
+    expect(earned.flat()).toHaveLength(2)
     expect(await keysOf(teo)).toEqual(['takeoff', 'season', 'universe'])
     // Os votos dele não completam nada para ela, nem para quem divide outra órbita com ele.
     const [eva] = (await people(1)) as [Member]
@@ -115,11 +118,14 @@ describe('conquistas', () => {
     expect(await keysOf(lia)).toEqual(['takeoff'])
   })
 
-  it('um universo sem temporadas, como filmes, só dá a Volta completa', async () => {
+  it('filmes não dão Temporada inteira; Volta completa só com 20 itens', async () => {
     const { lia, orbit } = await pair()
-    const items = await makeItems(2)
-    expect((await vote(lia, orbit, items[0]!.id, 'MAYBE')).earned).toEqual([])
-    expect((await vote(lia, orbit, items[1]!.id, 'MAYBE')).earned).toEqual(['universe'])
+    const few = await makeItems(3)
+    for (const { id } of few) expect((await vote(lia, orbit, id, 'MAYBE')).earned).toEqual([])
+    const many = await makeItems(FULL_ROUND_MIN)
+    const earned = []
+    for (const { id } of many) earned.push((await vote(lia, orbit, id, 'MAYBE')).earned)
+    expect(earned.flat()).toEqual(['universe'])
   })
 
   it('sem match, a resposta é igual seja qual for o voto da outra pessoa', async () => {
@@ -194,8 +200,7 @@ describe('planeta', () => {
 
   it('entra no arquivo da própria pessoa, nunca no da outra, e sai com a conta', async () => {
     const { lia, teo, orbit } = await pair()
-    const [item] = await makeItems(1)
-    await vote(teo, orbit, item!.id, 'MAYBE')
+    for (const { id } of await makeItems(FULL_ROUND_MIN)) await vote(teo, orbit, id, 'MAYBE')
     await change(teo, { surface: 'islands', color: 'coral' })
     const fileOf = async (who: Member) =>
       (await who.send(exportRoute, '/api/account/export', { method: 'GET' })).text

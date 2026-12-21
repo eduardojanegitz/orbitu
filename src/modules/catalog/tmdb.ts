@@ -5,9 +5,40 @@ const ATTEMPTS = 4
 
 const series = z.object({
   id: z.number(),
+  name: z.string(),
   original_name: z.string(),
   original_language: z.string(),
+  first_air_date: z.string().nullish(),
+  number_of_episodes: z.number().nullish(),
   seasons: z.array(z.object({ season_number: z.number() })),
+})
+const collection = z.object({
+  id: z.number(),
+  name: z.string(),
+  parts: z.array(
+    z.object({
+      id: z.number(),
+      title: z.string(),
+      original_title: z.string(),
+      original_language: z.string(),
+      overview: z.string().nullish(),
+      release_date: z.string().nullish(),
+      backdrop_path: z.string().nullish(),
+    }),
+  ),
+})
+const movie = z.object({
+  id: z.number(),
+  overview: z.string().nullish(),
+  runtime: z.number().nullish(),
+})
+const searchTv = z.object({
+  results: z.array(
+    z.object({ id: z.number(), name: z.string(), first_air_date: z.string().nullish() }),
+  ),
+})
+const searchCollection = z.object({
+  results: z.array(z.object({ id: z.number(), name: z.string() })),
 })
 const season = z.object({
   episodes: z.array(
@@ -34,6 +65,7 @@ const translations = z.object({
 })
 
 export type Episode = z.infer<typeof season>['episodes'][number]
+export type Part = z.infer<typeof collection>['parts'][number]
 export type Translation = { title?: string; overview?: string }
 
 export class TmdbError extends Error {
@@ -63,7 +95,22 @@ export function tmdbClient(token: string, fetcher: typeof fetch = fetch) {
     }
   }
   return {
-    series: (id: number) => get(`/tv/${id}`, series),
+    /** Em português: o nome traduzido vem em `name`, o original em `original_name`. */
+    series: (id: number) => get(`/tv/${id}?language=pt-BR`, series),
+    /** Os filmes da coleção, com título e sinopse em português quando existem. */
+    collection: (id: number) => get(`/collection/${id}?language=pt-BR`, collection),
+    /** No idioma original: sinopse para quando falta tradução, e duração. */
+    movie: (id: number, language: string) => get(`/movie/${id}?language=${language}`, movie),
+    searchTv: (query: string) =>
+      get(
+        `/search/tv?query=${encodeURIComponent(query)}&language=pt-BR&include_adult=false`,
+        searchTv,
+      ).then((r) => r.results),
+    searchCollection: (query: string) =>
+      get(
+        `/search/collection?query=${encodeURIComponent(query)}&language=pt-BR&include_adult=false`,
+        searchCollection,
+      ).then((r) => r.results),
     /** No idioma original: é o que aparece quando falta tradução. */
     season: (id: number, number: number, language: string) =>
       get(`/tv/${id}/season/${number}?language=${language}`, season).then((s) => s.episodes),

@@ -19,9 +19,7 @@ beforeAll(async () => {
   items = await makeItems(4)
   for (const [i, { id }] of items.entries())
     await db.item.update({ where: { id }, data: { season: i < 2 ? 1 : 2, episode: i } })
-  slug = (
-    await db.item.findUniqueOrThrow({ where: { id: items[0]!.id }, include: { universe: true } })
-  ).universe.slug
+  slug = (await db.item.findUniqueOrThrow({ where: { id: items[0]!.id } })).universeId
 }, 30_000)
 afterAll(() => db.$disconnect())
 

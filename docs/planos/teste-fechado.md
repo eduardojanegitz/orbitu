@@ -61,7 +61,7 @@ O endereço direto do Neon só deve ficar no terminal, pelo tempo do comando, e 
 1. `npm run check` passa e o responsável aprova a publicação.
 2. Migrations aplicadas no banco do teste, pelo seu computador, com a conexão direta.
 3. `/api/health` responde `ok`.
-4. Catálogo carregado pela rota protegida `/api/cron/catalog`.
+4. Catálogo carregado pela rota protegida `/api/cron/catalog`. Universo novo entra pelo painel, em Catálogo, com o papel de Editor: nasce oculto e só aparece depois de publicado.
 5. Uma conta Google **fora** da lista tenta entrar e é recusada. Se entrar, o teste não está fechado: pare.
 6. Duas contas suas fazem o caminho inteiro em dois celulares: convite, voto, match, plano, conversa, queda de rede e encerramento.
 7. `npm run backup` e `npm run backup:verify` funcionam com o banco do teste.

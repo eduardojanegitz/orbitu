@@ -99,13 +99,14 @@ for (const colorScheme of ['light', 'dark'] as const)
     await teo.goto('/voce')
     await expect(link(teo, /Seu planeta/)).not.toContainText('nova')
 
-    // Lia encontra as dela ao abrir Você, sem aviso em outra tela: duas por votar em tudo, e duas
-    // que nasceram do que Téo fez.
+    // Lia encontra as dela ao abrir Você, sem aviso em outra tela: uma por votar em tudo, e duas
+    // que nasceram do que Téo fez. A Volta completa não vem: o universo de teste tem menos de 20
+    // episódios (ADR 0038).
     await lia.goto(`/orbitas/${orbit}/nossos`)
     await expect(heading(lia, 'Nossos matches')).toBeVisible()
     await expect(lia.locator('dialog.moment')).toHaveCount(0)
     await lia.goto('/voce')
-    await expect(link(lia, /Seu planeta/)).toContainText('4 figurinhas novas')
+    await expect(link(lia, /Seu planeta/)).toContainText('3 figurinhas novas')
     await teo.goto(`/orbitas/${orbit}/nossos/ceu?temporada=1`)
     await expect(teo.locator('.sky-star')).toHaveCount(5)
     await shot('ceu', true)

@@ -3,7 +3,7 @@ import { getDeck } from '@/modules/discovery/deck'
 import { castVote } from '@/modules/discovery/votes'
 import { requireOrbitAccess, type OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
-import { makeItems } from '../support/items'
+import { makeItems, publishUniverseOf } from '../support/items'
 import { linked, Member, people } from '../support/member'
 
 const db = getDb()
@@ -15,11 +15,7 @@ beforeAll(async () => {
   asLia = await requireOrbitAccess(lia.id, orbit)
   asTeo = await requireOrbitAccess(teo.id, orbit)
   const items = await makeItems(40)
-  const item = await db.item.findUniqueOrThrow({
-    where: { id: items[0]!.id },
-    include: { universe: true },
-  })
-  slug = item.universe.slug
+  slug = (await db.item.findUniqueOrThrow({ where: { id: items[0]!.id } })).universeId
   for (const [i, { id }] of items.entries())
     await db.item.update({ where: { id }, data: { season: i < 10 ? 1 : 2, episode: i } })
 }, 30_000)
@@ -63,7 +59,12 @@ describe('baralho', () => {
   })
 
   it('a rota devolve só cards e contagem da própria pessoa', async () => {
+    const universeId = await publishUniverseOf(
+      slug && (await db.item.findFirstOrThrow({ where: { universeId: slug } })).id,
+    )
+    expect((await teo.orbit(asTeo.orbitId, 'universe', { body: { universeId } })).status).toBe(200)
     const reply = await teo.orbit(asTeo.orbitId, 'deck', { method: 'GET' })
+    expect(reply.data.total).toBe(40)
     expect(reply.status).toBe(200)
     expect(Object.keys(reply.data).sort()).toEqual(['cards', 'total', 'voted'])
     expect(reply.headers.get('cache-control')).toBe('private, no-store')

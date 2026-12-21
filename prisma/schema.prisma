@@ -186,14 +186,17 @@ model Orbit {
 
 // A chave com duas vagas impede uma terceira pessoa. A vaga A é de quem criou.
 model OrbitMember {
-  orbitId  String   @map("orbit_id") @db.Uuid
-  slot     Slot
-  userId   String   @map("user_id")
-  joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+  orbitId    String   @map("orbit_id") @db.Uuid
+  slot       Slot
+  userId     String   @map("user_id")
+  joinedAt   DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
   // Até onde a própria pessoa leu a conversa. A outra nunca recebe isto.
-  readSeq  Int      @default(0) @map("read_seq")
+  readSeq    Int      @default(0) @map("read_seq")
+  // O universo que a própria pessoa escolheu por último nesta órbita. A outra nunca recebe.
+  universeId String?  @map("universe_id") @db.Uuid
 
   orbit     Orbit      @relation(fields: [orbitId], references: [id], onDelete: Cascade)
+  universe  Universe?  @relation(fields: [universeId], references: [id], onDelete: SetNull)
   user      User       @relation(fields: [userId], references: [id], onDelete: Restrict)
   votes     Vote[]
   favorites Favorite[]
@@ -303,24 +306,44 @@ enum CatalogSource {
 
 enum UniverseKind {
   TV_SERIES
+  MOVIE_COLLECTION
 
   @@map("universe_kind")
 }
 
+// Grupo do seletor, como Séries e Filmes. O Editor cria, renomeia e ordena (ADR 0038).
+model Category {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  position  Int
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  universes Universe[]
+
+  @@map("category")
+}
+
 model Universe {
   id            String        @id @default(uuid()) @db.Uuid
-  // Nome estável usado no código, como "friends".
+  // Nome estável: "friends", ou o tipo e o id do TMDB, como "tv-1668".
   slug          String        @unique
   kind          UniverseKind
   source        CatalogSource
   externalId    String        @map("external_id")
   originalTitle String        @map("original_title")
+  // Nome em português, quando o TMDB tem.
+  title         String?
+  categoryId    String?       @map("category_id") @db.Uuid
+  // Só aparece para as pessoas depois de publicado no painel, e publicar exige sincronização.
+  publishedAt   DateTime?     @map("published_at") @db.Timestamptz(3)
   // Última sincronização completa. O TMDB pede renovação em até 6 meses.
   syncedAt      DateTime?     @map("synced_at") @db.Timestamptz(3)
   createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  items Item[]
-  syncs CatalogSync[]
+  category Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  items    Item[]
+  syncs    CatalogSync[]
+  chosenBy OrbitMember[]
 
   @@unique([source, externalId])
   @@map("universe")

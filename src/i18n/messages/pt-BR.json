@@ -45,7 +45,13 @@
     "ALREADY_RESOLVED": "Esta denúncia já foi resolvida.",
     "ORBIT_ALREADY_ENDED": "Esta órbita já foi encerrada.",
     "NOT_BLOCKED": "Este bloqueio já não existe.",
-    "NOTHING_TO_CHANGE": "A conta já está nessa situação."
+    "NOTHING_TO_CHANGE": "A conta já está nessa situação.",
+    "ALREADY_IN_CATALOG": "Este universo já está no catálogo.",
+    "UNIVERSE_TOO_BIG": "Este universo tem mais de 500 itens e não cabe numa sincronização.",
+    "NOT_READY": "Para publicar, o universo precisa estar sincronizado, ter itens e uma categoria.",
+    "CATEGORY_EXISTS": "Já existe uma categoria com esse nome.",
+    "SYNC_FAILED": "A sincronização falhou. O catálogo anterior continua valendo.",
+    "TMDB_NOT_CONFIGURED": "O token do TMDB não está configurado neste ambiente."
   },
   "meta": {
     "title": "Orbitu",
@@ -716,7 +722,7 @@
     "allSeasons": "Todas",
     "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
     "seeInvite": "Ver convite",
-    "tag": "Temporada {season}, episódio {episode}",
+    "tag": "{season, plural, =0 {Filme} other {Temporada {season}, episódio {episode}}}",
     "noOverview": "Este episódio não tem sinopse.",
     "original": "Texto original em {language}, ainda sem tradução.",
     "noImage": "Imagem indisponível",
@@ -798,7 +804,11 @@
     "favorite": {
       "label": "Favorito: {title}",
       "failed": "O favorito não foi salvo. Tente de novo."
-    }
+    },
+    "universe": "Universo",
+    "otherUniverses": "Outros",
+    "everySeason": "Todas as temporadas",
+    "seasonNumber": "Temporada {season}"
   },
   "planning": {
     "page": "Detalhes do match",
@@ -947,8 +957,8 @@
     "details": "Ver detalhes",
     "suggest": "Sugerir na conversa",
     "slice": {
-      "season": "T{season}",
-      "episode": "E{episode}"
+      "season": "{season, plural, =0 {Filme} other {T{season}}}",
+      "episode": "{episode, plural, =0 {} other {E{episode}}}"
     },
     "allPlanned": "Todos os matches já têm data. Para sortear, vocês precisam de mais um.",
     "empty": "A roleta gira com os matches de vocês, e ainda não há nenhum ativo.",
@@ -975,7 +985,8 @@
       "inactive": "Não está mais ativo"
     },
     "empty": "O céu ainda está vazio. Cada match de vocês acende uma estrela.",
-    "pokePlanet": "Cutucar o planeta {number} do horizonte"
+    "pokePlanet": "Cutucar o planeta {number} do horizonte",
+    "onlySeries": "O céu é feito de temporadas e episódios, por isso só existe para séries. Escolha uma série para ver o céu de vocês."
   },
   "planet": {
     "title": "Seu planeta",
@@ -1097,6 +1108,10 @@
       "contas": {
         "title": "Contas",
         "body": "Situação, sessões e bloqueios de uma conta."
+      },
+      "catalogo": {
+        "title": "Catálogo",
+        "body": "Universos do TMDB, sincronização, publicação e categorias."
       }
     },
     "people": {
@@ -1140,7 +1155,15 @@
         "account_suspend": "Conta suspensa",
         "account_reactivate": "Conta reativada",
         "account_logout": "Sessões encerradas",
-        "block_remove": "Bloqueio desfeito"
+        "block_remove": "Bloqueio desfeito",
+        "catalog_add": "Universo adicionado",
+        "catalog_sync": "Universo sincronizado",
+        "catalog_publish": "Universo publicado",
+        "catalog_hide": "Universo oculto",
+        "catalog_category": "Categoria do universo",
+        "category_create": "Categoria criada",
+        "category_rename": "Categoria renomeada",
+        "category_move": "Categoria movida"
       },
       "details": {
         "code": "código errado",
@@ -1148,7 +1171,14 @@
         "self": "o próprio papel",
         "unknown": "conta inexistente",
         "twoFactorOff": "segundo fator desligado",
-        "hasRole": "tem papel no painel"
+        "hasRole": "tem papel no painel",
+        "SUCCEEDED": "concluída",
+        "FAILED": "falhou",
+        "up": "para cima",
+        "down": "para baixo",
+        "none": "sem categoria",
+        "TV_SERIES": "série",
+        "MOVIE_COLLECTION": "coleção"
       }
     },
     "reasons": {
@@ -1255,6 +1285,70 @@
         "made": "Feita por esta conta",
         "received": "Contra esta conta"
       }
+    },
+    "catalog": {
+      "title": "Catálogo",
+      "body": "Um universo novo nasce oculto. Ele só aparece para as pessoas depois de sincronizado, com categoria e publicado.",
+      "universes": "Universos",
+      "empty": "Nenhum universo ainda.",
+      "kinds": {
+        "TV_SERIES": "Série",
+        "MOVIE_COLLECTION": "Coleção de filmes"
+      },
+      "published": "Publicado",
+      "hidden": "Oculto",
+      "neverSynced": "Nunca sincronizado",
+      "syncedAt": "Sincronizado em {date}",
+      "items": "{count, plural, =0 {nenhum item} one {# item} other {# itens}}",
+      "lastFailed": "A última sincronização falhou.",
+      "addTitle": "Adicionar do TMDB",
+      "kind": "Tipo",
+      "chooseKind": "Escolha série ou coleção.",
+      "query": "Nome",
+      "invalidQuery": "Digite pelo menos 2 letras.",
+      "search": "Buscar no TMDB",
+      "noResults": "Nada encontrado com esse nome.",
+      "alreadyAdded": "Já está no catálogo.",
+      "tooBig": "Tem mais de 500 itens: não cabe numa sincronização.",
+      "add": "Adicionar {name}",
+      "adding": "Adicionando e sincronizando. Pode levar até um minuto.",
+      "categories": "Categorias",
+      "categoriesBody": "A ordem aqui é a ordem do seletor de universo nas órbitas.",
+      "universeCount": "{count, plural, =0 {nenhum universo} one {# universo} other {# universos}}",
+      "newCategory": "Nova categoria",
+      "create": "Criar categoria",
+      "created": "Categoria criada.",
+      "renameLabel": "Nome de {name}",
+      "rename": "Renomear",
+      "renamed": "Categoria renomeada.",
+      "invalidName": "Use de 2 a 40 caracteres.",
+      "up": "Subir {name}",
+      "down": "Descer {name}",
+      "moved": "Ordem atualizada.",
+      "universe": {
+        "tmdb": "TMDB {id}",
+        "sync": "Sincronizar agora",
+        "synced": "Sincronização concluída.",
+        "publish": "Publicar",
+        "published": "Universo publicado.",
+        "hide": "Ocultar",
+        "hiddenDone": "Universo oculto.",
+        "notReady": "Para publicar, o universo precisa estar sincronizado, ter itens e uma categoria.",
+        "hideBody": "Ocultar tira o universo do seletor. Votos e matches dele continuam em Nossos.",
+        "history": "Sincronizações",
+        "noHistory": "Nenhuma sincronização ainda.",
+        "run": "{status} em {date}: {created} novos, {updated} atualizados, {unchanged} iguais",
+        "failedRun": "Falhou em {date} ({error})",
+        "status": {
+          "RUNNING": "Em andamento",
+          "SUCCEEDED": "Concluída",
+          "FAILED": "Falhou"
+        }
+      },
+      "category": "Categoria",
+      "noCategory": "Sem categoria",
+      "saveCategory": "Salvar categoria",
+      "categorySaved": "Categoria salva."
     }
   }
 }

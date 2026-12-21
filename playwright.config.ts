@@ -34,6 +34,8 @@ export default defineConfig({
         PUSH_TEST_PORT: String(FAKE_PORT),
         SCHEDULER_URL: `http://localhost:${FAKE_PORT}`,
         SCHEDULER_SECRET,
+        // Vazio vence o `.env` local: testes nunca chamam o TMDB de verdade.
+        TMDB_API_TOKEN: '',
       },
     },
   ],

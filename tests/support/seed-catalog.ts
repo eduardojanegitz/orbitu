@@ -12,6 +12,13 @@ export const EPISODES = [
   [2, 2, null],
 ] as const
 export const UNTRANSLATED = 'The Untranslated One'
+/** Uma coleção de filmes inventada, publicada em Filmes: o seletor de universo aparece sempre. */
+export const FILMS = [
+  'A volta do guarda-chuva',
+  'O guarda-chuva contra-ataca',
+  'O último guarda-chuva',
+]
+export const COLLECTION = 'Coleção de teste'
 
 /** Antes dos testes no navegador: o universo "friends" do banco de testes, sempre igual. */
 export default async function seedCatalog() {
@@ -22,9 +29,12 @@ export default async function seedCatalog() {
   await db.query(`DELETE FROM match WHERE item_id IN ${items}`)
   await db.query(`DELETE FROM item WHERE id IN ${items}`)
   await db.query(
-    `INSERT INTO universe (id, slug, kind, source, external_id, original_title)
-     VALUES (gen_random_uuid(), 'friends', 'TV_SERIES', 'TMDB', '1668', 'Série de teste')
-     ON CONFLICT (slug) DO UPDATE SET original_title = excluded.original_title`,
+    `INSERT INTO universe (id, slug, kind, source, external_id, original_title, synced_at,
+       published_at, category_id)
+     VALUES (gen_random_uuid(), 'friends', 'TV_SERIES', 'TMDB', '1668', 'Série de teste', now(),
+       now(), (SELECT id FROM category WHERE name = 'Séries'))
+     ON CONFLICT (slug) DO UPDATE SET original_title = excluded.original_title,
+       synced_at = now(), published_at = now(), category_id = excluded.category_id`,
   )
   for (const [season, episode, title] of EPISODES)
     await db.query(
@@ -42,6 +52,40 @@ export default async function seedCatalog() {
         episode,
         `/teste-${season}-${episode}.jpg`,
       ],
+    )
+  // Categorias criadas pelos testes do painel saem, e Séries volta a vir antes de Filmes.
+  await db.query(
+    `DELETE FROM category c WHERE name NOT IN ('Séries', 'Filmes')
+       AND NOT EXISTS (SELECT 1 FROM universe u WHERE u.category_id = c.id)`,
+  )
+  await db.query(
+    `UPDATE category SET position = CASE name WHEN 'Séries' THEN -2 ELSE -1 END
+     WHERE name IN ('Séries', 'Filmes')`,
+  )
+  // Universos publicados pelos testes de integração, no mesmo banco, saem do seletor.
+  await db.query(
+    `UPDATE universe SET published_at = NULL WHERE slug NOT IN ('friends', 'collection-teste')`,
+  )
+  const films = `(SELECT i.id FROM item i JOIN universe u ON u.id = i.universe_id WHERE u.slug = 'collection-teste')`
+  await db.query(`DELETE FROM vote WHERE item_id IN ${films}`)
+  await db.query(`DELETE FROM match WHERE item_id IN ${films}`)
+  await db.query(`DELETE FROM item WHERE id IN ${films}`)
+  await db.query(
+    `INSERT INTO universe (id, slug, kind, source, external_id, original_title, synced_at,
+       published_at, category_id)
+     VALUES (gen_random_uuid(), 'collection-teste', 'MOVIE_COLLECTION', 'TMDB', '999001', $1, now(),
+       now(), (SELECT id FROM category WHERE name = 'Filmes'))
+     ON CONFLICT (slug) DO UPDATE SET original_title = excluded.original_title,
+       synced_at = now(), published_at = now(), category_id = excluded.category_id`,
+    [COLLECTION],
+  )
+  for (const [i, title] of FILMS.entries())
+    await db.query(
+      `INSERT INTO item (id, universe_id, external_id, title, original_title, overview,
+         original_overview, original_language, air_date, runtime_minutes, image_path, updated_at)
+       SELECT gen_random_uuid(), id, $1, $2, $2, $3, $3, 'pt', $4, 100, $5, now()
+       FROM universe WHERE slug = 'collection-teste'`,
+      [`filme-${i}`, title, `Sinopse inventada: ${title}.`, `200${i}-06-01`, `/filme-${i}.jpg`],
     )
   await db.end()
 }

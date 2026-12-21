@@ -27,7 +27,7 @@ src/
   modules/
     identity/          conta, perfil, preferências, exclusão, exportação
     orbits/            órbitas, participantes, convites, bloqueio
-    catalog/           universos, itens, sincronização TMDB
+    catalog/           universos, categorias, itens, sincronização TMDB e escolha do universo
     discovery/         votos e matches
     planning/          planos, realizado e a lista Nossos
     planet/            planeta da pessoa e conquistas

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { FAKE_PORT } from '../support/fake-ably'
 import { allowExports } from '../support/limits'
+import { COLLECTION, FILMS } from '../support/seed-catalog'
 import { fakeSubscription, toggle } from './device'
 import {
   acceptInvite,
@@ -190,13 +191,26 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
           await prefer(teo, { [category]: false })
       },
     ],
-    // Votar em tudo acabou de dar a Téo duas conquistas, que Lia também não pode perceber.
+    // Votar em tudo acabou de dar a Téo uma conquista, que Lia também não pode perceber. A Volta
+    // completa não vem: o universo de teste tem menos de 20 episódios (ADR 0038).
     [
       'coloca no planeta o que ganhou por votar',
       async () => {
         await planet(teo, { key: 'season', worn: true })
-        await planet(teo, { key: 'universe', worn: true })
-        await planet(teo, { seen: ['takeoff', 'season', 'universe'] })
+        await planet(teo, { seen: ['takeoff', 'season'] })
+      },
+    ],
+    [
+      'troca de universo e volta',
+      async () => {
+        await teo.goto(`/orbitas/${orbit}/descobrir`)
+        const picker = teo.getByLabel('Universo')
+        await picker.selectOption({ label: COLLECTION })
+        // A ordem do baralho é sorteada: qualquer um dos filmes serve.
+        const film = teo.getByRole('heading', { name: new RegExp(FILMS.join('|')) }).first()
+        await expect(film).toBeVisible()
+        await picker.selectOption({ label: 'Série de teste' })
+        await expect(film).toBeHidden()
       },
     ],
     [

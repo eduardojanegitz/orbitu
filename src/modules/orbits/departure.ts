@@ -58,7 +58,14 @@ export async function exportOrbitData(userId: string) {
         createdAt: true,
         activatedAt: true,
         endedAt: true,
-        members: { select: { userId: true, joinedAt: true, user: { select: { name: true } } } },
+        members: {
+          select: {
+            userId: true,
+            joinedAt: true,
+            user: { select: { name: true } },
+            universe: { select: { slug: true, title: true, originalTitle: true } },
+          },
+        },
       },
       orderBy: { createdAt: 'asc' },
     }),
@@ -86,6 +93,11 @@ export async function exportOrbitData(userId: string) {
       return {
         ...orbit,
         joinedAt: me.joinedAt,
+        // Só o universo escolhido pela própria pessoa: o da outra é dela (ADR 0038).
+        chosenUniverse: me.universe && {
+          slug: me.universe.slug,
+          name: me.universe.title ?? me.universe.originalTitle,
+        },
         // Sem a outra pessoa: ainda não aceitou, ou excluiu a conta.
         otherPerson: other ? { name: other.user.name } : null,
       }
