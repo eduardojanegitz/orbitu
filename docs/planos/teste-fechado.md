@@ -91,6 +91,16 @@ O primeiro cria a cópia e apaga as de mais de 14 dias, prazo prometido na pági
 
 Para recuperar de verdade, crie um banco vazio, ponha o endereço direto dele em `RESTORE_DATABASE_URL`, no `.env.beta`, e rode `npm run backup:restore`. O comando recusa banco que já tenha tabelas. Depois, troque `DATABASE_URL` na Vercel. Quem excluiu a conta depois da cópia volta a existir: exclua de novo.
 
+## Painel
+
+O painel fica em `/admin`. Para entrar, a conta precisa de senha e segundo fator ligados, além de um papel. O primeiro administrador só se cria pelo terminal:
+
+```powershell
+npm run staff -- grant seu-email@exemplo.com ADMINISTRATION "primeiro administrador do teste"
+```
+
+Só mostra o que faria. Para fazer, repita com `--confirm`. A partir daí, os outros papéis se dão pela tela Papéis do painel. `npm run staff -- list` mostra quem tem papel. Desligar o segundo fator tira todos os papéis, de propósito: se perder o aplicativo autenticador, religue o segundo fator em Segurança e dê o papel de novo pelo terminal.
+
 ## Denúncias e bloqueios
 
 ```powershell

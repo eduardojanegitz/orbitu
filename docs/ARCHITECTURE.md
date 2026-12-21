@@ -32,7 +32,8 @@ src/
     planning/          planos, realizado e a lista Nossos
     planet/            planeta da pessoa e conquistas
     chat/              conversa, cards, reações, não lidas e trechos de denúncia
-    notifications/ moderation/    próximas entregas e fases
+    notifications/     avisos no aparelho
+    staff/             painel: papéis, entrada com segundo fator e registro (Fase 05)
   platform/            banco, outbox, limites, logs, e-mail, tempo real
   ui/                  design system e mascotes
   i18n/                textos da interface

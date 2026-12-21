@@ -3,6 +3,7 @@ import { exportVotes } from '@/modules/discovery/votes'
 import { exportDevices } from '@/modules/notifications/devices'
 import { exportOrbitData, KEEP_ENDED_DAYS } from '@/modules/orbits/departure'
 import { exportPlanet } from '@/modules/planet/planet'
+import { exportStaff } from '@/modules/staff/access'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
@@ -58,5 +59,6 @@ export async function exportAccount(userId: string) {
     ...(await exportVotes(userId)),
     ...(await exportConversations(userId)),
     ...(await exportDevices(userId)),
+    ...(await exportStaff(userId)),
   }
 }

@@ -1,6 +1,6 @@
 # Plano da Fase 05, Infinite Worlds
 
-> **Status:** proposta, à espera de aprovação. Cada publicação ainda pede autorização própria.
+> **Status:** aprovado em 21/12/2026, com as nove recomendações. Cada publicação ainda pede autorização própria.
 
 **Objetivo:** a dupla pode criar o próprio universo, e quem opera o Orbitu ganha um painel para cuidar do catálogo, das denúncias e da saúde do serviço sem enxergar o que é privado.
 

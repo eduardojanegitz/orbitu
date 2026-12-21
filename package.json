@@ -31,7 +31,8 @@
     "backup": "node scripts/ops/backup.mjs create",
     "backup:verify": "node scripts/ops/backup.mjs verify",
     "backup:restore": "node scripts/ops/backup.mjs restore",
-    "moderation": "node scripts/ops/moderation.mjs"
+    "moderation": "node scripts/ops/moderation.mjs",
+    "staff": "node scripts/ops/staff.mjs"
   },
   "dependencies": {
     "@ably/pubsub-device": "3.4.1",

@@ -145,3 +145,29 @@ describe('atendimento manual', () => {
     expect([await open(teo), await open(lia)]).toEqual([0, 1])
   })
 })
+
+describe('papéis pelo terminal', () => {
+  it('dá e tira só com confirmação e motivo, e registra sem autor', async () => {
+    const staff = (...args: string[]) => run('staff', args)
+    const roles = () => db.staffRole.count({ where: { userId: lia.id } })
+    const email = await emailOf(lia)
+    expect((await staff('grant', email, 'ADMINISTRATION')).code).toBe(1)
+    expect((await staff('grant', email, 'DONO', 'motivo bem explicado')).code).toBe(1)
+    const dry = await staff('grant', email, 'ADMINISTRATION', 'primeiro administrador')
+    expect(dry.text).toContain('Nada mudou')
+    expect(await roles()).toBe(0)
+    await staff('grant', email, 'ADMINISTRATION', 'primeiro administrador', '--confirm')
+    expect(await roles()).toBe(1)
+    expect((await staff('list')).text).toContain('ADMINISTRATION (segundo fator desligado')
+    await staff('revoke', email, 'ADMINISTRATION', 'teste terminado', '--confirm')
+    expect(await roles()).toBe(0)
+    const entries = await db.auditEntry.findMany({
+      where: { targetId: lia.id },
+      orderBy: { createdAt: 'asc' },
+    })
+    expect(entries.map(({ actorId, action, reason }) => [actorId, action, reason])).toEqual([
+      [null, 'role.grant', 'primeiro administrador'],
+      [null, 'role.revoke', 'teste terminado'],
+    ])
+  })
+})

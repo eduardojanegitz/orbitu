@@ -4,6 +4,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { APIError, createAuthMiddleware } from 'better-auth/api'
 import { twoFactor } from 'better-auth/plugins/two-factor'
 import { z } from 'zod'
+import { dropRolesWithoutTwoFactor } from '@/modules/staff/two-factor'
 import { runInBackground } from '@/platform/background'
 import { getDb } from '@/platform/db'
 import { readEnv } from '@/platform/env'
@@ -192,8 +193,11 @@ function createAuth() {
         if (!email) return
         if (ctx.path === '/change-password')
           runInBackground(sendAccountEmail('passwordChanged', email, '/recuperar-senha'))
-        if (ctx.path === '/two-factor/disable')
+        if (ctx.path === '/two-factor/disable') {
+          // Antes da resposta: o painel fecha no mesmo instante em que o segundo fator desliga.
+          await dropRolesWithoutTwoFactor(ctx.context.session!.user.id)
           runInBackground(sendAccountEmail('twoFactorOff', email, '/voce/seguranca'))
+        }
       }),
     },
   })

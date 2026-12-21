@@ -67,7 +67,7 @@ O GitHub só oferece varredura de segredos gratuita em repositórios públicos. 
 | Ver trechos denunciados | Quem denunciou | Não | Não | Moderador, com registro |
 | Gerenciar catálogo | Não | Não | Não | Editor |
 
-Os papéis administrativos detalhados serão aprovados antes da Fase 05.
+"Administrador" é qualquer papel do painel. A matriz por papel (Operação, Editor, Moderação e Administração) está no [plano da Fase 05](planos/fase-05.md), e a entrada, no [ADR 0036](adr/0036-papeis-e-entrada-do-painel.md): papel, senha e segundo fator, ou o painel responde 404. Toda ação, inclusive recusada, fica num registro só de acréscimo por um ano.
 
 ## Bloqueio e denúncia: limites atuais
 

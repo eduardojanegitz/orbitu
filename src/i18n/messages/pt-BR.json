@@ -37,7 +37,9 @@
     "EXCERPT_GONE": "Uma das mensagens escolhidas foi apagada. Recarregue a página e escolha de novo.",
     "PUSH_OFF": "Os avisos no aparelho estão desligados no momento.",
     "PUSH_UNSUPPORTED": "Este navegador usa um serviço de avisos que o Orbitu ainda não aceita.",
-    "PUSH_FAILED": "Não foi possível ativar os avisos neste aparelho. Tente de novo."
+    "PUSH_FAILED": "Não foi possível ativar os avisos neste aparelho. Tente de novo.",
+    "OWN_ROLE": "Ninguém muda os próprios papéis. Peça a outra pessoa da Administração.",
+    "UNKNOWN_ACCOUNT": "Não há conta com esse e-mail."
   },
   "meta": {
     "title": "Orbitu",
@@ -1036,6 +1038,83 @@
       "album": "Abrir o álbum",
       "close": "Continuar",
       "placed": "A peça está no seu planeta."
+    }
+  },
+  "staff": {
+    "title": "Painel",
+    "label": "Seções do painel",
+    "home": "Início",
+    "backToApp": "Voltar ao app",
+    "roles": {
+      "OPERATIONS": "Operação",
+      "EDITOR": "Editor",
+      "MODERATION": "Moderação",
+      "ADMINISTRATION": "Administração"
+    },
+    "entry": {
+      "title": "Confirme que é você",
+      "body": "Digite o código do seu aplicativo autenticador. A entrada vale por 12 horas nesta sessão.",
+      "submit": "Entrar no painel",
+      "busy": "Conferindo"
+    },
+    "start": {
+      "yourRoles": "Seus papéis: {roles}.",
+      "privacy": "O painel não mostra votos, favoritos, Talvez, conversas, planetas nem universos das órbitas.",
+      "audited": "Cada ação aqui fica registrada, com o seu nome, inclusive as recusadas.",
+      "sections": "O que você pode fazer"
+    },
+    "sections": {
+      "papeis": {
+        "title": "Papéis",
+        "body": "Quem opera o Orbitu e o que cada pessoa pode fazer."
+      },
+      "registro": {
+        "title": "Registro",
+        "body": "Tudo o que foi feito no painel, do mais recente ao mais antigo."
+      }
+    },
+    "people": {
+      "title": "Papéis",
+      "body": "Ninguém muda os próprios papéis. Quem não tem segundo fator ligado ainda não consegue entrar, e desligar o segundo fator tira todos os papéis.",
+      "empty": "Ninguém tem papel ainda.",
+      "noTwoFactor": "Segundo fator desligado: ainda não entra",
+      "change": "Dar ou tirar um papel",
+      "email": "E-mail da conta",
+      "role": "Papel",
+      "what": "O que fazer",
+      "grant": "Dar o papel",
+      "revoke": "Tirar o papel",
+      "reason": "Motivo",
+      "reasonHint": "Fica no registro. Entre 10 e 300 letras.",
+      "invalidEmail": "Digite um e-mail válido.",
+      "invalidReason": "Escreva o motivo, com pelo menos 10 letras.",
+      "submit": "Registrar mudança",
+      "busy": "Registrando",
+      "done": "Mudança registrada.",
+      "chooseWhat": "Escolha dar ou tirar o papel."
+    },
+    "audit": {
+      "title": "Registro",
+      "whole": "Todas as ações do painel. Os mais recentes primeiro, até {limit}.",
+      "own": "Suas ações no painel. Os mais recentes primeiro, até {limit}.",
+      "empty": "Nada registrado ainda.",
+      "fromTerminal": "Terminal",
+      "refused": "Recusado",
+      "on": "sobre {target}",
+      "reason": "Motivo: {reason}",
+      "actions": {
+        "panel_enter": "Entrada no painel",
+        "panel_denied": "Acesso a uma área sem permissão",
+        "role_grant": "Papel dado",
+        "role_revoke": "Papel retirado"
+      },
+      "details": {
+        "code": "código errado",
+        "limit": "tentativas demais",
+        "self": "o próprio papel",
+        "unknown": "conta inexistente",
+        "twoFactorOff": "segundo fator desligado"
+      }
     }
   }
 }

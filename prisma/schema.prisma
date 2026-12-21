@@ -52,6 +52,7 @@ model User {
   blocksReceived  Block[]       @relation("blocked")
   reportsMade     Report[]      @relation("reporter")
   reportsReceived Report[]      @relation("reported")
+  staffRoles      StaffRole[]   @relation("holder")
 
   @@map("user")
 }
@@ -67,7 +68,8 @@ model Session {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  push PushSubscription?
+  push       PushSubscription?
+  staffEntry StaffEntry?
 
   @@index([userId])
   @@map("session")
@@ -593,6 +595,64 @@ model PushSubscription {
   session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 
   @@map("push_subscription")
+}
+
+// --- staff: o painel de quem opera o Orbitu (ADR 0036). Nunca lê votos nem conversas.
+
+enum Role {
+  OPERATIONS
+  EDITOR
+  MODERATION
+  ADMINISTRATION
+
+  @@map("staff_role_name")
+}
+
+// Papéis somáveis. Ninguém dá papel a si mesmo; o primeiro vem de `scripts/ops/staff.mjs`.
+model StaffRole {
+  userId    String   @map("user_id")
+  role      Role
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  holder User @relation("holder", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@map("staff_role")
+}
+
+// O código do autenticador vale 12 horas, só nesta sessão: sair ou encerrar a sessão o apaga.
+model StaffEntry {
+  sessionId  String   @id @map("session_id")
+  verifiedAt DateTime @map("verified_at") @db.Timestamptz(3)
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("staff_entry")
+}
+
+enum AuditOutcome {
+  DONE
+  REFUSED
+
+  @@map("audit_outcome")
+}
+
+// Só acréscimo: o banco recusa alterar e só apaga o que passou de um ano. Sem chave estrangeira,
+// para sobreviver à exclusão de quem agiu. Guarda identificadores, nunca o texto lido.
+model AuditEntry {
+  id        String       @id @default(uuid()) @db.Uuid
+  // Vazio quando a ação veio do terminal, por `scripts/ops`.
+  actorId   String?      @map("actor_id")
+  action    String
+  targetId  String?      @map("target_id")
+  detail    String?
+  reason    String?
+  outcome   AuditOutcome
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+  @@map("audit_entry")
 }
 
 // --- platform
