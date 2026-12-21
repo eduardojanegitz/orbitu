@@ -11,9 +11,10 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from 'pg'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { getDb } from '@/platform/db'
 import { linked, Member, people } from '../support/member'
+import { backgroundDone } from '../support/background'
 import { testEnv } from '../support/test-env'
 
 const db = getDb()
@@ -172,5 +173,37 @@ describe('papéis pelo terminal', () => {
       [null, 'role.grant', 'primeiro administrador'],
       [null, 'role.revoke', 'teste terminado'],
     ])
+  })
+
+  it('link de senha: só para quem tem papel, só no terminal, uma vez', async () => {
+    const staff = (...args: string[]) => run('staff', args)
+    const email = await emailOf(lia)
+    // Como quem entra só com Google: sem senha.
+    await db.account.deleteMany({ where: { userId: lia.id, providerId: 'credential' } })
+    const why = 'entrar no painel do teste'
+    expect((await staff('password-link', email, why, '--confirm')).code).toBe(1)
+    await staff('grant', email, 'ADMINISTRATION', 'primeiro administrador', '--confirm')
+    expect((await staff('password-link', email)).code).toBe(1)
+    const dry = await staff('password-link', email, why)
+    expect(dry.text).toContain('Nada mudou')
+    expect(dry.text).not.toMatch(/token=/)
+    const { text } = await staff('password-link', email, why, '--confirm')
+    const token = text.match(/redefinir-senha#token=([A-Za-z0-9]{24})/)![1]!
+    // O banco guarda só o resumo do código.
+    expect(await db.verification.count({ where: { identifier: { contains: token } } })).toBe(0)
+
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const PASS = 'senha nova criada pelo link'
+    expect((await lia.auth('/reset-password', { token, newPassword: PASS })).status).toBe(200)
+    expect((await lia.auth('/reset-password', { token, newPassword: PASS })).status).toBe(400)
+    expect((await lia.signIn(PASS)).status).toBe(200)
+    await backgroundDone()
+    log.mockRestore()
+    expect(
+      await db.auditEntry.findFirst({
+        where: { targetId: lia.id, action: 'account.password-link' },
+      }),
+    ).toMatchObject({ actorId: null, reason: why })
+    await staff('revoke', email, 'ADMINISTRATION', 'teste terminado', '--confirm')
   })
 })

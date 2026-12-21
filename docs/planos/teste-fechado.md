@@ -99,7 +99,15 @@ O painel fica em `/admin`. Para entrar, a conta precisa de senha e segundo fator
 npm run staff -- grant seu-email@exemplo.com ADMINISTRATION "primeiro administrador do teste"
 ```
 
-Só mostra o que faria. Para fazer, repita com `--confirm`. A partir daí, os outros papéis se dão pela tela Papéis do painel. `npm run staff -- list` mostra quem tem papel. Desligar o segundo fator tira todos os papéis, de propósito: se perder o aplicativo autenticador, religue o segundo fator em Segurança e dê o papel de novo pelo terminal.
+Só mostra o que faria. Para fazer, repita com `--confirm`.
+
+Quem entra só com Google não tem senha, e o site não envia o e-mail que a criaria. Para quem já tem papel, o terminal mostra o link de "Criar senha nova", válido por uma hora e uma vez:
+
+```powershell
+npm run staff -- password-link seu-email@exemplo.com "criar a senha do painel" --confirm
+```
+
+Abra o link, crie a senha, entre de novo e ligue o segundo fator em Você, Segurança. Não mande o link a ninguém. A partir daí, os outros papéis se dão pela tela Papéis do painel. `npm run staff -- list` mostra quem tem papel. Desligar o segundo fator tira todos os papéis, de propósito: se perder o aplicativo autenticador, religue o segundo fator em Segurança e dê o papel de novo pelo terminal.
 
 ## Denúncias e bloqueios
 
