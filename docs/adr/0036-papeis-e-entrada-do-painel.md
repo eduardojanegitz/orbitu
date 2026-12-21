@@ -1,6 +1,6 @@
 # ADR 0036: Papéis e entrada do painel
 
-- **Status:** Proposta
+- **Status:** Aceita em 21/12/2026
 - **Data:** 2026-12-21
 - **Complementa:** [plano da Fase 05](../planos/fase-05.md), decisões 1 a 3, e [ADR 0013](0013-regras-da-conta.md)
 

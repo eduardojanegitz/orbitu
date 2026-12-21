@@ -39,4 +39,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0033 | [Velocidade e carregamento](0033-velocidade-e-carregamento.md) | Aceita em 20/12/2026 |
 | 0034 | [Sons e segredos](0034-sons-e-segredos.md) | Aceita em 20/12/2026 |
 | 0035 | [Prova da Fase 04](0035-prova-da-fase-04.md) | Aceita em 21/12/2026 |
-| 0036 | [Papéis e entrada do painel](0036-papeis-e-entrada-do-painel.md) | Proposta |
+| 0036 | [Papéis e entrada do painel](0036-papeis-e-entrada-do-painel.md) | Aceita |
