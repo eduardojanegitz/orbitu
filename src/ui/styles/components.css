@@ -1977,3 +1977,115 @@
     outline-offset: 3px;
   }
 }
+
+/* Painel: métricas e saúde (ADR 0040). */
+.metric-figure {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-under);
+  border-radius: var(--radius-card);
+}
+
+.metric-scroll {
+  /* Os textos só para leitor de tela são absolutos: sem isto, escapariam da rolagem. */
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-block: 2px solid var(--color-under);
+}
+
+.metric-scroll:focus-visible {
+  outline: 3px solid var(--color-line);
+  outline-offset: 3px;
+}
+
+.metric-table {
+  border-collapse: collapse;
+  min-inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-table th,
+.metric-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.metric-table thead th {
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.metric-table th:first-child {
+  /* Ao rolar no celular, o nome da linha fica à vista. */
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--color-bg);
+  text-align: start;
+}
+
+.metric-table tbody th {
+  white-space: normal;
+  min-inline-size: 11em;
+}
+
+.metric-table tbody tr + tr > * {
+  border-block-start: 1px solid var(--color-under);
+}
+
+.health-card {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-under);
+  border-radius: var(--radius-card);
+}
+
+.health-card[data-state='alert'] {
+  border-color: var(--color-danger);
+}
+
+.health-state {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.875em;
+  font-weight: 700;
+  background: var(--color-success-surface);
+  color: var(--color-success);
+}
+
+[data-state='alert'] .health-state,
+[data-alert] .health-state {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+[data-state='off'] .health-state {
+  background: transparent;
+  color: var(--color-text-muted);
+  box-shadow: inset 0 0 0 2px var(--color-under);
+}
+
+.usage-bar {
+  display: block;
+  block-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-under);
+  overflow: hidden;
+}
+
+.usage-bar > span {
+  display: block;
+  block-size: 100%;
+  background: var(--color-success);
+}
+
+[data-alert] .usage-bar > span {
+  background: var(--color-danger);
+}

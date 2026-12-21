@@ -6,6 +6,7 @@ import messages from '@/i18n/messages/pt-BR.json'
 import { getDb } from '@/platform/db'
 import { readEnv } from '@/platform/env'
 import { isPushOn, sendPush } from '@/platform/push'
+import { countUsage } from '@/platform/usage'
 
 type Tx = Prisma.TransactionClient
 type Notice =
@@ -78,7 +79,10 @@ export async function deliver(orbitId: string, notice: Notice) {
       return result
     }),
   )
+  const failures = results.filter((result) => typeof result === 'object')
+  await countUsage('PUSH_SENT', results.filter((result) => result === 'sent').length)
+  await countUsage('PUSH_FAILED', failures.length)
   // Sem nova tentativa: um aviso repetido incomoda mais do que um perdido, e o contador continua.
-  const failed = results.find((result) => typeof result === 'object')
+  const failed = failures[0]
   if (failed) throw Object.assign(new Error('push'), failed)
 }

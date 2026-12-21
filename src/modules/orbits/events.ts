@@ -1,6 +1,7 @@
 import type { Prisma } from '@/generated/prisma/client'
 import { getDb } from '@/platform/db'
 import { channelOf, isRealtimeOn, publishNotice } from '@/platform/realtime'
+import { countUsage } from '@/platform/usage'
 
 type Tx = Prisma.TransactionClient
 
@@ -37,7 +38,13 @@ export async function publishPending(orbitId: string) {
   })
   const last = pending.at(-1)
   if (!last) return
-  await publishNotice(channelOf(orbitId), last.id)
+  try {
+    await publishNotice(channelOf(orbitId), last.id)
+  } catch (error) {
+    await countUsage('LIVE_FAILED')
+    throw error
+  }
+  await countUsage('LIVE_SENT')
   await db.outboxEvent.updateMany({
     where: { id: { in: pending.map(({ id }) => id) } },
     data: { publishedAt: new Date() },

@@ -205,6 +205,8 @@ test('o painel cabe em tela estreita, com texto ampliado e espaçado', async ({
     [`/admin/contas/${liaId}`],
     ['/admin/catalogo'],
     [universe!],
+    ['/admin/metricas'],
+    ['/admin/saude'],
   ]
   for (const [mode, adjust] of Object.entries(ADJUST)) {
     for (const [path, act] of screens) {

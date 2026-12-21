@@ -1,10 +1,21 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { readEnv } from './env'
+import { countUsage } from './usage'
 
 export type Email = { to: string; subject: string; text: string; html: string }
 
 export async function sendEmail(email: Email) {
+  try {
+    await deliver(email)
+  } catch (error) {
+    await countUsage('EMAIL_FAILED')
+    throw error
+  }
+  await countUsage('EMAIL_SENT')
+}
+
+async function deliver(email: Email) {
   const env = readEnv()
   if (env.EMAIL_TRANSPORT === 'capture') {
     await mkdir(env.MAIL_DIR, { recursive: true })

@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { getDb } from './db'
 import { readEnv } from './env'
+import { countUsage } from './usage'
 
 export type Limit = { name: string; max: number; windowSeconds: number }
 
@@ -19,7 +20,9 @@ export async function consumeLimit({ name, max, windowSeconds }: Limit, subject:
     RETURNING count`
   // Limpeza oportunista: cada janela nova remove as vencidas.
   if (row!.count === 1) await db.$executeRaw`DELETE FROM attempt_limit WHERE reset_at < now()`
-  return row!.count <= max
+  if (row!.count <= max) return true
+  await countUsage('LIMIT_REFUSED')
+  return false
 }
 
 export const purgeExpiredLimits = async () =>

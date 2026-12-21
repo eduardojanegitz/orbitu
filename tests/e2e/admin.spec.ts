@@ -7,7 +7,7 @@ import { button, heading, ip, link, makePair, otherDevice, register, signIn } fr
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
-const SCREENS = ['/admin', '/admin/papeis', '/admin/registro']
+const SCREENS = ['/admin', '/admin/papeis', '/admin/registro', '/admin/metricas', '/admin/saude']
 
 test('sem papel ou sem segundo fator, o painel não existe', async ({ page }) => {
   const email = await register(page)
@@ -201,4 +201,33 @@ test('catálogo: universos, histórico e categorias, só para o Editor', async (
   await expect(page.getByText('Categoria criada').first()).toBeVisible()
   await expect(page.getByText('Categoria movida').first()).toBeVisible()
   expect(errors).toEqual([expect.stringMatching(/status of 503/)])
+})
+
+test('operação vê métricas e saúde, só em números da plataforma', async ({ page }) => {
+  const errors = watchErrors(page)
+  const email = await register(page)
+  const uri = await turnOnTwoFactor(page)
+  await grantRole(email, 'OPERATIONS')
+  await enterPanel(page, uri)
+  const sections = page.getByRole('navigation', { name: 'Seções do painel' })
+  await expect(sections).not.toContainText('Denúncias')
+
+  await sections.getByRole('link', { name: 'Métricas' }).click()
+  await expect(heading(page, 'Métricas')).toBeVisible()
+  const weekly = page.getByRole('region', { name: 'Contagens das últimas 8 semanas fechadas' })
+  await expect(weekly.getByRole('rowheader', { name: 'Contas criadas' })).toBeVisible()
+  await expect(weekly.getByRole('columnheader', { name: /^Semana de/ })).toHaveCount(8)
+  await expect(page.getByRole('heading', { name: 'Conquistas' })).toBeVisible()
+  await expect(page.getByText('Volta completa')).toBeVisible()
+  await expect(page.getByText(email)).toHaveCount(0)
+  await expectAccessible(page)
+
+  await sections.getByRole('link', { name: 'Saúde' }).click()
+  await expect(heading(page, 'Saúde')).toBeVisible()
+  // O servidor dos testes tem um agendador de mentira; no site, ainda não há.
+  const reminders = page.getByRole('listitem').filter({ hasText: 'Lembretes' })
+  await expect(reminders).toContainText(/Funcionando|Desligado/)
+  await expect(page.getByText('Espaço do banco (Neon, 0,5 GB)')).toBeVisible()
+  await expectAccessible(page)
+  expect(errors).toEqual([])
 })

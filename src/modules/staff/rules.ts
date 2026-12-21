@@ -20,6 +20,8 @@ export const PERMISSIONS = {
   anyAccount: ['ADMINISTRATION'],
   /** Universos do TMDB, sincronização, publicação e categorias (ADR 0038). */
   catalog: ['EDITOR'],
+  /** Números agregados, saúde e consumo, sem pessoa nenhuma (ADR 0040). */
+  metrics: ROLES,
 } as const satisfies Record<string, readonly Role[]>
 export type Permission = keyof typeof PERMISSIONS
 

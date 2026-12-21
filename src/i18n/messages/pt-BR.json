@@ -1121,6 +1121,14 @@
       "catalogo": {
         "title": "Catálogo",
         "body": "Universos do TMDB, sincronização, publicação e categorias."
+      },
+      "metricas": {
+        "title": "Métricas",
+        "body": "Uso por semana e conquistas, só em números da plataforma inteira."
+      },
+      "saude": {
+        "title": "Saúde",
+        "body": "Como estão as integrações e quanto dos planos gratuitos já foi usado."
       }
     },
     "people": {
@@ -1360,6 +1368,93 @@
       "noCategory": "Sem categoria",
       "saveCategory": "Salvar categoria",
       "categorySaved": "Categoria salva."
+    },
+    "metrics": {
+      "title": "Métricas",
+      "body": "Contagens da plataforma inteira, por semana fechada. Nenhum número vem de votos ou favoritos, e nenhum aponta para uma pessoa.",
+      "small": "menos de 10",
+      "smallShort": "< 10",
+      "smallHint": "“< 10” quer dizer menos de 10, zero incluído. A semana em andamento só entra quando fechar.",
+      "now": "Agora",
+      "accounts": "Contas ativas",
+      "orbits": "Órbitas ativas",
+      "about": "cerca de {count, number}",
+      "nowHint": "Arredondados para a dezena.",
+      "weekly": "Por semana",
+      "weeklyLabel": "Contagens das últimas 8 semanas fechadas",
+      "weekOf": "Semana de {date}",
+      "metric": "O quê",
+      "names": {
+        "accounts": "Contas criadas",
+        "orbitsCreated": "Órbitas criadas",
+        "orbitsAccepted": "Convites aceitos",
+        "orbitsEnded": "Órbitas encerradas",
+        "matches": "Matches",
+        "messages": "Mensagens enviadas",
+        "universes": "Universos da órbita criados",
+        "reports": "Denúncias abertas"
+      },
+      "achievements": "Conquistas",
+      "achievementsBody": "Quantas pessoas têm cada conquista. Só leitura: a regra de cada uma está no código.",
+      "holders": "Pessoas",
+      "achievement": "Conquista",
+      "how": "Como se ganha"
+    },
+    "health": {
+      "title": "Saúde",
+      "body": "Estado das integrações nos últimos 7 dias, com o que o próprio app registra. Envios ficam com “menos de 10”; falhas aparecem inteiras.",
+      "services": "Integrações",
+      "states": {
+        "ok": "Funcionando",
+        "alert": "Atenção",
+        "off": "Desligado"
+      },
+      "names": {
+        "tmdb": "Catálogo (TMDB)",
+        "live": "Tempo real (Ably)",
+        "push": "Notificações no aparelho",
+        "email": "E-mail (Resend)",
+        "reminders": "Lembretes",
+        "api": "Erros da API",
+        "limits": "Limites de tentativa"
+      },
+      "notes": {
+        "tmdb": "Pela última sincronização de um universo do TMDB.",
+        "live": "Avisos de que algo mudou numa órbita.",
+        "push": "Avisos enviados aos aparelhos inscritos.",
+        "email": "Links de entrada, confirmação e avisos da conta.",
+        "reminders": "O agendador ainda não foi publicado.",
+        "remindersOn": "O agendador está configurado.",
+        "api": "Respostas 500: algo falhou e a pessoa viu “tente de novo”.",
+        "limits": "Pedidos recusados por excesso de tentativas. Recusar é o limite funcionando."
+      },
+      "sent": "Enviados: {count}",
+      "failed": "Falhas: {count}",
+      "refused": "Recusados: {count}",
+      "late": "Avisos parados há mais de 5 minutos: {count}",
+      "lastSync": "Última sincronização: {date}",
+      "neverSynced": "Nenhuma sincronização ainda.",
+      "lastFailure": "Última falha: {date}",
+      "lastRefusal": "Última recusa: {date}",
+      "lastFailureCode": "Última falha: {date} ({code})",
+      "noFailure": "Nenhuma falha registrada.",
+      "usage": "Planos gratuitos",
+      "usageBody": "Em dezenas de por cento, a partir do que o app enxerga. Fica em atenção a partir de 80%.",
+      "meters": {
+        "database": "Espaço do banco (Neon, 0,5 GB)",
+        "live": "Mensagens do Ably no mês (6 milhões)",
+        "emailDay": "E-mails hoje (100 por dia)",
+        "emailMonth": "E-mails no mês (3.000)"
+      },
+      "meterNotes": {
+        "database": "{megabytes} MB usados.",
+        "live": "Estimativa: cada aviso conta até três mensagens.",
+        "emailDay": "Conta do dia de São Paulo.",
+        "emailMonth": "Conta do mês de São Paulo."
+      },
+      "percent": "{percent, select, 0 {menos de 10%} other {{percent}%}}",
+      "elsewhere": "Fora daqui",
+      "elsewhereBody": "Horas de processamento do Neon e uso da Vercel o app não enxerga: confira no painel de cada serviço."
     }
   },
   "universes": {

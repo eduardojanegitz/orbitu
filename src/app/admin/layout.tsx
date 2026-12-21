@@ -24,6 +24,12 @@ export default async function PanelLayout({ children }: { children: ReactNode })
     ...(can(staff.roles, 'accounts') ? [['/admin/contas', t('sections.contas.title')]] : []),
     ...(can(staff.roles, 'catalog') ? [['/admin/catalogo', t('sections.catalogo.title')]] : []),
     ...(can(staff.roles, 'manageRoles') ? [['/admin/papeis', t('sections.papeis.title')]] : []),
+    ...(can(staff.roles, 'metrics')
+      ? [
+          ['/admin/metricas', t('sections.metricas.title')],
+          ['/admin/saude', t('sections.saude.title')],
+        ]
+      : []),
     ['/admin/registro', t('sections.registro.title')],
   ]
   return (

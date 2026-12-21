@@ -110,7 +110,9 @@ describe('cópia de segurança', () => {
 
 describe('atendimento manual', () => {
   const why = 'pedido feito por e-mail'
-  const lastEntry = () => db.auditEntry.findFirst({ orderBy: { createdAt: 'desc' } })
+  // Só o que o atendimento manual registra: outros arquivos gravam no registro ao mesmo tempo.
+  const lastEntry = () =>
+    db.auditEntry.findFirst({ where: { actorId: null }, orderBy: { createdAt: 'desc' } })
 
   it('não lê denúncias: elas só se leem pelo painel, com motivo', async () => {
     const { code, text } = await moderation('reports')

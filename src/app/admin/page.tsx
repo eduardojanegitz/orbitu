@@ -13,6 +13,7 @@ export default async function PanelPage() {
     ...(can(staff.roles, 'accounts') ? (['contas'] as const) : []),
     ...(can(staff.roles, 'catalog') ? (['catalogo'] as const) : []),
     ...(can(staff.roles, 'manageRoles') ? (['papeis'] as const) : []),
+    ...(can(staff.roles, 'metrics') ? (['metricas', 'saude'] as const) : []),
     'registro' as const,
   ]
   return (

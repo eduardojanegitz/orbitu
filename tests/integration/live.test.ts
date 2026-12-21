@@ -120,7 +120,9 @@ describe('falha na publicação', () => {
 
   it('a tarefa diária recupera o que ninguém mais tocou', async () => {
     await db.$transaction((tx) => announce(tx, orbit))
+    // O banco de teste guarda avisos parados de outras órbitas: a tarefa anda de 100 em 100.
     expect((await publishLate()).sent).toBeGreaterThanOrEqual(1)
+    for (let round = 0; round < 50 && (await pending()); round++) await publishLate()
     expect(await pending()).toBe(0)
     expect(sent()).toHaveLength(1)
     await publishPending(orbit)

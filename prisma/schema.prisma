@@ -738,3 +738,26 @@ model AttemptLimit {
   @@index([resetAt])
   @@map("attempt_limit")
 }
+
+// Contadores de funcionamento por dia (ADR 0040). Sem pessoa, órbita, aparelho ou endereço.
+enum UsageKind {
+  PUSH_SENT
+  PUSH_FAILED
+  EMAIL_SENT
+  EMAIL_FAILED
+  LIVE_SENT
+  LIVE_FAILED
+  API_ERROR
+  LIMIT_REFUSED
+
+  @@map("usage_kind")
+}
+
+model UsageCount {
+  day   DateTime  @db.Date
+  kind  UsageKind
+  count Int       @default(0)
+
+  @@id([day, kind])
+  @@map("usage_count")
+}

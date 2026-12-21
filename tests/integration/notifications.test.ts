@@ -10,6 +10,7 @@ import { startFakeAbly } from '../support/fake-ably'
 import { makeItems } from '../support/items'
 import { linked, Member, people } from '../support/member'
 import { makeDevice, TEST_VAPID_KEY } from '../support/push-device'
+import { usageToday } from '../support/usage'
 
 const db = getDb()
 const PORT = 3197
@@ -144,11 +145,15 @@ describe('fim', () => {
     expect(await buzzes(() => say(teo))).toEqual(NOBODY)
   })
 
-  it('encerrar a sessão por outro aparelho também remove, e sessão vencida não recebe', async () => {
+  // Separados: a limpeza diária, testada em outro arquivo ao mesmo tempo, apaga sessão vencida.
+  it('sessão vencida não recebe', async () => {
     const { id } = await db.session.findFirstOrThrow({ where: { userId: lia.id } })
     await db.session.update({ where: { id }, data: { expiresAt: new Date(Date.now() - 1000) } })
     expect(await buzzes(() => say(teo))).toEqual(NOBODY)
-    await db.session.update({ where: { id }, data: { expiresAt: new Date(Date.now() + 1e8) } })
+  })
+
+  it('encerrar a sessão por outro aparelho também remove', async () => {
+    const { id } = await db.session.findFirstOrThrow({ where: { userId: lia.id } })
     const path = `/api/account/sessions/${id}`
     const reply = await lia.send(
       (request) => endSessionRoute(request, { params: Promise.resolve({ id }) }),
@@ -166,8 +171,11 @@ describe('fim', () => {
   it('inscrição que o navegador descartou é apagada; falha passageira não', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {})
     service.pushStatus[liaPhone.name] = 503
+    const failed = await usageToday('PUSH_FAILED')
     await buzzes(() => say(teo))
     expect(await devices()).toBe(1)
+    // O painel conta a falha, sem saber de quem era (ADR 0040).
+    expect(await usageToday('PUSH_FAILED')).toBeGreaterThanOrEqual(failed + 1)
     expect(log).toHaveBeenCalled()
     expect(JSON.stringify(log.mock.calls)).not.toMatch(/localhost|segredo/)
     log.mockRestore()

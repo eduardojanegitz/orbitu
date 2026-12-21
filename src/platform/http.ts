@@ -1,6 +1,8 @@
 import type { z } from 'zod'
 import { readEnv } from './env'
 import { logError } from './log'
+import { runInBackground } from './background'
+import { countUsage } from './usage'
 
 export class HttpError extends Error {
   constructor(
@@ -38,6 +40,7 @@ export async function handle(action: () => Promise<Response>) {
   } catch (error) {
     if (error instanceof HttpError) return json({ code: error.code }, { status: error.status })
     logError('erro não tratado na API', error)
+    runInBackground(countUsage('API_ERROR'))
     return json({ code: 'UNEXPECTED' }, { status: 500 })
   }
 }

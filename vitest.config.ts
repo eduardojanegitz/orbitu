@@ -18,6 +18,8 @@ export default defineConfig({
         ...shared,
         test: {
           name: 'integration',
+          // Cada arquivo abre até 10 conexões, e o banco local aceita 100: mais que 8 juntos esgota.
+          maxWorkers: 8,
           include: ['tests/integration/**/*.test.ts'],
           environment: 'node',
           globalSetup: ['tests/support/test-database.ts'],

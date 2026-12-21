@@ -8,6 +8,7 @@ import { purgeOldAudit } from '@/modules/staff/audit'
 import { requireCron } from '@/platform/cron'
 import { handle, json } from '@/platform/http'
 import { purgeExpiredLimits } from '@/platform/limits'
+import { purgeOldUsage } from '@/platform/usage'
 
 export const maxDuration = 60
 
@@ -23,6 +24,7 @@ export const GET = (request: Request) =>
       reminders: await scheduleLate(),
       limits: await purgeExpiredLimits(),
       audit: await purgeOldAudit(),
+      usage: await purgeOldUsage(),
       reports: await purgeResolvedReports(),
       catalog: await syncStale(),
     })
