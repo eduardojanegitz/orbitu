@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fases 04 e 05 concluídas e no ar; a 05 foi encerrada em 21/12/2026, com o roteiro no site ([ADR 0041](docs/adr/0041-prova-da-fase-05.md)). O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fases 04 e 05 concluídas e no ar; a 05 foi encerrada em 21/12/2026, com o roteiro no site ([ADR 0041](docs/adr/0041-prova-da-fase-05.md)). Fase 06: [plano proposto](docs/planos/fase-06.md), esperando aprovação. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -109,7 +109,8 @@ npm run check
 - Teste fechado: [roteiro](docs/planos/teste-fechado.md). Cópias e atendimento manual ficam em `scripts/ops` e leem `.env.beta`, que nunca se abre nem se mostra.
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
 - A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.
-- O `overrides` de `effect` corrige um alerta do CLI do Prisma; remova quando o Prisma atualizar.
+- Os `overrides` de `effect` e `mysql2` corrigem alertas do CLI do Prisma; remova quando o Prisma atualizar. O app não usa MySQL.
+- O banco `orbitu_test` guarda sobras de rodadas antigas; o do GitHub nasce vazio. Teste que precisa de universo público cria o seu. Depois de cada envio à `main`, confira o CI no GitHub, não só a Vercel.
 
 ## Pronto significa
 
