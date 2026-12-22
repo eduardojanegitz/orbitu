@@ -1,3 +1,5 @@
+import { createHmac, timingSafeEqual } from 'node:crypto'
+import { readEnv } from '@/platform/env'
 import { HttpError } from '@/platform/http'
 import { getAuth } from './auth'
 import { filterAuthResponse } from './auth-routes'
@@ -5,10 +7,20 @@ import { filterAuthResponse } from './auth-routes'
 const signIn = (email: string, password: string, headers: Headers) =>
   getAuth().api.signInEmail({ body: { email, password }, headers, asResponse: true })
 
-/** Só para saber qual conta tentar. Quem valida a assinatura é a biblioteca, logo depois. */
+/**
+ * Diz qual conta tentar. A assinatura é conferida antes: sem isso, um código inventado com o e-mail
+ * de qualquer pessoa testaria senhas aqui, fora do limite por IP da entrada (ADR 0043). O prazo
+ * quem confere é a biblioteca, logo depois.
+ */
 function emailInToken(token: string): string {
   try {
-    const payload = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString())
+    const [head, body, signature] = token.split('.') as [string, string, string]
+    const expected = createHmac('sha256', readEnv().BETTER_AUTH_SECRET)
+      .update(`${head}.${body}`)
+      .digest()
+    // Tamanhos diferentes lançam erro, e o destino é o mesmo.
+    if (!timingSafeEqual(expected, Buffer.from(signature, 'base64url'))) throw new Error()
+    const payload = JSON.parse(Buffer.from(body, 'base64url').toString())
     if (typeof payload.email === 'string') return payload.email
   } catch {}
   throw new HttpError(400, 'INVALID_TOKEN')

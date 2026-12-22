@@ -67,4 +67,4 @@ export const getOrbit = cache(async ({ orbitId, userId }: OrbitAccess) =>
 )
 
 export const endOrbit = (access: OrbitAccess) =>
-  changeOrbit(access, (tx) => endLocked(tx, access.orbitId))
+  changeOrbit(access, (tx) => endLocked(tx, access.orbitId), { always: true })

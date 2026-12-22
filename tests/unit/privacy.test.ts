@@ -13,6 +13,10 @@ describe('votos no código', () => {
     expect(sql).toEqual(['src/modules/discovery/deck.ts', 'src/modules/discovery/votes.ts'])
   })
 
+  it('nenhum SQL manual cita a tabela de favoritos', () => {
+    expect(using(/\b(from|join|into|update|table|only)\s+"?(public"?\."?)?favorite\b/i)).toEqual([])
+  })
+
   it('SQL montado com texto não é usado', () => {
     expect(using(/\$(queryRaw|executeRaw)Unsafe|Prisma\.raw\(/)).toEqual([])
   })

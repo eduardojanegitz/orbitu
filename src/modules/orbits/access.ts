@@ -5,6 +5,7 @@ import { getDb } from '@/platform/db'
 import { deliver, noticesOf } from '@/modules/notifications/notify'
 import { runInBackground } from '@/platform/background'
 import { HttpError } from '@/platform/http'
+import { consumeLimit } from '@/platform/limits'
 import { hasAnnounced, publishPending } from './events'
 
 declare const proof: unique symbol
@@ -46,14 +47,23 @@ export async function lockOrbit(tx: Tx, orbitId: string): Promise<OrbitStatus | 
 }
 
 /**
+ * Teto diário por pessoa, muito acima do uso normal: impede que uma conta sozinha encha o banco
+ * gratuito e derrube o site para todos (ADR 0043).
+ */
+const CHANGES = { name: 'orbit-changes', max: 3000, windowSeconds: 24 * 60 * 60 }
+
+/**
  * Única forma de mudar uma órbita por quem participa dela. Confere a participação de novo depois
  * da trava, porque a órbita pode ter sido encerrada nesse intervalo. Se a mudança gravou um aviso,
- * ele sai depois do commit e da resposta.
+ * ele sai depois do commit e da resposta. `always` ignora o teto diário: sair nunca é recusado.
  */
 export async function changeOrbit<T>(
   { orbitId, userId }: OrbitAccess,
   change: (tx: Tx, status: OrbitStatus) => Promise<T>,
+  { always = false } = {},
 ) {
+  if (!always && !(await consumeLimit(CHANGES, userId)))
+    throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
   let told = false
   let notices: ReturnType<typeof noticesOf> = []
   const result = await getDb().$transaction(async (tx) => {

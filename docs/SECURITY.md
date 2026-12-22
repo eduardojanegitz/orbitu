@@ -4,6 +4,8 @@
 >
 > **Já implementados e testados localmente:** cabeçalhos, CSP com nonce, versões fixas, auditoria de dependências e varredura de segredos (1.1); cadastro, confirmação de e-mail, recuperação, sessões, segundo fator, limites de tentativa, respostas iguais com e sem conta e logs sem dados pessoais (1.2, detalhes no [ADR 0013](adr/0013-regras-da-conta.md)); órbitas, convites, bloqueio, denúncia e teste de isolamento (1.3, [ADR 0014](adr/0014-regras-dos-convites.md)). Votos, matches e varredura de privacidade (2.2 a 2.6, [ADR 0023](adr/0023-prova-da-fase-02.md)); planos e favoritos (3.1, [ADR 0024](adr/0024-nossos-e-planos.md)); conversa, trechos de denúncia e segurança depois do fim (3.2, [ADR 0025](adr/0025-conversa.md)); tempo real, também contra o Ably real, em conta de desenvolvimento (3.3, [ADR 0026](adr/0026-tempo-real.md)). **Não testados:** login contra o Google real, envio pela Resend e qualquer coisa na Vercel. No Neon, só votos, convites e encerramento, em um projeto de testes; planos e conversa, não. O restante ainda não existe.
 
+> **Revisão da Fase 06:** o código foi relido e três falhas médias foram corrigidas ([ADR 0043](adr/0043-revisao-de-seguranca.md)). A revisão por uma pessoa de fora ainda não foi feita ([roteiro](planos/revisao-externa.md)).
+
 ## O que protegemos, em ordem
 
 1. Votos, lista de Talvez e progresso de cada pessoa.
@@ -36,6 +38,7 @@ O último ponto deve aparecer na política de privacidade. Nenhum texto pode diz
 | Link de convite vaza | Uso único, 7 dias, cancelável; quem convidou vê quem aceitou e pode encerrar | 01 |
 | Duas pessoas aceitam juntas | Trava na órbita e vagas A e B no banco | 01 |
 | Roubo de conta por senha fraca ou repetida | Mínimo de 12 caracteres, limites de tentativa, verificação de e-mail, segundo fator opcional | 01 |
+| Sessão roubada usada para descobrir a senha ou o código do autenticador | 10 conferências de cada a cada 15 minutos por conta, em qualquer IP | 06 |
 | Conta tomada por vínculo com Google | Vínculo automático só com e-mail verificado pelo Google e já confirmado aqui | 01 |
 | Alguém cadastra o e-mail de outra pessoa e espera ela confirmar | Confirmar exige a senha do cadastro; recuperar a senha expulsa o invasor e pede idade e termos de novo | 01 |
 | Descobrir quem tem conta | Mesma resposta em login, cadastro e recuperação | 01 |
@@ -46,7 +49,7 @@ O último ponto deve aparecer na política de privacidade. Nenhum texto pode diz
 | Administrador abusa do acesso | Segundo fator, sem função de entrar como outro usuário, sem tela de votos ou conversas, registro de cada ação | 05 |
 | Credencial vaza | Variáveis por ambiente, chaves distintas, varredura de segredos no CI | 01 |
 | Dependência maliciosa | Versões fixas, lockfile, revisão de atualizações | 01 |
-| Uso volumoso esgota cotas | Limites por conta e IP; sem serviço com cobrança automática | 01 |
+| Uso volumoso esgota cotas | Limites por conta e IP; 3.000 mudanças em órbitas por pessoa por dia; sem serviço com cobrança automática | 01 |
 
 O GitHub só oferece varredura de segredos gratuita em repositórios públicos. Se o repositório for privado, usamos uma ferramenta aberta no CI.
 

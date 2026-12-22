@@ -48,10 +48,14 @@ export async function renewInvite(access: OrbitAccess, prepare: (tx: Tx) => Prom
 }
 
 export const cancelInvite = (access: OrbitAccess) =>
-  changeOrbit(access, async (tx, status) => {
-    if (status !== 'PENDING') throw new HttpError(409, 'ORBIT_CHANGED')
-    await closeOpen(tx, access.orbitId)
-  })
+  changeOrbit(
+    access,
+    async (tx, status) => {
+      if (status !== 'PENDING') throw new HttpError(409, 'ORBIT_CHANGED')
+      await closeOpen(tx, access.orbitId)
+    },
+    { always: true },
+  )
 
 const isOpen = () => ({ closedAt: null, expiresAt: { gt: new Date() } })
 

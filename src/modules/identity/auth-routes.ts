@@ -1,5 +1,7 @@
-import { assertSameOrigin, json } from '@/platform/http'
+import { assertSameOrigin, HttpError, json } from '@/platform/http'
+import { consumeLimit } from '@/platform/limits'
 import { getAuth } from './auth'
+import { findCurrentUser } from './current-user'
 
 /**
  * Únicas rotas da biblioteca expostas, com os campos que cada resposta pode levar.
@@ -25,6 +27,29 @@ const ALLOWED: Record<string, readonly string[]> = {
 // Sem isto, o login com e-mail desconhecido levava 20 ms a mais e denunciava quem tem conta.
 const SAME_DURATION = new Set(['/sign-up/email', '/sign-in/email', '/request-password-reset'])
 const MINIMUM_MS = 400
+
+/**
+ * O que pede senha ou código a quem já entrou. A biblioteca só limita por IP, e com uma sessão
+ * roubada bastaria trocar de IP para continuar tentando (ADR 0043).
+ */
+const CHECKS: Record<string, 'password' | 'code'> = {
+  '/change-password': 'password',
+  '/two-factor/enable': 'password',
+  '/two-factor/disable': 'password',
+  '/two-factor/generate-backup-codes': 'password',
+  '/two-factor/verify-totp': 'code',
+  '/two-factor/verify-backup-code': 'code',
+}
+
+async function limitChecks(path: string, headers: Headers) {
+  const kind = CHECKS[path]
+  // Sem sessão, é a entrada em duas etapas, que tem limite próprio por conta.
+  const user = kind && (await findCurrentUser(headers))
+  if (!user) return
+  const limit = { name: `check-${kind}`, max: 10, windowSeconds: 15 * 60 }
+  if (!(await consumeLimit(limit, user.id))) throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
+}
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export async function handleAuthRequest(request: Request) {
@@ -37,6 +62,7 @@ export async function handleAuthRequest(request: Request) {
   const fields = ALLOWED[`${request.method} ${path}`]
   if (!fields) return json({ code: 'NOT_FOUND' }, { status: 404 })
   assertSameOrigin(request)
+  await limitChecks(path, request.headers)
   const pause = SAME_DURATION.has(path) ? sleep(MINIMUM_MS) : undefined
   const response = await filterAuthResponse(await getAuth().handler(request), fields)
   await pause
