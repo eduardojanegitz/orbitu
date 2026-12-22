@@ -5,6 +5,7 @@ import { testEnv } from './tests/support/test-env'
 
 const port = 3100
 const baseURL = `http://localhost:${port}`
+const SPEED = '**/speed.spec.ts'
 
 // Testa o build de produção: a CSP de desenvolvimento é mais permissiva.
 export default defineConfig({
@@ -17,8 +18,17 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL, trace: 'retain-on-failure' },
   projects: [
-    { name: 'desktop', use: devices['Desktop Chrome'] },
-    { name: 'mobile', use: devices['Pixel 7'] },
+    { name: 'desktop', use: devices['Desktop Chrome'], testIgnore: SPEED },
+    { name: 'mobile', use: devices['Pixel 7'], testIgnore: SPEED },
+    // Sozinha, depois dos outros: em máquina dividida, o tempo medido seria o deles. Um pico isolado
+    // não se repete em três medições; uma lentidão de verdade, sim.
+    {
+      name: 'speed',
+      use: devices['Pixel 7'],
+      testMatch: SPEED,
+      dependencies: ['desktop', 'mobile'],
+      retries: 2,
+    },
   ],
   webServer: [
     { command: 'node tests/support/fake-ably.ts', url: `http://localhost:${FAKE_PORT}/ready` },

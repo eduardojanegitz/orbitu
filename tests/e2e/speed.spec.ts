@@ -74,11 +74,7 @@ async function measure(
   return { signal: Math.round(signal!), ready: Math.round(done!) }
 }
 
-test('em celular lento, todo toque responde na tela em até 200 ms', async ({
-  page,
-  browser,
-}, info) => {
-  test.skip(info.project.name !== 'mobile', 'a meta é do celular')
+test('em celular lento, todo toque responde na tela em até 200 ms', async ({ page, browser }) => {
   test.slow()
   const { guest, orbit } = await makePair(page, browser)
   const at = `/orbitas/${orbit}`
@@ -189,8 +185,7 @@ test('em celular lento, todo toque responde na tela em até 200 ms', async ({
 })
 
 /** O painel é usado no computador: o tempo fica registrado, sem meta (ADR 0041). */
-test('o painel em celular lento: só medido', async ({ page }, info) => {
-  test.skip(info.project.name !== 'mobile', 'mesma régua do app')
+test('o painel em celular lento: só medido', async ({ page }) => {
   test.slow()
   const email = await register(page, { name: 'Equipe' })
   const uri = await turnOnTwoFactor(page)
