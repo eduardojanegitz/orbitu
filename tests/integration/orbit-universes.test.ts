@@ -10,6 +10,7 @@ import { getMatches } from '@/modules/discovery/matches'
 import { getMessages } from '@/modules/chat/messages'
 import { requireOrbitAccess, type OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
+import { makeItems, publishUniverseOf } from '../support/items'
 import { linked, Member, people } from '../support/member'
 import { inside } from '../support/staffer'
 
@@ -72,7 +73,11 @@ describe('universos da órbita', () => {
   it('outra órbita, o painel e o seletor dos outros não enxergam o universo', async () => {
     const { universeId, items } = await universeWith(lia, ['Pizza'])
     const asAna = await requireOrbitAccess(ana.id, foreign)
-    expect((await currentUniverse(asAna))?.choices.map(({ id }) => id)).not.toContain(universeId)
+    // Um universo público, para o seletor da outra dupla ter o que mostrar mesmo em um banco novo.
+    const open = await publishUniverseOf((await makeItems(1))[0]!.id)
+    const choices = (await currentUniverse(asAna))?.choices.map(({ id }) => id)
+    expect(choices).toContain(open)
+    expect(choices).not.toContain(universeId)
     // Por id, de outra órbita: o mesmo 404 de um id que não existe.
     for (const [action, body] of [
       ['universes/items', { universeId, title: 'Invasão', description: '' }],
