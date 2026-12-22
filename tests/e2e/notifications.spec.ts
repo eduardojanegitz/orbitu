@@ -5,6 +5,8 @@ import { button, createOrbit, heading, ip, link, makePair, register } from './jo
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
+const NEEDS_WORKER = 'O service worker fica desligado fora do Chromium; a prova é em aparelho.'
+
 const shot = async (page: Page, name: string) => {
   if (process.env.SHOTS)
     await page.screenshot({
@@ -15,7 +17,9 @@ const shot = async (page: Page, name: string) => {
 
 test('pede na tela do convite, escolhe categorias e deixa o aparelho limpo ao sair', async ({
   page,
+  browserName,
 }) => {
+  test.skip(browserName !== 'chromium', NEEDS_WORKER)
   const errors = watchErrors(page)
   await fakeSubscription(page.context())
   await register(page)
@@ -67,7 +71,9 @@ test('pede na tela do convite, escolhe categorias e deixa o aparelho limpo ao sa
 test('explica quando o navegador bloqueia ou o iPhone precisa instalar', async ({
   page,
   browser,
+  browserName,
 }) => {
+  test.skip(browserName !== 'chromium', NEEDS_WORKER)
   await fakeSubscription(page.context())
   await register(page)
   await page.goto('/voce/notificacoes')

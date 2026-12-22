@@ -75,7 +75,7 @@ test('os mundos se encontram com a rolagem; com movimento reduzido, já estão j
   await expect(party).toHaveCount(0)
   await page.locator('.meeting').evaluate((el) => el.scrollIntoView({ block: 'center' }))
   await expect.poll(opacity).toBeGreaterThan(0.2)
-  await page.mouse.wheel(0, 120)
+  await page.evaluate(() => scrollBy(0, 120))
   await expect(party).toHaveCount(1)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()

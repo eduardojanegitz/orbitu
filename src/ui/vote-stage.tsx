@@ -60,7 +60,8 @@ function fitText(copy: HTMLElement | null) {
     if (copy.scrollHeight > copy.clientHeight + 1) copy.tabIndex = 0
     else copy.removeAttribute('tabindex')
   })
-  observer.observe(copy)
+  // A letra ampliada muda o texto sem mudar a caixa: os dois são observados.
+  for (const each of [copy, ...copy.children]) observer.observe(each)
   return () => observer.disconnect()
 }
 

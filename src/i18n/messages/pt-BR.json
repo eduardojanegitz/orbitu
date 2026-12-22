@@ -1443,7 +1443,7 @@
       "usage": "Planos gratuitos",
       "usageBody": "Em dezenas de por cento, a partir do que o app enxerga. Fica em atenção a partir de 80%.",
       "meters": {
-        "database": "Espaço do banco (Neon, 0,5 GB)",
+        "database": "Espaço do banco (Neon, 1 GB)",
         "live": "Mensagens do Ably no mês (6 milhões)",
         "emailDay": "E-mails hoje (100 por dia)",
         "emailMonth": "E-mails no mês (3.000)"
@@ -1456,7 +1456,7 @@
       },
       "percent": "{percent, select, 0 {menos de 10%} other {{percent}%}}",
       "elsewhere": "Fora daqui",
-      "elsewhereBody": "Horas de processamento do Neon e uso da Vercel o app não enxerga: confira no painel de cada serviço."
+      "elsewhereBody": "O app não enxerga as horas de processamento (100 por mês) e o tráfego (5 GB por mês) do Neon, nem o uso da Vercel. Passando de um deles, o site para até o mês virar: confira no painel de cada serviço."
     }
   },
   "universes": {

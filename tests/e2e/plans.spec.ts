@@ -144,6 +144,7 @@ test('cada pessoa vê a hora no próprio fuso', async ({ page, browser }) => {
   const state = await guest.context().storageState()
   const seenIn = async (timezoneId: string) => {
     const context = await browser.newContext({ timezoneId, storageState: state })
+    await fakeImages(context)
     const tab = await context.newPage()
     const errors = watchErrors(tab)
     await tab.goto(path)

@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { text } from 'node:stream/consumers'
 import { expect, test } from '@playwright/test'
 import { waitForMail } from '../support/mail'
 import { expectAccessible, watchErrors } from './checks'
@@ -20,7 +20,7 @@ test('baixa os próprios dados em Segurança', async ({ page }) => {
     page.getByRole('link', { name: 'Baixar meus dados' }).click(),
   ])
   expect(download.suggestedFilename()).toMatch(/^orbitu-meus-dados-\d{4}-\d{2}-\d{2}\.json$/)
-  const data = JSON.parse(await readFile((await download.path())!, 'utf8'))
+  const data = JSON.parse(await text(await download.createReadStream()))
   expect(data.account.email).toBe(email)
   await expect(page).toHaveURL('/voce/seguranca')
   expect(errors).toEqual([])

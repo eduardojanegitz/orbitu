@@ -1,11 +1,49 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page } from '@playwright/test'
 
+/**
+ * Safari e Firefox contam como erro o que a própria troca de página interrompeu; o Chrome se cala.
+ * O último é um erro que a página velha não chegou a descrever.
+ */
+const INTERRUPTED = [
+  /^(TypeError: )?Load failed$/,
+  /NetworkError when attempting to fetch resource/,
+  /^Failed to fetch RSC payload .*(Load failed|NetworkError.*|JSHandle@object)$/,
+  /^Error in input stream$/,
+  /can’t establish a connection to the server at ws:|interrupted while the page was loading/,
+  /^JSHandle@object$/,
+]
+
+// Com a tela cortada no meio, o Next monta a página de erro dele por um instante, com estilo solto.
+const CUT = /^(Error in input stream|(TypeError: )?Load failed)$/
+const LOOSE_STYLE = /blocked an inline style|Refused to apply a stylesheet/
+
 /** Qualquer erro no console, inclusive violação de CSP, reprova o teste. */
 export const watchErrors = (page: Page) => {
+  const engine = page.context().browser()!.browserType().name()
   const errors: string[] = []
-  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
-  page.on('pageerror', (error) => errors.push(error.message))
+  let cut = false
+  const add = (text: string) => {
+    if (engine !== 'chromium' && INTERRUPTED.some((each) => each.test(text))) {
+      if (!CUT.test(text)) return
+      cut = true
+      // No Safari, a recusa do estilo chega antes do aviso do corte.
+      if (LOOSE_STYLE.test(errors.at(-1) ?? '')) errors.pop()
+      return
+    }
+    if (cut && LOOSE_STYLE.test(text)) return
+    errors.push(text)
+  }
+  page.on('console', (message) => message.type() === 'error' && add(message.text()))
+  page.on('pageerror', (error) => add(error.message))
+  // O Firefox não leva ao console o pedido recusado, que os outros dois levam.
+  if (engine === 'firefox')
+    page.on('response', (response) => {
+      if (response.status() >= 400)
+        add(
+          `Failed to load resource: the server responded with a status of ${response.status()} (${response.statusText()})`,
+        )
+    })
   return errors
 }
 

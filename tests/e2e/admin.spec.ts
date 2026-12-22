@@ -231,7 +231,7 @@ test('operação vê métricas e saúde, só em números da plataforma', async (
   // O servidor dos testes tem um agendador de mentira; no site, ainda não há.
   const reminders = page.getByRole('listitem').filter({ hasText: 'Lembretes' })
   await expect(reminders).toContainText(/Funcionando|Desligado/)
-  await expect(page.getByText('Espaço do banco (Neon, 0,5 GB)')).toBeVisible()
+  await expect(page.getByText('Espaço do banco (Neon, 1 GB)')).toBeVisible()
   await expectAccessible(page)
   expect(errors).toEqual([])
 })

@@ -11,8 +11,8 @@ import { hideSmall } from './metrics'
  * de quem eram e o operador precisa saber se houve uma.
  */
 export const FREE = {
-  /** Neon Free: 0,5 GB por projeto. */
-  databaseBytes: 512 * 1024 * 1024,
+  /** Neon Free: 1 GB por projeto (ADR 0044). */
+  databaseBytes: 1024 * 1024 * 1024,
   /** Ably Free: 6 milhões de mensagens por mês. */
   liveMonth: 6_000_000,
   /** Resend Free: 100 por dia e 3.000 por mês. */

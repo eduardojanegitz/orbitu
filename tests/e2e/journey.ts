@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import { expect, type Browser, type Page } from '@playwright/test'
+import { fakeImages } from '../support/images'
 import { linkIn, waitForMail } from '../support/mail'
 
 export const PASSWORD = 'uma senha bem comprida'
@@ -13,7 +14,24 @@ export const heading = (page: Page, name: string) => page.getByRole('heading', {
 export const password = (page: Page, label = 'Senha') =>
   page.getByRole('textbox', { name: label, exact: true })
 
+/**
+ * Fora do Chromium, abrir um endereço logo depois de tocar em um link pode ser interrompido pela
+ * troca de tela que o toque pediu. Como uma pessoa faria, abre de novo.
+ */
+function insist(page: Page) {
+  const { goto, reload } = page
+  const again = async <T>(open: () => Promise<T>, left = 2): Promise<T> =>
+    open().catch(async (error: Error) => {
+      if (!left || !/interrupted by another|NS_BINDING_ABORTED/.test(error.message)) throw error
+      await page.waitForLoadState('networkidle')
+      return again(open, left - 1)
+    })
+  page.goto = (...args) => again(() => goto.apply(page, args))
+  page.reload = (...args) => again(() => reload.apply(page, args))
+}
+
 export async function signUp(page: Page, email: string, name = 'Lia') {
+  insist(page)
   await page.goto('/cadastro')
   await page.getByLabel('Nome de exibição').fill(name)
   await page.getByLabel('E-mail').fill(email)
@@ -122,6 +140,7 @@ export async function makePair(page: Page, browser: Browser) {
   await createOrbit(page)
   const url = await inviteLink(page)
   const guest = await otherDevice(browser)
+  await Promise.all([fakeImages(page.context()), fakeImages(guest.context())])
   waitForContent(page)
   waitForContent(guest)
   await guest.goto(url)

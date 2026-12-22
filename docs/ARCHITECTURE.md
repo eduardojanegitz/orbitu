@@ -157,7 +157,8 @@ Conferidos na documentação oficial em 17/12/2026.
 | Resend sem domínio | Só envia para o e-mail do dono da conta | **Cadastro por senha de outras pessoas exige domínio próprio** |
 | Cloudflare Workers Free | 100 mil requisições por dia; Durable Objects com SQLite incluídos | Lembretes: um alarme por plano, em `workers/reminders` |
 | TMDB | Uso não comercial, cache de até 6 meses, atribuição | Ressincronizar antes disso; imagens sem filtro nem recorte automático |
-| Neon Free (espaço) | 0,5 GB por projeto | O painel mostra o uso em Saúde ([ADR 0040](adr/0040-metricas-e-monitoramento.md)) |
+| Neon Free (espaço) | 1 GB por projeto | O painel mostra o uso em Saúde ([ADR 0040](adr/0040-metricas-e-monitoramento.md)) |
+| Neon Free (tráfego) | 5 GB por mês; passando, o banco para até o mês virar | As horas de computação acabam antes: cerca de 40 duplas ativas ([ADR 0044](adr/0044-navegadores-acessibilidade-e-carga.md)) |
 
 ## Cache e uso offline
 

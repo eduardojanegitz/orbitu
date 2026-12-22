@@ -8,7 +8,7 @@ import { WebSocketServer, type WebSocket } from 'ws'
  * que o verdadeiro prova em `workers/reminders`. Nenhum teste fala com os reais.
  */
 export const FAKE_KEY = 'teste.chave:segredo-do-ably-falso'
-export const FAKE_PORT = 3199
+export const FAKE_PORT = 3199 - Number(process.env.E2E_BAY ?? 0)
 export const SCHEDULER_SECRET = 'segredo-do-agendador-so-para-testes'
 
 // Números do protocolo do Ably.

@@ -259,6 +259,72 @@ async function tabTo(page: Page, name: RegExp, role = /^(a|button|input|textarea
   throw new Error(`O Tab não chegou a ${name}`)
 }
 
+/** O que o leitor de tela lê ao chegar: o nome da tela, um título principal e onde a pessoa está. */
+test('quem ouve a tela sabe onde está, e o voto e a mensagem são anunciados', async ({
+  page: teo,
+  browser,
+}) => {
+  test.slow()
+  const { lia, orbit, id, universe } = await scene(teo, browser)
+  const at = `/orbitas/${orbit}`
+  const titles = new Map<string, string>()
+  for (const path of [
+    '/orbitas',
+    at,
+    `${at}/descobrir`,
+    `${at}/votos`,
+    `${at}/talvez`,
+    `${at}/nossos`,
+    `${at}/nossos/${id}`,
+    `${at}/nossos/ceu`,
+    `${at}/nossos/surpresa`,
+    `${at}/chat`,
+    `${at}/universos`,
+    `${at}/universos/${universe}`,
+    `${at}/denunciar`,
+    '/voce',
+    '/voce/perfil',
+    '/voce/preferencias',
+    '/voce/notificacoes',
+    '/voce/planeta',
+    '/voce/instalar',
+    '/voce/seguranca',
+    '/voce/seguranca/excluir',
+  ]) {
+    await teo.goto(path)
+    await expect(teo, path).toHaveTitle(/\S/)
+    await expect(teo.getByRole('main'), path).toHaveCount(1)
+    await expect(teo.getByRole('heading', { level: 1 }), path).toHaveCount(1)
+    const title = await teo.title()
+    expect(titles.get(title), `${path} repete o título "${title}"`).toBeUndefined()
+    titles.set(title, path)
+    // Nível de título pulado, como do 1 para o 3, faz parecer que falta uma parte.
+    const levels = await teo.evaluate(() =>
+      [...document.querySelectorAll('h1, h2, h3, h4')]
+        .filter((el) => el.getClientRects().length && !el.closest('[inert], [aria-hidden=true]'))
+        .map((el) => Number(el.tagName[1])),
+    )
+    const skipped = levels.filter((level, i) => level > (levels[i - 1] ?? level) + 1)
+    expect(skipped, `${path}: ${levels.join(' ')}`).toEqual([])
+  }
+
+  await teo.goto(`${at}/descobrir`)
+  const card = teo.locator('[data-position="0"]').getByRole('heading')
+  const first = await card.innerText()
+  await button(teo, 'Talvez').click()
+  await expect(card).not.toHaveText(first)
+  const next = await card.innerText()
+  const spoken = teo.locator('.stage [aria-live]')
+  await expect(spoken).toContainText(first)
+  await expect(spoken).toContainText(next)
+
+  await teo.goto(`${at}/chat`)
+  await teo.waitForLoadState('networkidle')
+  const body = { clientId: crypto.randomUUID(), text: 'chegou agora' }
+  expect(await post(lia, `/api/orbits/${orbit}/messages`, body)).toBe(200)
+  await expect(teo.locator('[role=status].sr-only')).toHaveText(/1 nova mensagem/)
+})
+
 test('só com o teclado: do match ao plano, à conversa e à reação', async ({
   page: teo,
   browser,

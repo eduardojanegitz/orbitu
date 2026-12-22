@@ -16,4 +16,15 @@ if (process.env.NEON_TEST_POOLED) {
   testEnv.DATABASE_URL_UNPOOLED = process.env.NEON_TEST_DIRECT!
 }
 
+/**
+ * Baia: banco, portas e e-mails próprios, para dois navegadores rodarem ao mesmo tempo. Vazia, é a
+ * de sempre. `E2E_BAY=1 npx playwright test --project=safari`.
+ */
+export const BAY = Number(process.env.E2E_BAY ?? 0)
+if (BAY) {
+  for (const key of ['DATABASE_URL', 'DATABASE_URL_UNPOOLED'] as const)
+    testEnv[key] = testEnv[key].replace(/orbitu_test$/, `orbitu_test_${BAY}`)
+  testEnv.MAIL_DIR = `.mail-test-${BAY}`
+}
+
 if (process.env.VITEST) Object.assign(process.env, testEnv)

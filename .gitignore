@@ -14,6 +14,6 @@ test-results/
 .DS_Store
 
 .mail/
-.mail-test/
+.mail-test*/
 src/generated/
 next-env.d.ts

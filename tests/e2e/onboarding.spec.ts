@@ -72,6 +72,14 @@ test('treino inteiro pelo teclado, com movimento reduzido', async ({ page }) => 
   await register(page)
   await page.goto('/treino')
   await expect(heading(page, FIRST)).toBeVisible()
+  // O título vem pronto do servidor. Tecla, ao contrário de toque, não é guardada até a tela ligar.
+  await expect
+    .poll(() =>
+      button(page, 'Curtir').evaluate((el) =>
+        Object.keys(el).some((key) => key.startsWith('__reactProps$')),
+      ),
+    )
+    .toBe(true)
   await page.evaluate(() => scrollTo(0, 0))
   await page.keyboard.press('ArrowLeft')
   await expect(heading(page, SECOND)).toBeVisible()

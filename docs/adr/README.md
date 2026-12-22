@@ -47,3 +47,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0041 | [Prova da Fase 05](0041-prova-da-fase-05.md) | Aceita |
 | 0042 | [App instalável](0042-app-instalavel.md) | Aceita |
 | 0043 | [Revisão de segurança](0043-revisao-de-seguranca.md) | Aceita |
+| 0044 | [Navegadores, acessibilidade e carga](0044-navegadores-acessibilidade-e-carga.md) | Proposta |

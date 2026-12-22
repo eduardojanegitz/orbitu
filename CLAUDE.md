@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fases 04 e 05 concluídas e no ar; a 05 foi encerrada em 21/12/2026, com o roteiro no site ([ADR 0041](docs/adr/0041-prova-da-fase-05.md)). Fase 06 ([plano aprovado](docs/planos/fase-06.md)): 6.1 (app instalável) e 6.2 (revisão de segurança, sem RLS) aprovadas e no ar; falta a revisão por uma pessoa de fora. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fases 04 e 05 concluídas e no ar; a 05 foi encerrada em 21/12/2026, com o roteiro no site ([ADR 0041](docs/adr/0041-prova-da-fase-05.md)). Fase 06 ([plano aprovado](docs/planos/fase-06.md)): 6.1 (app instalável) e 6.2 (revisão de segurança, sem RLS) aprovadas e no ar; falta a revisão por uma pessoa de fora. 6.3 (navegadores, acessibilidade e carga) entregue, à espera de aprovação e do teste em celulares. O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -67,7 +67,7 @@ npm run dev
 npm run check
 ```
 
-`check` repete o CI: formatação, lint, tipos, unidade, integração, agendador, build e navegador. Antes da primeira vez, `npm ci --prefix workers/reminders`. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
+`check` repete o CI: formatação, lint, tipos, unidade, integração, agendador, build e navegador. Antes da primeira vez, `npm ci --prefix workers/reminders` e `npx playwright install`. Testes no navegador usam o build de produção na porta 3100, porque a CSP de desenvolvimento é mais permissiva. Banco local na porta 5433.
 
 - Teste de integração que conta avisos espera com `backgroundDone` (`tests/support/background.ts`), nunca com tempo fixo: no GitHub a máquina é mais lenta.
 - Testes usam o banco `orbitu_test` e gravam e-mails em `.mail-test/`. Localmente, os e-mails ficam em `.mail/` e em http://localhost:3000/dev/emails.
@@ -102,6 +102,7 @@ npm run check
 - Tela dentro de `/orbitas/[id]` recebe a barra e a órbita do topo pelo layout; as demais ficam no grupo `(general)`.
 - Privacidade: `tests/e2e/privacy.spec.ts` compara tudo o que uma pessoa recebe antes e depois do que a outra faz, e encontra telas e rotas de leitura novas sozinho ([ADR 0023](docs/adr/0023-prova-da-fase-02.md) e [0029](docs/adr/0029-prova-da-fase-03.md)).
 - Acessibilidade: `tests/e2e/accessibility.spec.ts` confere 320 px, texto a 200%, espaçamento, teclado e alto contraste. Tela nova entra na lista `screens`. Medida que acompanha a letra usa `rem` ou `em`.
+- Navegadores ([ADR 0044](docs/adr/0044-navegadores-acessibilidade-e-carga.md)): `npm run test:safari` e `npm run test:firefox` rodam fora do `check`; o GitHub roda os dois. Texto do `Intl` em componente do cliente pode diferir do servidor, e o Safari mostra. Duas rodadas ao mesmo tempo usam `E2E_BAY` e pedem 10 GB livres.
 - Log de produção passa por `guardConsole` (`src/platform/log.ts`): mensagem de erro do Prisma repete valores da consulta e nunca pode sair.
 - Toque dado antes de a tela ligar é guardado por `src/ui/early-tap.ts` e entregue uma vez.
 - Catálogo: módulo `catalog`, dados públicos do TMDB ([ADR 0018](docs/adr/0018-catalogo.md) e [0038](docs/adr/0038-catalogo-e-categorias.md)). Universo é série ou coleção de filmes, nasce oculto e entra pelo painel (`staff/catalog.ts`). Telas da órbita leem o universo da pessoa por `currentUniverse` (`catalog/choice.ts`), nunca um slug fixo. Com o app rodando, `npm run catalog:sync` sincroniza todos agora. Testes usam respostas fictícias, nunca o TMDB, e o servidor do navegador recebe o token vazio.
