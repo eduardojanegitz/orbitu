@@ -33,6 +33,8 @@
     "backup": "node scripts/ops/backup.mjs create",
     "backup:verify": "node scripts/ops/backup.mjs verify",
     "backup:restore": "node scripts/ops/backup.mjs restore",
+    "backup:daily": "node scripts/ops/backup.mjs daily",
+    "backup:schedule": "node scripts/ops/backup.mjs schedule",
     "moderation": "node scripts/ops/moderation.mjs",
     "staff": "node scripts/ops/staff.mjs"
   },

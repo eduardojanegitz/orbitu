@@ -8,6 +8,7 @@ import { dropRolesWithoutTwoFactor } from '@/modules/staff/two-factor'
 import { runInBackground } from '@/platform/background'
 import { getDb } from '@/platform/db'
 import { readEnv } from '@/platform/env'
+import { clientIp } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
 import { logError } from '@/platform/log'
 import { sendAccountEmail } from './emails'
@@ -27,9 +28,6 @@ const backupCode = () =>
   Array.from({ length: 10 }, () => LEGIBLE[randomInt(32)])
     .join('')
     .replace(/^.{5}/, '$&-')
-
-const clientIp = (headers?: Headers) =>
-  headers?.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 
 const withoutTokens = <T extends object>(account: T) => ({
   data: {

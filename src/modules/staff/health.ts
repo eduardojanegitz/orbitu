@@ -23,6 +23,22 @@ export const ALERT_PERCENT = 80
 /** Cada aviso publicado chega às duas pessoas: o Ably conta até três mensagens. */
 export const LIVE_FANOUT = 3
 const LATE_MINUTES = 5
+const DAY_MS = 24 * 3600_000
+/** A cópia é diária; um dia com o computador desligado ainda não é alerta (ADR 0045). */
+export const BACKUP_LATE_DAYS = 2
+/** A conferência é semanal. */
+export const VERIFY_LATE_DAYS = 14
+
+export function backupState(
+  mark: { createdAt: Date | null; verifiedAt: Date | null } | null,
+  now = Date.now(),
+): State {
+  if (!mark?.createdAt) return 'off'
+  const late = (at: Date | null, days: number) => !at || now - at.getTime() > days * DAY_MS
+  return late(mark.createdAt, BACKUP_LATE_DAYS) || late(mark.verifiedAt, VERIFY_LATE_DAYS)
+    ? 'alert'
+    : 'ok'
+}
 
 export type State = 'ok' | 'alert' | 'off'
 
@@ -33,7 +49,7 @@ export const percentOf = (used: number, limit: number) =>
 export async function getHealth() {
   const db = getDb()
   const env = readEnv()
-  const [usage, lastFailures, size, syncs, late] = await Promise.all([
+  const [usage, lastFailures, size, syncs, late, backup, screens] = await Promise.all([
     db.$queryRaw<{ kind: UsageKind; week: number; today: number; month: number }[]>`
       WITH today AS (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date AS day)
       SELECT kind,
@@ -45,7 +61,8 @@ export async function getHealth() {
     db.$queryRaw<{ kind: UsageKind; day: Date }[]>`
       SELECT kind, max(day) AS day FROM usage_count
       WHERE count > 0
-        AND kind IN ('PUSH_FAILED', 'EMAIL_FAILED', 'LIVE_FAILED', 'API_ERROR', 'LIMIT_REFUSED')
+        AND kind IN ('PUSH_FAILED', 'EMAIL_FAILED', 'LIVE_FAILED', 'API_ERROR', 'LIMIT_REFUSED',
+                     'REMINDER_FAILED')
       GROUP BY kind`,
     db.$queryRaw<{ bytes: bigint }[]>`SELECT pg_database_size(current_database()) AS bytes`,
     db.catalogSync.findMany({
@@ -61,6 +78,17 @@ export async function getHealth() {
         createdAt: { lt: new Date(Date.now() - LATE_MINUTES * 60_000) },
       },
     }),
+    db.backupMark.findFirst(),
+    db.$queryRaw<
+      { screen: string; kind: string; version: string; count: number; day: string; total: number }[]
+    >`
+      SELECT screen, kind, version, sum(count)::int AS count, max(day)::text AS day,
+             (sum(sum(count)) OVER ())::int AS total
+      FROM screen_error
+      WHERE day > (now() AT TIME ZONE 'America/Sao_Paulo')::date - 7
+      GROUP BY screen, kind, version
+      ORDER BY max(day) DESC, sum(count) DESC, screen, kind
+      LIMIT 20`,
   ])
   const sum = (kind: UsageKind, field: 'week' | 'today' | 'month' = 'week') =>
     usage.find((row) => row.kind === kind)?.[field] ?? 0
@@ -121,11 +149,14 @@ export async function getHealth() {
     },
     {
       key: 'reminders' as const,
-      state: (env.SCHEDULER_URL ? 'ok' : 'off') as State,
+      state: (!env.SCHEDULER_URL ? 'off' : failing('REMINDER_FAILED') ? 'alert' : 'ok') as State,
       sent: null,
-      failed: null,
+      failed: env.SCHEDULER_URL ? sum('REMINDER_FAILED') : null,
       lastAt: null,
-      lastFailure: null,
+      lastFailure: lastFailure('REMINDER_FAILED') && {
+        at: lastFailure('REMINDER_FAILED')!,
+        code: '',
+      },
       late: null,
     },
     {
@@ -135,6 +166,15 @@ export async function getHealth() {
       failed: sum('API_ERROR'),
       lastAt: null,
       lastFailure: lastFailure('API_ERROR') && { at: lastFailure('API_ERROR')!, code: '' },
+      late: null,
+    },
+    {
+      key: 'screens' as const,
+      state: (screens.length ? 'alert' : 'ok') as State,
+      sent: null,
+      failed: screens[0]?.total ?? 0,
+      lastAt: null,
+      lastFailure: screens[0] ? { at: screens[0].day, code: '' } : null,
       late: null,
     },
     {
@@ -173,5 +213,20 @@ export async function getHealth() {
     },
   ].map((meter) => ({ ...meter, alert: meter.percent >= ALERT_PERCENT }))
 
-  return { services, meters }
+  return {
+    services,
+    meters,
+    backup: {
+      state: backupState(backup),
+      createdAt: backup?.createdAt?.toISOString() ?? null,
+      verifiedAt: backup?.verifiedAt?.toISOString() ?? null,
+    },
+    screens: screens.map(({ screen, kind, version, count, day }) => ({
+      screen,
+      kind,
+      version,
+      count,
+      day,
+    })),
+  }
 }

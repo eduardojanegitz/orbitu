@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page } from '@playwright/test'
+import { expect, type Page, type Locator } from '@playwright/test'
 
 /**
  * Safari e Firefox contam como erro o que a própria troca de página interrompeu; o Chrome se cala.
@@ -47,6 +47,14 @@ export const watchErrors = (page: Page) => {
   return errors
 }
 
+/** A tela vem pronta do servidor e liga depois: só o último toque é guardado até lá, e nenhuma tecla. */
+export const awake = (button: Locator) =>
+  expect
+    .poll(() =>
+      button.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactProps$'))),
+    )
+    .toBe(true)
+
 /** WCAG 2.2 AA automatizável e nenhuma rolagem lateral. */
 export async function expectAccessible(page: Page) {
   // Ao trocar de tela, o Next entrega o título um instante depois do conteúdo.
@@ -62,6 +70,10 @@ export async function expectAccessible(page: Page) {
       ),
     )
     .toBe(0)
+  // E já foi redesenhada: com a letra ampliada, é aí que o app vê que a sinopse não cabe.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  )
   // No fim da página, a barra fixa do celular está no lugar dela e não cobre nenhum botão.
   const top = await page.evaluate(() => {
     const before = scrollY

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { awake } from './checks'
 import { button, ip, makePair, register } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
@@ -95,6 +96,7 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
   // Cinco cutucadas seguidas no Planeta.
   await page.goto('/')
   const planet = button(page, 'Cutucar o Planeta')
+  await awake(planet)
   for (let i = 0; i < 5; i++) await planet.click()
   await expect(page.getByRole('status').filter({ hasText: 'Assim ele fica tonto.' })).toBeVisible()
 

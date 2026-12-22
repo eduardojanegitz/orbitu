@@ -228,10 +228,35 @@ test('operação vê métricas e saúde, só em números da plataforma', async (
 
   await sections.getByRole('link', { name: 'Saúde' }).click()
   await expect(heading(page, 'Saúde')).toBeVisible()
-  // O servidor dos testes tem um agendador de mentira; no site, ainda não há.
+  // O servidor dos testes tem um agendador de mentira, e outro teste o derruba; no site, ainda não há.
   const reminders = page.getByRole('listitem').filter({ hasText: 'Lembretes' })
-  await expect(reminders).toContainText(/Funcionando|Desligado/)
+  await expect(reminders).toContainText(/(Funcionando|Atenção)Falhas ao entregar/)
   await expect(page.getByText('Espaço do banco (Neon, 1 GB)')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Cópia de segurança' })).toBeVisible()
+  await expectAccessible(page)
+
+  // Um erro de verdade em um script do app chega ao painel sem dizer de quem.
+  const report = page.waitForRequest('**/api/screen-errors')
+  await page.evaluate(() => {
+    const error = new RangeError(`segredo de ${document.title}`)
+    error.stack = `RangeError\n at ${location.origin}/_next/static/x.js:1:1`
+    dispatchEvent(new ErrorEvent('error', { error }))
+    // Extensão do navegador: não é nosso.
+    const alien = new SyntaxError('extensão')
+    alien.stack = 'SyntaxError\n at chrome-extension://abc/x.js:1:1'
+    dispatchEvent(new ErrorEvent('error', { error: alien }))
+  })
+  const sent = await report
+  expect(sent.postDataJSON()).toEqual({
+    kind: 'RangeError',
+    screen: '/admin/saude',
+    version: 'local',
+  })
+  expect((await sent.allHeaders()).cookie).toBeUndefined()
+  expect((await sent.response())!.status()).toBe(200)
+  await page.reload()
+  const screens = page.getByRole('region', { name: 'Erros de tela' })
+  await expect(screens.getByText(/^RangeError: \d+ ve/)).toBeVisible()
   await expectAccessible(page)
   expect(errors).toEqual([])
 })

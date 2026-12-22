@@ -9,6 +9,8 @@ export default defineConfig({
         ...shared,
         test: {
           name: 'unit',
+          // Um processo por núcleo, todos abrindo o jsdom juntos, estourava o tempo de início.
+          maxWorkers: 8,
           include: ['tests/unit/**/*.test.{ts,tsx}'],
           environment: 'jsdom',
           setupFiles: ['tests/unit/setup.ts'],

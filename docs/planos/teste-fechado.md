@@ -64,32 +64,12 @@ O endereço direto do Neon só deve ficar no terminal, pelo tempo do comando, e 
 4. Catálogo carregado pela rota protegida `/api/cron/catalog`. Universo novo entra pelo painel, em Catálogo, com o papel de Editor: nasce oculto e só aparece depois de publicado.
 5. Uma conta Google **fora** da lista tenta entrar e é recusada. Se entrar, o teste não está fechado: pare.
 6. Duas contas suas fazem o caminho inteiro em dois celulares: convite, voto, match, plano, conversa, queda de rede e encerramento.
-7. `npm run backup` e `npm run backup:verify` funcionam com o banco do teste.
+7. `npm run backup:daily` funciona com o banco do teste.
 8. Os convidados recebem a mensagem abaixo.
 
 ## Cópia de segurança
 
-Crie `.env.beta` na raiz. Ele está fora do Git e não deve ir para o chat:
-
-```text
-BETA_DATABASE_URL_DIRECT=endereço do Neon sem -pooler
-BACKUP_DIR=pasta fora do projeto, de preferência em um disco criptografado
-BACKUP_PASSPHRASE=frase de 24 caracteres ou mais
-```
-
-Guarde a frase também em um gerenciador de senhas. **Sem ela, as cópias não abrem.** Com o Docker aberto:
-
-```powershell
-npm run backup
-```
-
-```powershell
-npm run backup:verify
-```
-
-O primeiro cria a cópia e apaga as de mais de 14 dias, prazo prometido na página de privacidade. O segundo restaura a mais recente em um banco descartável, em memória e sem rede. Faça a cópia todo dia e a conferência uma vez por semana.
-
-Para recuperar de verdade, crie um banco vazio, ponha o endereço direto dele em `RESTORE_DATABASE_URL`, no `.env.beta`, e rode `npm run backup:restore`. O comando recusa banco que já tenha tabelas. Depois, troque `DATABASE_URL` na Vercel. Quem excluiu a conta depois da cópia volta a existir: exclua de novo.
+Preparo, rotina diária e recuperação estão no [guia de operação](../operacao.md).
 
 ## Painel
 
@@ -133,7 +113,7 @@ Os dois só mostram o que fariam. Para fazer, repita com `--confirm`.
 
 ## Para interromper
 
-Na Vercel, volte para o deploy anterior. Se houver risco aos dados, troque `DATABASE_URL` por um valor inválido e faça novo deploy: o app sai do ar sem apagar nada.
+Na Vercel, volte para o deploy anterior ([passos](../operacao.md#voltar-a-versão)). Se houver risco aos dados, troque `DATABASE_URL` por um valor inválido e faça novo deploy: o app sai do ar sem apagar nada.
 
 ## Fora do teste fechado
 

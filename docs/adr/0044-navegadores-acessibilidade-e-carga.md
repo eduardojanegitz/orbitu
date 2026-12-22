@@ -34,6 +34,7 @@ Até aqui, os testes no navegador só usavam o Chromium. Faltava saber se o app 
 - **Chromium:** 234 passaram e 2 foram pulados, em rodada única.
 - **Firefox:** 106 passaram e 4 foram pulados. Sete falharam na rodada completa, com a máquina disputada, e passaram na repetição.
 - **Safari:** 106 passaram e 4 foram pulados. Nove falharam na rodada completa: oito passaram na repetição, uma delas com o filtro de ruído corrigido, e a do treino pelo teclado passou 6 de 6 vezes depois de o teste esperar a tela ligar.
+- **Primeira rodada no GitHub:** principal e Firefox passaram; no Safari, 104 passaram e 2 falharam. Os dois testes não esperavam a tela ficar pronta, e foram corrigidos na 6.4, sem mudança no app.
 - Uma tecla apertada antes de a tela ligar ainda se perde, em qualquer navegador. O toque é guardado (`early-tap.ts`); a tecla, não. A pessoa aperta de novo.
 
 ## Acessibilidade

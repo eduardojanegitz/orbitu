@@ -2,6 +2,7 @@ import { deliver } from '@/modules/notifications/notify'
 import { getDb } from '@/platform/db'
 import { isPushOn } from '@/platform/push'
 import { isSchedulerOn, scheduleCall } from '@/platform/scheduler'
+import { countUsage } from '@/platform/usage'
 
 const MINUTE = 60 * 1000
 const BEFORE = 60 * MINUTE
@@ -25,7 +26,12 @@ export async function scheduleReminder(plan: { revision: string; startsAt: Date 
   if (!areRemindersOn()) return
   const at = reminderTime(plan.startsAt)
   // Repetir é seguro: o mesmo código é o mesmo alarme.
-  await scheduleCall(plan.revision, at).catch(() => scheduleCall(plan.revision, at))
+  try {
+    await scheduleCall(plan.revision, at).catch(() => scheduleCall(plan.revision, at))
+  } catch (error) {
+    await countUsage('REMINDER_FAILED')
+    throw error
+  }
   await getDb().plan.updateMany({
     where: { revision: plan.revision },
     data: { scheduledAt: new Date() },

@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { requireStaffPage } from '@/modules/staff/access'
 import { getHealth } from '@/modules/staff/health'
+import { OLD_VERSION, OTHER } from '@/platform/screens'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('staff'))('health.title') }
@@ -39,7 +40,7 @@ export default async function HealthPage() {
               </span>
               <span className="text-muted">
                 {t(
-                  `notes.${service.key === 'reminders' && service.state === 'ok' ? 'remindersOn' : service.key}`,
+                  `notes.${service.key === 'reminders' && service.state !== 'off' ? 'remindersOn' : service.key}`,
                 )}
               </span>
               {service.key === 'tmdb' && (
@@ -64,7 +65,7 @@ export default async function HealthPage() {
               {service.late !== null && (
                 <span>{t('late', { count: format.number(service.late) })}</span>
               )}
-              {service.key !== 'reminders' && (
+              {(service.key !== 'reminders' || service.state !== 'off') && (
                 <span className="text-muted">
                   {service.lastFailure
                     ? service.lastFailure.code
@@ -81,6 +82,60 @@ export default async function HealthPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="backup" className="grid gap-3">
+        <h2 id="backup" className="text-(length:--text-title)">
+          {t('backup.title')}
+        </h2>
+        <div className="health-card" data-state={health.backup.state}>
+          <span className="flex flex-wrap items-center justify-between gap-2">
+            <b className="min-w-0">{t('backup.name')}</b>
+            <span className="health-state">{t(`states.${health.backup.state}`)}</span>
+          </span>
+          <span className="text-muted">{t(`backup.${health.backup.state}`)}</span>
+          {health.backup.createdAt && (
+            <span>{t('backup.created', { date: day(health.backup.createdAt) })}</span>
+          )}
+          {health.backup.createdAt && (
+            <span>
+              {health.backup.verifiedAt
+                ? t('backup.verified', { date: day(health.backup.verifiedAt) })
+                : t('backup.neverVerified')}
+            </span>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="screens" className="grid gap-3">
+        <h2 id="screens" className="text-(length:--text-title)">
+          {t('screens.title')}
+        </h2>
+        <p>{t('screens.body')}</p>
+        {health.screens.length === 0 ? (
+          <p className="text-muted">{t('screens.none')}</p>
+        ) : (
+          <ul className="grid list-none gap-3 p-0">
+            {health.screens.map((each) => (
+              <li
+                key={`${each.screen} ${each.kind} ${each.version}`}
+                className="health-card"
+                data-state="alert"
+              >
+                <b className="min-w-0 break-words">
+                  {each.screen === OTHER ? t('screens.other') : each.screen}
+                </b>
+                <span>{t('screens.count', { kind: each.kind, count: each.count })}</span>
+                <span className="text-muted">
+                  {t('screens.last', {
+                    date: day(each.day),
+                    version: each.version === OLD_VERSION ? t('screens.old') : each.version,
+                  })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section aria-labelledby="usage" className="grid gap-3">

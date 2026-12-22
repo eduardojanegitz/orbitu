@@ -518,7 +518,7 @@
       },
       "data": {
         "title": "O que guardamos da sua conta",
-        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, os avisos que você escolheu, o seu planeta e as conquistas que você ganhou, sem data, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança."
+        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, os avisos que você escolheu, o seu planeta e as conquistas que você ganhou, sem data, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança. Quando uma tela falha, somamos um ao contador daquele erro, sem dizer de quem foi."
       },
       "orbits": {
         "title": "O que guardamos das suas órbitas",
@@ -1418,7 +1418,8 @@
         "email": "E-mail (Resend)",
         "reminders": "Lembretes",
         "api": "Erros da API",
-        "limits": "Limites de tentativa"
+        "limits": "Limites de tentativa",
+        "screens": "Erros de tela"
       },
       "notes": {
         "tmdb": "Pela última sincronização de um universo do TMDB.",
@@ -1426,9 +1427,10 @@
         "push": "Avisos enviados aos aparelhos inscritos.",
         "email": "Links de entrada, confirmação e avisos da conta.",
         "reminders": "O agendador ainda não foi publicado.",
-        "remindersOn": "O agendador está configurado.",
+        "remindersOn": "Falhas ao entregar um lembrete ao agendador. A tarefa diária tenta de novo.",
         "api": "Respostas 500: algo falhou e a pessoa viu “tente de novo”.",
-        "limits": "Pedidos recusados por excesso de tentativas. Recusar é o limite funcionando."
+        "limits": "Pedidos recusados por excesso de tentativas. Recusar é o limite funcionando.",
+        "screens": "Falhas que só o navegador da pessoa viu. Lista abaixo."
       },
       "sent": "Enviados: {count}",
       "failed": "Falhas: {count}",
@@ -1456,7 +1458,26 @@
       },
       "percent": "{percent, select, 0 {menos de 10%} other {{percent}%}}",
       "elsewhere": "Fora daqui",
-      "elsewhereBody": "O app não enxerga as horas de processamento (100 por mês) e o tráfego (5 GB por mês) do Neon, nem o uso da Vercel. Passando de um deles, o site para até o mês virar: confira no painel de cada serviço."
+      "elsewhereBody": "O app não enxerga as horas de processamento (100 por mês) e o tráfego (5 GB por mês) do Neon, nem o uso da Vercel. Passando de um deles, o site para até o mês virar: confira no painel de cada serviço.",
+      "backup": {
+        "title": "Cópia de segurança",
+        "name": "Cópia diária do banco",
+        "ok": "Em dia. A tarefa roda no computador de quem opera.",
+        "alert": "Atrasada: a cópia passou de 2 dias ou a conferência passou de 14. Veja o guia de operação.",
+        "off": "Nenhuma cópia registrada. Sem ela, perder o banco é perder tudo.",
+        "created": "Última cópia: {date}",
+        "verified": "Última conferência: {date}",
+        "neverVerified": "Nenhuma cópia foi conferida ainda."
+      },
+      "screens": {
+        "title": "Erros de tela",
+        "body": "Dos últimos 7 dias, com o tipo do erro e a tela, sem dizer de quem. A mensagem do erro não é enviada.",
+        "none": "Nenhum erro de tela registrado.",
+        "other": "Outra tela",
+        "count": "{kind}: {count, plural, one {# vez} other {# vezes}}",
+        "last": "Última vez em {date}, versão {version}",
+        "old": "anterior à atual"
+      }
     }
   },
   "universes": {

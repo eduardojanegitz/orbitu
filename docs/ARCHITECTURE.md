@@ -12,7 +12,7 @@ flowchart LR
   D -->|após o commit| A["Ably"]
   A -->|"aviso: algo mudou"| B
   D --> R["Resend"]
-  N --> S["Sentry"]
+  N --> S["Erros de tela (Neon)"]
   T["TMDB"] -->|sincronização no servidor| D
   C["Cron diário"] --> N
 ```
@@ -171,8 +171,8 @@ Conferidos na documentação oficial em 17/12/2026.
 1. O CI passa: instalação reproduzível, lint, tipos, testes, build e validação de migrations.
 2. O preview usa o próprio banco. Produção só com aprovação do responsável.
 3. Migrations aditivas primeiro; remoção de coluna só em um deploy posterior. Assim, voltar à versão anterior do app não exige desfazer o banco.
-4. Depois do deploy: conferir saúde, login, leitura de órbita e erros no Sentry.
-5. Antes de usuários reais: backup diário criptografado fora do Neon, guardado por 14 dias, com restauração testada. No teste fechado, `npm run backup` guarda as cópias no computador do responsável ([roteiro](planos/teste-fechado.md)).
+4. Depois do deploy: conferir saúde, login, leitura de órbita e erros de tela em `/admin/saude`.
+5. Antes de usuários reais: backup diário criptografado fora do Neon, guardado por 14 dias, com restauração testada. `npm run backup:daily` guarda as cópias no computador do responsável ([guia de operação](operacao.md)).
 
 ## Quando uma cota acaba
 

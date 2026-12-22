@@ -101,6 +101,8 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 
 ## Resposta a incidentes
 
+Passo a passo no [guia de operação](operacao.md). Em resumo:
+
 1. **Conter:** trocar a credencial afetada, encerrar sessões ou desligar a função.
 2. **Preservar:** guardar registros e horários sem copiar dados privados.
 3. **Avaliar:** quais dados, quantas pessoas, por quanto tempo.
@@ -118,6 +120,7 @@ Avatares são desenhos prontos, guardados pelo nome e aceitos só se estiverem n
 | Escolha de som e vibração, ligados ou não | Funcionamento do produto. Os três votos soam iguais e o som nunca diz qual foi o voto | Neon e cookie no aparelho |
 | IP e dispositivo da sessão | Segurança | Neon, Vercel |
 | IP e código da pessoa com uma órbita aberta, id da órbita e hora de cada mudança visível | Atualização ao vivo | Ably |
+| Contador de erros de tela, por dia, tipo e tela, sem pessoa. O endereço IP só limita a quantidade, cifrado, por uma hora | Corrigir defeitos | Neon |
 | Código e hora do lembrete | Avisar perto do horário | Neon; Cloudflare, sem ligação com a conta |
 | Inscrição de push e hora de cada aviso | Avisos escolhidos pela pessoa | Neon; serviço de push do navegador (Google, Apple, Mozilla ou Microsoft) |
 
@@ -131,7 +134,7 @@ O console de produção descarta a mensagem de todo erro e mantém tipo, código
 
 **Proibido:** voto, título do item votado, mensagem, e-mail, nome, token, código de convite, corpo de requisição, gravação de sessão.
 
-O Sentry recebe eventos por lista de campos permitidos, não de campos proibidos. Registrar a rota de voto junto com o id da pessoa já revelaria atividade, então o id da pessoa não entra.
+Erros do navegador chegam só como tipo, tela sem ids e versão, sem cookie e sem a mensagem ([ADR 0045](adr/0045-copias-recuperacao-e-operacao.md)). Registrar a rota de voto junto com o id da pessoa já revelaria atividade, então o id da pessoa não entra.
 
 ## Cache
 

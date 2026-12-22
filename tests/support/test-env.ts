@@ -27,4 +27,5 @@ if (BAY) {
   testEnv.MAIL_DIR = `.mail-test-${BAY}`
 }
 
-if (process.env.VITEST) Object.assign(process.env, testEnv)
+// No build, o Next grava a versão no código (next.config.ts); o Vitest lê a variável.
+if (process.env.VITEST) Object.assign(process.env, testEnv, { BUILD_VERSION: 'teste' })

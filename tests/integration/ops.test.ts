@@ -66,6 +66,10 @@ describe('cópia de segurança', () => {
     }
     const created = await run('backup', ['create'])
     expect(created.text).toContain('Antigas apagadas: 1.')
+    // O painel fica sabendo, só pela data.
+    const mark = () => db.backupMark.findFirstOrThrow()
+    const recent = Date.now() - 60_000
+    expect((await mark()).createdAt!.getTime()).toBeGreaterThan(recent)
     const names = readdirSync(copies)
     expect(names).toContain(foreign)
     expect(names).not.toContain(old)
@@ -80,12 +84,20 @@ describe('cópia de segurança', () => {
     const verified = await run('backup', ['verify'])
     expect(verified.text).toMatch(/Restauração conferida/)
     expect(verified.text).toMatch(/^user [1-9]\d*$/m)
+    expect((await mark()).verifiedAt!.getTime()).toBeGreaterThan(recent)
 
-    expect((await run('backup', ['restore'])).text).toContain('Cópia restaurada.')
+    expect((await run('backup', ['restore'])).text).toContain('Cópia restaurada')
     const copy = new Client({ connectionString: restoredUrl })
     await copy.connect()
     const { rows } = await copy.query('SELECT name FROM "user" WHERE id = $1', [lia.id])
     expect(rows).toHaveLength(1)
+    // Sessão encerrada depois da cópia não pode voltar: ninguém volta já dentro.
+    expect(await db.session.count()).toBeGreaterThan(0)
+    const left = await copy.query(
+      `SELECT (SELECT count(*) FROM session) + (SELECT count(*) FROM verification)
+            + (SELECT count(*) FROM push_subscription) AS n`,
+    )
+    expect(Number(left.rows[0].n)).toBe(0)
     await copy.end()
     // Nunca por cima de um banco em uso.
     expect((await run('backup', ['restore'])).text).toContain('já tem tabelas')
@@ -96,6 +108,26 @@ describe('cópia de segurança', () => {
     bytes[bytes.length - 1]! ^= 1
     writeFileSync(file, bytes)
     expect((await run('backup', ['verify'])).text).toContain('o arquivo foi alterado')
+  }, 180_000)
+
+  it('a rotina diária cria, confere só uma vez por semana e deixa uma linha sem dados', async () => {
+    const place = { BACKUP_DIR: join(dir, 'rotina') }
+    const log = () => readFileSync(join(place.BACKUP_DIR, 'orbitu-rotina.log'), 'utf8').trim()
+    await db.backupMark.updateMany({ data: { verifiedAt: new Date(0) } })
+    const first = await run('backup', ['daily'], place)
+    expect(first.text).toContain('Restauração conferida')
+    const second = await run('backup', ['daily'], place)
+    expect(second.code).toBe(0)
+    expect(second.text).not.toContain('Restauração conferida')
+    const bad = 'postgresql://orbitu:senha-secreta@127.0.0.1:5433/nao_existe'
+    const third = await run('backup', ['daily'], { ...place, BETA_DATABASE_URL_DIRECT: bad })
+    expect(third.code).toBe(1)
+    const lines = log().split('\n')
+    expect(lines).toHaveLength(3)
+    expect(lines[0]).toMatch(/cópia criada e conferida$/)
+    expect(lines[1]).toMatch(/cópia criada$/)
+    expect(lines[2]).toMatch(/falhou/)
+    expect(log()).not.toContain('senha-secreta')
   }, 180_000)
 
   it('se o banco falhar, não apaga nada nem mostra o endereço', async () => {

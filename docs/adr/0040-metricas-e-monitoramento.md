@@ -30,4 +30,4 @@ A 5.5 dá ao painel números de uso, a saúde das integrações e o consumo dos 
 
 - Uma gravação a mais por envio, aviso, erro ou recusa: pequena perto do consumo do Neon.
 - Com poucas pessoas no teste fechado, quase tudo aparece como "menos de 10". É o esperado.
-- Sentry continua fora, à espera de um "sim" próprio.
+- Sentry ficou fora: os erros do navegador têm um registro próprio ([ADR 0045](0045-copias-recuperacao-e-operacao.md)).

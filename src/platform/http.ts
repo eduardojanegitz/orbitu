@@ -19,6 +19,9 @@ export function json(body: unknown, init: { status?: number; headers?: Headers }
   return Response.json(body, { status: init.status, headers })
 }
 
+export const clientIp = (headers?: Headers) =>
+  headers?.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+
 /** Recusa escrita vinda de outro site, mesmo que o navegador envie o cookie. */
 export function assertSameOrigin(request: Request) {
   if (request.headers.get('origin') !== readEnv().APP_URL) throw new HttpError(403, 'FORBIDDEN')

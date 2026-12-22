@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { expectAccessible, watchErrors } from './checks'
+import { awake, expectAccessible, watchErrors } from './checks'
 import { button, heading, ip, otherDevice, register, signIn } from './journey'
 
 test.use({ extraHTTPHeaders: { 'x-forwarded-for': ip() } })
@@ -73,13 +73,7 @@ test('treino inteiro pelo teclado, com movimento reduzido', async ({ page }) => 
   await page.goto('/treino')
   await expect(heading(page, FIRST)).toBeVisible()
   // O título vem pronto do servidor. Tecla, ao contrário de toque, não é guardada até a tela ligar.
-  await expect
-    .poll(() =>
-      button(page, 'Curtir').evaluate((el) =>
-        Object.keys(el).some((key) => key.startsWith('__reactProps$')),
-      ),
-    )
-    .toBe(true)
+  await awake(button(page, 'Curtir'))
   await page.evaluate(() => scrollTo(0, 0))
   await page.keyboard.press('ArrowLeft')
   await expect(heading(page, SECOND)).toBeVisible()

@@ -749,6 +749,7 @@ enum UsageKind {
   LIVE_FAILED
   API_ERROR
   LIMIT_REFUSED
+  REMINDER_FAILED
 
   @@map("usage_kind")
 }
@@ -760,4 +761,25 @@ model UsageCount {
 
   @@id([day, kind])
   @@map("usage_count")
+}
+
+/// Erros que só acontecem no navegador (ADR 0045). Sem pessoa, órbita, endereço nem mensagem.
+model ScreenError {
+  day     DateTime @db.Date
+  kind    String
+  screen  String
+  version String
+  count   Int      @default(0)
+
+  @@id([day, kind, screen, version])
+  @@map("screen_error")
+}
+
+/// Uma linha só: quando a última cópia de segurança foi feita e conferida.
+model BackupMark {
+  id         Int       @id @default(1)
+  createdAt  DateTime? @map("created_at") @db.Timestamptz(3)
+  verifiedAt DateTime? @map("verified_at") @db.Timestamptz(3)
+
+  @@map("backup_mark")
 }
