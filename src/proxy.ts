@@ -33,7 +33,25 @@ export function buildCsp(nonce: string, isDev: boolean, connect: string[] = []):
   ].join('; ')
 }
 
+/**
+ * Entrar só funciona no endereço de APP_URL. Quem chega por outro, como o antigo da Vercel, vai para
+ * lá; o navegador leva junto o que vem depois de "#", então convites antigos continuam abrindo.
+ */
+export function movedTo(
+  host: string | null,
+  path: string,
+  { VERCEL_ENV, APP_URL }: Record<string, string | undefined>,
+) {
+  if (VERCEL_ENV !== 'production' || !APP_URL || !host) return null
+  const { origin, host: current } = new URL(APP_URL)
+  return host.toLowerCase() === current ? null : origin + path
+}
+
 export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+  const moved = movedTo(request.headers.get('host'), pathname + search, process.env)
+  // Temporário: o navegador guardaria um permanente para sempre, mesmo se a configuração estivesse errada.
+  if (moved) return NextResponse.redirect(moved, 307)
   const nonce = btoa(crypto.randomUUID())
   const csp = buildCsp(nonce, process.env.NODE_ENV === 'development', realtimeSources(process.env))
   const headers = new Headers(request.headers)

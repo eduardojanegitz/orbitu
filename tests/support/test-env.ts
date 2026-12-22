@@ -8,6 +8,10 @@ export const testEnv = {
   GOOGLE_CLIENT_SECRET: 'test-secret',
   EMAIL_TRANSPORT: 'capture',
   MAIL_DIR: '.mail-test',
+  // Os testes criam centenas de contas por dia. Os limites têm testes próprios.
+  SIGNUP_MODE: 'open',
+  SIGNUP_DAILY_MAX: '900000',
+  EMAIL_DAILY_MAX: '900000',
 }
 
 // `npm run test:neon` troca o banco (tests/neon/setup.ts).

@@ -10,7 +10,7 @@ import { Failure } from '@/ui/failure'
 import {
   AgreementFields,
   EmailField,
-  EmailOffNotice,
+  EmailUnavailable,
   GoogleButton,
   NameField,
   PasswordField,
@@ -19,7 +19,14 @@ import {
 import { Step } from '@/ui/step'
 import { useForm } from './use-form'
 
-export function SignUpForm({ google, email: canSend }: { google: boolean; email: boolean }) {
+type Props = {
+  google: boolean
+  /** Sem vaga ou sem convite: nenhum caminho cria conta, então nenhum aparece. */
+  closed: 'SIGNUP_INVITE_ONLY' | 'SIGNUP_FULL' | null
+  email: 'off' | 'quota' | null
+}
+
+export function SignUpForm({ google, closed, email: unavailable }: Props) {
   const t = useTranslations('account.signUp')
   const [sentTo, setSentTo] = useState<string>()
   const { busy, failure, invalid, formProps } = useForm(
@@ -52,10 +59,26 @@ export function SignUpForm({ google, email: canSend }: { google: boolean; email:
       </Step>
     )
 
+  const haveAccount = (
+    <Link className="justify-self-start py-3" href="/entrar">
+      {t('haveAccount')}
+    </Link>
+  )
+
+  if (closed)
+    return (
+      <Step title={t(`${closed}.title`)}>
+        <LetterInOrbit className="w-44" />
+        <p>{t(`${closed}.body`)}</p>
+        <p className="text-muted">{t(`${closed}.help`)}</p>
+        {haveAccount}
+      </Step>
+    )
+
   return (
     <Step title={t('title')}>
       {google && <GoogleButton />}
-      {canSend ? (
+      {!unavailable ? (
         <form className="grid gap-5" {...formProps}>
           <NameField invalid={invalid} />
           <EmailField invalid={invalid} />
@@ -67,11 +90,9 @@ export function SignUpForm({ google, email: canSend }: { google: boolean; email:
           </Button>
         </form>
       ) : (
-        <EmailOffNotice />
+        <EmailUnavailable reason={unavailable} />
       )}
-      <Link className="justify-self-start py-3" href="/entrar">
-        {t('haveAccount')}
-      </Link>
+      {haveAccount}
     </Step>
   )
 }

@@ -109,6 +109,7 @@ Troque primeiro, investigue depois. Variável nova na Vercel só vale depois de 
 | `ABLY_API_KEY` | Chave nova no Ably, revogue a antiga | Telas param de se atualizar por instantes |
 | `VAPID_PRIVATE_KEY` | [Gere outra](planos/teste-fechado.md#variáveis-na-vercel-só-em-production) | Precisam religar os avisos |
 | `GOOGLE_CLIENT_SECRET` | Segredo novo no Google Cloud, apague o antigo | Nada |
+| `RESEND_API_KEY` | Chave nova na Resend, só com *Sending access*; apague a antiga | E-mails falham até a nova publicação |
 | `CRON_SECRET`, `TMDB_API_TOKEN` | Valor novo | Nada |
 | `SCHEDULER_SECRET` | O mesmo valor novo na Vercel e na Cloudflare | Lembretes podem falhar no intervalo |
 

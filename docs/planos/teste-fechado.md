@@ -11,7 +11,7 @@
 | Vercel | Ambiente *Production* do projeto, em `.vercel.app` | Nos *Previews*, a Vercel pede login dela a quem abre e não roda o cron diário, que apaga dados vencidos |
 | Publicação | Só pela branch `production`. A `main` gera prévias sem as chaves do teste | Um envio comum não muda o que os convidados usam |
 | Banco | Projeto do Neon só para isto, em São Paulo | Separado dos testes automáticos e do ambiente local |
-| Entrada | Só com Google, em modo de teste, com os e-mails listados | Ninguém de fora entra. Sem domínio, a Resend não envia e-mail aos convidados |
+| Entrada | Só com Google, em modo de teste, com os e-mails listados | Ninguém de fora entra. Desde a 6.5, conta nova também exige um convite aberto |
 | Ably | App novo, com chave só de **Publish** e **Subscribe** | A chave de desenvolvimento fica no seu computador |
 | Cópias | Uma por dia, criptografada, no seu computador | O Neon gratuito guarda só 6 horas de histórico |
 
@@ -27,7 +27,7 @@
 | `ABLY_API_KEY` | A chave do app novo do Ably |
 | `VAPID_PRIVATE_KEY` | Uma chave nova, gerada abaixo. Opcional: sem ela, não há avisos no aparelho |
 
-Não cadastre `EMAIL_TRANSPORT`: sem ela, o cadastro por senha fica desligado. Não cadastre `ABLY_TEST_PORT`, `PUSH_TEST_PORT` nem `DATABASE_URL_UNPOOLED`. Variável nova só vale depois de um novo deploy.
+Não cadastre `EMAIL_TRANSPORT` antes do [roteiro do domínio](dominio.md): sem ela, o cadastro por senha fica desligado. Não cadastre `ABLY_TEST_PORT`, `PUSH_TEST_PORT` nem `DATABASE_URL_UNPOOLED`. Variável nova só vale depois de um novo deploy.
 
 Para gerar um segredo:
 
@@ -62,7 +62,7 @@ O endereço direto do Neon só deve ficar no terminal, pelo tempo do comando, e 
 2. Migrations aplicadas no banco do teste, pelo seu computador, com a conexão direta.
 3. `/api/health` responde `ok`.
 4. Catálogo carregado pela rota protegida `/api/cron/catalog`. Universo novo entra pelo painel, em Catálogo, com o papel de Editor: nasce oculto e só aparece depois de publicado.
-5. Uma conta Google **fora** da lista tenta entrar e é recusada. Se entrar, o teste não está fechado: pare.
+5. Uma conta sem convite é recusada, e uma conta Google **fora** da lista tenta entrar e é recusada. Se entrar, o teste não está fechado: pare.
 6. Duas contas suas fazem o caminho inteiro em dois celulares: convite, voto, match, plano, conversa, queda de rede e encerramento.
 7. `npm run backup:daily` funciona com o banco do teste.
 8. Os convidados recebem a mensagem abaixo.
@@ -109,7 +109,7 @@ Os dois só mostram o que fariam. Para fazer, repita com `--confirm`.
 
 ## Mensagem aos convidados
 
-> Você está convidado para o teste fechado do Orbitu. Ele pode falhar, mudar ou sair do ar. Guardamos sua conta, seus votos, matches, planos e mensagens. A outra pessoa nunca vê seus votos no app, mas eu, que opero o banco, tenho acesso técnico aos dados. Você pode baixar ou excluir tudo em Você, Segurança; cópias somem em até 14 dias. É só para maiores de 18 anos. Para entrar, me passe o e-mail da sua conta Google. Problemas e dúvidas, fale comigo.
+> Você está convidado para o teste fechado do Orbitu. Ele pode falhar, mudar ou sair do ar. Guardamos sua conta, seus votos, matches, planos e mensagens. A outra pessoa nunca vê seus votos no app, mas eu, que opero o banco, tenho acesso técnico aos dados. Você pode baixar ou excluir tudo em Você, Segurança; cópias somem em até 14 dias. É só para maiores de 18 anos. Para entrar, me passe o e-mail da sua conta Google e abra o link do convite que vou mandar. Problemas e dúvidas, fale comigo.
 
 ## Para interromper
 

@@ -18,6 +18,9 @@
     "account_not_linked": "Já existe um cadastro com esse e-mail que não foi confirmado. Use \"Esqueci minha senha\" para assumir a conta e depois entre com Google.",
     "access_denied": "A entrada com Google foi cancelada.",
     "email_not_verified": "O Google ainda não confirmou esse e-mail. Confirme no Google ou crie uma senha.",
+    "SIGNUP_INVITE_ONLY": "Por enquanto, só cria conta quem abriu um convite que ainda vale. Peça o link a quem já usa o Orbitu.",
+    "SIGNUP_FULL": "As vagas de hoje acabaram. Outras abrem às 21h, no horário de Brasília.",
+    "EMAIL_QUOTA": "Já enviamos todos os e-mails que podíamos hoje. Tente de novo depois das 21h, no horário de Brasília.",
     "OFFLINE": "Não conseguimos falar com o servidor. Confira sua conexão e tente de novo.",
     "UNEXPECTED": "Algo falhou do nosso lado. Tente de novo em instantes.",
     "NOT_FOUND": "Esta órbita não está mais disponível. Volte para suas órbitas.",
@@ -155,6 +158,10 @@
       "title": "O envio de e-mails está desligado",
       "body": "Por isso, criar conta com senha e recuperar a senha não funcionam agora."
     },
+    "emailQuota": {
+      "title": "Os e-mails de hoje acabaram",
+      "body": "Não conseguimos enviar links agora. Tente de novo depois das 21h, no horário de Brasília."
+    },
     "fields": {
       "name": "Nome de exibição",
       "nameHint": "É o nome que a outra pessoa da órbita verá.",
@@ -186,6 +193,16 @@
       "submit": "Criar conta",
       "busy": "Criando conta…",
       "haveAccount": "Já tenho conta",
+      "SIGNUP_INVITE_ONLY": {
+        "title": "Só com convite",
+        "body": "Por enquanto, o Orbitu recebe quem foi convidado por alguém que já usa.",
+        "help": "Recebeu um convite? Abra o link ou o QR Code neste navegador. O código do convite só serve para quem já tem conta."
+      },
+      "SIGNUP_FULL": {
+        "title": "As vagas de hoje acabaram",
+        "body": "Abrimos algumas vagas por dia. As próximas abrem às 21h, no horário de Brasília.",
+        "help": "Recebeu um convite? Ele vale por até 7 dias. Abra o link de novo quando houver vaga."
+      },
       "sentTitle": "Confira seu e-mail",
       "sentBody": "Enviamos uma mensagem para {email}. Abra o link e digite a senha que você acabou de criar.",
       "sentHelp": "Pode levar alguns minutos. Olhe também a caixa de spam.",
@@ -526,7 +543,7 @@
       },
       "services": {
         "title": "Serviços que usamos",
-        "body": "A Vercel hospeda o app e o Neon guarda os dados. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens. Se você ativa os avisos no aparelho, o serviço do navegador (Google, Apple, Mozilla ou Microsoft) entrega um aviso cifrado: sabe quando ele chegou, não o que diz. Se um plano tem lembrete, a Cloudflare guarda um código aleatório e a hora de avisar, sem dizer de quem nem do quê."
+        "body": "A Vercel hospeda o app e o Neon guarda os dados. A Resend entrega os e-mails da sua conta e guarda cada um por 30 dias. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens. Se você ativa os avisos no aparelho, o serviço do navegador (Google, Apple, Mozilla ou Microsoft) entrega um aviso cifrado: sabe quando ele chegou, não o que diz. Se um plano tem lembrete, a Cloudflare guarda um código aleatório e a hora de avisar, sem dizer de quem nem do quê."
       },
       "rules": {
         "title": "Regras de uso",
@@ -1447,14 +1464,16 @@
       "meters": {
         "database": "Espaço do banco (Neon, 1 GB)",
         "live": "Mensagens do Ably no mês (6 milhões)",
-        "emailDay": "E-mails hoje (100 por dia)",
-        "emailMonth": "E-mails no mês (3.000)"
+        "emailDay": "Cota de e-mails do dia",
+        "emailMonth": "E-mails no mês (3.000)",
+        "spots": "Vagas de contas novas no dia"
       },
       "meterNotes": {
         "database": "{megabytes} MB usados.",
         "live": "Estimativa: cada aviso conta até três mensagens.",
-        "emailDay": "Conta do dia de São Paulo.",
-        "emailMonth": "Conta do mês de São Paulo."
+        "emailDay": "Vira às 21h de Brasília, como a cota da Resend. Em 80%, links param e só avisos de segurança saem.",
+        "emailMonth": "Conta do mês de São Paulo.",
+        "spots": "Metade é só para quem tem convite. Vira às 21h de Brasília."
       },
       "percent": "{percent, select, 0 {menos de 10%} other {{percent}%}}",
       "elsewhere": "Fora daqui",

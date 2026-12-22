@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { fakeImages } from '../support/images'
 import { EPISODES, UNTRANSLATED } from '../support/seed-catalog'
-import { expectAccessible, watchErrors } from './checks'
+import { awake, expectAccessible, watchErrors } from './checks'
 import {
   acceptInvite,
   button,
@@ -55,6 +55,7 @@ test('vota antes do aceite, retoma de onde parou, filtra e chega ao fim', async 
   expect(await title(page)).toBe(next)
 
   // Teclado e, ao voltar pelo histórico, nada de card repetido.
+  await awake(button(page, 'Curtir'))
   const done = saved(page)
   await page.keyboard.press('ArrowLeft')
   await done

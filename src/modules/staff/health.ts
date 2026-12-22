@@ -1,4 +1,6 @@
+import { spotsTaken } from '@/modules/identity/entry'
 import { getDb } from '@/platform/db'
+import { emailsToday } from '@/platform/email'
 import { readEnv } from '@/platform/env'
 import { isPushOn } from '@/platform/push'
 import { isRealtimeOn } from '@/platform/realtime'
@@ -15,8 +17,7 @@ export const FREE = {
   databaseBytes: 1024 * 1024 * 1024,
   /** Ably Free: 6 milhões de mensagens por mês. */
   liveMonth: 6_000_000,
-  /** Resend Free: 100 por dia e 3.000 por mês. */
-  emailDay: 100,
+  /** Resend Free: 3.000 por mês. A cota diária é EMAIL_DAILY_MAX. */
   emailMonth: 3_000,
 } as const
 export const ALERT_PERCENT = 80
@@ -49,39 +50,46 @@ export const percentOf = (used: number, limit: number) =>
 export async function getHealth() {
   const db = getDb()
   const env = readEnv()
-  const [usage, lastFailures, size, syncs, late, backup, screens] = await Promise.all([
-    db.$queryRaw<{ kind: UsageKind; week: number; today: number; month: number }[]>`
+  const [usage, lastFailures, size, syncs, late, backup, screens, emails, spots] =
+    await Promise.all([
+      db.$queryRaw<{ kind: UsageKind; week: number; month: number }[]>`
       WITH today AS (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date AS day)
       SELECT kind,
              coalesce(sum(count) FILTER (WHERE u.day > t.day - 7), 0)::int AS week,
-             coalesce(sum(count) FILTER (WHERE u.day = t.day), 0)::int AS today,
              coalesce(sum(count) FILTER (WHERE u.day >= date_trunc('month', t.day)), 0)::int AS month
       FROM usage_count u, today t
       GROUP BY kind`,
-    db.$queryRaw<{ kind: UsageKind; day: Date }[]>`
+      db.$queryRaw<{ kind: UsageKind; day: Date }[]>`
       SELECT kind, max(day) AS day FROM usage_count
       WHERE count > 0
         AND kind IN ('PUSH_FAILED', 'EMAIL_FAILED', 'LIVE_FAILED', 'API_ERROR', 'LIMIT_REFUSED',
                      'REMINDER_FAILED')
       GROUP BY kind`,
-    db.$queryRaw<{ bytes: bigint }[]>`SELECT pg_database_size(current_database()) AS bytes`,
-    db.catalogSync.findMany({
-      where: { finishedAt: { not: null }, universe: { source: 'TMDB' } },
-      orderBy: { startedAt: 'desc' },
-      take: 20,
-      select: { status: true, startedAt: true, errorKind: true, errorCode: true },
-    }),
-    db.outboxEvent.count({
-      where: {
-        publishedAt: null,
-        orbit: { status: 'ACTIVE' },
-        createdAt: { lt: new Date(Date.now() - LATE_MINUTES * 60_000) },
-      },
-    }),
-    db.backupMark.findFirst(),
-    db.$queryRaw<
-      { screen: string; kind: string; version: string; count: number; day: string; total: number }[]
-    >`
+      db.$queryRaw<{ bytes: bigint }[]>`SELECT pg_database_size(current_database()) AS bytes`,
+      db.catalogSync.findMany({
+        where: { finishedAt: { not: null }, universe: { source: 'TMDB' } },
+        orderBy: { startedAt: 'desc' },
+        take: 20,
+        select: { status: true, startedAt: true, errorKind: true, errorCode: true },
+      }),
+      db.outboxEvent.count({
+        where: {
+          publishedAt: null,
+          orbit: { status: 'ACTIVE' },
+          createdAt: { lt: new Date(Date.now() - LATE_MINUTES * 60_000) },
+        },
+      }),
+      db.backupMark.findFirst(),
+      db.$queryRaw<
+        {
+          screen: string
+          kind: string
+          version: string
+          count: number
+          day: string
+          total: number
+        }[]
+      >`
       SELECT screen, kind, version, sum(count)::int AS count, max(day)::text AS day,
              (sum(sum(count)) OVER ())::int AS total
       FROM screen_error
@@ -89,8 +97,10 @@ export async function getHealth() {
       GROUP BY screen, kind, version
       ORDER BY max(day) DESC, sum(count) DESC, screen, kind
       LIMIT 20`,
-  ])
-  const sum = (kind: UsageKind, field: 'week' | 'today' | 'month' = 'week') =>
+      emailsToday(),
+      spotsTaken(),
+    ])
+  const sum = (kind: UsageKind, field: 'week' | 'month' = 'week') =>
     usage.find((row) => row.kind === kind)?.[field] ?? 0
   const lastFailure = (kind: UsageKind) =>
     lastFailures
@@ -203,12 +213,17 @@ export async function getHealth() {
     },
     {
       key: 'emailDay' as const,
-      percent: percentOf(sum('EMAIL_SENT', 'today'), FREE.emailDay),
+      percent: percentOf(emails, env.EMAIL_DAILY_MAX),
       megabytes: null,
     },
     {
       key: 'emailMonth' as const,
       percent: percentOf(sum('EMAIL_SENT', 'month'), FREE.emailMonth),
+      megabytes: null,
+    },
+    {
+      key: 'spots' as const,
+      percent: percentOf(spots.taken, spots.total),
       megabytes: null,
     },
   ].map((meter) => ({ ...meter, alert: meter.percent >= ALERT_PERCENT }))

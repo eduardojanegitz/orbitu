@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import { accountFeatures } from '@/modules/identity/auth'
+import { isGoogleOn } from '@/modules/identity/auth'
 import { getCurrentUser } from '@/modules/identity/current-user'
 import { SignInForm } from '@/modules/identity/ui/sign-in-form'
 
@@ -11,10 +11,5 @@ export async function generateMetadata() {
 export default async function SignInPage({ searchParams }: PageProps<'/entrar'>) {
   if (await getCurrentUser()) redirect('/continuar')
   const { error } = await searchParams
-  return (
-    <SignInForm
-      google={accountFeatures().google}
-      error={typeof error === 'string' ? error : undefined}
-    />
-  )
+  return <SignInForm google={isGoogleOn()} error={typeof error === 'string' ? error : undefined} />
 }

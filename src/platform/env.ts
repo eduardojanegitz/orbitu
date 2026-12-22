@@ -6,6 +6,16 @@ const optional = z
   .optional()
   .transform((value) => value || undefined)
 
+const count = (standard: number) =>
+  optional
+    .pipe(
+      z
+        .string()
+        .regex(/^\d{1,6}$/)
+        .optional(),
+    )
+    .transform((value) => (value === undefined ? standard : Number(value)))
+
 // As variáveis entram aqui na entrega que as usa.
 const schema = z
   .object({
@@ -19,6 +29,16 @@ const schema = z
     MAIL_DIR: optional.transform((dir) => dir ?? '.mail'),
     RESEND_API_KEY: optional,
     EMAIL_FROM: optional,
+    // Para onde vai a resposta de quem responder a um e-mail nosso.
+    EMAIL_REPLY_TO: optional,
+    // Cota diária do plano da Resend.
+    EMAIL_DAILY_MAX: count(100),
+    // invite: conta nova só com convite aberto. Vazio vale invite, para um esquecimento não abrir o site.
+    SIGNUP_MODE: optional
+      .pipe(z.enum(['invite', 'open']).optional())
+      .transform((mode) => mode ?? 'invite'),
+    // Contas novas por dia para todos, e mais o mesmo tanto só para quem tem convite.
+    SIGNUP_DAILY_MAX: count(30),
     // Só no servidor. Sem ele, o catálogo não é sincronizado.
     TMDB_API_TOKEN: optional,
     // Chave principal do Ably, só no servidor. Sem ela, as telas não se atualizam ao vivo.

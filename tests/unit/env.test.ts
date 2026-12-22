@@ -13,6 +13,13 @@ it('aceita o mínimo e trata vazio como ausente', () => {
   expect(env.EMAIL_TRANSPORT).toBeUndefined()
 })
 
+it('sem configuração, a entrada fica fechada e com os limites do plano gratuito', () => {
+  const standard = { SIGNUP_MODE: 'invite', SIGNUP_DAILY_MAX: 30, EMAIL_DAILY_MAX: 100 }
+  expect(readEnv(base)).toMatchObject(standard)
+  expect(readEnv({ ...base, SIGNUP_MODE: '', SIGNUP_DAILY_MAX: '' })).toMatchObject(standard)
+  expect(readEnv({ ...base, SIGNUP_MODE: 'open' }).SIGNUP_MODE).toBe('open')
+})
+
 it('cita a variável inválida sem revelar o valor', () => {
   const read = () => readEnv({ ...base, DATABASE_URL: 'https://segredo.example' })
   expect(read).toThrow('DATABASE_URL')
@@ -36,6 +43,8 @@ it.each([
       CRON_SECRET: 'x'.repeat(32),
     },
   ],
+  ['SIGNUP_MODE', { SIGNUP_MODE: 'aberto' }],
+  ['SIGNUP_DAILY_MAX', { SIGNUP_DAILY_MAX: 'muitas' }],
   ['VAPID_PRIVATE_KEY', { VAPID_PRIVATE_KEY: 'curta' }],
   [
     'ABLY_TEST_PORT, PUSH_TEST_PORT',

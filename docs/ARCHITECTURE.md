@@ -153,7 +153,7 @@ Conferidos na documentação oficial em 17/12/2026.
 | Vercel Cron (Hobby) | Uma vez por dia, dentro da hora marcada | Serve para limpeza, não para lembretes |
 | Neon Free | 100 CU-h por mês; suspende após 5 min parado; 6 h de histórico | Nada de consulta periódica curta; backup próprio antes de usuários reais |
 | Ably Free | 6 milhões de mensagens por mês, 500 conexões | Suficiente; avisos pequenos |
-| Resend Free | 100 e-mails por dia, 3.000 por mês | Cadastros por e-mail limitados por dia |
+| Resend Free | 100 e-mails por dia, 3.000 por mês | Vagas de cadastro por dia; links param em 80% da cota ([ADR 0046](adr/0046-dominio-email-e-entrada.md)) |
 | Resend sem domínio | Só envia para o e-mail do dono da conta | **Cadastro por senha de outras pessoas exige domínio próprio** |
 | Cloudflare Workers Free | 100 mil requisições por dia; Durable Objects com SQLite incluídos | Lembretes: um alarme por plano, em `workers/reminders` |
 | TMDB | Uso não comercial, cache de até 6 meses, atribuição | Ressincronizar antes disso; imagens sem filtro nem recorte automático |
@@ -181,7 +181,7 @@ Conferidos na documentação oficial em 17/12/2026.
 | Ably | Votos e mensagens continuam salvos. O app avisa que a atualização automática parou e oferece atualizar |
 | Agendador (Cloudflare) | O plano vale sem lembrete; a tarefa diária agenda o que faltou |
 | Serviço de push | O aviso se perde, sem nova tentativa; os contadores no app continuam |
-| Resend | O cadastro por senha informa que o envio está indisponível; Google continua |
+| Resend | Cadastro e recuperação avisam antes do envio; Google continua |
 | TMDB | Usa o catálogo já sincronizado e registra a falha |
 | Neon | O app fica indisponível, com mensagem clara e sem simular dados |
 | R2 | Novos envios são recusados antes do limite gratuito |

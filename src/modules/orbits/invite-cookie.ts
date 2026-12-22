@@ -11,8 +11,8 @@ export function inviteCookie(token: string) {
   return `${INVITE_COOKIE}=${token}; Path=/; Max-Age=${age}; HttpOnly; SameSite=Lax${secure}`
 }
 
-export const readInviteCookie = (request: Request) =>
-  request.headers
+export const readInviteCookie = ({ headers }: { headers: Headers }) =>
+  headers
     .get('cookie')
     ?.split('; ')
     .find((pair) => pair.startsWith(`${INVITE_COOKIE}=`))

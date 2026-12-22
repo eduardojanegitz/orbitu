@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { expectAccessible, watchErrors } from './checks'
+import { awake, expectAccessible, watchErrors } from './checks'
 import {
   button,
   celebrate,
@@ -150,7 +150,9 @@ test('a Decolagem aparece para quem aceita, uma vez, e vai direto ao planeta', a
   const ring = sticker(lia, /Decolagem/)
   await expect(ring).toHaveAttribute('aria-pressed', 'true')
   const before = (await art(lia).getAttribute('aria-label'))!
-  await lia.getByRole('radio', { checked: true }).first().focus()
+  const chosen = lia.getByRole('radio', { checked: true }).first()
+  await awake(chosen)
+  await chosen.focus()
   await lia.keyboard.press('ArrowRight')
   await expect(art(lia)).not.toHaveAttribute('aria-label', before)
   await ring.focus()

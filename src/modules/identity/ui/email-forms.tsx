@@ -7,7 +7,13 @@ import { Button, buttonClass } from '@/ui/button'
 import { LetterInOrbit } from '@/ui/illustrations'
 import { callApi, goTo, tokenInAddress } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
-import { AgreementFields, EmailField, EmailOffNotice, NameField, PasswordField } from './form-parts'
+import {
+  AgreementFields,
+  EmailField,
+  EmailUnavailable,
+  NameField,
+  PasswordField,
+} from './form-parts'
 import { Step } from '@/ui/step'
 import { TwoFactorStep } from './two-factor-step'
 import { useForm } from './use-form'
@@ -42,7 +48,7 @@ export function ConfirmEmailForm() {
   )
 }
 
-export function RecoverForm({ canSend }: { canSend: boolean }) {
+export function RecoverForm({ email: unavailable }: { email: 'off' | 'quota' | null }) {
   const t = useTranslations('account.recover')
   const [sentTo, setSentTo] = useState<string>()
   const { busy, failure, invalid, formProps } = useForm(['email'], async ({ email }) => {
@@ -66,7 +72,7 @@ export function RecoverForm({ canSend }: { canSend: boolean }) {
   return (
     <Step title={t('title')}>
       <p>{t('body')}</p>
-      {canSend ? (
+      {!unavailable ? (
         <form className="grid gap-5" {...formProps}>
           <EmailField invalid={invalid} />
           <Failure code={failure} />
@@ -75,7 +81,7 @@ export function RecoverForm({ canSend }: { canSend: boolean }) {
           </Button>
         </form>
       ) : (
-        <EmailOffNotice />
+        <EmailUnavailable reason={unavailable} />
       )}
       {back}
     </Step>

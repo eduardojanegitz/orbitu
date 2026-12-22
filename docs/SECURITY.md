@@ -40,6 +40,7 @@ O último ponto deve aparecer na política de privacidade. Nenhum texto pode diz
 | Roubo de conta por senha fraca ou repetida | Mínimo de 12 caracteres, limites de tentativa, verificação de e-mail, segundo fator opcional | 01 |
 | Sessão roubada usada para descobrir a senha ou o código do autenticador | 10 conferências de cada a cada 15 minutos por conta, em qualquer IP | 06 |
 | Conta tomada por vínculo com Google | Vínculo automático só com e-mail verificado pelo Google e já confirmado aqui | 01 |
+| Estranhos criando contas antes da abertura, ou gastando a cota do dia | Convite aberto conferido no servidor, vagas por dia com reserva e cota de e-mail para avisos de segurança | 06 |
 | Alguém cadastra o e-mail de outra pessoa e espera ela confirmar | Confirmar exige a senha do cadastro; recuperar a senha expulsa o invasor e pede idade e termos de novo | 01 |
 | Descobrir quem tem conta | Mesma resposta em login, cadastro e recuperação | 01 |
 | Requisição forjada por outro site | Cookies `SameSite`, checagem de origem e corpo JSON | 01 |
@@ -156,7 +157,7 @@ A análise está no [ADR 0010](adr/0010-idade.md). A autodeclaração não é m�
 
 | Antes de | É preciso |
 |---|---|
-| Outra pessoa usar cadastro por senha | Domínio próprio verificado na Resend |
+| Outra pessoa usar cadastro por senha | Domínio próprio verificado na Resend e a trava de convite no ar ([ADR 0046](adr/0046-dominio-email-e-entrada.md)) |
 | Qualquer dado real | Backup e restauração testados |
 | Fim da Fase 01 | Testes de isolamento, convite e sessão |
 | Fim da Fase 02 | Teste de concorrência com Prisma e Neon; varredura de privacidade |

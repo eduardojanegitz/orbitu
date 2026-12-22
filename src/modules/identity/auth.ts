@@ -8,10 +8,12 @@ import { dropRolesWithoutTwoFactor } from '@/modules/staff/two-factor'
 import { runInBackground } from '@/platform/background'
 import { getDb } from '@/platform/db'
 import { readEnv } from '@/platform/env'
+import { hasLinkQuota } from '@/platform/email'
 import { clientIp } from '@/platform/http'
 import { consumeLimit } from '@/platform/limits'
 import { logError } from '@/platform/log'
 import { sendAccountEmail } from './emails'
+import { takeSpot } from './entry'
 import { agreementNow, agreementSchema, nameSchema, PASSWORD_MAX, PASSWORD_MIN } from './rules'
 
 const MINUTE = 60
@@ -28,6 +30,16 @@ const backupCode = () =>
   Array.from({ length: 10 }, () => LEGIBLE[randomInt(32)])
     .join('')
     .replace(/^.{5}/, '$&-')
+
+// Tudo o que promete um link por e-mail.
+const SENDS_LINK = new Set([
+  '/sign-up/email',
+  '/request-password-reset',
+  '/send-verification-email',
+])
+
+const refuse = (code: string) =>
+  new APIError(code === 'SIGNUP_INVITE_ONLY' ? 'FORBIDDEN' : 'SERVICE_UNAVAILABLE', { code })
 
 const withoutTokens = <T extends object>(account: T) => ({
   data: {
@@ -150,13 +162,19 @@ function createAuth() {
     databaseHooks: {
       user: {
         create: {
-          before: async (user, ctx) => ({
-            data: {
-              ...user,
-              image: null, // avatares são desenhos prontos; a foto do Google não é guardada
-              ...(ctx?.path === '/sign-up/email' ? agreementNow() : {}),
-            },
-          }),
+          before: async (user, ctx) => {
+            // No cadastro por senha a vaga já foi conferida, antes de saber se o e-mail existe.
+            const byPassword = ctx?.path === '/sign-up/email'
+            const refused = byPassword ? null : await takeSpot(ctx?.headers)
+            if (refused) throw refuse(refused)
+            return {
+              data: {
+                ...user,
+                image: null, // avatares são desenhos prontos; a foto do Google não é guardada
+                ...(byPassword ? agreementNow() : {}),
+              },
+            }
+          },
         },
       },
       // Conta suspensa não ganha sessão, nem por senha nem pelo Google (ADR 0037).
@@ -179,12 +197,23 @@ function createAuth() {
     },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
+        // Vale para qualquer endereço: a resposta não conta quem tem cadastro.
+        if (SENDS_LINK.has(ctx.path) && !(await hasLinkQuota())) throw refuse('EMAIL_QUOTA')
         if (ctx.path === '/sign-up/email') {
           const input = agreementSchema
-            .extend({ name: nameSchema, email: z.email(), password: z.string() })
+            .extend({
+              name: nameSchema,
+              email: z.email(),
+              password: z.string().min(PASSWORD_MIN).max(PASSWORD_MAX),
+            })
             .safeParse(ctx.body)
           if (!input.success) throw new APIError('BAD_REQUEST', { code: 'INVALID_INPUT' })
           const { name, email, password } = input.data
+          // Com o envio desligado, a biblioteca recusa logo adiante: não gasta vaga.
+          if (!env.EMAIL_TRANSPORT) return
+          // Antes de procurar o e-mail: recusar só os novos contaria quais já existem.
+          const refused = await takeSpot(ctx.headers)
+          if (refused) throw refuse(refused)
           return { context: { body: { name, email, password } } }
         }
         if (ctx.path === '/sign-in/email') {
@@ -219,7 +248,4 @@ let instance: ReturnType<typeof createAuth> | undefined
 /** Criada no primeiro uso, para o build não depender das variáveis. */
 export const getAuth = () => (instance ??= createAuth())
 
-export const accountFeatures = () => {
-  const env = readEnv()
-  return { google: !!env.GOOGLE_CLIENT_ID, email: !!env.EMAIL_TRANSPORT }
-}
+export const isGoogleOn = () => !!readEnv().GOOGLE_CLIENT_ID

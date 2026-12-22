@@ -143,8 +143,8 @@ export function GoogleButton() {
   )
 }
 
-export function EmailOffNotice() {
-  const t = useTranslations('account.emailOff')
+export function EmailUnavailable({ reason }: { reason: 'off' | 'quota' }) {
+  const t = useTranslations(reason === 'off' ? 'account.emailOff' : 'account.emailQuota')
   return (
     <Notice tone="danger" title={t('title')}>
       {t('body')}
