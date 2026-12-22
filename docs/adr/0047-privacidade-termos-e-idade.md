@@ -1,6 +1,6 @@
 # ADR 0047: Privacidade, termos e idade
 
-- **Status:** Proposta em 22/12/2026. As seis escolhas marcadas com ✔ já foram aprovadas
+- **Status:** Aceita em 22/12/2026. Falta a leitura de um profissional do direito
 - **Data:** 2026-12-22
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0010](0010-idade.md), [ADR 0011](0011-retencao.md), [ADR 0017](0017-exclusao-de-conta.md) e [ADR 0037](0037-moderacao.md)
 
