@@ -6,6 +6,7 @@ import { buttonClass } from '@/ui/button'
 import { Tag } from '@/ui/content'
 import { SealedVotes } from '@/ui/illustrations'
 import { Logo } from '@/ui/logo'
+import { searchable } from '@/platform/search'
 import { Mascot } from '@/ui/mascots/mascot'
 import { parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { ThemeControl } from '@/ui/theme-control'
@@ -20,7 +21,7 @@ const UNIVERSES = ['friends', 'movies', 'trips'] as const
 
 export async function generateMetadata() {
   const t = await getTranslations('meta')
-  return { title: { absolute: t('home') } }
+  return { title: { absolute: t('home') }, ...searchable('/') }
 }
 
 export default async function Landing() {

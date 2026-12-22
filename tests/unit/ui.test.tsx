@@ -78,10 +78,10 @@ it('toast aparece na região anunciada e pode ser fechado', async () => {
 
 it('mascote descreve a nova pose e muda o desenho', () => {
   const { rerender } = render(<Mascot kind="planet" />, { wrapper })
-  const mascot = screen.getByRole('img', { name: 'Planeta, à espera' })
+  const mascot = screen.getByRole('img', { name: 'Planeta Giro, à espera' })
   const hand = () => mascot.querySelector('[data-p=handL]')!.getAttribute('transform')
   const before = hand()
   rerender(<Mascot kind="planet" pose="match" />)
-  expect(screen.getByRole('img', { name: 'Planeta, comemoração' })).toBe(mascot)
+  expect(screen.getByRole('img', { name: 'Planeta Giro, comemoração' })).toBe(mascot)
   expect(hand()).not.toBe(before)
 })

@@ -95,7 +95,7 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
   })
   // Cinco cutucadas seguidas no Planeta.
   await page.goto('/')
-  const planet = button(page, 'Cutucar o Planeta')
+  const planet = button(page, 'Cutucar o Giro')
   await awake(planet)
   for (let i = 0; i < 5; i++) await planet.click()
   await expect(page.getByRole('status').filter({ hasText: 'Assim ele fica tonto.' })).toBeVisible()

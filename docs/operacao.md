@@ -44,7 +44,7 @@ Para quem opera o Orbitu: o que fazer todo dia, e o que fazer quando algo dá er
 |---|---|
 | Todo dia | `/admin/denuncias` e `/admin/saude`. Em Saúde, "Atrasada" na cópia pede atenção no mesmo dia |
 | Toda semana | Horas e tráfego no painel do Neon, e uso no da Vercel: o app não os enxerga |
-| A cada publicação | Site e CI do GitHub |
+| A cada publicação | `npm run site:check` e o CI do GitHub |
 | A cada três meses | O ensaio de [recuperação](#recuperar-o-banco), em um banco novo, sem trocar o endereço na Vercel |
 
 A cópia sai do Neon criptografada e fica 14 dias, prazo prometido na página de privacidade. A conferência, semanal, restaura a mais recente em um banco descartável, sem rede. `orbitu-rotina.log`, na pasta das cópias, guarda uma linha por dia. As cópias vencidas só são apagadas quando uma nova é criada: **se parar de fazer cópias, apague as antigas à mão**.

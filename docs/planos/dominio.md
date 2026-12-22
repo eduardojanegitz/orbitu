@@ -89,4 +89,4 @@ Só depois da prova "Só com convite":
 
 ## Abrir ao público
 
-Só na 6.7, depois da consulta jurídica: `SIGNUP_MODE` passa a `open`, e um novo deploy. `SIGNUP_DAILY_MAX` muda o número de vagas; `EMAIL_DAILY_MAX` acompanha o plano da Resend.
+Siga o [roteiro da abertura](lancamento.md). `EMAIL_DAILY_MAX` acompanha o plano da Resend.

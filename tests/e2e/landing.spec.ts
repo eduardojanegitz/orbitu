@@ -71,7 +71,7 @@ test('os mundos se encontram com a rolagem; com movimento reduzido, já estão j
   const opacity = () => lens.evaluate((el) => Number(getComputedStyle(el).opacity))
   await page.goto('/')
   await expect.poll(opacity).toBe(0)
-  const party = page.locator('.meeting').getByRole('img', { name: 'Planeta, toca aqui' })
+  const party = page.locator('.meeting').getByRole('img', { name: 'Planeta Giro, toca aqui' })
   await expect(party).toHaveCount(0)
   await page.locator('.meeting').evaluate((el) => el.scrollIntoView({ block: 'center' }))
   await expect.poll(opacity).toBeGreaterThan(0.2)

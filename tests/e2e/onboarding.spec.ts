@@ -6,7 +6,7 @@ test.use({ extraHTTPHeaders: { 'x-forwarded-for': ip() } })
 
 const FIRST = 'Curtiu? Vai para a direita'
 const SECOND = 'Na dúvida? Existe o Talvez'
-const THIRD = 'A Estrela quer ver este. E você?'
+const THIRD = 'A estrela Pisca quer ver este. E você?'
 const SECRET = 'Seus votos são só seus'
 const match = (page: Page) => page.getByRole('dialog', { name: 'Deu match!' })
 const front = (page: Page) => page.locator('[data-position="0"]')

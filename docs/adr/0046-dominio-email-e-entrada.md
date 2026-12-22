@@ -15,11 +15,11 @@ Até aqui, só a lista de testes do Google impedia estranhos de entrar. Ligar o 
 | Quem cria conta até o lançamento ✔ | Só quem abriu um convite que ainda vale. Vale para senha e Google, em `takeSpot` (`identity/entry.ts`) | Lista de e-mails: dados pessoais na configuração. Aberto com limite: abre antes da consulta jurídica |
 | Prova do convite | O cookie que o servidor grava ao abrir o link, conferido no banco | Campo enviado pela página: qualquer um preencheria |
 | Link vazado | Até 3 contas por convite em 7 dias | Sem limite: um link público abriria o site |
-| Vagas ✔ | 30 por dia para todos e 30 só para convidados, que usam primeiro as deles | 50 sem reserva: um convidado poderia ficar de fora |
+| Vagas ✔ | 30 por dia para todos e 30 só para convidados, que usam primeiro as deles. **Reduzidas a 5 e 5 pelo [ADR 0048](0048-prova-e-abertura.md)** | 50 sem reserva: um convidado poderia ficar de fora |
 | Cota de e-mail ✔ | Links param em 80% do dia. O resto fica para avisos de segurança | Usar tudo em links: a senha trocada não geraria aviso |
 | Sem vaga ou sem cota | A tela diz antes, e a resposta é igual com e sem conta | Recusar só cadastro novo: contaria quais e-mails existem |
 | Virada do dia | Meia-noite UTC, 21h em Brasília, como a Resend. Saúde usa o mesmo relógio | Dia de São Paulo: a conta não bateria com a da Resend |
-| Configuração vazia | Vale "só com convite", 30 vagas e 100 e-mails | Aberto por padrão: um esquecimento abriria o site |
+| Configuração vazia | Vale "só com convite", 5 vagas e 100 e-mails | Aberto por padrão: um esquecimento abriria o site |
 | DNS e contato ✔ | Cloudflare gratuita, com `contato@` encaminhado e **sem** o proxy dela | Receber pela Resend: gasta a mesma cota |
 | Endereço antigo ✔ | Em produção, página pedida em outro endereço vai para `APP_URL` | Dois endereços: a entrada só funciona em um |
 | Tipo do redirecionamento | 307, temporário | 308: o navegador guardaria um erro de configuração para sempre |

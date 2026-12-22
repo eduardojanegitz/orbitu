@@ -178,7 +178,6 @@ Apenas registradas, sem implementação antecipada: Será que você me conhece?,
 
 | Decisão | Prazo |
 |---|---|
-| Nomes dos mascotes (sugestão: Giro e Pisca) | Antes do lançamento |
 | Pesquisa de marca registrada do nome e do símbolo | Antes do lançamento |
 | Domínio próprio para e-mails | Antes de outra pessoa se cadastrar por senha |
 | Destino dos backups | Antes de usuários reais |

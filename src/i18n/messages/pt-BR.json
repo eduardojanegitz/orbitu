@@ -75,12 +75,12 @@
   },
   "mascots": {
     "label": "{name}, {mood}",
-    "pokePlanet": "Cutucar o Planeta",
-    "pokeStar": "Cutucar a Estrela",
+    "pokePlanet": "Cutucar o Giro",
+    "pokeStar": "Cutucar a Pisca",
     "dizzy": "Assim ele fica tonto.",
     "names": {
-      "planet": "Planeta",
-      "star": "Estrela"
+      "planet": "Planeta Giro",
+      "star": "Estrela Pisca"
     },
     "moods": {
       "idle": "à espera",
@@ -740,12 +740,12 @@
     "steps": [
       "Curtiu? Vai para a direita",
       "Na dúvida? Existe o Talvez",
-      "A Estrela quer ver este. E você?"
+      "A estrela Pisca quer ver este. E você?"
     ],
     "controls": "Também funciona arrastando ou pelas setas do teclado. Nada do treino é salvo.",
     "match": {
       "tag": "Treino",
-      "body": "Você e a Estrela querem ver o mesmo episódio. Com alguém de verdade, é assim."
+      "body": "Você e a Pisca querem ver o mesmo episódio. Com alguém de verdade, é assim."
     },
     "none": {
       "title": "Sem match, sem climão",

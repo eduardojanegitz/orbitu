@@ -41,7 +41,9 @@ const schema = z
       .pipe(z.enum(['invite', 'open']).optional())
       .transform((mode) => mode ?? 'invite'),
     // Contas novas por dia para todos, e mais o mesmo tanto só para quem tem convite.
-    SIGNUP_DAILY_MAX: count(30),
+    SIGNUP_DAILY_MAX: count(5),
+    // on: buscadores podem mostrar as páginas públicas. Vazio deixa o site inteiro fora deles.
+    SEARCH_INDEXING: optional.pipe(z.enum(['on', 'off']).optional()),
     // Só no servidor. Sem ele, o catálogo não é sincronizado.
     TMDB_API_TOKEN: optional,
     // Chave principal do Ably, só no servidor. Sem ela, as telas não se atualizam ao vivo.

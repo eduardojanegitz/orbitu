@@ -8,7 +8,7 @@
 | Lettering Almanaque, Dupla Borracha, Bricolage Grotesque e DM Sans | Aprovados em 17/12/2026, refinados na Rodada 2 |
 | Protótipo da descoberta e do match | Aprovado em 17/12/2026 |
 | Tokens, componentes e microcopy deste documento | Aprovados em 17/12/2026 |
-| Nomes dos mascotes | **Em aberto.** Sugestão: Giro (Planeta) e Pisca (Estrela) |
+| Nomes dos mascotes | Giro (Planeta) e Pisca (Estrela), aprovados em 21/12/2026 |
 | Símbolo "o encontro" | Aprovado em 17/12/2026 |
 | Favicon, ícone do iOS e imagem de compartilhamento | Aplicados na entrega 1.5 |
 | Ícones PWA | Feitos |

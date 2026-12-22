@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t('shareDescription'),
     },
     twitter: { card: 'summary_large_image' },
-    // Fora dos buscadores até o lançamento.
+    // Fora dos buscadores. Só as páginas públicas mudam isso, com `searchable` (ADR 0048).
     robots: { index: false, follow: false },
   }
 }

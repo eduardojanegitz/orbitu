@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { searchable } from '@/platform/search'
 import { SiteHeader } from '../site-header'
 
 export async function generateMetadata() {
-  return { title: (await getTranslations('credits'))('title') }
+  return { title: (await getTranslations('credits'))('title'), ...searchable('/creditos') }
 }
 
 const SECTIONS = ['tmdb', 'brands', 'fonts'] as const

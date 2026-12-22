@@ -2,7 +2,7 @@
 
 Descoberta privada de interesses entre duas pessoas que já se conhecem. LIKE + LIKE = match. Responda em português brasileiro.
 
-**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fases 04 e 05 concluídas e no ar; a 05 foi encerrada em 21/12/2026, com o roteiro no site ([ADR 0041](docs/adr/0041-prova-da-fase-05.md)). Fase 06 ([plano aprovado](docs/planos/fase-06.md)): 6.1 (app instalável) e 6.2 (revisão de segurança, sem RLS) aprovadas e no ar; falta a revisão por uma pessoa de fora. 6.3 (navegadores, acessibilidade e carga) aprovada e no ar; falta o [teste em celulares](docs/planos/celulares.md). 6.4 (cópias, recuperação e operação) aprovada e no ar. 6.5 (domínio, e-mail e entrada): código aprovado e no ar; falta a prova, que depende do domínio e das contas do responsável ([roteiro](docs/planos/dominio.md)). 6.6 (privacidade, termos e idade): código aprovado e no ar; falta a [consulta jurídica](docs/juridico/consulta.md). O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
+**Estado:** Fase 03 ([plano aprovado](docs/planos/fase-03.md)), entregas 3.1 a 3.6 aprovadas. Fases 04 e 05 concluídas e no ar; a 05 foi encerrada em 21/12/2026, com o roteiro no site ([ADR 0041](docs/adr/0041-prova-da-fase-05.md)). Fase 06 ([plano aprovado](docs/planos/fase-06.md)): 6.1 (app instalável) e 6.2 (revisão de segurança, sem RLS) aprovadas e no ar; falta a revisão por uma pessoa de fora. 6.3 (navegadores, acessibilidade e carga) aprovada e no ar; falta o [teste em celulares](docs/planos/celulares.md). 6.4 (cópias, recuperação e operação) aprovada e no ar. 6.5 (domínio, e-mail e entrada): código aprovado e no ar; falta a prova, que depende do domínio e das contas do responsável ([roteiro](docs/planos/dominio.md)). 6.6 (privacidade, termos e idade): código aprovado e no ar; falta a [consulta jurídica](docs/juridico/consulta.md). 6.7 (prova e lançamento): preparo entregue, à espera de aprovação; a abertura depende do que está em [lançamento](docs/planos/lancamento.md). O agendador ainda não foi publicado, então não há lembretes no site. O teste fechado está no ar na Vercel: enviar à `main` publica, e migration vai antes. Publicar, criar conta ou alterar serviço externo pede um "sim" próprio. Atualize esta linha a cada entrega.
 
 ## Antes de trabalhar
 
@@ -52,8 +52,8 @@ A regra mais importante do produto.
 - Cosmic Pop: "O Almanaque organiza, o Gibi comemora". Raios e explosões só em match e conquista.
 - Componentes usam tokens semânticos, nunca hexadecimais.
 - Símbolo: "o encontro". Os arquivos de ícone saem de `docs/brand/simbolo/gerar.mjs`; não edite à mão.
-- Landing em `src/app/page.tsx` e `src/app/_landing`. Fica fora dos buscadores (`robots` em `layout.tsx`) até o lançamento.
-- Mascotes: Planeta e Estrela, sem nomes aprovados. Emoji não os substitui.
+- Landing em `src/app/page.tsx` e `src/app/_landing`. O site inteiro é `noindex`; só as páginas com `searchable` (`src/platform/search.ts`) entram nos buscadores, quando `SEARCH_INDEXING=on` ([ADR 0048](docs/adr/0048-prova-e-abertura.md)).
+- Mascotes: Giro (o planeta) e Pisca (a estrela). Emoji não os substitui.
 - Respeite `prefers-reduced-motion`; todo gesto tem botão e teclado. Sem mascote nem humor em segurança, exclusão, bloqueio e denúncia.
 
 - Fonte única do design system: `src/ui`, com tokens em `src/ui/styles/tokens.css`. `docs/design-system` é o registro aprovado na Fase 00 e não muda mais.
@@ -116,7 +116,7 @@ npm run check
 - Variável nova entra em `src/platform/env.ts` e em `.env.example`.
 - A CSP fica em `src/proxy.ts`. Integração nova no navegador exige ajustá-la e testar.
 - Os `overrides` de `effect` e `mysql2` corrigem alertas do CLI do Prisma; remova quando o Prisma atualizar. O app não usa MySQL.
-- O banco `orbitu_test` guarda sobras de rodadas antigas; o do GitHub nasce vazio. Teste que precisa de universo público cria o seu. Depois de cada envio à `main`, confira o CI no GitHub, não só a Vercel.
+- O banco `orbitu_test` guarda sobras de rodadas antigas; o do GitHub nasce vazio. Teste que precisa de universo público cria o seu. Depois de cada envio à `main`, rode `npm run site:check` e confira o CI no GitHub. O script só lê, sem conta: nunca o faça gravar em produção.
 
 ## Pronto significa
 

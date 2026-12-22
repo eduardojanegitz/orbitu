@@ -51,3 +51,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0045 | [Cópias, recuperação e operação](0045-copias-recuperacao-e-operacao.md) | Aceita |
 | 0046 | [Domínio, e-mail e entrada](0046-dominio-email-e-entrada.md) | Aceita |
 | 0047 | [Privacidade, termos e idade](0047-privacidade-termos-e-idade.md) | Aceita |
+| 0048 | [Prova e abertura ao público](0048-prova-e-abertura.md) | Proposta |

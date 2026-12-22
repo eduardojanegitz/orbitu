@@ -36,7 +36,8 @@
     "backup:daily": "node scripts/ops/backup.mjs daily",
     "backup:schedule": "node scripts/ops/backup.mjs schedule",
     "moderation": "node scripts/ops/moderation.mjs",
-    "staff": "node scripts/ops/staff.mjs"
+    "staff": "node scripts/ops/staff.mjs",
+    "site:check": "node scripts/ops/check-site.mjs"
   },
   "dependencies": {
     "@ably/pubsub-device": "3.4.1",
