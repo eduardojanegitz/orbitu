@@ -1,6 +1,6 @@
 # ADR 0048: Prova e abertura ao público
 
-- **Status:** Proposta em 22/12/2026. As seis escolhas marcadas com ✔ foram aprovadas pelo responsável
+- **Status:** Aceita em 22/12/2026. A abertura ainda pede um "sim" próprio. As seis escolhas marcadas com ✔ foram aprovadas pelo responsável
 - **Data:** 2026-12-22
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0044](0044-navegadores-acessibilidade-e-carga.md) e [ADR 0046](0046-dominio-email-e-entrada.md)
 
