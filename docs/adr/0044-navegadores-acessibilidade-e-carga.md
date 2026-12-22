@@ -1,6 +1,6 @@
 # ADR 0044: Navegadores, acessibilidade e carga
 
-- **Status:** Proposta em 22/12/2026
+- **Status:** Aceita em 22/12/2026
 - **Data:** 2026-12-22
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0029](0029-prova-da-fase-03.md), [ADR 0033](0033-velocidade-e-carregamento.md) e [ADR 0040](0040-metricas-e-monitoramento.md)
 
