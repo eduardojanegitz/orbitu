@@ -419,6 +419,8 @@
     "title": "Você",
     "security": "Segurança",
     "securityBody": "Senha, duas etapas, sessões e seus dados",
+    "install": "Instalar o app",
+    "installBody": "O Orbitu na tela inicial deste aparelho",
     "profile": "Perfil",
     "profileBody": "Nome e avatar",
     "preferences": "Preferências",
@@ -1525,5 +1527,30 @@
       "report": "Denunciar",
       "full": "Este universo chegou ao limite de {max} itens."
     }
+  },
+  "offline": {
+    "title": "Sem internet",
+    "body": "O Orbitu precisa de conexão para mostrar o que é de vocês. Esta página volta sozinha quando a internet voltar.",
+    "action": "Tentar agora"
+  },
+  "update": {
+    "body": "O Orbitu tem uma versão nova.",
+    "action": "Atualizar"
+  },
+  "install": {
+    "title": "Instalar o app",
+    "body": "O Orbitu abre em tela cheia, direto da tela inicial. É o mesmo app, sem loja e sem ocupar quase nada.",
+    "action": "Instalar",
+    "dismiss": "Agora não",
+    "accepted": "Pronto. Procure o Orbitu na tela inicial.",
+    "installed": "Você já está no app instalado.",
+    "menu": "Abra o menu do navegador e procure \"Instalar\" ou \"Adicionar à tela inicial\". Se não houver essa opção, este navegador não instala apps.",
+    "apple": {
+      "share": "Toque em Compartilhar, o quadrado com uma seta para cima. Se ele não aparecer, toque antes nos três pontos.",
+      "add": "Escolha \"Adicionar à Tela de Início\" e confirme.",
+      "open": "Abra o Orbitu pelo novo ícone e entre de novo, se ele pedir.",
+      "hint": "No iPhone e no iPad, os avisos no aparelho só funcionam com o app instalado."
+    },
+    "offline": "O app precisa de internet. Ele não guarda votos, conversas nem planos neste aparelho."
   }
 }

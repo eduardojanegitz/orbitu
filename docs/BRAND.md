@@ -11,7 +11,7 @@
 | Nomes dos mascotes | **Em aberto.** Sugestão: Giro (Planeta) e Pisca (Estrela) |
 | Símbolo "o encontro" | Aprovado em 17/12/2026 |
 | Favicon, ícone do iOS e imagem de compartilhamento | Aplicados na entrega 1.5 |
-| Ícones PWA | Pendente, Fase 06 |
+| Ícones PWA | Feitos |
 
 Referências vivas, abertas pelo servidor local `brand-board`:
 

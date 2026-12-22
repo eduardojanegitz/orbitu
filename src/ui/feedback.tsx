@@ -45,7 +45,10 @@ export const Skeleton = ({ label }: SkeletonProps) => (
   </div>
 )
 
-const ToastContext = createContext<((text: string) => void) | null>(null)
+type ToastAction = { label: string; onClick: () => void }
+type ShowToast = (text: string, action?: ToastAction) => void
+
+const ToastContext = createContext<ShowToast | null>(null)
 const TOAST_MS = 8000
 
 export function useToast() {
@@ -56,14 +59,17 @@ export function useToast() {
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const t = useTranslations('common')
-  const [toast, setToast] = useState<{ id: number; text: string } | null>(null)
-  const show = useCallback(
-    (text: string) => setToast((last) => ({ id: (last?.id ?? 0) + 1, text })),
+  const [toast, setToast] = useState<{ id: number; text: string; action?: ToastAction } | null>(
+    null,
+  )
+  const show = useCallback<ShowToast>(
+    (text, action) => setToast((last) => ({ id: (last?.id ?? 0) + 1, text, action })),
     [],
   )
 
   useEffect(() => {
-    if (!toast) return
+    // Com uma ação, espera a pessoa decidir.
+    if (!toast || toast.action) return
     const timer = setTimeout(() => setToast(null), TOAST_MS)
     return () => clearTimeout(timer)
   }, [toast])
@@ -75,6 +81,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <div className="toast" key={toast.id}>
             <span>{toast.text}</span>
+            {toast.action && <Button onClick={toast.action.onClick}>{toast.action.label}</Button>}
             <Button onClick={() => setToast(null)}>{t('close')}</Button>
           </div>
         )}

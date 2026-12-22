@@ -134,6 +134,8 @@ O Sentry recebe eventos por lista de campos permitidos, não de campos proibidos
 
 Respostas autenticadas usam `Cache-Control: private, no-store`. Só catálogo público e arquivos estáticos podem ser compartilhados entre pessoas.
 
+No aparelho, o service worker guarda só a tela "sem internet", com o estilo e a letra dela, pedida sem cookies ([ADR 0042](adr/0042-app-instalavel.md)). `tests/e2e/install.spec.ts` confere tudo o que o navegador guarda, durante o uso e depois de sair.
+
 ## Retenção
 
 Prazos no [ADR 0011](adr/0011-retencao.md). Exclusão de conta e destino de denúncias no [ADR 0017](adr/0017-exclusao-de-conta.md). O arquivo exportado traz só os votos e os favoritos de quem pediu, além de matches, planos e conversas das suas órbitas, inclusive das encerradas há menos de 30 dias. A posição de leitura é só a de quem pediu. Ao excluir a conta, as mensagens ficam para a outra pessoa até a órbita ser apagada.

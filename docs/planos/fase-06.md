@@ -1,6 +1,6 @@
 # Plano da Fase 06, Ready for Launch
 
-> **Status:** proposto em 21/12/2026, esperando aprovação. Cada publicação, conta nova, compra ou mudança em serviço externo ainda pede autorização própria.
+> **Status:** aprovado em 21/12/2026, com as oito recomendações. Cada publicação, conta nova, compra ou mudança em serviço externo ainda pede autorização própria.
 
 **Objetivo:** deixar o Orbitu pronto para abrir ao público: instalável, revisado por fora, com e-mail, textos legais, cópias e recuperação testadas.
 

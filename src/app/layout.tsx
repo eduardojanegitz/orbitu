@@ -9,6 +9,7 @@ import { MOTION_COOKIE, motionValue, parseReduceMotion } from '@/ui/motion'
 import { HAPTICS_COOKIE, onValue, parseOn, SOUND_COOKIE } from '@/ui/sound'
 import { AUTO_THEME_SCRIPT, parseThemePreference, THEME_COOKIE } from '@/ui/theme'
 import { EARLY_TAP_SCRIPT } from '@/ui/early-tap'
+import { INSTALL_SCRIPT } from '@/ui/install'
 import { ToastProvider } from '@/ui/feedback'
 import { ThemeFollower } from '@/ui/theme-follower'
 import './globals.css'
@@ -65,7 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script
           nonce={nonce}
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: `${EARLY_TAP_SCRIPT};${INSTALL_SCRIPT}` }}
         />
       </head>
       <body>

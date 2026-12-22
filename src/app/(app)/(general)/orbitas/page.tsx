@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { countUnread } from '@/modules/chat/unread'
@@ -6,6 +7,8 @@ import { requirePageUser } from '@/modules/identity/current-user'
 import { listOrbits } from '@/modules/orbits/orbits'
 import { listEnded } from '@/modules/orbits/safety'
 import { buttonClass } from '@/ui/button'
+import { INSTALL_COOKIE } from '@/ui/install'
+import { InstallInvite } from '@/ui/install-guide'
 import { LinkPending } from '@/ui/link-pending'
 import { Duo } from '@/ui/poke'
 import { OrbitChip } from '@/ui/navigation'
@@ -17,6 +20,7 @@ export async function generateMetadata() {
 export default async function OrbitsPage() {
   const user = await requirePageUser()
   const t = await getTranslations('orbits')
+  const dismissed = (await cookies()).has(INSTALL_COOKIE)
   const [orbits, unread, fresh, ended] = await Promise.all([
     listOrbits(user.id),
     countUnread(user.id),
@@ -72,6 +76,8 @@ export default async function OrbitsPage() {
           </Link>
         )}
       </div>
+      {/* Só para quem já divide uma órbita: antes disso, instalar não ajuda. */}
+      {!dismissed && orbits.some(({ active }) => active) && <InstallInvite />}
     </div>
   )
 }

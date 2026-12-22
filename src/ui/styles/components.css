@@ -837,7 +837,19 @@
     color: inherit;
     border-color: transparent;
     text-decoration: underline;
-    margin-left: auto;
+  }
+  .toast > span {
+    flex: 1;
+  }
+  /* Com duas ações, o texto fica com a primeira linha inteira. */
+  .toast:has(.btn + .btn) {
+    flex-wrap: wrap;
+    justify-content: end;
+    row-gap: 0;
+    > span {
+      flex-basis: 100%;
+      padding-top: 8px;
+    }
   }
   .toast-region {
     position: fixed;

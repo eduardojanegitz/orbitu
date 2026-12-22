@@ -12,6 +12,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Fixa no build: cada página aberta sabe de qual versão ela é (src/platform/version.ts).
+  env: { BUILD_VERSION: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? 'local' },
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 }
 

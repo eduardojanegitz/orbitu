@@ -13,6 +13,7 @@ const AREAS = [
   ['/voce/preferencias', 'preferences'],
   ['/voce/notificacoes', 'notifications'],
   ['/voce/seguranca', 'security'],
+  ['/voce/instalar', 'install'],
   ['/treino', 'training'],
 ] as const
 

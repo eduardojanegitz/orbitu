@@ -1,12 +1,8 @@
 import { callApi } from '@/ui/client-api'
+import { isApple } from '@/ui/install'
 
 /** `install`: no iPhone e no iPad, os avisos só existem com o app na Tela de Início. */
 export type DeviceState = 'unsupported' | 'install' | 'blocked' | 'off' | 'on'
-
-const isApple = () =>
-  /iPhone|iPad/.test(navigator.userAgent) ||
-  // O iPad se apresenta como Mac.
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
 
 const isSupported = () =>
   'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window

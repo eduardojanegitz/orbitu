@@ -130,7 +130,8 @@ test('o match novo aparece no contador de Nossos e some ao abrir', async ({
   await expect(lia.getByText('1 match novo')).toBeVisible()
 })
 
-test('o app pode ser instalado, e o service worker não guarda nada', async ({ page }) => {
+// O que ele guarda está em install.spec.ts.
+test('o app pode ser instalado', async ({ page }) => {
   await page.goto('/')
   const href = await page.locator('link[rel="manifest"]').getAttribute('href')
   const manifest = await (await page.request.get(href!)).json()
@@ -141,5 +142,4 @@ test('o app pode ser instalado, e o service worker não guarda nada', async ({ p
   }
   const worker = await page.request.get('/sw.js')
   expect(worker.headers()['content-type']).toContain('javascript')
-  expect(await worker.text()).not.toMatch(/caches|['"]fetch['"]|indexedDB/)
 })

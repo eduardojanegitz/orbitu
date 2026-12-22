@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import messages from '@/i18n/messages/pt-BR.json'
 
-/** Só para instalar e receber avisos. Nada funciona sem conexão até a Fase 06. */
+/** Para instalar e receber avisos. Sem conexão, o app só mostra a tela que explica (ADR 0042). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
