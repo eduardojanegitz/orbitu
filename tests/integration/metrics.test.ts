@@ -103,7 +103,13 @@ describe('números por semana', () => {
     const [lia, teo] = (await people(2)) as [Member, Member]
     const orbit = await linked(lia, teo)
     const [item] = await makeItems(1)
-    const before = await countWeekly()
+    // Outros arquivos mudam semanas passadas ao mesmo tempo; esta eles não alcançam.
+    const { week } = await pastWeek()
+    const numbers = async () => {
+      const { weeks, rows } = await countWeekly()
+      return rows.map(({ metric, values }) => [metric, values[weeks.indexOf(week)]])
+    }
+    const before = await numbers()
     expect(
       (await lia.orbit(orbit, 'votes', { body: { itemId: item!.id, value: 'LIKE' } })).status,
     ).toBe(200)
@@ -111,8 +117,13 @@ describe('números por semana', () => {
       (await teo.orbit(orbit, 'votes', { body: { itemId: item!.id, value: 'DISLIKE' } })).status,
     ).toBe(200)
     await backgroundDone()
-    const after = await countWeekly()
-    expect(after.rows).toEqual(before.rows)
+    expect(await numbers()).toEqual(before)
+    // Os números saem destas tabelas. Sem linha nelas, também nada aparece quando a semana fechar.
+    const where = { orbitId: orbit }
+    expect(await db.match.count({ where })).toBe(0)
+    expect(await db.message.count({ where })).toBe(0)
+    expect(await db.universe.count({ where })).toBe(0)
+    expect(await db.report.count({ where })).toBe(0)
   })
 
   it('o painel mostra "menos de 10" e arredonda os totais, sem nome nem e-mail', async () => {

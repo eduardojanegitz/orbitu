@@ -153,7 +153,11 @@ test('a Decolagem aparece para quem aceita, uma vez, e vai direto ao planeta', a
   const chosen = lia.getByRole('radio', { checked: true }).first()
   await awake(chosen)
   await chosen.focus()
-  await lia.keyboard.press('ArrowRight')
+  // O planeta de partida varia, e no Safari a seta não volta do último para o primeiro.
+  const last = await chosen.evaluate(
+    (el) => el === [...document.getElementsByName((el as HTMLInputElement).name)].at(-1),
+  )
+  await lia.keyboard.press(last ? 'ArrowLeft' : 'ArrowRight')
   await expect(art(lia)).not.toHaveAttribute('aria-label', before)
   await ring.focus()
   await lia.keyboard.press('Space')
