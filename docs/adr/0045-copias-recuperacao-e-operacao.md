@@ -1,6 +1,6 @@
 # ADR 0045: Cópias, recuperação e operação
 
-- **Status:** Proposta em 22/12/2026
+- **Status:** Aceita em 22/12/2026
 - **Data:** 2026-12-22
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0011](0011-retencao.md), [ADR 0028](0028-lembretes.md) e [ADR 0040](0040-metricas-e-monitoramento.md)
 
