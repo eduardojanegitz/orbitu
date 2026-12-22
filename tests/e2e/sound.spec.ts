@@ -86,6 +86,16 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
   browser,
 }) => {
   await listen(page)
+  // Conta as animações pedidas ao símbolo: em máquina lenta, elas acabam antes de o teste olhar.
+  await page.addInitScript(() => {
+    const w = window as unknown as { moved: number }
+    w.moved = 0
+    const real = Element.prototype.animate
+    Element.prototype.animate = function (frames, options) {
+      if (this.closest('.meeting-symbol') && frames && 'translate' in frames) w.moved++
+      return real.call(this, frames, options)
+    }
+  })
   await page.context().addCookies([{ name: 'sound', value: 'on', url: 'http://localhost:3100' }])
   // Som sem rastro: tocar não pede nada ao servidor.
   const sent: string[] = []
@@ -97,7 +107,10 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
   await page.goto('/')
   const planet = button(page, 'Cutucar o Giro')
   await awake(planet)
-  for (let i = 0; i < 5; i++) await planet.click()
+  await planet.scrollIntoViewIfNeeded()
+  const at = (await planet.boundingBox())!
+  // Direto no ponto: `click` esperaria o mascote parar, e em máquina lenta a sequência se perderia.
+  for (let i = 0; i < 5; i++) await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2)
   await expect(page.getByRole('status').filter({ hasText: 'Assim ele fica tonto.' })).toBeVisible()
 
   // O símbolo: Enter pelo teclado, ou segurar com o dedo.
@@ -109,18 +122,10 @@ test('os três segredos respondem a toque e teclado, e não mudam nada', async (
   await page.mouse.down()
   await page.waitForTimeout(800)
   await page.mouse.up()
+  // Dois mundos a cada vez: uma pelo Enter, outra por segurar.
   await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          document
-            .getAnimations()
-            .filter((each) =>
-              (each.effect as KeyframeEffect).getKeyframes().some((frame) => 'translate' in frame),
-            ).length,
-      ),
-    )
-    .toBeGreaterThan(0)
+    .poll(() => page.evaluate(() => (window as unknown as { moved: number }).moved))
+    .toBe(4)
   // Com o som ligado, cada segredo tem o seu.
   expect((await heard(page)).heard.length).toBeGreaterThan(10)
   expect(sent).toEqual([])
