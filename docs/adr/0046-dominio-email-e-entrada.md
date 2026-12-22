@@ -1,6 +1,6 @@
 # ADR 0046: Domínio, e-mail e entrada
 
-- **Status:** Proposta em 22/12/2026. As quatro escolhas marcadas com ✔ já foram aprovadas
+- **Status:** Aceita em 22/12/2026. Falta a prova com o domínio próprio
 - **Data:** 2026-12-22
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0008](0008-limites-de-tentativas.md), [ADR 0010](0010-idade.md) e [ADR 0013](0013-regras-da-conta.md)
 
