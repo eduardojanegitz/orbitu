@@ -174,7 +174,14 @@ test('quedas repetidas, com os dois escrevendo: nada se perde, repete ou troca d
   for (const text of waiting) await expect(retry(text)).toBeVisible({ timeout: 30_000 })
   await teo.context().setOffline(false)
   await back()
-  for (const text of waiting) await retry(text).click()
+  // No Firefox, o primeiro pedido logo depois da volta ainda pode falhar. A mensagem continua na tela,
+  // com o botão, e a pessoa toca de novo.
+  const delivered = (text: string) => row(teo, text).locator('time')
+  for (const text of waiting)
+    await expect(async () => {
+      if (await retry(text).isVisible()) await retry(text).click()
+      await expect(delivered(text)).toBeVisible({ timeout: 3_000 })
+    }).toPass({ timeout: 30_000 })
 
   // As duas telas e o servidor contam a mesma história, sem recarregar.
   const server = async () => {

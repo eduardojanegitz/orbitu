@@ -205,6 +205,15 @@ test('conversa longa: abre no fim e busca as anteriores sem pular', async ({ pag
       : nav.getBoundingClientRect().top - bottom
   })
   expect(Math.abs(gap)).toBeLessThan(2)
+  // Nem sobe ao chegar ao fim: um toque em "Enviar" dado durante a rolagem cairia fora do botão.
+  const composerTop = (top: number) =>
+    page.evaluate((top) => {
+      scrollTo({ top, behavior: 'instant' })
+      return document.querySelector('.composer')!.getBoundingClientRect().top
+    }, top)
+  const [middle, end] = [await composerTop(300), await composerTop(1e6)]
+  expect(Math.abs(end - middle)).toBeLessThan(2)
+  await composerTop(300)
   await expect(page.locator('.message')).toHaveCount(30)
   const older = button(page, 'Ver mensagens anteriores')
   await older.scrollIntoViewIfNeeded()

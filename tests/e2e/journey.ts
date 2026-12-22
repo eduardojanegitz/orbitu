@@ -24,6 +24,8 @@ function insist(page: Page) {
     open().catch(async (error: Error) => {
       if (!left || !/interrupted by another|NS_BINDING_ABORTED/.test(error.message)) throw error
       await page.waitForLoadState('networkidle')
+      // A tela interrompida diz que está parada antes de a troca acabar.
+      await page.waitForTimeout(500)
       return again(open, left - 1)
     })
   page.goto = (...args) => again(() => goto.apply(page, args))

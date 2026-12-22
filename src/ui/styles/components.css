@@ -1220,6 +1220,16 @@
     display: grid;
     gap: var(--space-4);
     max-width: 720px;
+    /*
+     * Tira a margem do fim da página. Com ela, o campo de escrever subia ao chegar ao fim, e um
+     * toque em "Enviar" dado nesse instante caía fora do botão.
+     */
+    margin-bottom: -2rem;
+  }
+  @media (min-width: 64rem) {
+    .conversation {
+      margin-bottom: calc(-2rem - 20px);
+    }
   }
   .conversation .chat {
     gap: var(--space-3);
