@@ -19,7 +19,7 @@ const CODES = { name: 'staff-code', max: 5, windowSeconds: 15 * 60 }
  * pessoa, inclusive sem sessão, o painel não existe (ADR 0036).
  */
 async function findStaff(user: CurrentUser | null): Promise<Staff | null> {
-  if (!user?.registered || !user.twoFactorEnabled || !user.hasPassword) return null
+  if (!user?.registered || user.outdated || !user.twoFactorEnabled || !user.hasPassword) return null
   const rows = await getDb().staffRole.findMany({
     where: { userId: user.id },
     select: { role: true },

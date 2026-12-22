@@ -22,6 +22,6 @@ No teste fechado, denúncias eram lidas no terminal, com `npm run moderation`, s
 ## Consequências
 
 - Uma denúncia resolvida sai 180 dias depois, na limpeza diária, como o ADR 0017 previa. Aberta nunca sai sozinha.
-- O e-mail de suspensão não tem canal de contestação: depende de domínio e endereço de contato, ainda pendentes. Quem está suspenso também não consegue exportar nem excluir a conta sozinho; o pedido chega pelo mesmo canal, quando existir.
+- **Atualizado em 22/12/2026 pelo [ADR 0047](0047-privacidade-termos-e-idade.md).** O e-mail de suspensão não tinha canal de contestação: dependia de domínio e endereço de contato. Quem está suspenso também não consegue exportar nem excluir a conta sozinho; o pedido chega pelo mesmo canal, quando existir.
 - `src/modules/orbits/moderation.ts` e `src/modules/identity/suspension.ts` fazem as mudanças nas próprias tabelas; `src/modules/staff/moderation.ts` confere o alcance e registra.
 - Não testado: a recusa ao entrar pelo Google real (o teste cobre a recusa por senha e o código da biblioteca leva o mesmo erro à tela de entrada) e o e-mail chegando pela Resend.

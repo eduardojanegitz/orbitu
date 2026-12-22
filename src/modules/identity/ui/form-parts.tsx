@@ -97,21 +97,31 @@ export function CodeField({ invalid, backup = false }: InputProps & { backup?: b
 
 export function AgreementFields({ invalid }: InputProps) {
   const t = useTranslations('account')
-  const link = (text: ReactNode) => (
-    <Link href="/privacidade" target="_blank">
-      {text}
-    </Link>
-  )
   return (
     <div className="grid gap-2">
       <p className="notice bg-halo mb-2">{t('trial')}</p>
       <Checkbox name="age" error={invalid.includes('age') ? t('invalid.age') : undefined}>
         {t('fields.age')}
       </Checkbox>
-      <Checkbox name="terms" error={invalid.includes('terms') ? t('invalid.terms') : undefined}>
-        {t.rich('fields.terms', { link })}
-      </Checkbox>
+      <TermsField invalid={invalid} />
     </div>
+  )
+}
+
+export function TermsField({ invalid }: InputProps) {
+  const t = useTranslations('account')
+  const link = (href: string, text: ReactNode) => (
+    <Link href={href} target="_blank">
+      {text}
+    </Link>
+  )
+  return (
+    <Checkbox name="terms" error={invalid.includes('terms') ? t('invalid.terms') : undefined}>
+      {t.rich('fields.terms', {
+        terms: (text) => link('/termos', text),
+        privacy: (text) => link('/privacidade', text),
+      })}
+    </Checkbox>
   )
 }
 

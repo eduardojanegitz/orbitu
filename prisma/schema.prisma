@@ -242,6 +242,8 @@ enum ReportReason {
   HARASSMENT
   CONTENT
   IMPERSONATION
+  // Parece ter menos de 18 anos (ADR 0047).
+  UNDERAGE
   OTHER
 
   @@map("report_reason")

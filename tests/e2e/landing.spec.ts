@@ -136,7 +136,9 @@ test('os créditos atribuem os dados ao TMDB, sem sugerir vínculo', async ({ pa
   await page.getByRole('link', { name: 'Créditos' }).click()
   await expect(page.getByRole('heading', { name: 'Créditos', level: 1 })).toBeVisible()
   await expect(
-    page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.'),
+    page.getByText(
+      'This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.',
+    ),
   ).toBeVisible()
   await expect(page.getByText(/não tem vínculo/)).toBeVisible()
   await expectAccessible(page)

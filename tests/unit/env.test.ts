@@ -44,6 +44,7 @@ it.each([
     },
   ],
   ['SIGNUP_MODE', { SIGNUP_MODE: 'aberto' }],
+  ['CONTACT_EMAIL', { CONTACT_EMAIL: 'sem-arroba' }],
   ['SIGNUP_DAILY_MAX', { SIGNUP_DAILY_MAX: 'muitas' }],
   ['VAPID_PRIVATE_KEY', { VAPID_PRIVATE_KEY: 'curta' }],
   [

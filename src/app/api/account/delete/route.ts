@@ -9,7 +9,7 @@ const schema = z.object({ password: z.string().max(200).optional() })
 export const POST = (request: Request) =>
   handle(async () => {
     const { password } = await readJson(request, schema)
-    const user = await requireApiUser(request)
+    const user = await requireApiUser(request, { outdated: true })
     await deleteAccount(user, password)
     // A sessão já foi apagada com a conta; o navegador também esquece o cookie.
     const { name, attributes } = (await getAuth().$context).authCookies.sessionToken

@@ -1,13 +1,14 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { getCurrentUser } from '@/modules/identity/current-user'
+import { getCurrentUser, pendingStep } from '@/modules/identity/current-user'
 import { INVITE_COOKIE } from './invite-cookie'
 import { findInviter } from './invites'
 
-/** Para páginas do convite recebido. Quem entrou sem completar o cadastro faz isso antes. */
+/** Para páginas do convite recebido. Quem deve o cadastro ou o aceite resolve antes. */
 export async function readPageInvite() {
   const user = await getCurrentUser()
-  if (user && !user.registered) redirect('/completar-cadastro')
+  const step = user && pendingStep(user)
+  if (step) redirect(step)
   return { user, token: (await cookies()).get(INVITE_COOKIE)?.value }
 }
 

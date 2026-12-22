@@ -50,3 +50,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0044 | [Navegadores, acessibilidade e carga](0044-navegadores-acessibilidade-e-carga.md) | Aceita |
 | 0045 | [Cópias, recuperação e operação](0045-copias-recuperacao-e-operacao.md) | Aceita |
 | 0046 | [Domínio, e-mail e entrada](0046-dominio-email-e-entrada.md) | Aceita |
+| 0047 | [Privacidade, termos e idade](0047-privacidade-termos-e-idade.md) | Proposta |

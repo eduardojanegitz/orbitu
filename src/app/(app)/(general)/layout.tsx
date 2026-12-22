@@ -8,7 +8,8 @@ import { AreaNav } from '../area-nav'
  * página confere de novo, porque o layout não roda outra vez ao trocar de tela.
  */
 export default async function GeneralLayout({ children }: { children: ReactNode }) {
-  await requirePageUser()
+  // Com o aceite vencido, só a página de excluir a conta abre. As outras recusam por conta própria.
+  await requirePageUser({ outdated: true })
   return (
     <div className="mx-auto min-h-dvh max-w-3xl px-5 py-5">
       <div className="flex items-center justify-between gap-4 border-b-3 border-line">

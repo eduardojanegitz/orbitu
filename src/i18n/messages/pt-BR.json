@@ -21,6 +21,8 @@
     "SIGNUP_INVITE_ONLY": "Por enquanto, só cria conta quem abriu um convite que ainda vale. Peça o link a quem já usa o Orbitu.",
     "SIGNUP_FULL": "As vagas de hoje acabaram. Outras abrem às 21h, no horário de Brasília.",
     "EMAIL_QUOTA": "Já enviamos todos os e-mails que podíamos hoje. Tente de novo depois das 21h, no horário de Brasília.",
+    "TERMS_CHANGED": "Os termos mudaram. Recarregue a página para ler e aceitar.",
+    "LINK_EXPIRED": "Este link não vale mais. Peça outro pelo mesmo contato.",
     "OFFLINE": "Não conseguimos falar com o servidor. Confira sua conexão e tente de novo.",
     "UNEXPECTED": "Algo falhou do nosso lado. Tente de novo em instantes.",
     "NOT_FOUND": "Esta órbita não está mais disponível. Volte para suas órbitas.",
@@ -43,7 +45,7 @@
     "PUSH_FAILED": "Não foi possível ativar os avisos neste aparelho. Tente de novo.",
     "OWN_ROLE": "Ninguém muda os próprios papéis. Peça a outra pessoa da Administração.",
     "UNKNOWN_ACCOUNT": "Não há conta com esse e-mail.",
-    "ACCOUNT_SUSPENDED": "Esta conta está suspensa.",
+    "ACCOUNT_SUSPENDED": "Esta conta está suspensa. Os termos de uso dizem como contestar.",
     "HAS_ROLE": "Esta conta tem papel no painel. A Administração precisa tirar os papéis antes.",
     "ALREADY_RESOLVED": "Esta denúncia já foi resolvida.",
     "ORBIT_ALREADY_ENDED": "Esta órbita já foi encerrada.",
@@ -137,8 +139,9 @@
       "ready": "Disponível"
     },
     "end": "O universo é de vocês",
-    "privacy": "Privacidade e termos",
-    "credits": "Créditos"
+    "privacy": "Privacidade",
+    "credits": "Créditos",
+    "terms": "Termos de uso"
   },
   "notFound": {
     "title": "Esta página saiu de órbita",
@@ -174,7 +177,7 @@
       "hide": "Ocultar",
       "showLabel": "Mostrar {field}",
       "age": "Tenho 18 anos ou mais",
-      "terms": "Li e aceito os <link>termos e a política de privacidade</link>",
+      "terms": "Li e aceito os <terms>termos de uso</terms> e li a <privacy>política de privacidade</privacy>",
       "code": "Código de 6 dígitos",
       "backupCode": "Código reserva"
     },
@@ -260,7 +263,36 @@
     },
     "signOut": "Sair da conta",
     "signingOut": "Saindo…",
-    "trial": "O Orbitu está em teste fechado. Algo pode falhar ou mudar, e quem administra o banco tem acesso técnico aos dados."
+    "trial": "O Orbitu está em teste fechado. Algo pode falhar ou mudar, e quem administra o banco tem acesso técnico aos dados.",
+    "accept": {
+      "title": "Os textos mudaram",
+      "body": "Atualizamos os termos de uso e a política de privacidade. Leia e aceite para continuar.",
+      "changes": "O que mudou",
+      "changesList": [
+        "Termos e privacidade agora são duas páginas.",
+        "A privacidade diz o que acontece com suas mensagens quando você exclui a conta, por quanto tempo guardamos o registro da moderação e onde os dados ficam.",
+        "Os termos dizem o que não pode, como funciona uma suspensão e como contestar."
+      ],
+      "submit": "Aceitar e continuar",
+      "busy": "Salvando…",
+      "refuseTitle": "Prefere não aceitar?",
+      "refuse": "Você não precisa aceitar para baixar seus dados ou excluir a conta.",
+      "download": "Baixar meus dados",
+      "delete": "Excluir minha conta"
+    },
+    "dataLink": {
+      "title": "Seus dados",
+      "body": "Este link foi enviado a pedido seu. Com ele, você baixa seus dados ou exclui a conta sem precisar entrar. Não o mande a ninguém.",
+      "download": "Baixar meus dados",
+      "downloading": "Preparando…",
+      "downloaded": "Arquivo baixado.",
+      "deleteTitle": "Excluir a conta",
+      "deleteBody": "Sua conta e seus dados serão apagados e suas órbitas serão encerradas. Suas mensagens, os matches e os planos ainda podem ser baixados pela outra pessoa por até 30 dias. Essa ação não pode ser desfeita.",
+      "sure": "Entendi que não dá para desfazer",
+      "sureError": "Marque para confirmar.",
+      "delete": "Excluir conta",
+      "deleting": "Excluindo…"
+    }
   },
   "nav": {
     "label": "Áreas do app",
@@ -373,6 +405,7 @@
         "HARASSMENT": "Assédio ou ameaça",
         "CONTENT": "Conteúdo impróprio",
         "IMPERSONATION": "Alguém se passando por outra pessoa",
+        "UNDERAGE": "Parece ter menos de 18 anos",
         "OTHER": "Outro motivo"
       },
       "details": "Quer contar mais? (opcional)",
@@ -517,51 +550,117 @@
     }
   },
   "privacy": {
-    "title": "Privacidade e termos",
-    "draftTitle": "Teste fechado, versão provisória",
-    "draft": "O Orbitu está em teste com poucas pessoas convidadas: algo pode falhar, mudar ou ficar fora do ar. Este resumo descreve como ele funciona e será trocado pelo texto jurídico revisado antes da abertura ao público. Quando isso acontecer, pediremos seu aceite de novo.",
-    "sections": {
-      "sees": {
+    "title": "Privacidade",
+    "summary": [
+      "Pelo app, a outra pessoa nunca recebe seus votos, sua lista de Talvez nem seus favoritos.",
+      "Não vendemos dados, não mostramos anúncios e não usamos rastreadores de publicidade.",
+      "Você baixa seus dados ou exclui a conta quando quiser, em Você, Segurança.",
+      "Quem administra o banco de dados tem acesso técnico às informações."
+    ],
+    "sections": [
+      {
         "title": "O que a outra pessoa vê",
-        "body": "Seu nome, seu avatar, a superfície e a cor do seu planeta, os matches, as mensagens e os planos da órbita que vocês dividem."
+        "body": [
+          "Seu nome, seu avatar, a superfície e a cor do seu planeta, os matches, as mensagens, os planos e os universos da órbita que vocês dividem."
+        ]
       },
-      "hidden": {
-        "title": "O que a outra pessoa não vê",
-        "body": "Seus votos, sua lista de Talvez, seus favoritos, seu progresso, suas conquistas e as peças do seu planeta, e suas outras órbitas."
+      {
+        "title": "O que a outra pessoa não recebe",
+        "body": [
+          "Seus votos, sua lista de Talvez, seus favoritos, seu progresso, suas conquistas e as peças do seu planeta, até onde você leu a conversa e suas outras órbitas.",
+          "Um match mostra que os dois curtiram. Se alguém mudar o voto, o match fica inativo e os dois percebem. O servidor precisa comparar os votos, e por isso quem administra o banco de dados tem acesso técnico a eles."
+        ]
       },
-      "limits": {
-        "title": "Bom saber",
-        "body": "Um match mostra que os dois curtiram. Se alguém mudar o voto, o match fica inativo e os dois percebem. Quem administra o banco de dados tem acesso técnico às informações, porque o servidor precisa comparar os votos."
-      },
-      "data": {
+      {
         "title": "O que guardamos da sua conta",
-        "body": "E-mail, nome, avatar, preferências de tema, movimento e spoilers, os avisos que você escolheu, o seu planeta e as conquistas que você ganhou, sem data, senha protegida ou identificador do Google, a confirmação de que você tem 18 anos ou mais, o aceite destes termos, e o IP e o navegador de cada sessão aberta, para sua segurança. Quando uma tela falha, somamos um ao contador daquele erro, sem dizer de quem foi."
+        "body": [],
+        "list": [
+          "E-mail, nome, avatar e, se houver, senha protegida e segundo fator, ou o identificador do Google.",
+          "Preferências de tema, movimento, spoilers, som e avisos.",
+          "Seu planeta e as conquistas que você ganhou, sem data.",
+          "A confirmação de que você tem 18 anos ou mais e o último aceite dos termos, com a versão e o momento.",
+          "O IP e o navegador de cada sessão aberta, para sua segurança.",
+          "Se você ativou avisos num aparelho, o endereço que o navegador criou para recebê-los."
+        ]
       },
-      "orbits": {
+      {
         "title": "O que guardamos das suas órbitas",
-        "body": "Com quem você divide cada órbita, o tipo, as datas, os convites, os matches, os planos com data, hora e o fuso de quem marcou, as mensagens, as reações, até onde você leu a conversa, seus favoritos e o seu voto atual em cada conteúdo, sem data nem hora. Se você bloquear ou denunciar alguém, guardamos o registro, com cópia das mensagens que você escolher na denúncia, e o Orbitu não avisa a pessoa. Se a moderação suspender uma conta, guardamos a data."
+        "body": [],
+        "list": [
+          "Com quem você divide cada órbita, o tipo, as datas e os convites.",
+          "Seu voto atual em cada conteúdo e seus favoritos, sem data nem hora.",
+          "Matches, planos com data, hora e o fuso de quem marcou, e os universos que vocês criaram.",
+          "Mensagens, reações e até onde você leu a conversa.",
+          "Bloqueios e denúncias que você fizer, com cópia do que você escolher anexar. O Orbitu não avisa a pessoa."
+        ]
       },
-      "services": {
-        "title": "Serviços que usamos",
-        "body": "A Vercel hospeda o app e o Neon guarda os dados. A Resend entrega os e-mails da sua conta e guarda cada um por 30 dias. Se você entra com o Google, ele confirma seu e-mail e seu nome. O Ably avisa a tela quando algo muda: recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens. Se você ativa os avisos no aparelho, o serviço do navegador (Google, Apple, Mozilla ou Microsoft) entrega um aviso cifrado: sabe quando ele chegou, não o que diz. Se um plano tem lembrete, a Cloudflare guarda um código aleatório e a hora de avisar, sem dizer de quem nem do quê."
+      {
+        "title": "Para que usamos",
+        "body": [
+          "Para o Orbitu funcionar, para proteger as contas, para analisar denúncias e para saber se o serviço está de pé. Contamos envios, falhas e recusas só em números do dia, sem dizer de quem.",
+          "Não usamos votos, conversas nem favoritos para publicidade, e não montamos perfil seu para terceiros."
+        ]
       },
-      "rules": {
-        "title": "Regras de uso",
-        "body": "O Orbitu é para maiores de 18 anos e para pessoas que já se conhecem. Não use o app para pressionar, ameaçar ou vigiar alguém."
+      {
+        "title": "Serviços que participam",
+        "body": [],
+        "list": [
+          "Vercel: hospeda o app e recebe seu IP em cada acesso.",
+          "Neon: guarda o banco de dados.",
+          "Google: se você entra com ele, confirma seu e-mail e seu nome.",
+          "Resend: entrega os e-mails da sua conta e guarda cada um por 30 dias.",
+          "Ably: avisa a tela quando algo muda. Recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens.",
+          "Google, Apple, Mozilla ou Microsoft: se você ativa os avisos, entregam um aviso cifrado ao aparelho. Sabem quando ele chegou, não o que diz.",
+          "Cloudflare: se um plano tem lembrete, guarda um código aleatório e a hora de avisar, sem dizer de quem nem do quê.",
+          "TMDB: as imagens dos episódios e filmes vêm direto dele, que recebe seu IP ao carregá-las, mas não a página do Orbitu em que você está."
+        ]
       },
-      "rights": {
-        "title": "Seus dados, sua escolha",
-        "body": "Em Você, Segurança, você baixa um arquivo com seus dados ou exclui a conta. A exclusão apaga a conta na hora e encerra suas órbitas; cópias de segurança somem em até 14 dias."
+      {
+        "title": "Onde os dados ficam",
+        "body": [
+          "O servidor e o banco de dados do Orbitu ficam em São Paulo. As empresas listadas acima são de fora do Brasil ou atuam em vários países, e podem tratar em outros países o que recebem."
+        ]
       },
-      "retention": {
+      {
+        "title": "Denúncias e moderação",
+        "body": [
+          "Quem modera vê o motivo e o relato da denúncia. Para ler as mensagens anexadas, precisa escrever um motivo, que fica registrado. O painel do Orbitu não mostra votos, favoritos nem o resto da conversa.",
+          "Cada ação da moderação fica em um registro com códigos, o motivo e a hora, sem o texto lido. Se uma conta for suspensa, guardamos a data."
+        ]
+      },
+      {
         "title": "Quanto tempo guardamos",
-        "body": "Órbitas encerradas e convites que não valem mais ficam 30 dias, para quem quiser baixar os dados, e então são apagados. Uma denúncia é guardada até 180 dias depois de analisada, mesmo que uma das contas seja excluída: nesse caso ficam só o nome e o e-mail da pessoa denunciada."
+        "body": [],
+        "list": [
+          "Conta, votos e favoritos: até você excluir a conta. Os votos e favoritos também saem com a órbita.",
+          "Órbita encerrada e convite que não vale mais: 30 dias, para quem quiser baixar os dados.",
+          "Mensagens, matches e planos de quem excluiu a conta: a outra pessoa ainda pode baixá-los por até 30 dias. Depois são apagados.",
+          "Denúncia: até 180 dias depois de analisada, mesmo que uma das contas seja excluída. Nesse caso ficam o nome e o e-mail da pessoa denunciada.",
+          "Registro das ações da moderação: 1 ano.",
+          "Sessão: até 30 dias. Contadores que freiam abuso, ligados ao IP ou à conta: até 7 dias.",
+          "Cópias de segurança: até 14 dias. O que você exclui some delas nesse prazo."
+        ]
       },
-      "images": {
-        "title": "Imagens de episódios",
-        "body": "As imagens dos episódios vêm direto do TMDB, que recebe o seu endereço IP ao carregá-las. Ele não recebe a página do Orbitu de onde o pedido saiu."
+      {
+        "title": "Seus direitos",
+        "body": [
+          "Você pode ver, corrigir, baixar e excluir seus dados no próprio app. Também pode perguntar o que guardamos, com quem compartilhamos e por quê, pelo contato abaixo.",
+          "Se a resposta não resolver, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+        ]
+      },
+      {
+        "title": "No seu aparelho",
+        "body": [
+          "Guardamos um cookie para manter você na conta, um para o convite que você abriu, um temporário se você entra com o Google e outros para tema, movimento, som e vibração. Nenhum serve para publicidade. Com o app instalado, o aparelho guarda também a tela \"sem internet\", sem nada seu."
+        ]
+      },
+      {
+        "title": "Menores de 18 anos",
+        "body": [
+          "O Orbitu não é para menores de 18 anos. Se você acha que alguém mais novo está usando, denuncie na órbita ou escreva para o contato."
+        ]
       }
-    }
+    ]
   },
   "inbox": {
     "title": "E-mails capturados",
@@ -610,8 +709,8 @@
     "suspended": {
       "subject": "Sua conta no Orbitu foi suspensa",
       "body": "A moderação do Orbitu suspendeu esta conta. Enquanto durar a suspensão, não é possível entrar.",
-      "action": "Ver a página de privacidade",
-      "footer": "Seus dados continuam guardados como descrito na página de privacidade."
+      "action": "Ver como contestar",
+      "footer": "Se você discorda ou quer pedir seus dados, a página de termos diz como falar com a gente."
     },
     "reactivated": {
       "subject": "Sua conta no Orbitu voltou a funcionar",
@@ -705,7 +804,7 @@
     "title": "Excluir sua conta",
     "back": "Voltar para Segurança",
     "body": "Sua conta e seus dados serão apagados e suas órbitas serão encerradas. Essa ação não pode ser desfeita.",
-    "others": "As pessoas das suas órbitas não recebem aviso. Elas deixam de ver a órbita, como quando alguém a encerra.",
+    "others": "As pessoas das suas órbitas não recebem aviso. Elas deixam de ver a órbita, como quando alguém a encerra, e ainda podem baixar as mensagens, os matches e os planos por até 30 dias.",
     "backups": "Cópias de segurança são apagadas em até 14 dias.",
     "export": "Se quiser guardar uma cópia, baixe seus dados antes.",
     "download": "Baixar meus dados",
@@ -725,10 +824,10 @@
   "credits": {
     "title": "Créditos",
     "tmdb": {
-      "title": "Dados dos episódios",
-      "body": "Títulos, sinopses, datas e imagens dos episódios vêm do TMDB, um banco de dados mantido pela comunidade. As imagens são carregadas diretamente do TMDB, que recebe o endereço IP de quem as vê."
+      "title": "Dados de séries e filmes",
+      "body": "Títulos, sinopses, datas e imagens vêm do TMDB, um banco de dados mantido pela comunidade. As imagens são carregadas diretamente do TMDB, que recebe o endereço IP de quem as vê."
     },
-    "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+    "tmdbNotice": "This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
     "tmdbLink": "Conhecer o TMDB",
     "brands": {
       "title": "Marcas",
@@ -1191,6 +1290,8 @@
         "account_suspend": "Conta suspensa",
         "account_reactivate": "Conta reativada",
         "account_logout": "Sessões encerradas",
+        "account_data-link": "Link de dados criado",
+        "account_password-link": "Link de senha criado",
         "block_remove": "Bloqueio desfeito",
         "catalog_add": "Universo adicionado",
         "catalog_sync": "Universo sincronizado",
@@ -1221,6 +1322,7 @@
       "HARASSMENT": "Assédio ou ameaça",
       "CONTENT": "Conteúdo impróprio",
       "IMPERSONATION": "Alguém se passando por outra pessoa",
+      "UNDERAGE": "Parece ter menos de 18 anos",
       "OTHER": "Outro motivo"
     },
     "resolutions": {
@@ -1592,5 +1694,111 @@
       "hint": "No iPhone e no iPad, os avisos no aparelho só funcionam com o app instalado."
     },
     "offline": "O app precisa de internet. Ele não guarda votos, conversas nem planos neste aparelho."
+  },
+  "legal": {
+    "draftTitle": "Versão provisória",
+    "draft": "O Orbitu está em teste com poucas pessoas convidadas. Este texto descreve como ele funciona hoje e ainda vai passar por revisão jurídica antes da abertura ao público. Se mudar de sentido, pediremos seu aceite de novo.",
+    "summary": "Em poucas linhas",
+    "version": "Versão de {date}",
+    "contact": {
+      "title": "Contato",
+      "who": "Quem responde pelo Orbitu e pelos seus dados é {name}.",
+      "write": "Dúvidas, pedidos sobre seus dados e contestações: <mail>{email}</mail>.",
+      "pending": "O nome de quem responde e o endereço de contato aparecerão aqui antes da abertura ao público. Até lá, fale com quem convidou você para o teste."
+    },
+    "toTerms": "Ler os termos de uso",
+    "toPrivacy": "Ler a política de privacidade"
+  },
+  "terms": {
+    "title": "Termos de uso",
+    "summary": [
+      "O Orbitu é para maiores de 18 anos e para pessoas que já se conhecem.",
+      "É gratuito, está em teste e pode falhar, mudar ou sair do ar.",
+      "Não use o app para pressionar, ameaçar ou vigiar alguém.",
+      "Você sai quando quiser, sem precisar explicar."
+    ],
+    "sections": [
+      {
+        "title": "O que é o Orbitu",
+        "body": [
+          "Um lugar para duas pessoas que já se conhecem descobrirem interesses em comum. Cada uma vota em segredo. Quando as duas curtem o mesmo conteúdo, dá match. O Orbitu não apresenta desconhecidos."
+        ]
+      },
+      {
+        "title": "Quem pode usar",
+        "body": [
+          "Você precisa ter 18 anos ou mais e dizer a verdade sobre isso. Se soubermos que uma conta é de alguém mais novo, ela será suspensa."
+        ]
+      },
+      {
+        "title": "Sua conta",
+        "body": [
+          "Use um e-mail seu e cuide da senha. Se achar que alguém entrou na sua conta, troque a senha e encerre as outras sessões em Você, Segurança."
+        ]
+      },
+      {
+        "title": "Convites e órbitas",
+        "body": [
+          "Convide só quem você conhece e que queira participar. Cada pessoa pode recusar o convite, encerrar a órbita ou bloquear a outra a qualquer momento, sem dar motivo."
+        ]
+      },
+      {
+        "title": "O que não pode",
+        "body": [],
+        "list": [
+          "Pressionar alguém a votar, revelar votos ou continuar em uma órbita.",
+          "Ameaçar, assediar, perseguir ou vigiar.",
+          "Se passar por outra pessoa.",
+          "Publicar conteúdo ilegal, sexual explícito, de ódio ou que exponha outra pessoa.",
+          "Tentar acessar dados de outras contas, sobrecarregar o serviço ou contornar os limites dele. Se achar uma falha, avise pelo contato."
+        ]
+      },
+      {
+        "title": "O que você escreve",
+        "body": [
+          "Suas mensagens e seus universos continuam seus. Você permite que o Orbitu os guarde e mostre à outra pessoa da órbita, só para o app funcionar. Eles não ficam públicos."
+        ]
+      },
+      {
+        "title": "Denúncias e suspensão",
+        "body": [
+          "Você pode denunciar pela órbita, mesmo depois de encerrada, por até 30 dias. A moderação pode não agir, encerrar a órbita ou suspender a conta. Quem tem a conta suspensa não consegue entrar e recebe um e-mail."
+        ]
+      },
+      {
+        "title": "Como contestar",
+        "body": [
+          "Se sua conta foi suspensa e você discorda, escreva para o contato abaixo, do e-mail da conta, e conte o que aconteceu. Uma pessoa lê e responde com a decisão. Pelo mesmo caminho, você pede seus dados ou a exclusão da conta."
+        ]
+      },
+      {
+        "title": "Disponibilidade",
+        "body": [
+          "O Orbitu é gratuito e está em teste. Pode falhar, mudar ou ficar fora do ar, e recursos podem sair. Se ele for encerrado, avisaremos antes para você baixar seus dados."
+        ]
+      },
+      {
+        "title": "Séries, filmes e marcas",
+        "body": [
+          "Títulos, sinopses e imagens vêm do TMDB. As marcas pertencem aos seus donos. O Orbitu não tem vínculo com elas nem com o TMDB, e não exibe episódios nem filmes."
+        ]
+      },
+      {
+        "title": "Como sair",
+        "body": [
+          "Em Você, Segurança, você exclui a conta na hora. Suas órbitas são encerradas, e a outra pessoa não recebe aviso. A página de privacidade diz o que é apagado e quando."
+        ]
+      },
+      {
+        "title": "Mudanças nestes termos",
+        "body": [
+          "Se um texto mudar de sentido, pediremos seu aceite na próxima vez que você usar o Orbitu. Se não quiser aceitar, você ainda pode baixar seus dados e excluir a conta."
+        ]
+      },
+      {
+        "title": "Leis",
+        "body": ["Valem as leis brasileiras. Nada aqui tira direitos que a lei garante a você."]
+      }
+    ]
   }
 }

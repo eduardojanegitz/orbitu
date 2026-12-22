@@ -1,6 +1,7 @@
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 import { DELETE } from '@/app/api/account/sessions/[id]/route'
 import { findCurrentUser } from '@/modules/identity/current-user'
+import { TERMS_VERSION } from '@/modules/identity/rules'
 import { listSessions } from '@/modules/identity/sessions'
 import { getDb } from '@/platform/db'
 import { consumeLimit } from '@/platform/limits'
@@ -54,7 +55,7 @@ describe('cadastro', () => {
         expect(row).toMatchObject({
           emailVerified: false,
           twoFactorEnabled: false,
-          termsVersion: 'teste-fechado-2026-12',
+          termsVersion: TERMS_VERSION,
           image: null,
         })
         expect(row!.id).not.toBe('escolhido')

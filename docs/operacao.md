@@ -97,6 +97,25 @@ O que se perde: tudo o que aconteceu depois da última cópia, no máximo cerca 
 | O painel da Vercel mostra o projeto pausado | Mesma situação, no lado da Vercel |
 | Neon, Vercel ou Ably com incidente | [neonstatus.com](https://neonstatus.com), [vercel-status.com](https://www.vercel-status.com), [status.ably.com](https://status.ably.com). Sem o Ably, o app funciona e só deixa de se atualizar sozinho |
 
+## Pedidos pelo contato
+
+Vale para dúvida sobre dados, contestação de suspensão e exclusão ([ADR 0047](adr/0047-privacidade-termos-e-idade.md)).
+
+1. Confira se o pedido veio do e-mail da conta. Se veio de outro, peça que escrevam pelo da conta.
+2. **Contestação:** leia a denúncia em `/admin/denuncias`, decida e, se for o caso, reative a conta pelo painel. Responda com a decisão e o motivo.
+3. **Dados ou exclusão, com acesso à conta:** mostre o caminho: Você, Segurança.
+4. **Dados ou exclusão, sem acesso à conta:** crie um link. Ele só mostra o que faria até você repetir com `--confirm`:
+
+```powershell
+npm run moderation -- data-link pessoa@exemplo.com "pediu os dados pelo contato em 22/12"
+```
+
+Responda com o link, só para o e-mail da conta. Não o abra: ele mostra os dados privados da pessoa. Vale 48 horas.
+
+Responda em poucos dias. O prazo legal entra na consulta jurídica.
+
+**Conta de menor de 18 anos:** suspenda pelo painel e não peça documento. O destino dos dados também depende da consulta.
+
 ## Trocar uma chave
 
 Troque primeiro, investigue depois. Variável nova na Vercel só vale depois de publicar de novo.

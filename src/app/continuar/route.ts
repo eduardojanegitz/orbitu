@@ -1,4 +1,4 @@
-import { findCurrentUser } from '@/modules/identity/current-user'
+import { findCurrentUser, pendingStep } from '@/modules/identity/current-user'
 import { readInviteCookie } from '@/modules/orbits/invite-cookie'
 import { previewInvite } from '@/modules/orbits/invites'
 import { readEnv } from '@/platform/env'
@@ -26,7 +26,8 @@ export async function GET(request: Request) {
   }
   const user = await findCurrentUser(request.headers)
   if (!user) return go('/entrar')
-  if (!user.registered) return go('/completar-cadastro')
+  const step = pendingStep(user)
+  if (step) return go(step)
   // As preferências da conta passam a valer neste aparelho.
   const headers = new Headers()
   const remember = (name: string, value: string) =>

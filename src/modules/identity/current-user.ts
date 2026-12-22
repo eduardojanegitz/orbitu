@@ -4,6 +4,7 @@ import { cache } from 'react'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
 import { getAuth } from './auth'
+import { TERMS_VERSION } from './rules'
 
 /** A identidade vem sempre da sessão, nunca de um id enviado pelo cliente. */
 export async function findCurrentUser(requestHeaders: Headers) {
@@ -31,6 +32,7 @@ export async function findCurrentUser(requestHeaders: Headers) {
         twoFactorEnabled: true,
         ageConfirmedAt: true,
         termsAcceptedAt: true,
+        termsVersion: true,
         suspendedAt: true,
       },
     }),
@@ -56,6 +58,8 @@ export async function findCurrentUser(requestHeaders: Headers) {
     hasPassword: providers.includes('credential'),
     hasGoogle: providers.includes('google'),
     registered: !!user.ageConfirmedAt && !!user.termsAcceptedAt,
+    /** Aceitou um texto que já mudou: antes de seguir, lê e aceita o novo (ADR 0047). */
+    outdated: !!user.termsAcceptedAt && user.termsVersion !== TERMS_VERSION,
     sessionId: session.session.id,
     sessionStartedAt: new Date(session.session.createdAt),
   }
@@ -65,18 +69,34 @@ export type CurrentUser = NonNullable<Awaited<ReturnType<typeof findCurrentUser>
 
 export const getCurrentUser = cache(async () => findCurrentUser(await headers()))
 
-/** Para páginas: leva à entrada ou ao cadastro incompleto. */
-export async function requirePageUser() {
+type Allowed = {
+  /** Sem idade e termos: só a rota que completa o cadastro. */
+  incomplete?: boolean
+  /** Com o aceite vencido: só aceitar, baixar os dados, excluir a conta e desligar os avisos. */
+  outdated?: boolean
+}
+
+/** O que falta à pessoa antes de usar o app, e a tela que resolve. */
+export const pendingStep = (user: CurrentUser) =>
+  !user.registered ? '/completar-cadastro' : user.outdated ? '/aceite' : null
+
+/** Para páginas: leva à entrada, ao cadastro incompleto ou ao aceite do texto novo. */
+export async function requirePageUser({ outdated = false }: Pick<Allowed, 'outdated'> = {}) {
   const user = await getCurrentUser()
   if (!user) redirect('/entrar')
-  if (!user.registered) redirect('/completar-cadastro')
+  const step = pendingStep(user)
+  if (step && !(outdated && step === '/aceite')) redirect(step)
   return user
 }
 
-/** Para a API. Sem idade e termos, só a rota que completa o cadastro aceita a pessoa. */
-export async function requireApiUser(request: Request, { incomplete = false } = {}) {
+/** Para a API: as mesmas exigências, em forma de recusa. */
+export async function requireApiUser(
+  request: Request,
+  { incomplete = false, outdated = false }: Allowed = {},
+) {
   const user = await findCurrentUser(request.headers)
   if (!user) throw new HttpError(401, 'UNAUTHORIZED')
   if (!user.registered && !incomplete) throw new HttpError(403, 'REGISTRATION_INCOMPLETE')
+  if (user.outdated && !outdated) throw new HttpError(403, 'TERMS_CHANGED')
   return user
 }

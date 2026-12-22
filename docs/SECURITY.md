@@ -151,7 +151,9 @@ Prazos no [ADR 0011](adr/0011-retencao.md). Exclusão de conta e destino de den�
 
 A análise está no [ADR 0010](adr/0010-idade.md). A autodeclaração não é método confiável para a ANPD e só aparece na faixa de baixo risco. O Orbitu pode se enquadrar nela, mas o visual lúdico, o chat e os universos personalizados pesam contra.
 
-**Antes de abrir ao público:** avaliação de risco escrita e consulta a um profissional sobre ECA Digital, LGPD, política de privacidade e retenção. A ANPD informou prazo de adaptação até 17/03/2027.
+A [avaliação de risco](juridico/avaliacao-de-risco.md) e o [material da consulta](juridico/consulta.md) estão escritos, ainda sem leitura de um profissional.
+
+**Antes de abrir ao público:** consulta a um profissional sobre ECA Digital, LGPD, política de privacidade e retenção. A ANPD informou prazo de adaptação até 17/03/2027.
 
 ## Condições para cada passo
 

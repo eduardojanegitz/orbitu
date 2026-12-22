@@ -4,7 +4,7 @@ import { handle } from '@/platform/http'
 
 export const GET = (request: Request) =>
   handle(async () => {
-    const user = await requireApiUser(request)
+    const user = await requireApiUser(request, { outdated: true })
     const data = await exportAccount(user.id)
     const day = new Date().toISOString().slice(0, 10)
     return new Response(JSON.stringify(data, null, 2), {

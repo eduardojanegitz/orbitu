@@ -156,7 +156,7 @@ test('moderação: fila, trechos com motivo, fim da órbita e suspensão', async
   await page.goto('/orbitas')
   await expect(page).toHaveURL(/\/entrar/)
   await signIn(page, teoEmail)
-  await expect(page.getByText('Esta conta está suspensa.')).toBeVisible()
+  await expect(page.getByText(/Esta conta está suspensa\./)).toBeVisible()
 })
 
 test('catálogo: universos, histórico e categorias, só para o Editor', async ({ page }) => {

@@ -12,9 +12,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from 'pg'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { POST as deleteLink } from '@/app/api/data-link/delete/route'
+import { POST as exportLink } from '@/app/api/data-link/export/route'
 import { getDb } from '@/platform/db'
 import { linked, Member, people } from '../support/member'
 import { backgroundDone } from '../support/background'
+import { PASSWORD } from '../support/person'
 import { testEnv } from '../support/test-env'
 
 const db = getDb()
@@ -179,6 +182,77 @@ describe('atendimento manual', () => {
     await moderation('logout', await emailOf(teo), why, '--confirm')
     expect([await open(teo), await open(lia)]).toEqual([0, 1])
     expect(await lastEntry()).toMatchObject({ action: 'account.logout', targetId: teo.id })
+  })
+})
+
+describe('link de dados, para quem não consegue entrar', () => {
+  const why = 'pediu os dados pelo contato em 22/12'
+  const exportData = (who: Member, token: string) =>
+    who.send(exportLink, '/api/data-link/export', { body: { token } })
+  const linkFor = async (email: string) =>
+    /#token=([\w-]+)/.exec((await moderation('data-link', email, why, '--confirm')).text)?.[1]
+
+  it('só com motivo e confirmação, registra e não guarda o código', async () => {
+    const [ana] = (await people(1)) as [Member]
+    expect((await moderation('data-link', ana.email, '--confirm')).code).toBe(1)
+    expect((await moderation('data-link', ana.email, why)).text).toContain('Nada mudou')
+    expect(await db.verification.count({ where: { value: ana.id } })).toBe(0)
+
+    const token = (await linkFor(ana.email))!
+    const stored = await db.verification.findFirstOrThrow({ where: { value: ana.id } })
+    expect(stored.identifier).not.toContain(token)
+    expect(stored.expiresAt.getTime()).toBeLessThan(Date.now() + 49 * 3600_000)
+    expect(await db.auditEntry.findFirstOrThrow({ where: { targetId: ana.id } })).toMatchObject({
+      actorId: null,
+      action: 'account.data-link',
+      reason: why,
+    })
+  })
+
+  it('conta suspensa baixa os próprios dados e exclui a conta, sem sessão', async () => {
+    const [ana, bia] = (await people(2)) as [Member, Member]
+    const orbit = await linked(ana, bia)
+    await bia.orbit(orbit, 'report', { body: { reason: 'OTHER', details: 'relato da Bia' } })
+    await db.user.update({ where: { id: ana.id }, data: { suspendedAt: new Date() } })
+    const token = (await linkFor(ana.email))!
+
+    const visitor = new Member()
+    const { status, data, text, headers } = await exportData(visitor, token)
+    expect(status).toBe(200)
+    expect(headers.get('cache-control')).toBe('private, no-store')
+    expect(data).toMatchObject({ account: { email: ana.email }, orbits: [{ id: orbit }] })
+    for (const secret of [bia.email, 'relato da Bia']) expect(text).not.toContain(secret)
+    // O link não abre sessão nem tira a suspensão.
+    expect(visitor.cookies.size).toBe(0)
+    expect((await ana.signIn()).data.code).toBe('ACCOUNT_SUSPENDED')
+
+    const remove = () => visitor.send(deleteLink, '/api/data-link/delete', { body: { token } })
+    expect((await remove()).status).toBe(200)
+    expect(await db.user.count({ where: { id: ana.id } })).toBe(0)
+    // A denúncia continua como prova, e o link morre com a conta.
+    expect(await db.report.findFirstOrThrow({ where: { reporterId: bia.id } })).toMatchObject({
+      reportedId: null,
+      reportedEmail: ana.email,
+    })
+    expect(await remove()).toMatchObject({ status: 404, data: { code: 'LINK_EXPIRED' } })
+  })
+
+  it('recusa código inventado, vencido, de outro uso e pedido vindo de outro site', async () => {
+    const [ana] = (await people(1)) as [Member]
+    const token = (await linkFor(ana.email))!
+    expect((await exportData(ana, 'x'.repeat(43))).status).toBe(404)
+    expect((await exportData(ana, 'curto')).status).toBe(400)
+    expect((await ana.auth('/reset-password', { newPassword: PASSWORD, token })).status).toBe(400)
+    const foreign = await ana.send(exportLink, '/api/data-link/export', {
+      body: { token },
+      headers: { origin: 'https://outro.example' },
+    })
+    expect(foreign.status).toBe(403)
+    await db.verification.updateMany({
+      where: { value: ana.id },
+      data: { expiresAt: new Date(Date.now() - 1000) },
+    })
+    expect((await exportData(ana, token)).status).toBe(404)
   })
 })
 

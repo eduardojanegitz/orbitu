@@ -31,6 +31,9 @@ const schema = z
     EMAIL_FROM: optional,
     // Para onde vai a resposta de quem responder a um e-mail nosso.
     EMAIL_REPLY_TO: optional,
+    // Quem responde pelo app e o endereço público de contato, nas páginas de termos e privacidade.
+    OPERATOR_NAME: optional.pipe(z.string().trim().max(120).optional()),
+    CONTACT_EMAIL: optional.pipe(z.email().optional()),
     // Cota diária do plano da Resend.
     EMAIL_DAILY_MAX: count(100),
     // invite: conta nova só com convite aberto. Vazio vale invite, para um esquecimento não abrir o site.

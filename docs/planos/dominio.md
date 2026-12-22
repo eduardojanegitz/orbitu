@@ -55,6 +55,8 @@ Na Vercel, só em *Production*:
 | `EMAIL_FROM` | `Orbitu <conta@mail.orbitu.com.br>` |
 | `EMAIL_REPLY_TO` | `contato@orbitu.com.br` |
 | `SIGNUP_MODE` | `invite` |
+| `OPERATOR_NAME` | Seu nome completo. Fica público em Termos e Privacidade |
+| `CONTACT_EMAIL` | `contato@orbitu.com.br` |
 
 Se o agendador de lembretes já estiver publicado, troque também o `APP_URL` dele ([passos](../../workers/reminders/README.md)).
 
@@ -71,6 +73,7 @@ Faça um novo deploy. Se algo der errado, volte `APP_URL` ao valor antigo, esvaz
 | Recuperar a sua senha | O e-mail chega, com o link certo, e fora do spam |
 | "Mostrar original" no Gmail | SPF, DKIM e DMARC com *PASS* |
 | Responder ao e-mail | Chega ao seu e-mail, por `contato@` |
+| Fim de `/termos` e `/privacidade` | Seu nome e o `contato@` |
 | Saúde | E-mail "funcionando", sem falha |
 
 **Aceite da entrega:** uma pessoa de fora abre um convite seu, cria conta com senha, confirma o e-mail, sai e recupera a senha. De preferência com um provedor que não seja o Gmail.

@@ -2,8 +2,10 @@
 // Denúncias e trechos só se leem pelo painel, onde cada leitura tem motivo (ADR 0037).
 //   npm run moderation -- unblock QUEM_BLOQUEOU BLOQUEADO "motivo"   só a pedido de quem bloqueou
 //   npm run moderation -- logout E-MAIL "motivo"                     encerra todas as sessões
+//   npm run moderation -- data-link E-MAIL "motivo"                  a pedido da própria pessoa, para quem
+//                                                                   não consegue entrar: baixar ou excluir
 // Só mostram o que fariam; com --confirm, fazem.
-import { randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { run, setting } from './settings.mjs'
 
@@ -81,12 +83,42 @@ async function logout(db, [email, text], confirmed) {
   console.log('Sessões encerradas e registradas. Para impedir nova entrada, suspenda pelo painel.')
 }
 
-const actions = { unblock, logout }
+const LINK_HOURS = 48
+
+/**
+ * Para conta suspensa ou sem acesso (ADR 0047). O arquivo com os dados nunca passa por quem atende:
+ * o link vai para a pessoa, que baixa ou exclui sozinha. O banco guarda só o hash do código.
+ */
+async function dataLink(db, [email, text], confirmed) {
+  const reason = requireReason(text)
+  const { id, name } = await person(db, email)
+  say(`Criar um link de dados para ${name}, válido por ${LINK_HOURS} horas.`)
+  if (!confirmed) return console.log(DRY)
+  const token = randomBytes(32).toString('base64url')
+  const stored = createHash('sha256').update(`data-link:${token}`).digest('base64url')
+  await recorded(
+    db,
+    () =>
+      db.query(
+        `INSERT INTO verification (id, identifier, value, expires_at, created_at, updated_at)
+         VALUES ($1, $2, $3, now() + make_interval(hours => $4), now(), now())`,
+        [randomUUID(), stored, id, LINK_HOURS],
+      ),
+    { action: 'account.data-link', target: id, detail: null, reason },
+  )
+  const site = (process.env.BETA_APP_URL ?? 'https://orbitu-one.vercel.app').replace(/\/$/, '')
+  console.log(
+    'Envie só para o e-mail da conta. Não abra: o link mostra os dados privados da pessoa.',
+  )
+  console.log(`${site}/seus-dados#token=${token}`)
+}
+
+const actions = { unblock, logout, 'data-link': dataLink }
 
 await run(async () => {
   const [name, ...rest] = process.argv.slice(2)
   if (!Object.hasOwn(actions, name ?? ''))
-    throw new Error('use unblock ou logout. Denúncias se leem pelo painel.')
+    throw new Error('use unblock, logout ou data-link. Denúncias se leem pelo painel.')
   const db = new pg.Client({ connectionString: setting('BETA_DATABASE_URL_DIRECT') })
   await db.connect()
   try {

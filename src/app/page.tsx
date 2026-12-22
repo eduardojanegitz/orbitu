@@ -117,6 +117,9 @@ export default async function Landing() {
       <footer className="land-section farewell">
         <h2>{t('end')}</h2>
         {action}
+        <Link className="py-3" href="/termos">
+          {t('terms')}
+        </Link>
         <Link className="py-3" href="/privacidade">
           {t('privacy')}
         </Link>

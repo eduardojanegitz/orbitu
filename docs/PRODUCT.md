@@ -97,7 +97,7 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 
 ### Conta, idade e avisos
 
-22. O cadastro exige declarar 18 anos ou mais. Guardamos só a confirmação e o momento ([ADR 0010](adr/0010-idade.md)).
+22. O cadastro exige declarar 18 anos ou mais. Guardamos só a confirmação e o momento ([ADR 0010](adr/0010-idade.md)). Quando os textos mudam de sentido, o app pede novo aceite; quem recusa ainda baixa os dados e exclui a conta ([ADR 0047](adr/0047-privacidade-termos-e-idade.md)).
 23. O onboarding é "Aprender jogando": três votos de treino, match de treino, privacidade e criação da órbita. Pode ser pulado e revisto. Nada dele é salvo.
 24. O perfil só é visível para quem divide uma órbita. Não há busca de pessoas.
 25. O pedido de notificação aparece na tela do convite. A tela bloqueada mostra texto genérico, sem nome, título nem hora. Cada pessoa liga ou desliga match, mensagens (com planos e convites) e lembretes. Voto sem match, favorito, leitura, reação e match desfeito nunca avisam.

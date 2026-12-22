@@ -7,8 +7,11 @@ export const PASSWORD_MIN = 12
 export const PASSWORD_MAX = 128
 export const NAME_MAX = 40
 
-/** Muda quando o texto mudar de sentido. Provisória até a consulta jurídica (ADR 0010). */
-export const TERMS_VERSION = 'teste-fechado-2026-12'
+/**
+ * Muda só quando os textos mudarem de sentido: cada mudança pede o aceite de todos na próxima
+ * entrada (ADR 0047). É o dia em que o texto passou a valer; aparece nas páginas.
+ */
+export const TERMS_VERSION = '2026-12-22'
 
 // Controles e marcas de direção permitiriam embaralhar o texto ao redor do nome.
 const UNSAFE = /[\p{Cc}‎‏‪-‮⁦-⁩]/u
@@ -30,6 +33,14 @@ export const agreementNow = () => {
   const now = new Date()
   return { ageConfirmedAt: now, termsAcceptedAt: now, termsVersion: TERMS_VERSION }
 }
+
+/** A versão vem da tela: quem leu um texto não pode acabar aceitando outro. */
+export const acceptSchema = z.object({
+  termsAccepted: z.literal(true),
+  version: z.string().max(40),
+})
+
+export const dataLinkSchema = z.object({ token: z.string().regex(/^[\w-]{43}$/) })
 
 export const profileSchema = z.object({ name: nameSchema, avatar: z.enum(AVATARS).nullable() })
 

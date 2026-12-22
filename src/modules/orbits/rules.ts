@@ -4,7 +4,13 @@ import { nameSchema } from '@/modules/identity/rules'
 
 // Compartilhado entre formulário e servidor: sem segredos nem acesso ao banco.
 export const ORBIT_TYPES = ['COUPLE', 'FRIENDS', 'FAMILY', 'CUSTOM'] as const
-export const REPORT_REASONS = ['HARASSMENT', 'CONTENT', 'IMPERSONATION', 'OTHER'] as const
+export const REPORT_REASONS = [
+  'HARASSMENT',
+  'CONTENT',
+  'IMPERSONATION',
+  'UNDERAGE',
+  'OTHER',
+] as const
 export const DETAILS_MAX = 1000
 export const EXCERPTS_MAX = 10
 export const INVITE_DAYS = 7

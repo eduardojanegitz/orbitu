@@ -10,7 +10,7 @@ export async function generateMetadata() {
 
 /** Sem mascote nem apelo: o texto diz o que acontece e a pessoa decide. */
 export default async function DeleteAccountPage() {
-  const user = await requirePageUser()
+  const user = await requirePageUser({ outdated: true })
   const t = await getTranslations('deleteAccount')
   return (
     <div className="grid max-w-xl gap-6">

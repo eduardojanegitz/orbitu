@@ -13,6 +13,6 @@ export const POST = (request: Request) =>
 export const DELETE = (request: Request) =>
   handle(async () => {
     assertSameOrigin(request)
-    await removeDevice(await requireApiUser(request))
+    await removeDevice(await requireApiUser(request, { outdated: true }))
     return json({})
   })

@@ -29,13 +29,17 @@ async function confirmIdentity(user: CurrentUser, password: string | undefined) 
   if (!valid) throw new HttpError(400, 'INVALID_PASSWORD')
 }
 
+export async function deleteAccount(user: CurrentUser, password: string | undefined) {
+  if (!(await consumeLimit(ATTEMPTS, user.id))) throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
+  await confirmIdentity(user, password)
+  await removeAccount(user)
+}
+
 /**
  * Apaga a conta na hora. Sessões, senha e segundo fator saem junto com a pessoa, em cascata.
  * Cópias de segurança levam até 14 dias para esquecer (ADR 0011).
  */
-export async function deleteAccount(user: CurrentUser, password: string | undefined) {
-  if (!(await consumeLimit(ATTEMPTS, user.id))) throw new HttpError(429, 'TOO_MANY_ATTEMPTS')
-  await confirmIdentity(user, password)
+export async function removeAccount(user: Pick<CurrentUser, 'id' | 'email'>) {
   await getDb().$transaction(async (tx) => {
     await leaveEverything(tx, user.id)
     await tx.user.delete({ where: { id: user.id } })

@@ -126,7 +126,7 @@ export async function suspend(
   })
   runInBackground(
     suspended
-      ? sendAccountEmail('suspended', account.email, '/privacidade')
+      ? sendAccountEmail('suspended', account.email, '/termos')
       : sendAccountEmail('reactivated', account.email, '/entrar'),
   )
 }

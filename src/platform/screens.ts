@@ -31,6 +31,7 @@ export const screenOf = (path: string) => path.replace(ID, '/[id]')
 /** As telas do app, com todo parâmetro escrito `[id]`. Um teste confere com as pastas. */
 export const SCREENS = [
   '/',
+  '/aceite',
   '/admin',
   '/admin/catalogo',
   '/admin/catalogo/[id]',
@@ -74,6 +75,8 @@ export const SCREENS = [
   '/recuperar-senha',
   '/redefinir-senha',
   '/sem-internet',
+  '/seus-dados',
+  '/termos',
   '/treino',
   '/voce',
   '/voce/instalar',
