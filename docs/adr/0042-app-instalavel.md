@@ -1,6 +1,6 @@
 # ADR 0042: App instalável
 
-- **Status:** Proposta
+- **Status:** Aceita em 21/12/2026
 - **Data:** 2026-12-21
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0027](0027-notificacoes.md) e [ADR 0033](0033-velocidade-e-carregamento.md)
 

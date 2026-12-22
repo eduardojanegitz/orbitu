@@ -45,4 +45,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0039 | [Universos da órbita](0039-universos-da-orbita.md) | Aceita |
 | 0040 | [Métricas e monitoramento](0040-metricas-e-monitoramento.md) | Aceita |
 | 0041 | [Prova da Fase 05](0041-prova-da-fase-05.md) | Aceita |
-| 0042 | [App instalável](0042-app-instalavel.md) | Proposta |
+| 0042 | [App instalável](0042-app-instalavel.md) | Aceita |
