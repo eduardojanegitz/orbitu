@@ -1,6 +1,6 @@
 # ADR 0043: Revisão de segurança antes do lançamento
 
-- **Status:** Proposta em 21/12/2026
+- **Status:** Aceita em 22/12/2026, sem RLS por enquanto
 - **Data:** 2026-12-21
 - **Complementa:** [plano da Fase 06](../planos/fase-06.md), [ADR 0006](0006-autorizacao-no-dominio.md), [ADR 0008](0008-limites-de-tentativas.md) e [ADR 0013](0013-regras-da-conta.md)
 
@@ -64,9 +64,9 @@ Com 20 pedidos ao mesmo tempo, as leituras atendidas por segundo caíram entre 3
 - Match e item apagado precisam tocar no voto da outra pessoa, por funções especiais no banco.
 - Baralho, votos, favoritos, exportação e apagar item seriam reescritos: o caminho mais sensível do app, pouco antes de abrir.
 
-**Recomendação: não adotar agora.** O custo por consulta é pequeno para quem usa. O que pesa é o risco da mudança. A RLS protegeria contra um erro futuro dentro do módulo `discovery`, mas não contra quem tomasse o servidor, que também diz ao banco quem é a pessoa. Esse erro já é procurado pela varredura de privacidade, pelo lint e pelo teste de SQL manual. Reavaliar se outra pessoa passar a escrever código ou se surgir outro acesso ao banco.
+**Decisão: não adotar agora.** O custo por consulta é pequeno para quem usa. O que pesa é o risco da mudança. A RLS protegeria contra um erro futuro dentro do módulo `discovery`, mas não contra quem tomasse o servidor, que também diz ao banco quem é a pessoa. Esse erro já é procurado pela varredura de privacidade, pelo lint e pelo teste de SQL manual. Reavaliar se outra pessoa passar a escrever código ou se surgir outro acesso ao banco.
 
-Alternativas:
+Alternativas descartadas:
 
 - **Adotar em votos e favoritos.** Barreira real, com uma entrega própria e troca de papel no Neon.
 - **Só um papel restrito, sem RLS.** Protege o registro de auditoria sem custo por consulta, mas não separa os votos das duas pessoas. Não foi testado.

@@ -27,4 +27,4 @@ O TypeScript acusa a verificação esquecida, e o teste de isolamento percorre t
 
 ## Consequências
 
-Não há segunda barreira no banco se alguém escrever SQL fora do padrão. Reavaliar RLS na revisão de segurança da Fase 06.
+Não há segunda barreira no banco se alguém escrever SQL fora do padrão. A RLS foi reavaliada na Fase 06 e continua de fora ([ADR 0043](0043-revisao-de-seguranca.md)).
