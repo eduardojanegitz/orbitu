@@ -30,7 +30,7 @@ type ConversationProps = {
 const NEAR_END = 160
 
 const height = () => document.documentElement.scrollHeight
-const isNearEnd = () => height() - innerHeight - scrollY < NEAR_END
+const isNearEnd = (within = NEAR_END) => height() - innerHeight - scrollY < within
 /** Sem devolver nada: no Chrome atual, `scrollTo` devolve uma promessa, que quebraria um efeito. */
 function toEnd(behavior: ScrollBehavior = 'instant') {
   scrollTo({ top: height(), behavior })
@@ -86,7 +86,9 @@ export function Conversation(props: ConversationProps) {
     if (!next) return
     const fresh = next.filter(({ seq, mine }) => seq > last && !mine).length
     if (fresh) setSaid(t('arrived', { count: fresh }))
-    if (isNearEnd()) scroll.current = 'end'
+    // Sem mensagem nova, só acompanha quem está mesmo no fim: não tira do lugar quem lê ou anda
+    // pelo teclado logo acima.
+    if (isNearEnd((next.at(-1)?.seq ?? 0) > last ? NEAR_END : 2)) scroll.current = 'end'
     else if (fresh) setBelow((count) => count + fresh)
     // As anteriores podem ter chegado enquanto esta busca corria. Só não ficam se houver um buraco.
     const before = next[0]?.seq === first ? latest.current.filter(({ seq }) => seq < first!) : []

@@ -277,3 +277,30 @@ test('antes do aceite, a conversa explica o que falta', async ({ page }) => {
   await link(page, 'Ver convite').click()
   await expect(heading(page, 'Convide Meu bem')).toBeVisible()
 })
+
+test('a conversa que se atualiza sem novidade não tira do lugar quem lê perto do fim', async ({
+  page,
+  browser,
+}) => {
+  const { orbit } = await makePair(page, browser)
+  for (let n = 1; n <= 20; n++)
+    await post(page, orbit, 'messages', { clientId: crypto.randomUUID(), text: `linha ${n}.` })
+  // A atualização de quem acabou de abrir chega atrasada, com a pessoa já lendo.
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route('**/messages?*', async (route) => {
+    await held
+    await route.continue()
+  })
+  await open(page, orbit)
+  await expect(row(page, 'linha 20.')).toBeInViewport()
+  const place = () => page.evaluate(() => Math.round(scrollY))
+  const end = await place()
+  await page.evaluate(() => scrollBy({ top: -120, behavior: 'instant' }))
+  await expect.poll(place).toBe(end - 120)
+  const refreshed = page.waitForResponse('**/messages?*')
+  release()
+  await (await refreshed).finished()
+  await page.waitForTimeout(800) // Tempo de uma rolagem indevida acontecer.
+  expect(await place()).toBe(end - 120)
+})
