@@ -100,7 +100,7 @@
     "start": "Criar minha órbita",
     "signIn": "Entrar",
     "account": "Ver minhas órbitas",
-    "status": "Em construção: já dá para formar órbitas e votar em séries, filmes, viagens e comidas.",
+    "status": "Em construção: já dá para formar órbitas e votar em filmes, séries, viagens, comidas, programas e jogos.",
     "meeting": "Símbolo do Orbitu: dois mundos que se encontram",
     "you": {
       "title": "Você vota do seu lado",
@@ -136,6 +136,8 @@
       "series": "Séries",
       "trips": "Viagens",
       "foods": "Comidas",
+      "outings": "Programas",
+      "games": "Jogos",
       "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios nem filmes.",
       "ready": "Disponível"
     },

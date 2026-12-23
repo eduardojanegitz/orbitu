@@ -17,7 +17,7 @@ import EPISODES from './fictional-episodes.json'
 import './_landing/landing.css'
 
 const CARDS = ['elevador', 'mala', 'despertador'].map((id) => EPISODES.find((e) => e.id === id)!)
-const UNIVERSES = ['friends', 'movies', 'series', 'trips', 'foods'] as const
+const UNIVERSES = ['friends', 'movies', 'series', 'trips', 'foods', 'outings', 'games'] as const
 
 export async function generateMetadata() {
   const t = await getTranslations('meta')
