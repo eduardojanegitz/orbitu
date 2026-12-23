@@ -10,7 +10,7 @@
 | Leitura jurídica, com o que foi pedido já feito | Você e o profissional | [Consulta](../juridico/consulta.md) | |
 | Um iPhone e um Android testados, sem falha grave aberta | Você | [Celulares](celulares.md) | |
 | Cópia de segurança "em dia" em Saúde, e uma conferida | Você | [Operação](../operacao.md#preparar-uma-vez) | |
-| Logotipo do TMDB em Créditos | Você baixa, eu coloco | Salvar o SVG em `docs/brand/tmdb/` | |
+| Logotipo do TMDB em Créditos | Você baixou, eu coloquei | Original em `docs/brand/tmdb/` | 23/12/2026 |
 | Busca do nome e do símbolo no INPI | Você | [Domínio](dominio.md) | |
 
 **Esperada, mas não impede:** a [revisão de segurança externa](revisao-externa.md). Abrir sem ela é decisão sua e fica anotada aqui.
@@ -38,7 +38,7 @@
 | 15 | Encerrar revoga acessos | Provado | `integration/orbits.test.ts`, `integration/live.test.ts`, `integration/notifications.test.ts` |
 | 16 | Exclusão de conta | Provado | `integration/data.test.ts`, `integration/ops.test.ts`, `e2e/data.spec.ts` |
 | 17 | Uploads protegidos | Não se aplica | O app não recebe arquivos. Se um dia receber, este item volta |
-| 18 | TMDB regularizado | **Falta** | Frase exigida em `e2e/landing.spec.ts`; falta o logotipo |
+| 18 | TMDB regularizado | Provado | Frase e logotipo exigidos em `e2e/landing.spec.ts`; uso não comercial e nova sincronização antes de 6 meses no [ADR 0018](../adr/0018-catalogo.md) |
 | 19 | Termos dos provedores revisados | Provado | [Plano da fase](fase-06.md), 21/12/2026. Reler na semana da abertura |
 | 20 | Franquias gratuitas verificadas | Provado | [ADR 0044](../adr/0044-navegadores-acessibilidade-e-carga.md): cerca de 40 duplas ativas. Reler na semana da abertura |
 | 21 | Testes críticos passando | A cada envio | CI do GitHub, com Chrome, Safari e Firefox |

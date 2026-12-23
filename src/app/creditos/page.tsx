@@ -22,6 +22,11 @@ export default async function CreditsPage() {
             <p className="mt-2">{t(`${key}.body`)}</p>
           </section>
         ))}
+        {/* Logotipo oficial, sem mudança. As cores claras dele pedem fundo escuro nos dois temas. */}
+        <p className="notice justify-self-start bg-(--color-on-vivid)">
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG pequeno, sem o que otimizar */}
+          <img src="/tmdb.svg" alt="TMDB" width={185} height={24} className="max-w-full" />
+        </p>
         {/* Texto exigido pelo TMDB, no idioma em que ele o define. */}
         <p lang="en" className="notice bg-halo">
           {t('tmdbNotice')}

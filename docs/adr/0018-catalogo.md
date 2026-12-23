@@ -24,6 +24,6 @@ A Fase 02 começa pelo universo Friends, com dados do TMDB. Os termos permitem u
 ## Consequências
 
 - O TMDB recebe o IP de quem vê uma imagem. A privacidade e os créditos dizem isso.
-- A atribuição exigida está em `/creditos`, com o aviso de que o TMDB não endossa o Orbitu. O logotipo do TMDB fica para depois de baixado com aprovação.
+- A atribuição exigida está em `/creditos`, com o aviso de que o TMDB não endossa o Orbitu. O logotipo oficial entrou em 23/12/2026, baixado pelo responsável: `public/tmdb.svg`, sem mudança no desenho.
 - Uso comercial exigiria licença do TMDB.
 - Sem `TMDB_API_TOKEN`, o app segue com o catálogo que já tem.

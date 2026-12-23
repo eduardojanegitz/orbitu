@@ -10,7 +10,13 @@ const OPEN = ['/entrar', '/cadastro', '/recuperar-senha', '/seus-dados', '/sem-i
 const MEMBERS = ['/orbitas', '/voce', '/voce/seguranca', '/aceite', '/treino']
 const HIDDEN = ['/admin', '/admin/denuncias', '/design-system', '/dev/emails', '/nao-existe']
 const REFUSED = ['/api/account/export', '/api/orbits/x/messages']
-const FILES = ['/sw.js', '/manifest.webmanifest', '/icon-192.png', '/opengraph-image.png']
+const FILES = [
+  '/sw.js',
+  '/manifest.webmanifest',
+  '/icon-192.png',
+  '/tmdb.svg',
+  '/opengraph-image.png',
+]
 const HEADERS = {
   'content-security-policy':
     /script-src 'self' 'nonce-[^']+' 'strict-dynamic'.*frame-ancestors 'none'/,

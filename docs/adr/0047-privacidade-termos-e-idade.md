@@ -31,6 +31,6 @@ A página de privacidade misturava aviso e contrato, prometia pedir o aceite de 
 - Conta suspensa pode ser excluída por quem a tem, e a pessoa pode criar outra se tiver convite. A denúncia continua por até 180 dias, com nome e e-mail.
 - Quem tem o link tem os dados por 48 horas. Ele só deve ir para o e-mail da conta.
 - O texto promete avisar antes de encerrar o serviço. É um compromisso de quem mantém o Orbitu.
-- O TMDB exige também o logotipo, que ainda depende de autorização.
+- O TMDB exige também o logotipo, que entrou em Créditos em 23/12/2026.
 - Migration `report_underage`: só acrescenta um valor, e precisa entrar antes do código.
 - O aceite da entrega depende de um profissional ler e do que ele pedir.

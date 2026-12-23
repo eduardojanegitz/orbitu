@@ -140,6 +140,9 @@ test('os créditos atribuem os dados ao TMDB, sem sugerir vínculo', async ({ pa
       'This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.',
     ),
   ).toBeVisible()
+  const logo = page.getByRole('img', { name: 'TMDB' })
+  await expect(logo).toBeVisible()
+  expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   await expect(page.getByText(/não tem vínculo/)).toBeVisible()
   await expectAccessible(page)
 })
