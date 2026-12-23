@@ -25,7 +25,7 @@ export function UniverseFilter({ path, seasons, tags, filter, compact }: Univers
         value={filter.tag ?? ''}
         hideLabel={compact}
         options={[
-          { value: '', label: compact ? t('everyGenre', { group }) : t('allGenres') },
+          { value: '', label: t('allGenres', { group }) },
           ...tags
             .map((tag) => ({ value: tag as string, label: t(`tags.${tag}`) }))
             .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),

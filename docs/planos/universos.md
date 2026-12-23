@@ -5,7 +5,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 | Entrega | Conteúdo | Estado |
 |---|---|---|
 | 1 | Tela de escolha, Filmes e Séries para começar | No ar desde 23/12/2026 |
-| 2 | Desenhos novos, Viagens e Comidas | Pronta, espera aprovação. [Desenhos](../prototipos/universos/index.html) e [conteúdo](universos-conteudo.md) aprovados em 23/12/2026 |
+| 2 | Desenhos novos, Viagens e Comidas | No ar desde 23/12/2026. [Desenhos](../prototipos/universos/index.html) e [conteúdo](universos-conteudo.md) aprovados em 23/12/2026 |
 | 3 | Programas e Jogos | A fazer |
 
 ## Para colocar a entrega 1 no ar
@@ -22,7 +22,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 2. Enviar o código à `main`, com um "sim" próprio.
 3. No painel, em Catálogo, tocar em "Adicionar Viagens" e em "Adicionar Comidas".
 4. Em cada um, salvar a categoria e publicar. Adicionar sozinho deixa a lista oculta.
-5. Página inicial com Viagens como "Disponível" e Comidas na lista.
+5. Página inicial com Viagens e Comidas como "Disponível".
 
 ## Para a entrega 3
 
