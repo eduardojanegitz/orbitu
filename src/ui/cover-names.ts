@@ -22,6 +22,12 @@ const READY = [
   'noodles',
   'pot',
   'icecream',
+  'sofa',
+  'picnic',
+  'ticket',
+  'board',
+  'dice',
+  'cards',
 ] as const
 export type CoverName = (typeof COVERS)[number] | (typeof READY)[number]
 

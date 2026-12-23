@@ -237,6 +237,88 @@ const DRAWINGS: Record<CoverName, ReturnType<typeof drawn>> = {
       <path d={sparkle(53, 12, 5)} fill={YELLOW} {...thin} />
     </>,
   ),
+  sofa: drawn(
+    LAVENDER,
+    <>
+      <path d="M13 52v5M51 52v5" fill="none" {...line} />
+      <rect x="13" y="17" width="38" height="26" rx="8" fill={CORAL} {...line} />
+      <path d="M32 18v18" fill="none" {...thin} />
+      <rect x="16" y="36" width="32" height="14" rx="3" fill={CORAL} {...line} />
+      <rect x="6" y="30" width="12" height="23" rx="6" fill={YELLOW} {...line} />
+      <rect x="46" y="30" width="12" height="23" rx="6" fill={YELLOW} {...line} />
+      <g transform="rotate(12 27 30)">
+        <rect x="21" y="24" width="13" height="13" rx="3" fill={CREAM} {...thin} />
+      </g>
+      <path d={sparkle(53, 11, 5)} fill={YELLOW} {...thin} />
+    </>,
+  ),
+  picnic: drawn(
+    CORAL,
+    <>
+      <path d="M17 33V27a15 17 0 0 1 30 0v6" fill="none" {...line} />
+      <path d="M11 33h42l-4 22H15Z" fill={YELLOW} {...line} />
+      <path d="M15 45h34M24 35l2 20M40 35l-2 20" fill="none" {...thin} />
+      <path d="M9 31h46v5l-7 7-8-7-8 8-8-8-8 7-7-7Z" fill={CREAM} {...line} />
+      <path d={sparkle(10, 14, 5)} fill={YELLOW} {...thin} />
+    </>,
+  ),
+  ticket: drawn(
+    YELLOW,
+    <>
+      <g transform="rotate(-12 32 33)">
+        <path d="M6 19h52v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0-10Z" fill={LAVENDER} {...line} />
+        <path d="M43 22v22" fill="none" {...thin} strokeDasharray="1 5" />
+        <path d={sparkle(25, 33, 10)} fill={CREAM} {...thin} />
+      </g>
+      <path d={sparkle(11, 11, 5)} fill={CREAM} {...thin} />
+    </>,
+  ),
+  board: drawn(
+    YELLOW,
+    <>
+      <path d="M6 47l26-9 26 9-26 11Z" fill={CREAM} {...line} />
+      <path d="M19 42.5 45 52.5M45 42.5 19 52.5" fill="none" {...thin} />
+      <path d="M13 47q7-7 6-21h8q-1 14 6 21Z" fill={CORAL} {...line} />
+      <circle cx="23" cy="19" r="8" fill={CORAL} {...line} />
+      <path d="M36 49q6-6 5-16h7q-1 10 5 16Z" fill={LAVENDER} {...line} />
+      <circle cx="44.5" cy="27" r="7" fill={LAVENDER} {...line} />
+    </>,
+  ),
+  dice: drawn(
+    CORAL,
+    <>
+      <g transform="rotate(14 44 24)">
+        <rect x="33" y="11" width="23" height="23" rx="5" fill={LAVENDER} {...line} />
+        <path d="M40 18h0M49 27h0" fill="none" {...line} strokeWidth={5} />
+      </g>
+      <g transform="rotate(-10 25 40)">
+        <rect x="9" y="24" width="31" height="31" rx="6" fill={CREAM} {...line} />
+        <path
+          d="M17 32h0M32 32h0M24.5 39.5h0M17 47h0M32 47h0"
+          fill="none"
+          {...line}
+          strokeWidth={5.5}
+        />
+      </g>
+    </>,
+  ),
+  cards: drawn(
+    LAVENDER,
+    <>
+      <g transform="rotate(-16 24 36)">
+        <rect x="10" y="13" width="26" height="38" rx="4" fill={YELLOW} {...line} />
+        <path d={sparkle(18, 24, 6)} fill={CORAL} {...thin} />
+      </g>
+      <g transform="rotate(10 40 34)">
+        <rect x="27" y="14" width="27" height="39" rx="4" fill={CREAM} {...line} />
+        <path
+          d="M40.5 42c-9-6-10-10-9-13 2-4 7-4 9 0 2-4 7-4 9 0 1 3 0 7-9 13Z"
+          fill={CORAL}
+          {...line}
+        />
+      </g>
+    </>,
+  ),
   star: drawn(
     INK,
     <>

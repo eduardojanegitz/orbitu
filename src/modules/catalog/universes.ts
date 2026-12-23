@@ -21,6 +21,8 @@ const COVER_OF: Record<UniverseKind, CoverName> = {
   MOVIE_PICKS: 'popcorn',
   TRIPS: 'suitcase',
   FOODS: 'plate',
+  OUTINGS: 'ticket',
+  GAMES: 'dice',
   LIST: 'star',
 }
 

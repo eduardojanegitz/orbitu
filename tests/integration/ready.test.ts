@@ -13,7 +13,7 @@ import { inside } from '../support/staffer'
 
 const db = getDb()
 // Só este arquivo cria estes universos no banco de integração.
-const OURS = { slug: { in: ['viagens', 'comidas'] } }
+const OURS = { slug: { in: ['viagens', 'comidas', 'programas', 'jogos'] } }
 const clean = async () => {
   await db.vote.deleteMany({ where: { item: { universe: OURS } } })
   await db.match.deleteMany({ where: { item: { universe: OURS } } })
@@ -94,4 +94,25 @@ describe('universos escritos por nós', () => {
     expect((await castVote(asLia!, like)).match).toBeNull()
     expect((await castVote(asTeo!, like)).match).toMatchObject({ isNew: true })
   }, 30_000)
+
+  it.each([
+    ['OUTINGS', 'programas', 'outing', 'ticket', ['free', 'home', 'outside']],
+    ['GAMES', 'jogos', 'game', 'dice', ['screen', 'table']],
+  ] as const)('%s tem capa, etiqueta e filtros próprios', async (kind, slug, form, cover, tags) => {
+    const [lia, teo] = (await people(2)) as [Member, Member]
+    const orbit = await linked(lia, teo)
+    const access = await requireOrbitAccess(lia.id, orbit)
+    const { id } = await addUniverse(kind)
+    await db.universe.update({ where: { id }, data: { publishedAt: new Date() } })
+    expect((await lia.orbit(orbit, 'universe', { body: { universeId: id } })).status).toBe(200)
+    const chosen = (await currentUniverse({ ...access }))!
+    expect(chosen).toMatchObject({ slug, cover, seasons: [] })
+    expect(chosen.tags.toSorted()).toEqual(tags)
+    for (const tag of tags) {
+      const deck = await getDeck(access, id, { tag })
+      const own = READY[kind].items.filter((item) => (item.tags as string[]).includes(tag))
+      expect(deck.total, tag).toBe(own.length)
+      expect(deck.cards[0]).toMatchObject({ form, titleLanguage: null })
+    }
+  })
 })

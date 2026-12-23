@@ -1,6 +1,8 @@
 import type { UniverseKind } from '@/generated/prisma/enums'
 import { coverPath, type CoverName } from '@/ui/cover-names'
 import foods from './ready/foods.json'
+import games from './ready/games.json'
+import outings from './ready/outings.json'
 import trips from './ready/trips.json'
 import type { Tag } from './tags'
 
@@ -11,6 +13,8 @@ import type { Tag } from './tags'
 export const READY = {
   TRIPS: { slug: 'viagens', title: 'Viagens', items: trips },
   FOODS: { slug: 'comidas', title: 'Comidas', items: foods },
+  OUTINGS: { slug: 'programas', title: 'Programas', items: outings },
+  GAMES: { slug: 'jogos', title: 'Jogos', items: games },
 } as const
 export type ReadyKind = keyof typeof READY
 export const isReady = (kind: UniverseKind): kind is ReadyKind => kind in READY

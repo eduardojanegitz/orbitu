@@ -315,7 +315,7 @@ model ReportExcerpt {
 enum CatalogSource {
   TMDB
   ORBIT
-  // Escrito por nós: Viagens e Comidas (ADR 0049).
+  // Escrito por nós: Viagens, Comidas, Programas e Jogos (ADR 0049).
   ORBITU
 
   @@map("catalog_source")
@@ -329,6 +329,8 @@ enum UniverseKind {
   SERIES_PICKS
   TRIPS
   FOODS
+  OUTINGS
+  GAMES
   // Criado pela dupla: itens livres, na ordem que ela montou.
   LIST
 

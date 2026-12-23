@@ -6,7 +6,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 |---|---|---|
 | 1 | Tela de escolha, Filmes e Séries para começar | No ar desde 23/12/2026 |
 | 2 | Desenhos novos, Viagens e Comidas | No ar desde 23/12/2026. [Desenhos](../prototipos/universos/index.html) e [conteúdo](universos-conteudo.md) aprovados em 23/12/2026 |
-| 3 | Programas e Jogos | [Conteúdo](universos-conteudo-2.md) em revisão; capas aprovadas |
+| 3 | Programas e Jogos | Pronta, espera aprovação para publicar. [Conteúdo](universos-conteudo-2.md) aprovado em 23/12/2026 |
 
 ## Para colocar a entrega 1 no ar
 
@@ -24,6 +24,10 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 4. Em cada um, salvar a categoria e publicar. Adicionar sozinho deixa a lista oculta.
 5. Página inicial com Viagens e Comidas como "Disponível".
 
-## Para a entrega 3
+## Para colocar a entrega 3 no ar
 
-- Programas e Jogos: conteúdo revisado pelo responsável, seis capas já aprovadas e filtros próprios em `catalog/tags.ts`.
+1. Aplicar a migration `20261223230000_outings_games` no banco do site.
+2. Enviar o código à `main`, com um "sim" próprio.
+3. No painel, em Catálogo, tocar em "Adicionar Programas" e em "Adicionar Jogos".
+4. Em cada um, salvar a categoria e publicar. Adicionar sozinho deixa a lista oculta.
+5. Página inicial com Programas e Jogos como "Disponível", com outro "sim".

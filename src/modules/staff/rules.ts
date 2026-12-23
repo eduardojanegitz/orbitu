@@ -56,7 +56,14 @@ export const findSchema = z.object({ email: z.string().trim().toLowerCase().pipe
 
 export const KINDS = ['TV_SERIES', 'MOVIE_COLLECTION'] as const
 /** Listas prontas, uma de cada, sem busca: as do TMDB e as escritas por nós (ADR 0049). */
-export const LIST_KINDS = ['MOVIE_PICKS', 'SERIES_PICKS', 'TRIPS', 'FOODS'] as const
+export const LIST_KINDS = [
+  'MOVIE_PICKS',
+  'SERIES_PICKS',
+  'TRIPS',
+  'FOODS',
+  'OUTINGS',
+  'GAMES',
+] as const
 const name = z.string().trim().min(2).max(40)
 
 export const searchSchema = z.object({

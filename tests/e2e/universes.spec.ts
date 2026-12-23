@@ -211,3 +211,50 @@ for (const colorScheme of ['light', 'dark'] as const)
         fullPage: true,
       })
   })
+
+for (const { slug, tag, filter, label, total, phrase } of [
+  {
+    slug: 'programas',
+    tag: 'free',
+    filter: 'De graça',
+    label: 'Programa',
+    total: 28,
+    phrase: 'Você e Lia toparam este programa.',
+  },
+  {
+    slug: 'jogos',
+    tag: 'screen',
+    filter: 'Tela',
+    label: 'Jogo',
+    total: 14,
+    phrase: 'Você e Lia querem jogar este jogo.',
+  },
+])
+  test(`${slug}: filtro, etiqueta e frase do match`, async ({ page: teo, browser }, info) => {
+    test.slow()
+    const errors = watchErrors(teo)
+    const { guest: lia, orbit } = await makePair(teo, browser)
+    await startIn(orbit, slug)
+    await teo.goto(`/orbitas/${orbit}/descobrir`)
+    await teo.getByLabel('Tipo').selectOption({ label: filter })
+    await expect(teo.getByText(`0 de ${total} votados`)).toBeVisible()
+    const top = teo.locator('[data-position="0"]')
+    await expect(top.getByText(label, { exact: true })).toBeVisible()
+    await expect(top.locator('.universe-cover')).toBeVisible()
+    await expectAccessible(teo)
+    if (process.env.SHOTS)
+      await teo.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-${slug}.png` })
+
+    // Lia já curtiu o mesmo item; o match nasce no voto de Téo.
+    const title = await top.locator('h2').innerText()
+    const { cards } = await (await teo.request.get(`/api/orbits/${orbit}/deck?tag=${tag}`)).json()
+    expect(cards[0].title).toBe(title)
+    const voted = await lia.request.post(`/api/orbits/${orbit}/votes`, {
+      headers: { origin: new URL(teo.url()).origin },
+      data: { itemId: cards[0].id, value: 'LIKE' },
+    })
+    expect(voted.status()).toBe(200)
+    await button(teo, 'Curtir').click()
+    await expect(teo.getByRole('dialog', { name: 'Deu match!' }).getByText(phrase)).toBeVisible()
+    expect(errors).toEqual([])
+  })

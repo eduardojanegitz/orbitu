@@ -38,7 +38,17 @@ O catálogo só tinha séries por episódio e coleções de filmes, trazidas uma
 - **Frases:** "Marcar quando ver" virou "Combinar quando" em todos os universos, com "Quando vai ser?" no plano. Pelo mesmo motivo mudaram "Vocês viram?" (agora "Deu certo?"), "Vocês já viram." ("Vocês já realizaram.") e "Topa ver?" ("Topa?").
 - **Capas:** dez das 16 aprovadas entraram. As de Programas e Jogos entram com a terceira entrega.
 
+## Como ficou na terceira entrega
+
+- **Tipos novos:** `OUTINGS` (60 programas) e `GAMES` (40 jogos), escritos por nós e aprovados pelo responsável em 23/12/2026. Todos os jogos foram escolhidos por funcionarem com duas pessoas.
+- **Filtros:** programa em casa, na rua ou de graça, e jogo de mesa ou de tela. "De graça" soma-se aos outros dois. O rótulo dos dois é "Tipo".
+- **Marcas:** a lista cita jogos só pelo nome, sem imagem nem logotipo. A ressalva dos Créditos passou a falar de séries, filmes e jogos.
+- **Capas:** as seis que faltavam das 16 aprovadas.
+- **Spoilers:** tudo o que escrevemos fica sempre à vista.
+
 ## Consequências
+
+- A terceira entrega tem uma migration só de acréscimo: dois valores no tipo.
 
 - A segunda entrega tem uma migration só de acréscimo: um valor na fonte e dois no tipo.
 

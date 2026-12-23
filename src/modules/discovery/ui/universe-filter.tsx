@@ -12,7 +12,7 @@ type UniverseFilterProps = {
   compact?: boolean
 }
 
-/** Temporada, gênero, destino ou jeito, conforme o universo. Sem nenhum dos dois, não aparece. */
+/** Temporada, gênero, destino, jeito ou tipo, conforme o universo. Sem nenhum dos dois, não aparece. */
 export function UniverseFilter({ path, seasons, tags, filter, compact }: UniverseFilterProps) {
   const t = useTranslations('discover')
   if (tags.length) {

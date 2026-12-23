@@ -833,7 +833,7 @@
     "tmdbLink": "Conhecer o TMDB",
     "brands": {
       "title": "Marcas",
-      "body": "Friends e os nomes das séries pertencem aos seus donos. O Orbitu não tem vínculo com elas, com quem detém os direitos nem com o TMDB, e não exibe episódios."
+      "body": "Friends e os nomes de séries, filmes e jogos pertencem aos seus donos. O Orbitu não tem vínculo com eles, com quem detém os direitos nem com o TMDB, e não exibe episódios nem filmes."
     },
     "fonts": {
       "title": "Fontes",
@@ -847,14 +847,14 @@
     "allSeasons": "Todas",
     "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
     "seeInvite": "Ver convite",
-    "tag": "{kind, select, own {Da órbita} movie {Filme} series {Série} place {Viagem} food {Comida} other {Temporada {season}, episódio {episode}}}",
-    "noOverview": "{kind, select, own {Sem detalhes.} movie {Este filme não tem sinopse.} series {Esta série não tem sinopse.} place {Sem detalhes.} food {Sem detalhes.} other {Este episódio não tem sinopse.}}",
+    "tag": "{kind, select, own {Da órbita} movie {Filme} series {Série} place {Viagem} food {Comida} outing {Programa} game {Jogo} other {Temporada {season}, episódio {episode}}}",
+    "noOverview": "{kind, select, own {Sem detalhes.} movie {Este filme não tem sinopse.} series {Esta série não tem sinopse.} place {Sem detalhes.} food {Sem detalhes.} outing {Sem detalhes.} game {Sem detalhes.} other {Este episódio não tem sinopse.}}",
     "original": "Texto original em {language}, ainda sem tradução.",
     "noImage": "Imagem indisponível",
     "progress": "{voted} de {total} votados",
     "private": "Só você vê seus votos e seu progresso no app.",
     "match": {
-      "body": "{kind, select, own {Você e {name} curtiram este item.} movie {Você e {name} querem ver este filme.} series {Você e {name} querem ver esta série.} place {Você e {name} querem conhecer este lugar.} food {Você e {name} toparam esta comida.} other {Você e {name} querem ver este episódio.}}",
+      "body": "{kind, select, own {Você e {name} curtiram este item.} movie {Você e {name} querem ver este filme.} series {Você e {name} querem ver esta série.} place {Você e {name} querem conhecer este lugar.} food {Você e {name} toparam esta comida.} outing {Você e {name} toparam este programa.} game {Você e {name} querem jogar este jogo.} other {Você e {name} querem ver este episódio.}}",
       "action": "Continuar",
       "plan": "Combinar quando"
     },
@@ -939,7 +939,7 @@
     "everySeason": "Todas as temporadas",
     "seasonNumber": "Temporada {season}",
     "ownUniverses": "Universos da órbita",
-    "genre": "{group, select, place {Destino} way {Jeito} other {Gênero}}",
+    "genre": "{group, select, place {Destino} way {Jeito} outing {Tipo} game {Tipo} other {Gênero}}",
     "allGenres": "{group, select, way {Todas} other {Todos}}",
     "allUniverses": "Todos os universos",
     "tags": {
@@ -968,7 +968,12 @@
       "world": "Mundo",
       "order": "Pedir",
       "out": "Sair",
-      "cook": "Cozinhar juntos"
+      "cook": "Cozinhar juntos",
+      "home": "Em casa",
+      "outside": "Na rua",
+      "free": "De graça",
+      "table": "Mesa",
+      "screen": "Tela"
     }
   },
   "explore": {
@@ -979,7 +984,7 @@
     "opening": "Abrindo",
     "own": "Não achou o que queria?",
     "create": "Montem um universo de vocês",
-    "count": "{kind, select, episode {{total, plural, one {# episódio} other {# episódios}}} movie {{total, plural, one {# filme} other {# filmes}}} series {{total, plural, one {# série} other {# séries}}} place {{total, plural, one {# destino} other {# destinos}}} food {{total, plural, one {# comida} other {# comidas}}} other {{total, plural, one {# item} other {# itens}}}}"
+    "count": "{kind, select, episode {{total, plural, one {# episódio} other {# episódios}}} movie {{total, plural, one {# filme} other {# filmes}}} series {{total, plural, one {# série} other {# séries}}} place {{total, plural, one {# destino} other {# destinos}}} food {{total, plural, one {# comida} other {# comidas}}} outing {{total, plural, one {# programa} other {# programas}}} game {{total, plural, one {# jogo} other {# jogos}}} other {{total, plural, one {# item} other {# itens}}}}"
   },
   "planning": {
     "page": "Detalhes do match",
@@ -1131,7 +1136,7 @@
     "details": "Ver detalhes",
     "suggest": "Sugerir na conversa",
     "slice": {
-      "season": "{kind, select, own {Item} movie {Filme} series {Série} place {Viagem} food {Comida} other {T{season}}}",
+      "season": "{kind, select, own {Item} movie {Filme} series {Série} place {Viagem} food {Comida} outing {Programa} game {Jogo} other {T{season}}}",
       "episode": "{episode, plural, =0 {} other {E{episode}}}"
     },
     "allPlanned": "Todos os matches já têm data. Para sortear, vocês precisam de mais um.",
@@ -1486,7 +1491,9 @@
         "MOVIE_PICKS": "Lista de filmes",
         "SERIES_PICKS": "Lista de séries",
         "TRIPS": "Lista de viagens",
-        "FOODS": "Lista de comidas"
+        "FOODS": "Lista de comidas",
+        "OUTINGS": "Lista de programas",
+        "GAMES": "Lista de jogos"
       },
       "published": "Publicado",
       "hidden": "Oculto",
@@ -1543,12 +1550,14 @@
       "saveCategory": "Salvar categoria",
       "categorySaved": "Categoria salva.",
       "picksTitle": "Listas prontas",
-      "picksBody": "Filmes e séries: os títulos mais conhecidos no TMDB, com uma parte brasileira. Viagens e comidas: escritas por nós.",
+      "picksBody": "Filmes e séries: os títulos mais conhecidos no TMDB, com uma parte brasileira. Viagens, comidas, programas e jogos: escritos por nós.",
       "addPicks": {
         "MOVIE_PICKS": "Adicionar Filmes",
         "SERIES_PICKS": "Adicionar Séries para começar",
         "TRIPS": "Adicionar Viagens",
-        "FOODS": "Adicionar Comidas"
+        "FOODS": "Adicionar Comidas",
+        "OUTINGS": "Adicionar Programas",
+        "GAMES": "Adicionar Jogos"
       },
       "picksAdded": "Lista adicionada. Confira a sincronização, escolha a categoria e publique."
     },

@@ -70,7 +70,7 @@ export default async function seedCatalog() {
   )
   // Universos publicados pelos testes de integração, no mesmo banco, saem do seletor.
   await db.query(
-    `UPDATE universe SET published_at = NULL WHERE slug NOT IN ('friends', 'collection-teste', 'filmes', 'viagens')`,
+    `UPDATE universe SET published_at = NULL WHERE slug NOT IN ('friends', 'collection-teste', 'filmes', 'viagens', 'programas', 'jogos')`,
   )
   const films = `(SELECT i.id FROM item i JOIN universe u ON u.id = i.universe_id WHERE u.slug = 'collection-teste')`
   await db.query(`DELETE FROM vote WHERE item_id IN ${films}`)
@@ -113,27 +113,33 @@ export default async function seedCatalog() {
        FROM universe WHERE slug = 'filmes'`,
       [`lista-${i}`, title, `Sinopse inventada: ${title}.`, `/lista-${i}.jpg`, tags],
     )
-  // Viagens, com o conteúdo de verdade: é nosso, e não de terceiros.
-  const trips = `(SELECT i.id FROM item i JOIN universe u ON u.id = i.universe_id WHERE u.slug = 'viagens')`
-  await db.query(`DELETE FROM vote WHERE item_id IN ${trips}`)
-  await db.query(`DELETE FROM match WHERE item_id IN ${trips}`)
-  await db.query(`DELETE FROM item WHERE id IN ${trips}`)
+  await seedReady(db, 'viagens', 'TRIPS', 'Viagens', 'trips')
+  await seedReady(db, 'programas', 'OUTINGS', 'Programas', 'outings')
+  await seedReady(db, 'jogos', 'GAMES', 'Jogos', 'games')
+  await db.end()
+}
+
+/** As listas escritas por nós, com o conteúdo de verdade: é nosso, e não de terceiros. */
+async function seedReady(db: Client, slug: string, kind: string, title: string, file: string) {
+  const old = `(SELECT i.id FROM item i JOIN universe u ON u.id = i.universe_id WHERE u.slug = '${slug}')`
+  await db.query(`DELETE FROM vote WHERE item_id IN ${old}`)
+  await db.query(`DELETE FROM match WHERE item_id IN ${old}`)
+  await db.query(`DELETE FROM item WHERE id IN ${old}`)
   await db.query(
     `INSERT INTO universe (id, slug, kind, source, external_id, original_title, title, synced_at,
        published_at)
-     VALUES (gen_random_uuid(), 'viagens', 'TRIPS', 'ORBITU', 'viagens', 'Viagens', 'Viagens',
-       now(), now())
+     VALUES (gen_random_uuid(), $1, $2::universe_kind, 'ORBITU', $1, $3, $3, now(), now())
      ON CONFLICT (slug) DO UPDATE SET synced_at = now(), published_at = now()`,
+    [slug, kind, title],
   )
-  type Trip = { id: string; title: string; phrase: string; cover: string; tags: string[] }
-  const list = JSON.parse(readFileSync('src/modules/catalog/ready/trips.json', 'utf8')) as Trip[]
+  type Row = { id: string; title: string; phrase: string; cover: string; tags: string[] }
+  const list = JSON.parse(readFileSync(`src/modules/catalog/ready/${file}.json`, 'utf8')) as Row[]
   for (const row of list)
     await db.query(
       `INSERT INTO item (id, universe_id, external_id, title, original_title, overview,
          original_language, image_path, tags, updated_at)
        SELECT gen_random_uuid(), id, $1, $2, $2, $3, 'pt', $4, $5, now()
-       FROM universe WHERE slug = 'viagens'`,
-      [row.id, row.title, row.phrase, `cover:${row.cover}`, row.tags],
+       FROM universe WHERE slug = $6`,
+      [row.id, row.title, row.phrase, `cover:${row.cover}`, row.tags, slug],
     )
-  await db.end()
 }

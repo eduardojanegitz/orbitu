@@ -1,6 +1,6 @@
 # Conteúdo de Programas e Jogos
 
-Em revisão pelo responsável. Sem preço, horário nem endereço, porque mudam. Todos os jogos funcionam com duas pessoas. A fonte são os arquivos de `src/modules/catalog/ready`.
+Aprovado pelo responsável em 23/12/2026. Sem preço, horário nem endereço, porque mudam. Todos os jogos funcionam com duas pessoas. A fonte são os arquivos de `src/modules/catalog/ready`.
 
 ## Programas
 
