@@ -1,9 +1,10 @@
-import { imageUrl, presentTexts } from '@/modules/catalog/present'
+import { formOf, imageUrl, presentTexts, withKind } from '@/modules/catalog/present'
 import type { OrbitAccess } from '@/modules/orbits/access'
+import type { Tag } from '@/modules/catalog/tags'
 import { getDb } from '@/platform/db'
 import type { VoteInput } from './rules'
 
-type Filter = { season?: number; value?: VoteInput['value'] }
+type Filter = { season?: number; tag?: Tag; value?: VoteInput['value'] }
 
 /**
  * Os votos da própria pessoa, na ordem do catálogo: a hora do voto não existe (ADR 0019).
@@ -12,13 +13,18 @@ type Filter = { season?: number; value?: VoteInput['value'] }
 export async function getOwnVotes(
   { orbitId, slot }: OrbitAccess,
   universeId: string,
-  { season, value }: Filter = {},
+  { season, tag, value }: Filter = {},
 ) {
   const db = getDb()
   const [votes, matches] = await Promise.all([
     db.vote.findMany({
-      where: { orbitId, slot, value, item: { universeId, season } },
-      select: { value: true, item: true },
+      where: {
+        orbitId,
+        slot,
+        value,
+        item: { universeId, season, ...(tag && { tags: { has: tag } }) },
+      },
+      select: { value: true, item: withKind },
       // Filmes não têm temporada: ficam na ordem de lançamento. Os da órbita, na da dupla.
       orderBy: [
         { item: { position: 'asc' } },
@@ -39,6 +45,7 @@ export async function getOwnVotes(
       id: vote.item.id,
       title,
       titleLanguage,
+      form: formOf(vote.item.universe.kind),
       season: vote.item.season,
       episode: vote.item.episode,
       image: imageUrl(vote.item.imagePath, 300),

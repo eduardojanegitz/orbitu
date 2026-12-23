@@ -68,6 +68,7 @@ describe('os matches da órbita', () => {
       'active',
       'episode',
       'experience',
+      'form',
       'id',
       'image',
       'plan',

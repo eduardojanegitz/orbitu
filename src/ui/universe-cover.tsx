@@ -94,6 +94,18 @@ const DRAWINGS: Record<CoverName, ReturnType<typeof drawn>> = {
       <path d="M17 56h0M47 56h0" fill="none" {...line} strokeWidth={5} />
     </>,
   ),
+  tv: drawn(
+    CORAL,
+    <>
+      <path d="M22 8l10 11L43 6" fill="none" {...line} />
+      <path d="M18 52l-4 6M46 52l4 6" fill="none" {...line} />
+      <rect x="7" y="19" width="50" height="34" rx="7" fill={LAVENDER} {...line} />
+      <rect x="13" y="25" width="29" height="22" rx="5" fill={CREAM} {...line} />
+      <path d={sparkle(27, 36, 8)} fill={YELLOW} {...thin} />
+      <circle cx="49.5" cy="30" r="2.5" fill={YELLOW} {...thin} />
+      <path d="M47 38h5M47 43h5" fill="none" {...thin} />
+    </>,
+  ),
   star: drawn(
     INK,
     <>

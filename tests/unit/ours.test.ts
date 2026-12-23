@@ -10,6 +10,7 @@ const make = (
   id,
   title: id,
   titleLanguage: null,
+  form: 'episode' as const,
   season: 1,
   episode: 1,
   image: null,

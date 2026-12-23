@@ -55,11 +55,17 @@ export async function drawMatch(
   const pool = universe ? eligible(await getMatches(access, universe.id), filter) : []
   const result = drawFrom(pool, drawn)
   if (!result) return { count: 0, pick: null, wheel: [], restarted: false }
-  const { id, title, titleLanguage, season, episode, image } = result.pick
+  const { id, title, titleLanguage, form, season, episode, image } = result.pick
   return {
     count: pool.length,
-    pick: { id, title, titleLanguage, season, episode, image },
-    wheel: result.wheel.map(({ id, title, season, episode }) => ({ id, title, season, episode })),
+    pick: { id, title, titleLanguage, form, season, episode, image },
+    wheel: result.wheel.map(({ id, title, form, season, episode }) => ({
+      id,
+      title,
+      form,
+      season,
+      episode,
+    })),
     restarted: result.restarted,
   }
 }

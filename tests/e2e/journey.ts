@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto'
 import { expect, type Browser, type Page } from '@playwright/test'
 import { fakeImages } from '../support/images'
+import { startIn } from '../support/choice'
 import { linkIn, waitForMail } from '../support/mail'
 
 export const PASSWORD = 'uma senha bem comprida'
@@ -73,12 +74,15 @@ export async function otherDevice(browser: Browser) {
 export const link = (page: Page, name: string | RegExp) =>
   page.getByRole('link', { name, exact: true })
 
+const orbitOf = (page: Page) => new URL(page.url()).pathname.split('/')[2]!
+
 export async function createOrbit(page: Page, nickname = 'Meu bem') {
   await page.goto('/orbitas/nova')
   await page.getByLabel('Amizade').check()
   await page.getByLabel('Como você chama essa pessoa?').fill(nickname)
   await button(page, 'Criar e convidar').click()
   await expect(heading(page, `Convide ${nickname}`)).toBeVisible()
+  await startIn(orbitOf(page))
 }
 
 /** O mesmo link que o botão "Copiar link" entrega. */
@@ -114,6 +118,7 @@ export async function acceptInvite(guest: Page, inviter: string) {
     if (await accept.isVisible()) await accept.click({ timeout: 1000 })
     await expect(heading(guest, `Você e ${inviter}`)).toBeVisible({ timeout: 3000 })
   }).toPass({ timeout: 20_000 })
+  await startIn(orbitOf(guest))
 }
 
 /**
@@ -149,7 +154,7 @@ export async function makePair(page: Page, browser: Browser) {
   await link(guest, 'Criar conta e continuar').waitFor()
   await register(guest, { name: 'Lia', destination: '/convite/aceitar' })
   await acceptInvite(guest, 'Téo')
-  return { guest, orbit: new URL(guest.url()).pathname.split('/')[2]! }
+  return { guest, orbit: orbitOf(guest) }
 }
 
 /** A comemoração que a pessoa que completou o par vê. Fecha e segue. */

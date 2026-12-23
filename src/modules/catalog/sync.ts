@@ -4,7 +4,18 @@ import { getDb } from '@/platform/db'
 import { readEnv } from '@/platform/env'
 import { HttpError } from '@/platform/http'
 import { logError } from '@/platform/log'
-import { tmdbClient, type Episode, type Part, type TmdbClient, type Translation } from './tmdb'
+import { isPicks, PICKS, type PicksKind } from './picks'
+import { tagsOfGenres } from './tags'
+import {
+  tmdbClient,
+  TmdbError,
+  type Episode,
+  type MovieDetails,
+  type Part,
+  type SeriesDetails,
+  type TmdbClient,
+  type Translation,
+} from './tmdb'
 
 const DAY = 24 * 60 * 60 * 1000
 /** O TMDB aceita cache de até 6 meses; renovamos bem antes. */
@@ -35,6 +46,7 @@ const episodeRow = (episode: Episode, translation: Translation, originalLanguage
   airDate: date(episode.air_date),
   runtimeMinutes: episode.runtime ?? null,
   imagePath: episode.still_path ?? null,
+  tags: [] as string[],
 })
 type Row = Omit<ReturnType<typeof episodeRow>, 'season' | 'episode'> & {
   season: number | null
@@ -62,13 +74,15 @@ const movieRow = (
     airDate: date(part.release_date),
     runtimeMinutes: original.runtime ?? null,
     imagePath: part.backdrop_path ?? null,
+    tags: [],
   }
 }
 
 const same = (row: Row, saved: Row) =>
   (Object.keys(row) as (keyof Row)[]).every((key) =>
-    row[key] instanceof Date
-      ? (row[key] as Date).getTime() === (saved[key] as Date | null)?.getTime()
+    // Datas e temas são objetos: compara o conteúdo.
+    row[key] !== null && typeof row[key] === 'object'
+      ? JSON.stringify(row[key]) === JSON.stringify(saved[key])
       : row[key] === saved[key],
   )
 
@@ -106,8 +120,98 @@ async function fetchCollection(client: TmdbClient, tmdbId: number) {
   }
 }
 
-const fetchUniverse = (kind: UniverseKind, client: TmdbClient, tmdbId: number) =>
-  kind === 'TV_SERIES' ? fetchSeries(client, tmdbId) : fetchCollection(client, tmdbId)
+const pickRow = (
+  found: { title: string; original: string; released?: string | null; minutes?: number | null },
+  details: MovieDetails | SeriesDetails,
+  originalOverview?: string | null,
+): Row => ({
+  externalId: String(details.id),
+  // Shrek se chama Shrek aqui também: com sinopse traduzida, o título igual já é o brasileiro.
+  title:
+    details.original_language === 'pt' || found.title !== found.original || details.overview?.trim()
+      ? found.title
+      : null,
+  originalTitle: found.original,
+  overview: details.overview?.trim() || null,
+  originalOverview: originalOverview?.trim() || null,
+  originalLanguage: details.original_language,
+  season: null,
+  episode: null,
+  airDate: date(found.released),
+  // O TMDB usa 0 para duração desconhecida.
+  runtimeMinutes: found.minutes || null,
+  imagePath: details.backdrop_path ?? null,
+  tags: tagsOfGenres(details.genres.map(({ id }) => id)),
+})
+
+/**
+ * Quem já está na lista continua, mesmo fora dos mais conhecidos: pode ter votos, e o TMDB pede
+ * que os dados dele também sejam renovados. Os novos entram enquanto couberem no limite.
+ */
+async function fetchPicks(client: TmdbClient, kind: PicksKind, saved: number[]) {
+  const { type, title, world, brazil } = PICKS[kind]
+  const pages = [
+    ...Array.from({ length: world }, (_, i) => ({ page: i + 1, country: undefined })),
+    ...Array.from({ length: brazil }, (_, i) => ({ page: i + 1, country: 'BR' })),
+  ]
+  const known = (
+    await inBatches(pages, ({ page, country }) => client.known(type, page, country))
+  ).flat()
+  const ids = [...new Set([...saved, ...known])].slice(0, MAX_ITEMS)
+  const rows = await inBatches(ids, async (id) => {
+    try {
+      const details =
+        type === 'movie' ? await client.movieDetails(id) : await client.seriesDetails(id)
+      const original = details.overview?.trim()
+        ? null
+        : await client.originalOverview(type, id, details.original_language)
+      return 'title' in details
+        ? pickRow(
+            {
+              title: details.title,
+              original: details.original_title,
+              released: details.release_date,
+              minutes: details.runtime,
+            },
+            details,
+            original,
+          )
+        : pickRow(
+            {
+              title: details.name,
+              original: details.original_name,
+              released: details.first_air_date,
+            },
+            details,
+            original,
+          )
+    } catch (error) {
+      // Um título retirado do TMDB não pode travar a renovação dos outros.
+      if (error instanceof TmdbError && error.code === 404) return null
+      throw error
+    }
+  })
+  return { originalTitle: title, title, rows: rows.filter((row) => row !== null) }
+}
+
+async function fetchUniverse(
+  client: TmdbClient,
+  { id, kind, externalId }: { id: string; kind: UniverseKind; externalId: string },
+) {
+  if (isPicks(kind)) {
+    const saved = await getDb().item.findMany({
+      where: { universeId: id },
+      select: { externalId: true },
+    })
+    return fetchPicks(
+      client,
+      kind,
+      saved.map((item) => Number(item.externalId)),
+    )
+  }
+  const tmdbId = Number(externalId)
+  return kind === 'TV_SERIES' ? fetchSeries(client, tmdbId) : fetchCollection(client, tmdbId)
+}
 
 /**
  * Busca tudo primeiro e só então grava, numa transação sem chamada externa. Rodar de novo não
@@ -117,12 +221,12 @@ export async function syncUniverse(universeId: string, client: TmdbClient) {
   const db = getDb()
   const universe = await db.universe.findUniqueOrThrow({
     where: { id: universeId, source: 'TMDB' },
-    select: { slug: true, kind: true, externalId: true },
+    select: { id: true, slug: true, kind: true, externalId: true },
   })
   const { slug } = universe
   const run = await db.catalogSync.create({ data: { slug, universeId }, select: { id: true } })
   try {
-    const found = await fetchUniverse(universe.kind, client, Number(universe.externalId))
+    const found = await fetchUniverse(client, universe)
     const counts = await db.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`catalog:${slug}`}, 0))`
       await tx.universe.update({
@@ -146,6 +250,7 @@ export async function syncUniverse(universeId: string, client: TmdbClient) {
               airDate: true,
               runtimeMinutes: true,
               imagePath: true,
+              tags: true,
             },
           })
         ).map(({ id, ...row }) => [row.externalId, { id, row: row as Row }]),
@@ -186,17 +291,23 @@ export async function syncUniverse(universeId: string, client: TmdbClient) {
   }
 }
 
-export const slugOf = (kind: UniverseKind, tmdbId: number) =>
-  `${kind === 'TV_SERIES' ? 'tv' : 'collection'}-${tmdbId}`
+export const slugOf = (kind: UniverseKind, tmdbId?: number) =>
+  isPicks(kind) ? PICKS[kind].slug : `${kind === 'TV_SERIES' ? 'tv' : 'collection'}-${tmdbId}`
 
 /**
  * Cria o universo oculto e já sincroniza. Ele só aparece para as pessoas quando o Editor publica.
  * Se a sincronização falhar, o universo fica, com a falha registrada, para tentar de novo.
  */
-export async function addUniverse(kind: UniverseKind, tmdbId: number, client: TmdbClient) {
+export async function addUniverse(
+  kind: UniverseKind,
+  tmdbId: number | undefined,
+  client: TmdbClient,
+) {
   const db = getDb()
+  // Uma lista pronta não tem número no TMDB, e só existe uma de cada.
+  const externalId = isPicks(kind) ? PICKS[kind].slug : String(tmdbId)
   const existing = await db.universe.findUnique({
-    where: { source_externalId: { source: 'TMDB', externalId: String(tmdbId) } },
+    where: { source_externalId: { source: 'TMDB', externalId } },
     select: { id: true },
   })
   // Série e coleção têm listas de ids separadas no TMDB, e a chave única é só o id: um número
@@ -207,7 +318,7 @@ export async function addUniverse(kind: UniverseKind, tmdbId: number, client: Tm
       slug: slugOf(kind, tmdbId),
       kind,
       source: 'TMDB',
-      externalId: String(tmdbId),
+      externalId,
       originalTitle: slugOf(kind, tmdbId),
     },
     select: { id: true },

@@ -15,6 +15,7 @@ const SHAPES: Record<string, Shape> = {
   ceu: 'board',
   planeta: 'board',
   surpresa: 'board',
+  explorar: 'menu',
   orbitas: 'menu',
   voce: 'menu',
 }

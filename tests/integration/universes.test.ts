@@ -165,6 +165,12 @@ describe('catálogo no painel', () => {
       tmdbId: 1,
     })
     expect(add.data).toEqual({ code: 'TMDB_NOT_CONFIGURED' })
+    // Lista pronta não leva número; coleção e série não vivem sem ele.
+    const picks = await post(editor, addRoute, '/api/admin/catalog/add', { kind: 'MOVIE_PICKS' })
+    expect(picks.data).toEqual({ code: 'TMDB_NOT_CONFIGURED' })
+    expect(
+      (await post(editor, addRoute, '/api/admin/catalog/add', { kind: 'TV_SERIES' })).status,
+    ).toBe(400)
     expect((await post(editor, searchRoute, '/api/admin/catalog/search', {})).status).toBe(400)
   })
 

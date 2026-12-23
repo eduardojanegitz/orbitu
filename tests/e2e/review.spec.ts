@@ -50,7 +50,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     await page.goto(`/orbitas/${orbit}/votos`)
     await expect(page.getByText('Você ainda não votou nesta órbita.')).toBeVisible()
     await expectAccessible(page)
-    await link(page, 'Descobrir episódios').click()
+    await link(page, 'Abrir o baralho').click()
     await link(page, 'Talvez').click()
     await expect(page.getByText('Nenhuma indecisão por aqui.')).toBeVisible()
 
@@ -118,7 +118,7 @@ test('desfazer um match pede confirmação e não conta quem mudou', async ({
   // O match nasce com a janela aberta: o voto não passa sem o aviso.
   await voteSeasonTwo(guest, orbit, 'Curtir', 'Téo')
   await inDialog(page, 'Mudar para Não curti').click()
-  await expect(dialog(page).getByText(/Este episódio é um match/)).toBeVisible()
+  await expect(dialog(page).getByText(/Este item é um match/)).toBeVisible()
   await expect(dialog(page).getByText(/O app não diz quem mudou/)).toBeVisible()
   await expectAccessible(page)
   if (process.env.SHOTS)
@@ -127,7 +127,7 @@ test('desfazer um match pede confirmação e não conta quem mudou', async ({
   await expect(row(page, ONE).getByText('Curti, deu match')).toBeVisible()
 
   await button(page, `Mudar voto: ${ONE}`).click()
-  await expect(dialog(page).getByText(/Este episódio é um match/)).toBeVisible()
+  await expect(dialog(page).getByText(/Este item é um match/)).toBeVisible()
   await inDialog(page, 'Mudar para Não curti').click()
   await expect(row(page, ONE).getByText('Não curti', { exact: true })).toBeVisible()
 

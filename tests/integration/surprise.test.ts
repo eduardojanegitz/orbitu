@@ -73,10 +73,10 @@ describe('modo surpresa', () => {
     const { pick, wheel, count } = await draw(lia)
     expect(count).toBe(5)
     expect(Object.keys(pick).toSorted()).toEqual(
-      ['episode', 'id', 'image', 'season', 'title', 'titleLanguage'].toSorted(),
+      ['episode', 'form', 'id', 'image', 'season', 'title', 'titleLanguage'].toSorted(),
     )
     expect(wheel.map(({ id }: { id: string }) => id)).toContain(pick.id)
-    expect(Object.keys(wheel[0]).toSorted()).toEqual(['episode', 'id', 'season', 'title'])
+    expect(Object.keys(wheel[0]).toSorted()).toEqual(['episode', 'form', 'id', 'season', 'title'])
     expect(await tables()).toEqual(before)
   })
 

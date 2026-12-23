@@ -1,3 +1,4 @@
+import type { UniverseKind } from '@/generated/prisma/enums'
 import { coverOf } from '@/ui/cover-names'
 
 /**
@@ -29,11 +30,24 @@ export function presentTexts(item: Texts) {
   }
 }
 
-type Tagged = { season: number | null; episode: number | null; image: string | null }
+/** O que o item é para quem lê: muda a etiqueta e as frases que falam dele. */
+const FORMS = {
+  TV_SERIES: 'episode',
+  MOVIE_COLLECTION: 'movie',
+  MOVIE_PICKS: 'movie',
+  SERIES_PICKS: 'series',
+  LIST: 'own',
+} as const satisfies Record<UniverseKind, string>
+export type ItemForm = (typeof FORMS)[UniverseKind]
+export const formOf = (kind: UniverseKind): ItemForm => FORMS[kind]
+/** O item com o tipo do universo, para `formOf`. */
+export const withKind = { include: { universe: { select: { kind: true } } } } as const
 
-/** Os valores da etiqueta do item: episódio, filme ou item de universo da órbita. */
-export const tagOf = ({ season, episode, image }: Tagged) => ({
-  kind: coverOf(image) ? 'own' : 'catalog',
+type Tagged = { form: ItemForm; season: number | null; episode: number | null }
+
+/** Os valores da etiqueta do item. */
+export const tagOf = ({ form, season, episode }: Tagged) => ({
+  kind: form,
   season: season ?? 0,
   episode: episode ?? 0,
 })

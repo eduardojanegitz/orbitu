@@ -50,6 +50,7 @@ const places = (orbit: string, items: string[], universe: string) =>
     '/orbitas/[id]/votos?temporada=1',
     '/orbitas/[id]/nossos/ceu?temporada=1',
     '/api/orbits/[id]/deck?season=2',
+    '/api/orbits/[id]/deck?tag=comedy',
   ]
     .flatMap((path) =>
       path.includes('[item]') ? items.map((id) => path.replace('[item]', id)) : path,

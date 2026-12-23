@@ -1,6 +1,6 @@
 import type { Prisma } from '@/generated/prisma/client'
 import type { Slot } from '@/generated/prisma/enums'
-import { imageUrl, presentTexts } from '@/modules/catalog/present'
+import { formOf, imageUrl, presentTexts, withKind } from '@/modules/catalog/present'
 import { presentShared } from '@/modules/discovery/matches'
 import { changeOrbit, type OrbitAccess } from '@/modules/orbits/access'
 import { announce } from '@/modules/orbits/events'
@@ -30,7 +30,7 @@ const shape = {
       status: true,
       experience: true,
       plan: { select: { startsAt: true, revision: true, remind: true } },
-      item: true,
+      item: withKind,
     },
   },
 } satisfies Prisma.MessageSelect
@@ -41,10 +41,11 @@ function presentItem({ item, ...match }: NonNullable<Row['match']>) {
   const { active, experience } = presentShared(match)
   const { title, titleLanguage } = presentTexts(item)
   const { id, season, episode, imagePath } = item
+  const form = formOf(item.universe.kind)
   const image = imageUrl(imagePath, 300)
   // Apagado de um universo da órbita: sem texto nem link, só o aviso de que não vale mais.
   const removed = item.removedAt !== null
-  return { id, title, titleLanguage, season, episode, image, active, experience, removed }
+  return { id, title, titleLanguage, form, season, episode, image, active, experience, removed }
 }
 
 /** O plano citado no card ainda é o que vale? Realizado não desmente a data. */

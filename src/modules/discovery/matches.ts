@@ -1,5 +1,5 @@
 import type { ExperienceStatus, MatchStatus } from '@/generated/prisma/enums'
-import { imageUrl, presentTexts } from '@/modules/catalog/present'
+import { formOf, imageUrl, presentTexts, withKind } from '@/modules/catalog/present'
 import type { OrbitAccess, Tx } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
 
@@ -19,7 +19,7 @@ export const presentShared = ({ status, experience, plan }: Shared) => ({
 const shared = {
   status: true,
   experience: true,
-  item: true,
+  item: withKind,
   plan: { select: { startsAt: true, revision: true, remind: true } },
 } as const
 
@@ -41,6 +41,7 @@ export async function getMatches({ orbitId }: OrbitAccess, universeId?: string) 
       id: item.id,
       title,
       titleLanguage,
+      form: formOf(item.universe.kind),
       season: item.season,
       episode: item.episode,
       image: imageUrl(item.imagePath, 300),
@@ -60,6 +61,7 @@ export async function getMatch({ orbitId, slot }: OrbitAccess, itemId: string) {
   return {
     id: item.id,
     ...presentTexts(item),
+    form: formOf(item.universe.kind),
     season: item.season,
     episode: item.episode,
     minutes: item.runtimeMinutes,

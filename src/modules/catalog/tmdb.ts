@@ -32,6 +32,30 @@ const movie = z.object({
   overview: z.string().nullish(),
   runtime: z.number().nullish(),
 })
+const genres = z.array(z.object({ id: z.number() }))
+const discovered = z.object({ results: z.array(z.object({ id: z.number() })) })
+const movieDetails = z.object({
+  id: z.number(),
+  title: z.string(),
+  original_title: z.string(),
+  original_language: z.string(),
+  overview: z.string().nullish(),
+  release_date: z.string().nullish(),
+  runtime: z.number().nullish(),
+  backdrop_path: z.string().nullish(),
+  genres,
+})
+const seriesDetails = z.object({
+  id: z.number(),
+  name: z.string(),
+  original_name: z.string(),
+  original_language: z.string(),
+  overview: z.string().nullish(),
+  first_air_date: z.string().nullish(),
+  backdrop_path: z.string().nullish(),
+  genres,
+})
+const overviewOnly = z.object({ overview: z.string().nullish() })
 const searchTv = z.object({
   results: z.array(
     z.object({ id: z.number(), name: z.string(), first_air_date: z.string().nullish() }),
@@ -66,6 +90,8 @@ const translations = z.object({
 
 export type Episode = z.infer<typeof season>['episodes'][number]
 export type Part = z.infer<typeof collection>['parts'][number]
+export type MovieDetails = z.infer<typeof movieDetails>
+export type SeriesDetails = z.infer<typeof seriesDetails>
 export type Translation = { title?: string; overview?: string }
 
 export class TmdbError extends Error {
@@ -101,6 +127,22 @@ export function tmdbClient(token: string, fetcher: typeof fetch = fetch) {
     collection: (id: number) => get(`/collection/${id}?language=pt-BR`, collection),
     /** No idioma original: sinopse para quando falta tradução, e duração. */
     movie: (id: number, language: string) => get(`/movie/${id}?language=${language}`, movie),
+    /**
+     * Os mais conhecidos, medidos pela quantidade de avaliações, 20 por página. Notícias e
+     * programas de entrevista ficam de fora: não são algo para escolher e ver a dois.
+     */
+    known: (type: 'movie' | 'tv', page: number, country?: string) =>
+      get(
+        `/discover/${type}?language=pt-BR&sort_by=vote_count.desc&include_adult=false&page=${page}` +
+          (type === 'tv' ? '&without_genres=10763,10767' : '') +
+          (country ? `&with_origin_country=${country}` : ''),
+        discovered,
+      ).then((r) => r.results.map(({ id }) => id)),
+    movieDetails: (id: number) => get(`/movie/${id}?language=pt-BR`, movieDetails),
+    seriesDetails: (id: number) => get(`/tv/${id}?language=pt-BR`, seriesDetails),
+    /** Sinopse no idioma original, só para quando falta a tradução. */
+    originalOverview: (type: 'movie' | 'tv', id: number, language: string) =>
+      get(`/${type}/${id}?language=${language}`, overviewOnly).then((r) => r.overview),
     searchTv: (query: string) =>
       get(
         `/search/tv?query=${encodeURIComponent(query)}&language=pt-BR&include_adult=false`,

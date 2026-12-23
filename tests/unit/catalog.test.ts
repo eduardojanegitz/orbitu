@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { imageUrl, presentTexts } from '@/modules/catalog/present'
+import { formOf, imageUrl, presentTexts, tagOf } from '@/modules/catalog/present'
 
 const base = { originalTitle: 'Original', originalOverview: 'Overview', originalLanguage: 'en' }
 
@@ -26,6 +26,17 @@ describe('textos do catálogo', () => {
     ).toMatchObject({
       overview: null,
       overviewLanguage: null,
+    })
+  })
+  it('a etiqueta sai do tipo do universo, e não da falta de temporada', () => {
+    const whole = { season: null, episode: null }
+    expect(tagOf({ form: formOf('SERIES_PICKS'), ...whole }).kind).toBe('series')
+    expect(tagOf({ form: formOf('MOVIE_PICKS'), ...whole }).kind).toBe('movie')
+    expect(tagOf({ form: formOf('LIST'), ...whole }).kind).toBe('own')
+    expect(tagOf({ form: formOf('TV_SERIES'), season: 2, episode: 3 })).toEqual({
+      kind: 'episode',
+      season: 2,
+      episode: 3,
     })
   })
   it('monta o endereço da imagem só quando há imagem', () => {

@@ -127,6 +127,7 @@ test('as telas da fase cabem em tela estreita, com texto ampliado e espaçado', 
   const screens: [string, string, ((page: Page) => Promise<unknown>)?][] = [
     ['orbitas', '/orbitas'],
     ['descobrir', `${at}/descobrir`],
+    ['explorar', `${at}/explorar`],
     ['votos', `${at}/votos`],
     ['nossos', `${at}/nossos`],
     ['plano', `${at}/nossos/${id}`],

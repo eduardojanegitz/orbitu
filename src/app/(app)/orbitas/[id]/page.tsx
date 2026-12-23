@@ -89,6 +89,10 @@ async function Active({ orbit }: { orbit: Orbit }) {
         <Link className={buttonClass('primary')} href={`/orbitas/${id}/descobrir`}>
           {t('active.discover')}
         </Link>
+        <Link className="py-3" href={`/orbitas/${id}/explorar`}>
+          {t('active.explore')}
+          <LinkPending />
+        </Link>
         <Link className="py-3" href={`/orbitas/${id}/nossos`}>
           {t('active.ours')}
         </Link>

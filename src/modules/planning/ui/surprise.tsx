@@ -86,8 +86,8 @@ export function Surprise({ orbitId, hideSpoilers, fresh, seen }: SurpriseProps) 
       ...draw,
       pick,
       turn: (result?.turn ?? 0) + 1,
-      slices: wheel.map(({ season, episode }): [string, string] => [
-        t('slice.season', { season: season ?? 0 }),
+      slices: wheel.map(({ form, season, episode }): [string, string] => [
+        t('slice.season', { kind: form, season: season ?? 0 }),
         t('slice.episode', { episode: episode ?? 0 }),
       ]),
       winner: wheel.findIndex(({ id }) => id === pick.id),

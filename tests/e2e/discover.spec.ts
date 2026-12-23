@@ -72,6 +72,8 @@ test('vota antes do aceite, retoma de onde parou, filtra e chega ao fim', async 
   await expect(card(page).getByText(/Temporada 1, episódio/)).toBeVisible()
   while (await card(page).count()) seen.push(await voteOn(page, 'Talvez'))
   await expect(heading(page, 'Temporada 1 completa')).toBeFocused()
+  // A conquista da temporada abre 0,7 s depois do voto e engoliria um toque dado nesse instante.
+  await page.waitForTimeout(1000)
   await link(page, 'Ver todas as temporadas').click()
   await expect(page).toHaveURL(/descobrir$/)
   await expect(heading(page, 'Temporada 1 completa')).toHaveCount(0)
@@ -141,7 +143,7 @@ test('convite aceito com a tela aberta: o match seguinte é avisado', async ({ p
   await link(guest, 'Criar conta e continuar').waitFor()
   await register(guest, { name: 'Lia', destination: '/convite/aceitar' })
   await acceptInvite(guest, 'Téo')
-  await link(guest, 'Descobrir episódios').click()
+  await link(guest, 'Abrir o baralho').click()
   await voted(guest, '0 de 7 votados')
   while (await card(guest).count()) await voteOn(guest, 'Curtir')
 

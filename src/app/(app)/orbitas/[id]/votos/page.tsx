@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { currentUniverse } from '@/modules/catalog/choice'
 import { UniversePicker } from '@/modules/catalog/ui/universe-picker'
+import { isFiltered, readFilter } from '@/modules/discovery/filter'
 import { getOwnVotes } from '@/modules/discovery/own-votes'
-import { SeasonFilter } from '@/modules/discovery/ui/season-filter'
+import { UniverseFilter } from '@/modules/discovery/ui/universe-filter'
 import { VoteList } from '@/modules/discovery/ui/vote-list'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
@@ -20,12 +21,10 @@ export default async function VotesPage({
   const { user, access } = await requirePageOrbit((await params).id)
   const t = await getTranslations('discover')
   const [orbit, universe] = await Promise.all([getOrbit(access), currentUniverse(access)])
-  const seasons = universe?.seasons ?? []
-  const asked = Number((await searchParams).temporada)
-  const season = seasons.includes(asked) ? asked : undefined
-  const votes = universe ? await getOwnVotes(access, universe.id, { season }) : []
+  const filter = readFilter(universe, await searchParams)
+  const votes = universe ? await getOwnVotes(access, universe.id, filter) : []
   const orbitPath = `/orbitas/${orbit.id}`
-  const none = !votes.length && season === undefined
+  const none = !votes.length && !isFiltered(filter)
   return (
     <div className="grid gap-4">
       <Link className="justify-self-start py-1" href={`${orbitPath}/descobrir`}>
@@ -42,8 +41,13 @@ export default async function VotesPage({
             choices={universe.choices}
           />
         )}
-        {!none && seasons.length > 0 && (
-          <SeasonFilter path={`${orbitPath}/votos`} seasons={seasons} season={season} />
+        {!none && universe && (
+          <UniverseFilter
+            path={`${orbitPath}/votos`}
+            seasons={universe.seasons}
+            tags={universe.tags}
+            filter={filter}
+          />
         )}
       </div>
       {votes.length ? (
@@ -55,7 +59,13 @@ export default async function VotesPage({
           votes={votes}
         />
       ) : (
-        <p>{none ? t('votes.empty') : t('votes.emptySeason', { season: season! })}</p>
+        <p>
+          {none
+            ? t('votes.empty')
+            : filter.tag
+              ? t('votes.emptyTag', { tag: t(`tags.${filter.tag}`) })
+              : t('votes.emptySeason', { season: filter.season! })}
+        </p>
       )}
       {none && (
         <Link

@@ -6,6 +6,7 @@ const match = (season: number, episode: number, rest: Partial<Match> = {}): Matc
   id: `${season}-${episode}`,
   title: `Episódio ${episode}`,
   titleLanguage: null,
+  form: 'episode' as const,
   season,
   episode,
   image: null,

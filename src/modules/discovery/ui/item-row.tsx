@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf } from '@/modules/catalog/present'
+import { tagOf, type ItemForm } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -11,6 +11,7 @@ export type RowItem = {
   id: string
   title: string
   titleLanguage: string | null
+  form: ItemForm
   season: number | null
   episode: number | null
   image: string | null
@@ -26,7 +27,7 @@ type ItemRowProps = {
   children?: ReactNode
 }
 
-/** Linha de um episódio em Talvez, Meus votos e Nossos matches. */
+/** Linha de um item em Talvez, Meus votos e Nossos matches. */
 export function ItemRow({
   item,
   hideSpoilers,

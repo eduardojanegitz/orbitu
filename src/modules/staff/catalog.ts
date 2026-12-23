@@ -51,7 +51,7 @@ export async function add(staff: Staff, { kind, tmdbId }: z.infer<typeof addSche
     actorId: staff.id,
     action: 'catalog.add',
     targetId: id,
-    detail: `${kind}:${tmdbId}:${synced.syncedAt ? 'SUCCEEDED' : 'FAILED'}`,
+    detail: `${kind}:${tmdbId ? `${tmdbId}:` : ''}${synced.syncedAt ? 'SUCCEEDED' : 'FAILED'}`,
   })
   return { id }
 }

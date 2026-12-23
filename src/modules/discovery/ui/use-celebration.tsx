@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf } from '@/modules/catalog/present'
+import { tagOf, type ItemForm } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
@@ -13,6 +13,7 @@ import { EpisodeArt } from './episode-art'
 type Matched = {
   id: string
   title: string
+  form: ItemForm
   season: number | null
   episode: number | null
   image: string | null

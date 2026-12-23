@@ -184,7 +184,7 @@ test('mudar o voto avisa que o plano cai, e o realizado fica', async ({ page, br
   // O plano nasce com a janela de Téo aberta: o voto não passa sem o segundo aviso.
   await page.goto(`/orbitas/${orbit}/votos`)
   await button(page, `Mudar voto: ${ONE}`).click()
-  await expect(page.getByText(/Este episódio é um match/)).toBeVisible()
+  await expect(page.getByText(/Este item é um match/)).toBeVisible()
   await expect(page.getByText(/O plano que vocês marcaram/)).toHaveCount(0)
   await button(guest, 'Marcar quando ver').click()
   await schedule(guest, `${year}-05-02`, '20:00')

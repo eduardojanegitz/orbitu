@@ -102,7 +102,7 @@ export function SkyMap({ path, season, height, stars, lines, planets }: SkyMapPr
           {chosen ? (
             <>
               <h2 lang={chosen.titleLanguage ?? undefined}>{chosen.title}</h2>
-              <p>{td('tag', { kind: 'catalog', season, episode: chosen.episode! })}</p>
+              <p>{td('tag', { kind: 'episode', season, episode: chosen.episode! })}</p>
               <p>
                 {tp(`states.${chosen.active ? chosen.experience : 'inactive'}`)}
                 {chosen.plan && (

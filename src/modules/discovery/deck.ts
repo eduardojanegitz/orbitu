@@ -1,5 +1,7 @@
 import { Prisma } from '@/generated/prisma/client'
-import { imageUrl, presentTexts } from '@/modules/catalog/present'
+import type { UniverseKind } from '@/generated/prisma/enums'
+import { formOf, imageUrl, presentTexts } from '@/modules/catalog/present'
+import type { Tag } from '@/modules/catalog/tags'
 import type { OrbitAccess } from '@/modules/orbits/access'
 import { getDb } from '@/platform/db'
 
@@ -12,6 +14,7 @@ type Row = {
   overview: string | null
   originalOverview: string | null
   originalLanguage: string
+  kind: UniverseKind
   season: number | null
   episode: number | null
   year: number | null
@@ -29,7 +32,7 @@ type Row = {
 export async function getDeck(
   { orbitId, userId, slot }: OrbitAccess,
   universeId: string,
-  season?: number,
+  { season, tag }: { season?: number; tag?: Tag } = {},
 ) {
   const db = getDb()
   // O universo já vem conferido por `currentUniverse`; a dona é conferida de novo aqui mesmo assim.
@@ -37,12 +40,13 @@ export async function getDeck(
     AND EXISTS (SELECT 1 FROM universe u WHERE u.id = i.universe_id
       AND (u.orbit_id IS NULL OR u.orbit_id = ${orbitId}::uuid)) ${
         season === undefined ? Prisma.empty : Prisma.sql`AND i.season = ${season}`
-      }`
+      } ${tag === undefined ? Prisma.empty : Prisma.sql`AND ${tag} = ANY(i.tags)`}`
   const mine = Prisma.sql`v.orbit_id = ${orbitId}::uuid AND v.slot = ${slot}::slot AND v.item_id = i.id`
   const [rows, counts] = await Promise.all([
     db.$queryRaw<Row[]>`
       SELECT i.id, i.title, i.original_title AS "originalTitle", i.overview,
         i.original_overview AS "originalOverview", i.original_language AS "originalLanguage",
+        (SELECT u.kind FROM universe u WHERE u.id = i.universe_id) AS kind,
         i.season, i.episode, extract(year FROM i.air_date)::int AS year,
         i.runtime_minutes AS minutes, i.image_path AS "imagePath"
       FROM item i
@@ -59,6 +63,7 @@ export async function getDeck(
     cards: rows.map((row) => ({
       id: row.id,
       ...presentTexts(row),
+      form: formOf(row.kind),
       season: row.season,
       episode: row.episode,
       year: row.year,

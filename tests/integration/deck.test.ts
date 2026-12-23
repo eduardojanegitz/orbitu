@@ -22,7 +22,7 @@ beforeAll(async () => {
 afterAll(() => db.$disconnect())
 
 const ids = async (access: OrbitAccess, season?: number) =>
-  (await getDeck(access, slug, season)).cards.map(({ id }) => id)
+  (await getDeck(access, slug, { season })).cards.map(({ id }) => id)
 
 describe('baralho', () => {
   it('a ordem é estável para a pessoa, diferente entre as duas e não é a do catálogo', async () => {
@@ -53,7 +53,7 @@ describe('baralho', () => {
   }, 30_000)
 
   it('filtra por temporada, com a contagem dela', async () => {
-    const { cards, total, voted } = await getDeck(asTeo, slug, 1)
+    const { cards, total, voted } = await getDeck(asTeo, slug, { season: 1 })
     expect([cards.length, total, voted]).toEqual([10, 10, 0])
     expect(cards.every(({ season }) => season === 1)).toBe(true)
   })

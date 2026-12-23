@@ -106,7 +106,10 @@ test('o que acontece durante a queda aparece ao reconectar, e o voto não gera a
   await ably(orbit, 'cut')
   for (let n = 1; n <= 5; n++) await say(lia, orbit, `durante a queda ${n}.`)
   await expect(teo.getByText(/A atualização automática parou/)).toBeVisible({ timeout: 20_000 })
-  await expect(row(teo, 'durante a queda 1.')).toHaveCount(0)
+  // Só depois do aviso: em máquina lenta, a busca da abertura ainda pode trazer as primeiras.
+  await say(lia, orbit, 'com tudo parado')
+  await teo.waitForTimeout(500)
+  await expect(row(teo, 'com tudo parado')).toHaveCount(0)
   await expectAccessible(teo)
   await shot(teo, 'pausada')
   await teo.emulateMedia({ colorScheme: 'dark' })
@@ -115,14 +118,14 @@ test('o que acontece durante a queda aparece ao reconectar, e o voto não gera a
   // Sem o Ably, o app segue pelo botão.
   await teo.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
   await button(teo, 'Buscar novas mensagens').click()
-  await expect(row(teo, 'durante a queda 5.')).toBeVisible()
+  await expect(row(teo, 'com tudo parado')).toBeVisible()
   await say(lia, orbit, 'a última da queda')
 
   await ably(orbit, 'restore')
   await networkBack(teo)
   await expect(row(teo, 'a última da queda')).toBeVisible({ timeout: 20_000 })
   await expect(teo.getByText(/A atualização automática parou/)).toHaveCount(0)
-  await expect(teo.locator('.message')).toHaveCount(6)
+  await expect(teo.locator('.message')).toHaveCount(7)
 
   // Voto secreto: nem um sinal sem conteúdo sai para a outra pessoa.
   const before = await ably(orbit, 'notices')

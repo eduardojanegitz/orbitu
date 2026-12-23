@@ -72,7 +72,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     // Decolagem, Primeiro contato, Punhado de estrelas e Temporada inteira.
     await expect(teo.locator('button.sticker')).toHaveCount(4)
     await expect(sticker(teo, /Punhado/)).toContainText('Nova')
-    await expect(teo.getByText('Votar em todos os episódios de um universo')).toBeVisible()
+    await expect(teo.getByText('Votar em tudo de um universo')).toBeVisible()
 
     // Um cinto por vez; as outras combinam.
     const isWorn = (name: RegExp, worn = true) =>

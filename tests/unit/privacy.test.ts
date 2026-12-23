@@ -10,7 +10,11 @@ describe('votos no código', () => {
   // O lint cobre o Prisma; aqui, o SQL manual, que ele não enxerga.
   it('só o módulo discovery cita a tabela de votos em SQL', () => {
     const sql = using(/\b(from|join|into|update|table|only)\s+"?(public"?\."?)?vote\b/i)
-    expect(sql).toEqual(['src/modules/discovery/deck.ts', 'src/modules/discovery/votes.ts'])
+    expect(sql).toEqual([
+      'src/modules/discovery/deck.ts',
+      'src/modules/discovery/progress.ts',
+      'src/modules/discovery/votes.ts',
+    ])
   })
 
   it('nenhum SQL manual cita a tabela de favoritos', () => {

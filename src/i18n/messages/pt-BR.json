@@ -375,10 +375,11 @@
       "status": "Vocês estão em órbita. Cada pessoa vota no seu tempo.",
       "manage": "Gerenciar esta órbita",
       "training": "Ver como a votação funciona",
-      "discover": "Descobrir episódios",
+      "discover": "Abrir o baralho",
       "ours": "Nossos matches",
       "chat": "Abrir a conversa",
-      "universes": "Universos da órbita"
+      "universes": "Universos da órbita",
+      "explore": "Escolher um universo"
     },
     "end": {
       "open": "Encerrar órbita",
@@ -612,7 +613,7 @@
           "Ably: avisa a tela quando algo muda. Recebe seu IP, um código que não diz quem você é, o código da órbita e a hora do aviso, nunca votos, nomes ou mensagens.",
           "Google, Apple, Mozilla ou Microsoft: se você ativa os avisos, entregam um aviso cifrado ao aparelho. Sabem quando ele chegou, não o que diz.",
           "Cloudflare: se um plano tem lembrete, guarda um código aleatório e a hora de avisar, sem dizer de quem nem do quê.",
-          "TMDB: as imagens dos episódios e filmes vêm direto dele, que recebe seu IP ao carregá-las, mas não a página do Orbitu em que você está."
+          "TMDB: as imagens de episódios, filmes e séries vêm direto dele, que recebe seu IP ao carregá-las, mas não a página do Orbitu em que você está."
         ]
       },
       {
@@ -793,7 +794,7 @@
     "system": "Seu aparelho já pede menos movimento, e o Orbitu segue esse pedido mesmo com a opção desligada.",
     "spoilers": "Spoilers",
     "hideSpoilers": "Esconder possíveis spoilers",
-    "spoilersHint": "Esconde a sinopse e a imagem dos episódios até você tocar em Mostrar. Os títulos continuam visíveis. Vale só para você.",
+    "spoilersHint": "Esconde a sinopse e a imagem de episódios, filmes e séries até você tocar em Mostrar. Os títulos continuam visíveis. Vale só para você.",
     "notSaved": "A mudança não foi salva. Tente de novo.",
     "soundTitle": "Som e vibração",
     "sound": "Sons",
@@ -845,33 +846,36 @@
     "allSeasons": "Todas",
     "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
     "seeInvite": "Ver convite",
-    "tag": "{kind, select, own {Da órbita} other {{season, plural, =0 {Filme} other {Temporada {season}, episódio {episode}}}}}",
-    "noOverview": "{kind, select, own {Sem detalhes.} other {Este episódio não tem sinopse.}}",
+    "tag": "{kind, select, own {Da órbita} movie {Filme} series {Série} other {Temporada {season}, episódio {episode}}}",
+    "noOverview": "{kind, select, own {Sem detalhes.} movie {Este filme não tem sinopse.} series {Esta série não tem sinopse.} other {Este episódio não tem sinopse.}}",
     "original": "Texto original em {language}, ainda sem tradução.",
     "noImage": "Imagem indisponível",
     "progress": "{voted} de {total} votados",
     "private": "Só você vê seus votos e seu progresso no app.",
     "match": {
-      "body": "{kind, select, own {Você e {name} curtiram este item.} other {Você e {name} querem ver este episódio.}}",
+      "body": "{kind, select, own {Você e {name} curtiram este item.} movie {Você e {name} querem ver este filme.} series {Você e {name} querem ver esta série.} other {Você e {name} querem ver este episódio.}}",
       "action": "Continuar",
       "plan": "Marcar quando ver"
     },
     "kept": "\"{title}\" já é um match, então seu voto anterior foi mantido.",
     "returned": "\"{title}\" voltou para o baralho.",
-    "loading": "Buscando episódios",
-    "more": "Buscar mais episódios",
-    "noCatalog": "Os episódios ainda não foram carregados. Tente de novo mais tarde.",
+    "loading": "Embaralhando mais cards",
+    "more": "Buscar mais cards",
+    "noCatalog": "O catálogo ainda não foi carregado. Tente de novo mais tarde.",
     "end": {
       "title": "Você explorou tudo por aqui",
-      "body": "Você votou nos {total} episódios.",
+      "body": "Seus votos neste universo: {total} de {total}.",
       "season": "Temporada {season} completa",
       "seasonBody": "Escolha outra temporada ou veja todas.",
       "all": "Ver todas as temporadas",
       "maybe": "Rever os Talvez",
-      "ours": "Ver nossos matches"
+      "ours": "Ver nossos matches",
+      "tag": "{tag}: tudo votado",
+      "tagBody": "Escolha outro gênero ou veja todos.",
+      "allTags": "Ver todos os gêneros"
     },
     "back": "Voltar para Descobrir",
-    "discover": "Descobrir episódios",
+    "discover": "Abrir o baralho",
     "review": "Rever seus votos",
     "actions": {
       "LIKE": "Curtir",
@@ -879,7 +883,7 @@
     },
     "maybe": {
       "title": "Talvez",
-      "body": "Episódios que deixaram você em dúvida. Só você vê esta lista no app.",
+      "body": "O que deixou você em dúvida. Só você vê esta lista no app.",
       "like": "Curtir: {title}",
       "no": "Não curtir: {title}",
       "empty": "Nenhuma indecisão por aqui."
@@ -905,9 +909,10 @@
         "MAYBE": "Mudar para Talvez"
       },
       "matched": "Curti, deu match",
-      "ends": "Este episódio é um match. Se você mudar o voto, ele fica inativo para vocês dois. O app não diz quem mudou nem qual é o novo voto, mas {name} pode deduzir que foi você.",
+      "ends": "Este item é um match. Se você mudar o voto, ele fica inativo para vocês dois. O app não diz quem mudou nem qual é o novo voto, mas {name} pode deduzir que foi você.",
       "changed": "Voto alterado em \"{title}\".",
-      "endsPlan": "O plano que vocês marcaram também é desmarcado."
+      "endsPlan": "O plano que vocês marcaram também é desmarcado.",
+      "emptyTag": "Nenhum voto seu em {tag}."
     },
     "hidden": "Sinopse e imagem ocultas.",
     "hiddenImage": "Imagem oculta",
@@ -919,7 +924,7 @@
       "title": "Nossos matches",
       "active": "Matches ativos",
       "body": "O que vocês dois curtiram. Esta lista é igual para os dois.",
-      "empty": "Nenhum match por aqui. Quando vocês dois curtirem o mesmo episódio, ele aparece nesta lista.",
+      "empty": "Nenhum match por aqui. Quando vocês dois curtirem a mesma coisa, ela aparece nesta lista.",
       "pending": "Os matches aparecem aqui depois que o convite for aceito.",
       "inactive": "Não estão mais ativos",
       "ended": "Este match não está mais ativo."
@@ -932,7 +937,44 @@
     "otherUniverses": "Outros",
     "everySeason": "Todas as temporadas",
     "seasonNumber": "Temporada {season}",
-    "ownUniverses": "Universos da órbita"
+    "ownUniverses": "Universos da órbita",
+    "genre": "Gênero",
+    "allGenres": "Todos",
+    "everyGenre": "Todos os gêneros",
+    "allUniverses": "Todos os universos",
+    "tags": {
+      "action": "Ação",
+      "adventure": "Aventura",
+      "animation": "Animação",
+      "comedy": "Comédia",
+      "crime": "Crime",
+      "documentary": "Documentário",
+      "drama": "Drama",
+      "family": "Família",
+      "fantasy": "Fantasia",
+      "history": "História",
+      "horror": "Terror",
+      "kids": "Infantil",
+      "music": "Música",
+      "mystery": "Mistério",
+      "reality": "Reality",
+      "romance": "Romance",
+      "scifi": "Ficção científica",
+      "soap": "Novela",
+      "thriller": "Suspense",
+      "war": "Guerra",
+      "western": "Faroeste"
+    }
+  },
+  "explore": {
+    "title": "O que vamos descobrir?",
+    "body": "Escolha um universo e comece a votar. {name} não fica sabendo qual você abriu, e dá para trocar quando quiser.",
+    "voted": "Você votou em {voted}",
+    "current": "Aberto agora",
+    "opening": "Abrindo",
+    "own": "Não achou o que queria?",
+    "create": "Montem um universo de vocês",
+    "count": "{kind, select, episode {{total, plural, one {# episódio} other {# episódios}}} movie {{total, plural, one {# filme} other {# filmes}}} series {{total, plural, one {# série} other {# séries}}} other {{total, plural, one {# item} other {# itens}}}}"
   },
   "planning": {
     "page": "Detalhes do match",
@@ -952,7 +994,7 @@
     "change": "Mudar plano",
     "complete": "Marcar como realizado",
     "undo": "Desfazer realizado",
-    "completed": "Vocês já viram este episódio.",
+    "completed": "Vocês já viram.",
     "form": {
       "date": "Data",
       "dateError": "Escolha uma data.",
@@ -1084,12 +1126,12 @@
     "details": "Ver detalhes",
     "suggest": "Sugerir na conversa",
     "slice": {
-      "season": "{season, plural, =0 {Filme} other {T{season}}}",
+      "season": "{kind, select, own {Item} movie {Filme} series {Série} other {T{season}}}",
       "episode": "{episode, plural, =0 {} other {E{episode}}}"
     },
     "allPlanned": "Todos os matches já têm data. Para sortear, vocês precisam de mais um.",
     "empty": "A roleta gira com os matches de vocês, e ainda não há nenhum ativo.",
-    "discover": "Descobrir episódios"
+    "discover": "Abrir o baralho"
   },
   "sky": {
     "title": "O céu de vocês",
@@ -1113,7 +1155,7 @@
     },
     "empty": "O céu ainda está vazio. Cada match de vocês acende uma estrela.",
     "pokePlanet": "Cutucar o planeta {number} do horizonte",
-    "onlySeries": "O céu é feito de temporadas e episódios, por isso só existe para séries. Escolha uma série para ver o céu de vocês."
+    "onlySeries": "O céu é feito de temporadas e episódios, por isso só existe para séries votadas por episódio. Escolha uma para ver o céu de vocês."
   },
   "planet": {
     "title": "Seu planeta",
@@ -1182,7 +1224,7 @@
       },
       "universe": {
         "name": "Volta completa",
-        "how": "Votar em todos os episódios de um universo",
+        "how": "Votar em tudo de um universo",
         "piece": "Coroa de asteroides",
         "told": "Você votou em um universo inteiro. Ganhou uma coroa de asteroides."
       }
@@ -1315,7 +1357,9 @@
         "down": "para baixo",
         "none": "sem categoria",
         "TV_SERIES": "série",
-        "MOVIE_COLLECTION": "coleção"
+        "MOVIE_COLLECTION": "coleção",
+        "MOVIE_PICKS": "lista de filmes",
+        "SERIES_PICKS": "lista de séries"
       }
     },
     "reasons": {
@@ -1433,7 +1477,9 @@
       "kinds": {
         "TV_SERIES": "Série",
         "MOVIE_COLLECTION": "Coleção de filmes",
-        "LIST": "Universo de órbita"
+        "LIST": "Universo de órbita",
+        "MOVIE_PICKS": "Lista de filmes",
+        "SERIES_PICKS": "Lista de séries"
       },
       "published": "Publicado",
       "hidden": "Oculto",
@@ -1488,7 +1534,14 @@
       "category": "Categoria",
       "noCategory": "Sem categoria",
       "saveCategory": "Salvar categoria",
-      "categorySaved": "Categoria salva."
+      "categorySaved": "Categoria salva.",
+      "picksTitle": "Listas prontas",
+      "picksBody": "Os títulos mais conhecidos no TMDB, com uma parte brasileira, para votar em filmes ou séries inteiras.",
+      "addPicks": {
+        "MOVIE_PICKS": "Adicionar Filmes",
+        "SERIES_PICKS": "Adicionar Séries para começar"
+      },
+      "picksAdded": "Lista adicionada. Confira a sincronização, escolha a categoria e publique."
     },
     "metrics": {
       "title": "Métricas",

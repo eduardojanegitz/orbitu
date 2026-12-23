@@ -59,6 +59,7 @@ export const SCREENS = [
   '/orbitas/[id]/chat',
   '/orbitas/[id]/denunciar',
   '/orbitas/[id]/descobrir',
+  '/orbitas/[id]/explorar',
   '/orbitas/[id]/nossos',
   '/orbitas/[id]/nossos/[id]',
   '/orbitas/[id]/nossos/ceu',

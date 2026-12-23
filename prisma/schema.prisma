@@ -322,6 +322,9 @@ enum CatalogSource {
 enum UniverseKind {
   TV_SERIES
   MOVIE_COLLECTION
+  // Listas prontas: filmes soltos e séries inteiras, os mais conhecidos do TMDB (ADR 0049).
+  MOVIE_PICKS
+  SERIES_PICKS
   // Criado pela dupla: itens livres, na ordem que ela montou.
   LIST
 
@@ -390,6 +393,8 @@ model Item {
   episode          Int?
   airDate          DateTime? @map("air_date") @db.Date
   runtimeMinutes   Int?      @map("runtime_minutes")
+  // Temas para filtrar, como os gêneros. Os nomes possíveis estão em `catalog/tags.ts`.
+  tags             String[]  @default([])
   // Caminho no servidor de imagens do TMDB, que não é copiado, ou "cover:" e a capa desenhada.
   imagePath        String?   @map("image_path")
   // Só nos universos da órbita: quem criou e o lugar na lista que a dupla montou.

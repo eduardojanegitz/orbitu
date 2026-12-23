@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { expectAccessible, watchErrors } from './checks'
+import { startIn } from '../support/choice'
 import { button, heading, ip, link, makePair } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
@@ -86,3 +87,79 @@ test('a dupla cria um universo, vota nele, e quem criou o item o apaga', async (
   await expect(teo.getByText('Vocês ainda não criaram nenhum universo.')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('quem ainda não escolheu vê todos os universos, abre Filmes e filtra por gênero', async ({
+  page: teo,
+  browser,
+}) => {
+  test.slow()
+  const errors = watchErrors(teo)
+  const { guest: lia, orbit } = await makePair(teo, browser)
+  const at = `/orbitas/${orbit}`
+  await startIn(orbit, null)
+
+  await teo.goto(`${at}/descobrir`)
+  await expect(heading(teo, 'O que vamos descobrir?')).toBeVisible()
+  await expectAccessible(teo)
+  await teo.getByRole('button', { name: /^Filmes/ }).click()
+  await expect(teo.locator('[data-position="0"]').getByText('Filme', { exact: true })).toBeVisible()
+  await expect(teo.getByText('0 de 10 votados')).toBeVisible()
+
+  // O filtro fica no endereço, e o baralho acaba com a frase do gênero.
+  await teo.getByLabel('Gênero').selectOption({ label: 'Comédia' })
+  await expect(teo).toHaveURL(/filtro=comedy$/)
+  await expect(teo.getByText('0 de 5 votados')).toBeVisible()
+  const top = teo.locator('[data-position="0"] h2')
+  const both = await top.innerText()
+  // Rede lenta: os últimos votos ainda estão a caminho quando o filtro muda.
+  await teo.route('**/votes', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await route.continue()
+  })
+  for (let left = 5; left > 0; left--) {
+    const now = await top.innerText()
+    await button(teo, 'Curtir').click()
+    await expect(top.filter({ hasText: now })).toHaveCount(0)
+  }
+  await expect(heading(teo, 'Comédia: tudo votado')).toBeVisible()
+  await link(teo, 'Ver todos os gêneros').click()
+  await expect(teo.getByText('5 de 10 votados')).toBeVisible()
+  await teo.unroute('**/votes')
+
+  // A tela de todos marca o aberto e o progresso de Téo. Lia continua sem escolha nenhuma.
+  await link(teo, 'Todos os universos').click()
+  const tile = teo.getByRole('button', { name: /^Filmes/ })
+  await expect(tile).toContainText('Aberto agora')
+  await expect(tile).toContainText('Você votou em 5')
+  await expect(tile).toContainText('10 filmes')
+  await lia.goto(`${at}/descobrir`)
+  await expect(heading(lia, 'O que vamos descobrir?')).toBeVisible()
+  await expect(lia.getByText(/Aberto agora|Você votou/)).toHaveCount(0)
+
+  // O match fala de filme, na comemoração e na roleta.
+  await lia.getByRole('button', { name: /^Filmes/ }).click()
+  await lia.getByLabel('Gênero').selectOption({ label: 'Comédia' })
+  await expect(lia.getByText('0 de 5 votados')).toBeVisible()
+  const hers = await lia.locator('[data-position="0"] h2').innerText()
+  await button(lia, 'Curtir').click()
+  const party = lia.getByRole('dialog', { name: 'Deu match!' })
+  await expect(party.getByRole('heading', { name: hers, exact: true })).toBeVisible()
+  await expect(party.getByText('Você e Téo querem ver este filme.')).toBeVisible()
+  await party.getByRole('button', { name: 'Continuar' }).click()
+  expect(both).toMatch(/^Filme inventado/)
+  expect(errors).toEqual([])
+})
+
+for (const colorScheme of ['light', 'dark'] as const)
+  test(`escolher um universo em ${colorScheme}`, async ({ page, browser }, info) => {
+    await page.emulateMedia({ colorScheme })
+    const { orbit } = await makePair(page, browser)
+    await page.goto(`/orbitas/${orbit}/explorar`)
+    await expect(heading(page, 'O que vamos descobrir?')).toBeVisible()
+    await expectAccessible(page)
+    if (process.env.SHOTS)
+      await page.screenshot({
+        path: `${process.env.SHOTS}/${info.project.name}-${colorScheme}-explorar.png`,
+        fullPage: true,
+      })
+  })

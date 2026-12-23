@@ -2,7 +2,8 @@ import { cache } from 'react'
 import type { OrbitAccess } from '@/modules/orbits/access'
 import { chosenUniverseOf, rememberUniverse } from '@/modules/orbits/universe-choice'
 import { HttpError } from '@/platform/http'
-import { listChoices, seasonsOf } from './universes'
+import { isPicks } from './picks'
+import { listChoices, seasonsOf, tagsOf } from './universes'
 
 /**
  * O universo em que a pessoa está nesta órbita: o último que ela escolheu, se continua publicado
@@ -13,10 +14,16 @@ export const currentUniverse = cache(async (access: OrbitAccess) => {
     listChoices(access.orbitId),
     chosenUniverseOf(access),
   ])
-  const picked = choices.find(({ id }) => id === chosen) ?? choices[0]
+  const remembered = choices.find(({ id }) => id === chosen)
+  const picked = remembered ?? choices[0]
   if (!picked) return null
-  const seasons = picked.kind === 'TV_SERIES' ? await seasonsOf(picked.id) : []
-  return { ...picked, seasons, choices }
+  const [seasons, tags] = await Promise.all([
+    picked.kind === 'TV_SERIES' ? seasonsOf(picked.id) : [],
+    isPicks(picked.kind) ? tagsOf(picked.id) : [],
+  ])
+  /** Sem escolha, Descobrir mostra todos os universos em vez de abrir o primeiro (ADR 0049). */
+  const undecided = !remembered && choices.length > 1
+  return { ...picked, seasons, tags, choices, undecided }
 })
 
 export type CurrentUniverse = NonNullable<Awaited<ReturnType<typeof currentUniverse>>>

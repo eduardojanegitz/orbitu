@@ -15,6 +15,7 @@ import type { AchievementKey } from '@/modules/planet/rules'
 import { languageName } from '@/ui/language'
 import { VoteStage, type StageCard } from '@/ui/vote-stage'
 import type { Deck, DeckCard } from '../deck'
+import { isFiltered, type Filter } from '../filter'
 import type { VoteInput } from '../rules'
 import { useCelebration } from './use-celebration'
 import { EpisodeArt } from './episode-art'
@@ -30,6 +31,11 @@ const LOW = 5
 const EXIT_MS = 700
 const AWAKE = { planet: 'idle', star: 'idle' } as const
 const ASLEEP = { planet: 'sleep', star: 'sleep' } as const
+/**
+ * Votos ainda a caminho, de qualquer filtro: trocar de filtro monta a tela de novo, e um baralho lido
+ * antes de eles chegarem traria de volta o que acabou de ser votado.
+ */
+const flying = new Set<Promise<unknown>>()
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 type DiscoverProps = {
@@ -40,7 +46,9 @@ type DiscoverProps = {
   other: string
   active: boolean
   hideSpoilers: boolean
-  season?: number
+  filter: Filter
+  /** Há mais de um universo: aparece o caminho para a tela com todos. */
+  hasChoice: boolean
   initial: Deck
 }
 
@@ -51,10 +59,12 @@ export function Discover({
   other,
   active,
   hideSpoilers,
-  season,
+  filter,
+  hasChoice,
   initial,
 }: DiscoverProps) {
   const t = useTranslations('discover')
+  const { season, tag } = filter
   const toast = useToast()
   const router = useRouter()
   const { celebrate, celebration } = useCelebration({ orbitId, other })
@@ -76,7 +86,7 @@ export function Discover({
     setLoading(true)
     const before = sent.current.size
     const settled = pending.current === 0
-    const query = season === undefined ? '' : `?season=${season}`
+    const query = season !== undefined ? `?season=${season}` : tag ? `?tag=${tag}` : ''
     const { code, data } = await callApi(`/orbits/${orbitId}/deck${query}`, {}, 'GET')
     busy.current = false
     setLoading(false)
@@ -90,11 +100,12 @@ export function Discover({
     })
     // Com voto a caminho, a contagem do servidor estaria atrasada.
     if (settled && sent.current.size === before) setCounts({ total: deck.total, voted: deck.voted })
-  }, [orbitId, season])
+  }, [orbitId, season, tag])
 
   // Ao chegar pelo botão voltar ou reabrir a aba, o baralho na memória pode estar velho.
   useEffect(() => {
-    const refresh = () => document.visibilityState === 'visible' && void load()
+    const refresh = () =>
+      document.visibilityState === 'visible' && void Promise.all(flying).then(load)
     refresh()
     document.addEventListener('visibilitychange', refresh)
     return () => document.removeEventListener('visibilitychange', refresh)
@@ -109,8 +120,10 @@ export function Discover({
     setFailure(undefined)
     const gone = sleep(EXIT_MS)
     const saving = callApi(`/orbits/${orbitId}/votes`, { itemId: card.id, value: VALUES[choice] })
+    flying.add(saving)
     if (queue.length <= LOW && counts.total - counts.voted > queue.length) void load()
     const { code, data } = await saving
+    flying.delete(saving)
     pending.current--
     if (!code) {
       const earned = data.earned as AchievementKey[]
@@ -168,7 +181,7 @@ export function Discover({
         onVote={vote}
         empty={
           over ? (
-            <End path={path} season={season} total={counts.total} />
+            <End path={path} filter={filter} total={counts.total} />
           ) : loading ? (
             <Skeleton label={t('loading')} />
           ) : (
@@ -190,6 +203,12 @@ export function Discover({
           {t('votes.page')}
           <LinkPending />
         </Link>
+        {hasChoice && (
+          <Link className="py-2" href={`${path}/explorar`}>
+            {t('allUniverses')}
+            <LinkPending />
+          </Link>
+        )}
         <Link className="py-2" href={`${path}/universos`}>
           {t('ownUniverses')}
           <LinkPending />
@@ -203,18 +222,24 @@ export function Discover({
 }
 
 /** A conclusão é só de quem votou: nada aqui fala da outra pessoa. */
-function End({ path, season, total }: { path: string; season?: number; total: number }) {
+function End({ path, filter, total }: { path: string; filter: Filter; total: number }) {
   const t = useTranslations('discover')
+  const { season, tag } = filter
+  const whole = !isFiltered(filter)
   const title = useRef<HTMLHeadingElement>(null)
   // O botão em que a pessoa estava acabou de ser desligado.
   useEffect(() => title.current?.focus({ preventScroll: true }), [])
   return (
     <div className="grid justify-items-center gap-4 p-6 text-center">
       <h2 ref={title} tabIndex={-1} className="text-(length:--text-title) outline-none">
-        {season === undefined ? t('end.title') : t('end.season', { season })}
+        {tag
+          ? t('end.tag', { tag: t(`tags.${tag}`) })
+          : season !== undefined
+            ? t('end.season', { season })
+            : t('end.title')}
       </h2>
-      <p>{season === undefined ? t('end.body', { total }) : t('end.seasonBody')}</p>
-      {season === undefined ? (
+      <p>{whole ? t('end.body', { total }) : t(tag ? 'end.tagBody' : 'end.seasonBody')}</p>
+      {whole ? (
         <div className="flex flex-wrap justify-center gap-3">
           <Link className={buttonClass('primary')} href={`${path}/talvez`}>
             {t('end.maybe')}
@@ -225,7 +250,7 @@ function End({ path, season, total }: { path: string; season?: number; total: nu
         </div>
       ) : (
         <Link className={buttonClass('primary')} href={`${path}/descobrir`}>
-          {t('end.all')}
+          {t(tag ? 'end.allTags' : 'end.all')}
         </Link>
       )}
     </div>
