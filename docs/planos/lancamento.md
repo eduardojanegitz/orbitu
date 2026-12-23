@@ -9,7 +9,7 @@
 | Domínio, e-mail e Google provados por uma pessoa de fora | Você | [Domínio](dominio.md) | |
 | Leitura jurídica, com o que foi pedido já feito | Você e o profissional | [Consulta](../juridico/consulta.md) | |
 | Um iPhone e um Android testados, sem falha grave aberta | Você | [Celulares](celulares.md) | |
-| Cópia de segurança "em dia" em Saúde, e uma conferida | Você | [Operação](../operacao.md#preparar-uma-vez) | |
+| Cópia de segurança "em dia" em Saúde, uma conferida, e a tarefa diária criada | Você | [Operação](../operacao.md#preparar-uma-vez) | Em dia em 23/12/2026, segundo o responsável. **Falta a tarefa diária do Windows** |
 | Logotipo do TMDB em Créditos | Você baixou, eu coloquei | Original em `docs/brand/tmdb/` | 23/12/2026 |
 | Busca do nome e do símbolo no INPI | Você | [Domínio](dominio.md) | |
 
