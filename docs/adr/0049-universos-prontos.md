@@ -1,6 +1,6 @@
 # ADR 0049: Universos prontos
 
-- **Status:** Aceito em 23/12/2026; a primeira entrega está no ar
+- **Status:** Aceito em 23/12/2026; as três entregas estão no ar
 - **Data:** 2026-12-23
 - **Complementa:** [plano dos universos](../planos/universos.md), [ADR 0018](0018-catalogo.md), [ADR 0038](0038-catalogo-e-categorias.md) e [ADR 0039](0039-universos-da-orbita.md)
 

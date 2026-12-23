@@ -1,6 +1,6 @@
 # ADR 0050: Tela da órbita e regra dos links
 
-- **Status:** Aceito em 23/12/2026; ainda não publicado
+- **Status:** Aceito e publicado em 23/12/2026
 - **Data:** 2026-12-23
 - **Complementa:** [ADR 0049](0049-universos-prontos.md) e a [prancha com as três direções](../prototipos/orbita/index.html)
 

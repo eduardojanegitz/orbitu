@@ -6,7 +6,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 |---|---|---|
 | 1 | Tela de escolha, Filmes e Séries para começar | No ar desde 23/12/2026 |
 | 2 | Desenhos novos, Viagens e Comidas | No ar desde 23/12/2026. [Desenhos](../prototipos/universos/index.html) e [conteúdo](universos-conteudo.md) aprovados em 23/12/2026 |
-| 3 | Programas e Jogos | Pronta, espera aprovação para publicar. [Conteúdo](universos-conteudo-2.md) aprovado em 23/12/2026 |
+| 3 | Programas e Jogos | No ar desde 23/12/2026, falta publicar as listas no painel. [Conteúdo](universos-conteudo-2.md) aprovado em 23/12/2026 |
 
 ## Para colocar a entrega 1 no ar
 
