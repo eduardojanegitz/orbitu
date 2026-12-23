@@ -13,7 +13,7 @@ export const POST = (request: Request) =>
     const client = envClient()
     if (!client) throw new HttpError(503, 'TMDB_NOT_CONFIGURED')
     const universes = await getDb().universe.findMany({
-      where: { source: 'TMDB' },
+      where: { source: { not: 'ORBIT' } },
       select: { id: true, slug: true },
     })
     const results: Record<string, unknown> = {}

@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf } from '@/modules/catalog/present'
+import { canSpoil, tagOf } from '@/modules/catalog/present'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/ui/button'
@@ -12,7 +12,8 @@ import { EpisodeArt } from './episode-art'
 type EpisodeDetailProps = { match: MatchDetail; hideSpoilers: boolean; children?: ReactNode }
 
 /** Um episódio por inteiro, com a mesma proteção contra spoilers do baralho. */
-export function EpisodeDetail({ match, hideSpoilers, children }: EpisodeDetailProps) {
+export function EpisodeDetail({ match, children, ...props }: EpisodeDetailProps) {
+  const hideSpoilers = props.hideSpoilers && canSpoil(match.form)
   const t = useTranslations('discover')
   const [shown, setShown] = useState(false)
   const hidden = hideSpoilers && !shown

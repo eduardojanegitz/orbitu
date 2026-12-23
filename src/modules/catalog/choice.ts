@@ -3,6 +3,7 @@ import type { OrbitAccess } from '@/modules/orbits/access'
 import { chosenUniverseOf, rememberUniverse } from '@/modules/orbits/universe-choice'
 import { HttpError } from '@/platform/http'
 import { isPicks } from './picks'
+import { isReady } from './ready'
 import { listChoices, seasonsOf, tagsOf } from './universes'
 
 /**
@@ -19,7 +20,7 @@ export const currentUniverse = cache(async (access: OrbitAccess) => {
   if (!picked) return null
   const [seasons, tags] = await Promise.all([
     picked.kind === 'TV_SERIES' ? seasonsOf(picked.id) : [],
-    isPicks(picked.kind) ? tagsOf(picked.id) : [],
+    isPicks(picked.kind) || isReady(picked.kind) ? tagsOf(picked.id) : [],
   ])
   /** Sem escolha, Descobrir mostra todos os universos em vez de abrir o primeiro (ADR 0049). */
   const undecided = !remembered && choices.length > 1

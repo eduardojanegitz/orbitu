@@ -77,7 +77,7 @@ test('mensagem, reação, contador, match e plano chegam sem recarregar', async 
   await teo.goto(`/orbitas/${orbit}/nossos/${id}`)
   await expect(heading(teo, title)).toBeVisible()
   await listening(orbit, 2)
-  await button(teo, 'Marcar quando ver').click()
+  await button(teo, 'Combinar quando').click()
   const year = new Date().getFullYear() + 1
   await teo.getByLabel('Data').fill(`${year}-03-10`)
   await teo.getByLabel('Horário', { exact: true }).fill('21:00')

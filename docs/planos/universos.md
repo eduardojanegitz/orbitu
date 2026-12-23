@@ -5,7 +5,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 | Entrega | Conteúdo | Estado |
 |---|---|---|
 | 1 | Tela de escolha, Filmes e Séries para começar | No ar desde 23/12/2026 |
-| 2 | Desenhos novos, Viagens e Comidas | [Desenhos](../prototipos/universos/index.html) aprovados em 23/12/2026; [conteúdo](universos-conteudo.md) em revisão |
+| 2 | Desenhos novos, Viagens e Comidas | Pronta, espera aprovação. [Desenhos](../prototipos/universos/index.html) e [conteúdo](universos-conteudo.md) aprovados em 23/12/2026 |
 | 3 | Programas e Jogos | A fazer |
 
 ## Para colocar a entrega 1 no ar
@@ -16,8 +16,14 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 4. Em cada universo, escolher a categoria e publicar. Até lá, ninguém vê diferença.
 5. Página inicial com Filmes e Séries como "Disponível". No ar desde 23/12/2026.
 
-## Para a entrega 2
+## Para colocar a entrega 2 no ar
 
-- Mostrar os desenhos ao responsável antes de usar.
-- Trocar "Marcar quando ver" por uma frase que sirva para viagem e comida.
-- Dar a Viagens, Comidas, Programas e Jogos os próprios filtros em `catalog/tags.ts`.
+1. Aplicar a migration `20261223200000_ready` no banco do site.
+2. Enviar o código à `main`, com um "sim" próprio.
+3. No painel, em Catálogo, tocar em "Adicionar Viagens" e em "Adicionar Comidas".
+4. Em cada um, salvar a categoria e publicar. Adicionar sozinho deixa a lista oculta.
+5. Página inicial com Viagens como "Disponível" e Comidas na lista.
+
+## Para a entrega 3
+
+- Programas e Jogos: conteúdo revisado pelo responsável, seis capas já aprovadas e filtros próprios em `catalog/tags.ts`.

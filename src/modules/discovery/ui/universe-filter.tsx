@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import type { Tag } from '@/modules/catalog/tags'
+import { tagGroup, type Tag } from '@/modules/catalog/tags'
 import { AddressFilter } from '@/ui/address-filter'
 import type { Filter } from '../filter'
 
@@ -12,25 +12,27 @@ type UniverseFilterProps = {
   compact?: boolean
 }
 
-/** Temporada ou gênero, conforme o universo. Sem nenhum dos dois, não aparece. */
+/** Temporada, gênero, destino ou jeito, conforme o universo. Sem nenhum dos dois, não aparece. */
 export function UniverseFilter({ path, seasons, tags, filter, compact }: UniverseFilterProps) {
   const t = useTranslations('discover')
-  if (tags.length)
+  if (tags.length) {
+    const group = tagGroup(tags[0]!)
     return (
       <AddressFilter
-        label={t('genre')}
+        label={t('genre', { group })}
         path={path}
         param="filtro"
         value={filter.tag ?? ''}
         hideLabel={compact}
         options={[
-          { value: '', label: t(compact ? 'everyGenre' : 'allGenres') },
+          { value: '', label: compact ? t('everyGenre', { group }) : t('allGenres') },
           ...tags
             .map((tag) => ({ value: tag as string, label: t(`tags.${tag}`) }))
             .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),
         ]}
       />
     )
+  }
   if (!seasons.length) return null
   return (
     <AddressFilter

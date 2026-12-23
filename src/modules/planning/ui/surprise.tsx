@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf } from '@/modules/catalog/present'
+import { canSpoil, tagOf } from '@/modules/catalog/present'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -136,7 +136,7 @@ export function Surprise({ orbitId, hideSpoilers, fresh, seen }: SurpriseProps) 
         {pick && (
           <article ref={card} tabIndex={-1} aria-labelledby="surprise-title" className="card">
             <div className="card-art">
-              {hideSpoilers ? (
+              {hideSpoilers && canSpoil(pick.form) ? (
                 <SpoilerVeil label={td('hiddenImage')} />
               ) : (
                 <EpisodeArt key={pick.id} src={pick.image} />

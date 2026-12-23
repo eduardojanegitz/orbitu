@@ -62,7 +62,7 @@ export const castVote = (access: OrbitAccess, { itemId, value, endMatch, endPlan
       update: { value },
     })
     // Universo da órbita não conta: com 3 itens, a conquista sairia de graça.
-    const own = item.universe.source === 'TMDB' ? await finishedBy(tx, access, itemId) : []
+    const own = item.universe.source !== 'ORBIT' ? await finishedBy(tx, access, itemId) : []
     const mutual = (await tx.vote.count({ where: { ...key, value: 'LIKE' } })) === 2
 
     if (mutual && !active) {

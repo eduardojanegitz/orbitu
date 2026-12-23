@@ -90,7 +90,7 @@ A órbita ativa aparece no topo de todas as áreas internas. Os fluxos estão no
 
 ### Modo surpresa
 
-- Sorteia entre os matches ativos e sem data, ou entre os já realizados, para rever. Dá para escolher a temporada.
+- Sorteia entre os matches ativos e sem data, ou entre os já realizados, para repetir. Dá para escolher a temporada.
 - Todos têm a mesma chance, e nenhum repete até todos saírem. Fechar a tela recomeça.
 - O servidor sorteia; a roda só mostra o resultado. Com um match só, não há sorteio.
 - Só quem girou vê, e nada é salvo. A pessoa pode marcar o plano ou levar um texto pronto à conversa, que ela mesma envia.

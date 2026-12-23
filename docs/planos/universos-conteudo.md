@@ -1,6 +1,6 @@
 # Conteúdo de Viagens e Comidas
 
-Para revisão do responsável. Sem preço, horário nem endereço, porque mudam. A fonte são os arquivos de `src/modules/catalog/ready`.
+Aprovado pelo responsável em 23/12/2026. Sem preço, horário nem endereço, porque mudam. A fonte são os arquivos de `src/modules/catalog/ready`.
 
 ## Viagens
 

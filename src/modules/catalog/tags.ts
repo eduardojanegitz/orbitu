@@ -1,8 +1,9 @@
 /**
- * Os temas pelos quais se filtra um universo sem temporadas (ADR 0049). Ficam gravados no item:
+ * Os temas pelos quais se filtra um universo sem temporadas (ADR 0049): gêneros, destinos e jeitos
+ * de comer. Ficam gravados no item:
  * não renomeie um que já está em uso. O nome na tela vem de `discover.tags`.
  */
-export const GENRES = [
+const GENRES = [
   'action',
   'adventure',
   'animation',
@@ -25,7 +26,15 @@ export const GENRES = [
   'war',
   'western',
 ] as const
-export type Tag = (typeof GENRES)[number]
+const PLACES = ['brazil', 'world'] as const
+const WAYS = ['order', 'out', 'cook'] as const
+export const TAGS = [...GENRES, ...PLACES, ...WAYS] as const
+export type Tag = (typeof TAGS)[number]
+
+const has = (list: readonly string[], tag: Tag) => list.includes(tag)
+/** O que o filtro separa: muda o rótulo dele. */
+export const tagGroup = (tag: Tag) =>
+  has(PLACES, tag) ? 'place' : has(WAYS, tag) ? 'way' : 'genre'
 
 /** Os gêneros do TMDB, de filmes e de séries. O que não está aqui não vira filtro. */
 const TMDB_GENRES: Record<number, Tag[]> = {
@@ -58,5 +67,4 @@ const TMDB_GENRES: Record<number, Tag[]> = {
 export const tagsOfGenres = (ids: readonly number[]) =>
   [...new Set(ids.flatMap((id) => TMDB_GENRES[id] ?? []))].sort()
 
-export const isTag = (value: unknown): value is Tag =>
-  (GENRES as readonly unknown[]).includes(value)
+export const isTag = (value: unknown): value is Tag => (TAGS as readonly unknown[]).includes(value)

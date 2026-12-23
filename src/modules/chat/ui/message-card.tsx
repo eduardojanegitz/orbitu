@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf } from '@/modules/catalog/present'
+import { canSpoil, tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { EpisodeArt } from '@/modules/discovery/ui/episode-art'
@@ -47,7 +47,7 @@ export function MessageCard({ message, other, orbit, hideSpoilers }: MessageCard
   const stale = item.active && plan && !plan.current && kind !== 'PLAN_CANCELLED'
   return (
     <div className={cx('chat-card', isMatch && 'match', !item.active && 'inactive')}>
-      {isMatch && !hideSpoilers && !item.removed && (
+      {isMatch && !(hideSpoilers && canSpoil(item.form)) && !item.removed && (
         <div className="thumb">
           <EpisodeArt src={item.image} lazy />
         </div>

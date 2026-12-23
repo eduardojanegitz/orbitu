@@ -55,8 +55,8 @@ export const unblockSchema = z.object({ blockedId: z.string().min(1).max(100), r
 export const findSchema = z.object({ email: z.string().trim().toLowerCase().pipe(z.email()) })
 
 export const KINDS = ['TV_SERIES', 'MOVIE_COLLECTION'] as const
-/** Listas prontas do TMDB: uma de cada, sem busca (ADR 0049). */
-export const PICKS_KINDS = ['MOVIE_PICKS', 'SERIES_PICKS'] as const
+/** Listas prontas, uma de cada, sem busca: as do TMDB e as escritas por nós (ADR 0049). */
+export const LIST_KINDS = ['MOVIE_PICKS', 'SERIES_PICKS', 'TRIPS', 'FOODS'] as const
 const name = z.string().trim().min(2).max(40)
 
 export const searchSchema = z.object({
@@ -65,7 +65,7 @@ export const searchSchema = z.object({
 })
 export const addSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.enum(KINDS), tmdbId: z.number().int().positive() }),
-  z.object({ kind: z.enum(PICKS_KINDS), tmdbId: z.undefined().optional() }),
+  z.object({ kind: z.enum(LIST_KINDS), tmdbId: z.undefined().optional() }),
 ])
 export const publishSchema = z.object({ published: z.boolean() })
 export const assignSchema = z.object({ categoryId: z.uuid().nullable() })

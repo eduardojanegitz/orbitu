@@ -9,7 +9,7 @@ type Tx = Prisma.TransactionClient
 
 /**
  * O que o Editor vê e muda no catálogo (ADR 0038). Quem chama é o módulo `staff`, que confere o
- * papel e registra. Nada aqui é de uma pessoa: são dados públicos do TMDB e nomes de categoria.
+ * papel e registra. Nada aqui é de uma pessoa: são dados públicos e nomes de categoria.
  */
 
 const last = {
@@ -19,10 +19,10 @@ const last = {
 } as const
 
 /**
- * Só o TMDB: universos de órbita nunca chegam ao painel (ADR 0039). Um id deles responde como
+ * Só o que é público: universos de órbita nunca chegam ao painel (ADR 0039). Um id deles responde como
  * inexistente em todas as funções daqui.
  */
-const PUBLIC = { source: 'TMDB' } as const
+const PUBLIC = { source: { not: 'ORBIT' } } as const
 
 export async function listCatalog() {
   const rows = await getDb().universe.findMany({

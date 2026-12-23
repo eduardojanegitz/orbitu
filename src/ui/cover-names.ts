@@ -10,7 +10,19 @@ export const COVERS = [
   'star',
 ] as const
 /** Só dos universos prontos: quem cria um universo da órbita não os escolhe. */
-const READY = ['tv'] as const
+const READY = [
+  'tv',
+  'beach',
+  'city',
+  'mountain',
+  'waterfall',
+  'historic',
+  'pizza',
+  'burger',
+  'noodles',
+  'pot',
+  'icecream',
+] as const
 export type CoverName = (typeof COVERS)[number] | (typeof READY)[number]
 
 /** Nos itens, a capa vai no lugar do caminho da imagem do TMDB. */

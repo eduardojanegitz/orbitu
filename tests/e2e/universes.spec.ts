@@ -122,7 +122,7 @@ test('quem ainda não escolheu vê todos os universos, abre Filmes e filtra por 
     await expect(top.filter({ hasText: now })).toHaveCount(0)
   }
   await expect(heading(teo, 'Comédia: tudo votado')).toBeVisible()
-  await link(teo, 'Ver todos os gêneros').click()
+  await link(teo, 'Ver tudo').click()
   await expect(teo.getByText('5 de 10 votados')).toBeVisible()
   await teo.unroute('**/votes')
 
@@ -147,6 +147,54 @@ test('quem ainda não escolheu vê todos os universos, abre Filmes e filtra por 
   await expect(party.getByText('Você e Téo querem ver este filme.')).toBeVisible()
   await party.getByRole('button', { name: 'Continuar' }).click()
   expect(both).toMatch(/^Filme inventado/)
+  expect(errors).toEqual([])
+})
+
+test('Viagens: filtro de destino, frase à vista com spoilers ocultos, match e plano', async ({
+  page: teo,
+  browser,
+}, info) => {
+  test.slow()
+  const errors = watchErrors(teo)
+  const { guest: lia, orbit } = await makePair(teo, browser)
+  await startIn(orbit, 'viagens')
+  const saved = await teo.request.post('/api/account/preferences', {
+    headers: { origin: new URL(teo.url()).origin },
+    data: { hideSpoilers: true },
+  })
+  expect(saved.status()).toBe(200)
+  const top = (page: Page) => page.locator('[data-position="0"]')
+  await teo.goto(`/orbitas/${orbit}/descobrir`)
+  await expect(teo.getByText('0 de 60 votados')).toBeVisible()
+  await teo.getByLabel('Destino').selectOption({ label: 'Mundo' })
+  await expect(teo.getByText('0 de 24 votados')).toBeVisible()
+  await expect(top(teo).getByText('Viagem', { exact: true })).toBeVisible()
+  // Lugar não tem fim para contar: nada fica escondido.
+  await expect(top(teo).locator('.universe-cover')).toBeVisible()
+  await expect(teo.getByText('Sinopse e imagem ocultas.')).toHaveCount(0)
+  await expect(button(teo, 'Mostrar')).toHaveCount(0)
+  await expectAccessible(teo)
+  const place = await top(teo).locator('h2').innerText()
+  if (process.env.SHOTS)
+    await teo.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-viagens.png` })
+  await button(teo, 'Curtir').click()
+  await expect(teo.getByText('1 de 24 votados')).toBeVisible()
+
+  // Lia passa o baralho dela até o mesmo lugar, que tem outra ordem.
+  const { cards } = await (await lia.request.get(`/api/orbits/${orbit}/deck?tag=world`)).json()
+  expect(cards[0].form).toBe('place')
+  await lia.goto(`/orbitas/${orbit}/descobrir?filtro=world`)
+  const party = lia.getByRole('dialog', { name: 'Deu match!' })
+  for (let left = 24; left > 0; left--) {
+    const now = await top(lia).locator('h2').innerText()
+    await button(lia, now === place ? 'Curtir' : 'Não curtir').click()
+    if (now === place) break
+    await expect(top(lia).locator('h2').filter({ hasText: now })).toHaveCount(0)
+  }
+  await expect(party.getByText('Você e Téo querem conhecer este lugar.')).toBeVisible()
+  await party.getByRole('link', { name: 'Combinar quando' }).click()
+  await expect(heading(lia, 'Quando vai ser?')).toBeVisible()
+  await expect(heading(lia, place)).toBeVisible()
   expect(errors).toEqual([])
 })
 

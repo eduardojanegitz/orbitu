@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf } from '@/modules/catalog/present'
+import { canSpoil, tagOf } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { LinkPending } from '@/ui/link-pending'
 import { useTranslations } from 'next-intl'
@@ -69,7 +69,8 @@ export function Discover({
   const router = useRouter()
   const { celebrate, celebration } = useCelebration({ orbitId, other })
   const [revealed, setRevealed] = useState<readonly string[]>([])
-  const isHidden = (id: string) => hideSpoilers && !revealed.includes(id)
+  const isHidden = ({ id, form }: DeckCard) =>
+    hideSpoilers && canSpoil(form) && !revealed.includes(id)
   const [queue, setQueue] = useState(initial.cards)
   const [counts, setCounts] = useState({ total: initial.total, voted: initial.voted })
   const [failure, setFailure] = useState<{ code: string; title?: string }>()
@@ -130,7 +131,7 @@ export function Discover({
       if (!data.match && !earned.length) return
       // Vale também para uma nova tentativa, cuja primeira resposta se perdeu (ADR 0019).
       await gone
-      celebrate(data.match ? { ...card, hidden: isHidden(card.id) } : null, earned)
+      celebrate(data.match ? { ...card, hidden: isHidden(card) } : null, earned)
       if (!data.match) return
       // O convite foi aceito com esta tela aberta: busca o estado atual da órbita.
       if (!active) router.refresh()
@@ -147,7 +148,7 @@ export function Discover({
   }
 
   const toCard = (card: DeckCard): StageCard => {
-    const hidden = isHidden(card.id)
+    const hidden = isHidden(card)
     const language = card.titleLanguage ?? (hidden ? null : card.overviewLanguage)
     return {
       id: card.id,
@@ -159,7 +160,7 @@ export function Discover({
       note: language ? t('original', { language: languageName(language) }) : undefined,
       // Oculta, a imagem nem é pedida.
       art: hidden ? <SpoilerVeil label={t('hiddenImage')} /> : <EpisodeArt src={card.image} />,
-      action: hideSpoilers && (
+      action: hideSpoilers && canSpoil(card.form) && (
         <Button
           className="justify-self-start"
           onClick={() =>

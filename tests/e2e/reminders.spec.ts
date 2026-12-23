@@ -39,7 +39,7 @@ test('o plano lembra os dois, e quem muda pode desligar', async ({ page: teo, br
   await like(teo)
 
   await teo.goto(`/orbitas/${orbit}/nossos/${itemId}`)
-  await button(teo, 'Marcar quando ver').click()
+  await button(teo, 'Combinar quando').click()
   const remind = toggle(teo, 'Lembrar perto do horário')
   await expect(remind).toBeChecked()
   await expectAccessible(teo)

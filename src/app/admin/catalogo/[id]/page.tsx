@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { getCatalogUniverse, listCategories } from '@/modules/catalog/admin'
 import { isPicks } from '@/modules/catalog/picks'
+import { isReady } from '@/modules/catalog/ready'
 import { requireStaffPage } from '@/modules/staff/access'
 import { ActionButton, CategoryPicker } from '@/modules/staff/ui/catalog-forms'
 import { Tag } from '@/ui/content'
@@ -36,7 +37,11 @@ export default async function CatalogUniversePage({ params }: PageProps<'/admin/
         </div>
         <p className="text-muted">
           {[
-            isPicks(universe.kind) ? 'TMDB' : t('universe.tmdb', { id: universe.externalId }),
+            isReady(universe.kind)
+              ? 'Orbitu'
+              : isPicks(universe.kind)
+                ? 'TMDB'
+                : t('universe.tmdb', { id: universe.externalId }),
             t('items', { count: universe.items }),
             universe.syncedAt ? t('syncedAt', { date: when(universe.syncedAt) }) : t('neverSynced'),
           ].join(' · ')}

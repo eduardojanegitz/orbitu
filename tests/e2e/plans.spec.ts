@@ -11,7 +11,7 @@ test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip()
 
 const row = (page: Page, title: string) => page.getByRole('listitem').filter({ hasText: title })
 const plan = (page: Page) =>
-  page.locator('section').filter({ hasText: /Quando vocês vão ver|O plano de vocês/ })
+  page.locator('section').filter({ hasText: /Quando vai ser|O plano de vocês/ })
 const inDialog = (page: Page, name: string) =>
   page.getByRole('dialog').getByRole('button', { name })
 
@@ -52,14 +52,14 @@ for (const colorScheme of ['light', 'dark'] as const)
     // Da comemoração direto ao plano.
     const party = guest.getByRole('dialog', { name: 'Deu match!' })
     const title = await party.getByRole('heading', { level: 3 }).innerText()
-    await party.getByRole('link', { name: 'Marcar quando ver' }).click()
+    await party.getByRole('link', { name: 'Combinar quando' }).click()
     await expect(guest.getByRole('heading', { level: 1, name: title })).toBeVisible()
     await expect(plan(guest).getByText('Sem data', { exact: true })).toBeVisible()
     await expectAccessible(guest)
     const detail = new URL(guest.url()).pathname
 
     // Campos vazios e passado: o erro aparece e nada é salvo.
-    await button(guest, 'Marcar quando ver').click()
+    await button(guest, 'Combinar quando').click()
     await expect(guest.getByLabel('Data')).toBeFocused()
     await button(guest, 'Salvar plano').click()
     await expect(guest.getByText('Escolha uma data.')).toBeVisible()
@@ -69,7 +69,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     await shot(guest, 'planejar')
     await schedule(guest, `${year}-03-10`, '20:30')
     await expect(plan(guest).getByText('Planejado', { exact: true })).toBeVisible()
-    await expect(heading(guest, 'Quando vocês vão ver?')).toBeFocused()
+    await expect(heading(guest, 'Quando vai ser?')).toBeFocused()
     await expect(plan(guest).locator('time')).toContainText('20:30')
 
     // Téo abre a tela, e Lia muda o plano enquanto ele preenche.
@@ -128,7 +128,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     await shot(page, 'desmarcar', false)
     await inDialog(page, 'Desmarcar plano').click()
     await expect(plan(page).getByText('Sem data', { exact: true })).toBeVisible()
-    await expect(heading(page, 'Quando vocês vão ver?')).toBeFocused()
+    await expect(heading(page, 'Quando vai ser?')).toBeFocused()
     expect(errors.filter((error) => !/40[09]/.test(error))).toEqual([])
   })
 
@@ -153,7 +153,7 @@ test('cada pessoa vê a hora no próprio fuso', async ({ page, browser }) => {
 
   // Lisboa, no horário de inverno: três horas à frente de Brasília.
   const lisbon = await seenIn('Europe/Lisbon')
-  await button(lisbon.tab, 'Marcar quando ver').click()
+  await button(lisbon.tab, 'Combinar quando').click()
   await expect(lisbon.tab.getByText(/Europa Ocidental.*no próprio fuso/)).toBeVisible()
   await schedule(lisbon.tab, `${year}-01-20`, '01:00')
   await expect(plan(lisbon.tab).locator('time')).toContainText('01:00')
@@ -186,7 +186,7 @@ test('mudar o voto avisa que o plano cai, e o realizado fica', async ({ page, br
   await button(page, `Mudar voto: ${ONE}`).click()
   await expect(page.getByText(/Este item é um match/)).toBeVisible()
   await expect(page.getByText(/O plano que vocês marcaram/)).toHaveCount(0)
-  await button(guest, 'Marcar quando ver').click()
+  await button(guest, 'Combinar quando').click()
   await schedule(guest, `${year}-05-02`, '20:00')
   await expect(plan(guest).getByText('Planejado', { exact: true })).toBeVisible()
   await inDialog(page, 'Mudar para Talvez').click()

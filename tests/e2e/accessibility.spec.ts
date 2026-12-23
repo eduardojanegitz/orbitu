@@ -348,7 +348,7 @@ test('só com o teclado: do match ao plano, à conversa e à reação', async ({
   // Escape não existe no formulário: "Cancelar" devolve o foco ao título do plano.
   await tabTo(teo, /^Cancelar$/)
   await keyboard.press('Enter')
-  await expect(heading(teo, 'Quando vocês vão ver?')).toBeFocused()
+  await expect(heading(teo, 'Quando vai ser?')).toBeFocused()
   await tabTo(teo, /^Desmarcar$/)
   await keyboard.press('Enter')
   await expect(teo.getByRole('button', { name: 'Manter plano' })).toBeFocused()

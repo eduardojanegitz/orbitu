@@ -5,6 +5,7 @@ import { readEnv } from '@/platform/env'
 import { HttpError } from '@/platform/http'
 import { logError } from '@/platform/log'
 import { isPicks, PICKS, type PicksKind } from './picks'
+import { isReady, READY, readyRows } from './ready'
 import { tagsOfGenres } from './tags'
 import {
   tmdbClient,
@@ -195,9 +196,14 @@ async function fetchPicks(client: TmdbClient, kind: PicksKind, saved: number[]) 
 }
 
 async function fetchUniverse(
-  client: TmdbClient,
+  client: TmdbClient | undefined,
   { id, kind, externalId }: { id: string; kind: UniverseKind; externalId: string },
 ) {
+  if (isReady(kind)) {
+    const { title } = READY[kind]
+    return { originalTitle: title, title, rows: readyRows(kind) }
+  }
+  if (!client) throw new HttpError(503, 'TMDB_NOT_CONFIGURED')
   if (isPicks(kind)) {
     const saved = await getDb().item.findMany({
       where: { universeId: id },
@@ -215,12 +221,12 @@ async function fetchUniverse(
 
 /**
  * Busca tudo primeiro e só então grava, numa transação sem chamada externa. Rodar de novo não
- * cria nem altera o que não mudou. Itens que sumirem do TMDB ficam: votos podem apontar para eles.
+ * cria nem altera o que não mudou. Itens que sumirem da fonte ficam: votos podem apontar para eles.
  */
-export async function syncUniverse(universeId: string, client: TmdbClient) {
+export async function syncUniverse(universeId: string, client?: TmdbClient) {
   const db = getDb()
   const universe = await db.universe.findUniqueOrThrow({
-    where: { id: universeId, source: 'TMDB' },
+    where: { id: universeId, source: { not: 'ORBIT' } },
     select: { id: true, slug: true, kind: true, externalId: true },
   })
   const { slug } = universe
@@ -292,22 +298,23 @@ export async function syncUniverse(universeId: string, client: TmdbClient) {
 }
 
 export const slugOf = (kind: UniverseKind, tmdbId?: number) =>
-  isPicks(kind) ? PICKS[kind].slug : `${kind === 'TV_SERIES' ? 'tv' : 'collection'}-${tmdbId}`
+  isPicks(kind)
+    ? PICKS[kind].slug
+    : isReady(kind)
+      ? READY[kind].slug
+      : `${kind === 'TV_SERIES' ? 'tv' : 'collection'}-${tmdbId}`
 
 /**
  * Cria o universo oculto e já sincroniza. Ele só aparece para as pessoas quando o Editor publica.
  * Se a sincronização falhar, o universo fica, com a falha registrada, para tentar de novo.
  */
-export async function addUniverse(
-  kind: UniverseKind,
-  tmdbId: number | undefined,
-  client: TmdbClient,
-) {
+export async function addUniverse(kind: UniverseKind, tmdbId?: number, client?: TmdbClient) {
   const db = getDb()
   // Uma lista pronta não tem número no TMDB, e só existe uma de cada.
-  const externalId = isPicks(kind) ? PICKS[kind].slug : String(tmdbId)
+  const externalId = isPicks(kind) || isReady(kind) ? slugOf(kind) : String(tmdbId)
+  const source = isReady(kind) ? 'ORBITU' : 'TMDB'
   const existing = await db.universe.findUnique({
-    where: { source_externalId: { source: 'TMDB', externalId } },
+    where: { source_externalId: { source, externalId } },
     select: { id: true },
   })
   // Série e coleção têm listas de ids separadas no TMDB, e a chave única é só o id: um número
@@ -317,7 +324,7 @@ export async function addUniverse(
     data: {
       slug: slugOf(kind, tmdbId),
       kind,
-      source: 'TMDB',
+      source,
       externalId,
       originalTitle: slugOf(kind, tmdbId),
     },

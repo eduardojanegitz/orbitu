@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { listCatalog, listCategories } from '@/modules/catalog/admin'
 import { requireStaffPage } from '@/modules/staff/access'
-import { PICKS_KINDS } from '@/modules/staff/rules'
+import { LIST_KINDS } from '@/modules/staff/rules'
 import { ActionButton, CatalogSearch, CategoryName } from '@/modules/staff/ui/catalog-forms'
 import { Tag } from '@/ui/content'
 import { LinkPending } from '@/ui/link-pending'
@@ -16,9 +16,7 @@ export default async function CatalogPage() {
   const t = await getTranslations('staff.catalog')
   const format = await getFormatter()
   const [universes, categories] = await Promise.all([listCatalog(), listCategories()])
-  const missing = PICKS_KINDS.filter(
-    (kind) => !universes.some((universe) => universe.kind === kind),
-  )
+  const missing = LIST_KINDS.filter((kind) => !universes.some((universe) => universe.kind === kind))
   return (
     <div className="grid gap-10">
       <div className="grid gap-3">

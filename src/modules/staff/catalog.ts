@@ -8,6 +8,7 @@ import {
   setCategory,
   setPublished,
 } from '@/modules/catalog/admin'
+import { isReady } from '@/modules/catalog/ready'
 import { addUniverse, envClient, syncUniverse } from '@/modules/catalog/sync'
 import { getDb } from '@/platform/db'
 import { HttpError } from '@/platform/http'
@@ -37,11 +38,11 @@ export const search = (input: z.infer<typeof searchSchema>) =>
   searchTmdb(input.kind, input.query, client())
 
 /**
- * Adicionar e sincronizar chamam o TMDB: ficam fora de transação, e o registro vem depois, com o
+ * Adicionar e sincronizar podem chamar o TMDB: ficam fora de transação, e o registro vem depois, com o
  * resultado. Uma falha também fica registrada.
  */
 export async function add(staff: Staff, { kind, tmdbId }: z.infer<typeof addSchema>) {
-  const tmdb = client()
+  const tmdb = isReady(kind) ? undefined : client()
   const { id } = await addUniverse(kind, tmdbId, tmdb)
   const synced = await getDb().universe.findUniqueOrThrow({
     where: { id },
@@ -57,11 +58,11 @@ export async function add(staff: Staff, { kind, tmdbId }: z.infer<typeof addSche
 }
 
 export async function sync(staff: Staff, id: string) {
-  const tmdb = client()
-  const exists = await getDb()
-    .universe.findUnique({ where: { id, source: 'TMDB' }, select: { id: true } })
+  const found = await getDb()
+    .universe.findUnique({ where: { id, source: { not: 'ORBIT' } }, select: { kind: true } })
     .catch(() => null)
-  if (!exists) throw new HttpError(404, 'NOT_FOUND')
+  if (!found) throw new HttpError(404, 'NOT_FOUND')
+  const tmdb = isReady(found.kind) ? undefined : client()
   const result = await syncUniverse(id, tmdb).then(
     () => 'SUCCEEDED',
     () => 'FAILED',

@@ -1,6 +1,6 @@
 'use client'
 
-import { tagOf, type ItemForm } from '@/modules/catalog/present'
+import { canSpoil, tagOf, type ItemForm } from '@/modules/catalog/present'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -41,7 +41,7 @@ export function ItemRow({
   return (
     <li className={cx('item-row', inactive && 'inactive')} tabIndex={-1}>
       <div className="thumb">
-        {hideSpoilers && !shown ? (
+        {hideSpoilers && canSpoil(item.form) && !shown ? (
           <button
             type="button"
             aria-label={t('showImageOf', { title: item.title })}

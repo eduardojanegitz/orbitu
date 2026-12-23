@@ -106,6 +106,137 @@ const DRAWINGS: Record<CoverName, ReturnType<typeof drawn>> = {
       <path d="M47 38h5M47 43h5" fill="none" {...thin} />
     </>,
   ),
+  beach: drawn(
+    LAVENDER,
+    <>
+      <path d="M8 53q24-15 48 0Z" fill={CREAM} {...line} />
+      <g transform="rotate(-14 30 28)">
+        <path d="M30 27v24" fill="none" {...line} />
+        <path d="M12 27a18 18 0 0 1 36 0Z" fill={YELLOW} {...line} />
+        <path d="M24 27q0-11 6-18 6 7 6 18Z" fill={CORAL} {...thin} />
+      </g>
+      <circle cx="47" cy="43" r="5" fill={CORAL} {...line} />
+      <path d="M8 59q4-4 8 0t8 0 8 0 8 0 8 0 8 0" fill="none" {...thin} />
+    </>,
+  ),
+  city: drawn(
+    YELLOW,
+    <>
+      <path d="M31.5 14V6" fill="none" {...line} />
+      <rect x="23" y="14" width="17" height="40" rx="2" fill={LAVENDER} {...line} />
+      <rect x="9" y="28" width="14" height="26" rx="2" fill={CREAM} {...line} />
+      <rect x="40" y="33" width="15" height="21" rx="2" fill={CORAL} {...line} />
+      <path
+        d="M28 21h2M34 21h2M28 28h2M34 28h2M28 35h2M34 35h2M28 42h2M34 42h2M14 35h4M14 42h4M45 40h5M45 47h5"
+        fill="none"
+        {...thin}
+      />
+      <path d="M5 54h54" fill="none" {...line} />
+      <path d={sparkle(51, 17, 6)} fill={CREAM} {...thin} />
+    </>,
+  ),
+  mountain: drawn(
+    CORAL,
+    <>
+      <circle cx="49" cy="17" r="7" fill={YELLOW} {...line} />
+      <path d="M27 52 44 26l16 26Z" fill={CREAM} {...line} />
+      <path d="M4 52 25 13l21 39Z" fill={LAVENDER} {...line} />
+      <path d="M25 13l-8 15 5-2 3 4 4-4 4 2Z" fill={CREAM} {...line} />
+      <path d="M36 52l8-12 8 12Z" fill={YELLOW} {...line} />
+      <path d="M44 45v7" fill="none" {...thin} />
+    </>,
+  ),
+  waterfall: drawn(
+    YELLOW,
+    <>
+      <path d="M22 17q10-6 20 0v34H22Z" fill={CREAM} {...line} />
+      <path
+        d="M28 23v18M35 21v10M35 37v8"
+        fill="none"
+        {...thin}
+        stroke={LAVENDER}
+        strokeWidth={3}
+      />
+      <path d="M6 53V21q0-8 8-8 10 0 10 8v32Z" fill={CORAL} {...line} />
+      <path d="M40 53V24q0-7 9-7t9 7v29Z" fill={CORAL} {...line} />
+      <path d="M12 24h6M46 28h6" fill="none" {...thin} />
+      <circle cx="24" cy="50" r="5" fill={CREAM} {...line} />
+      <circle cx="40" cy="50" r="5" fill={CREAM} {...line} />
+      <circle cx="32" cy="52" r="6" fill={CREAM} {...line} />
+      <path d="M5 57h54" fill="none" {...line} />
+    </>,
+  ),
+  historic: drawn(
+    LAVENDER,
+    <>
+      <path d="M32 19V7M28 11h8" fill="none" {...line} />
+      <path d="M18 54V30l14-11 14 11v24Z" fill={CREAM} {...line} />
+      <rect x="8" y="26" width="11" height="28" rx="1" fill={CREAM} {...line} />
+      <rect x="45" y="26" width="11" height="28" rx="1" fill={CREAM} {...line} />
+      <path d="M6 26l7.5-11L21 26ZM43 26l7.5-11L58 26Z" fill={CORAL} {...line} />
+      <path d="M26 54v-9a6 6 0 0 1 12 0v9Z" fill={CORAL} {...line} />
+      <circle cx="32" cy="32" r="3.5" fill={YELLOW} {...thin} />
+      <path d="M13.5 34v5M50.5 34v5" fill="none" {...thin} />
+      <path d="M5 54h54" fill="none" {...line} />
+    </>,
+  ),
+  pizza: drawn(
+    CORAL,
+    <>
+      <path d="M11 22q21-10 42 0L32 57Z" fill={YELLOW} {...line} />
+      <path d="M8 20q24-14 48 0l-3 6q-21-10-42 0Z" fill={CREAM} {...line} />
+      <circle cx="25" cy="32" r="4" fill={CORAL} {...thin} />
+      <circle cx="38" cy="31" r="4" fill={CORAL} {...thin} />
+      <circle cx="32" cy="43" r="3.5" fill={CORAL} {...thin} />
+      <path d={sparkle(10, 44, 5)} fill={CREAM} {...thin} />
+    </>,
+  ),
+  burger: drawn(
+    LAVENDER,
+    <>
+      <path d="M12 48h40v1q0 8-8 8H20q-8 0-8-8Z" fill={YELLOW} {...line} />
+      <rect x="9" y="40" width="46" height="8" rx="4" fill={INK} {...thin} />
+      <rect x="10" y="28" width="44" height="7" rx="3.5" fill={CORAL} {...line} />
+      <path d="M9 35h46l-6 6-6-4-5 5-6-5-6 5-6-5-6 4Z" fill={CREAM} {...line} />
+      <path d="M12 29q0-19 20-19t20 19Z" fill={YELLOW} {...line} />
+      <path d="M23 20l2-1M32 16h2M41 21l-2-1M31 24h2" fill="none" {...thin} />
+    </>,
+  ),
+  noodles: drawn(
+    YELLOW,
+    <>
+      <path d="M36 27 55 8M42 28 60 14" fill="none" {...line} />
+      <path d="M13 33q1-11 19-11t19 11Z" fill={CREAM} {...line} />
+      <path d="M20 32q0-6 6-7M28 32q0-6 6-8M37 32q0-4 5-6" fill="none" {...thin} />
+      <path d="M9 33h46q-2 21-23 21T9 33Z" fill={CORAL} {...line} />
+      <path d="M24 54v4h16v-4" fill={LAVENDER} {...line} />
+      <path d="M14 40q3 0 5 3 3-3 6 0 3-3 6 0 3-3 6 0 3-3 6 0 2-3 6-3" fill="none" {...thin} />
+      <path d="M17 17q-4-4 0-8M26 15q-4-4 0-8" fill="none" {...thin} />
+    </>,
+  ),
+  pot: drawn(
+    CORAL,
+    <>
+      <path d="M14 36H7v7h7M50 36h7v7h-7" fill={CREAM} {...line} />
+      <path d="M13 31h38v15q0 9-9 9H22q-9 0-9-9Z" fill={LAVENDER} {...line} />
+      <path d="M10 31q1-11 22-11t22 11Z" fill={YELLOW} {...line} />
+      <circle cx="32" cy="17" r="3.5" fill={CREAM} {...line} />
+      <path d="M21 40v6q0 2 2 2" fill="none" {...thin} />
+      <path d="M18 14q-4-4 0-8M46 14q-4-4 0-8" fill="none" {...thin} />
+    </>,
+  ),
+  icecream: drawn(
+    LAVENDER,
+    <>
+      <path d="M19 32 32 59l13-27Z" fill={YELLOW} {...line} />
+      <path d="M26 34l10 16M38 34 28 50" fill="none" {...thin} />
+      <circle cx="32" cy="17" r="9.5" fill={CORAL} {...line} />
+      <circle cx="23" cy="28" r="9" fill={CREAM} {...line} />
+      <circle cx="41" cy="28" r="9" fill={YELLOW} {...line} />
+      <path d="M20 26v1M25 31v1M38 30v1M43 25v1M30 14v1M35 17v1" fill="none" {...thin} />
+      <path d={sparkle(53, 12, 5)} fill={YELLOW} {...thin} />
+    </>,
+  ),
   star: drawn(
     INK,
     <>

@@ -1,13 +1,13 @@
 import { z } from 'zod'
 import { currentUniverse } from '@/modules/catalog/choice'
-import { GENRES } from '@/modules/catalog/tags'
+import { TAGS } from '@/modules/catalog/tags'
 import { getDeck } from '@/modules/discovery/deck'
 import { orbitRoute } from '@/modules/orbits/orbit-route'
 import { HttpError, json } from '@/platform/http'
 
 const filterSchema = z.object({
   season: z.coerce.number().int().min(1).max(100).optional(),
-  tag: z.enum(GENRES).optional(),
+  tag: z.enum(TAGS).optional(),
 })
 
 export const GET = orbitRoute(async (access, request) => {

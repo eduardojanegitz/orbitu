@@ -24,7 +24,7 @@ export type PlanInput = z.input<typeof planSchema>
 export const cancelSchema = z.object({ itemId: z.uuid(), revision: z.uuid() })
 export const experienceSchema = z.object({ itemId: z.uuid(), completed: z.boolean() })
 
-/** O que entra no sorteio: matches sem data, ou os já realizados, para rever. */
+/** O que entra no sorteio: matches sem data, ou os já realizados, para repetir. */
 export const drawFilter = {
   season: z.int().min(0).max(100).optional(),
   again: z.boolean().default(false),

@@ -36,10 +36,14 @@ const FORMS = {
   MOVIE_COLLECTION: 'movie',
   MOVIE_PICKS: 'movie',
   SERIES_PICKS: 'series',
+  TRIPS: 'place',
+  FOODS: 'food',
   LIST: 'own',
 } as const satisfies Record<UniverseKind, string>
 export type ItemForm = (typeof FORMS)[UniverseKind]
 export const formOf = (kind: UniverseKind): ItemForm => FORMS[kind]
+/** Lugar e comida não têm fim para contar: nunca ficam escondidos. */
+export const canSpoil = (form: ItemForm) => form !== 'place' && form !== 'food'
 /** O item com o tipo do universo, para `formOf`. */
 export const withKind = { include: { universe: { select: { kind: true } } } } as const
 

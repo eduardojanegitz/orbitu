@@ -19,6 +19,8 @@ const COVER_OF: Record<UniverseKind, CoverName> = {
   SERIES_PICKS: 'tv',
   MOVIE_COLLECTION: 'popcorn',
   MOVIE_PICKS: 'popcorn',
+  TRIPS: 'suitcase',
+  FOODS: 'plate',
   LIST: 'star',
 }
 
@@ -29,7 +31,7 @@ const COVER_OF: Record<UniverseKind, CoverName> = {
 export async function listPublished(): Promise<UniverseChoice[]> {
   const rows = await getDb().universe.findMany({
     where: {
-      source: 'TMDB',
+      source: { not: 'ORBIT' },
       publishedAt: { not: null },
       syncedAt: { not: null },
       items: { some: {} },

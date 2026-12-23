@@ -847,16 +847,16 @@
     "allSeasons": "Todas",
     "waiting": "Os votos já valem. Os matches começam quando o convite for aceito.",
     "seeInvite": "Ver convite",
-    "tag": "{kind, select, own {Da órbita} movie {Filme} series {Série} other {Temporada {season}, episódio {episode}}}",
-    "noOverview": "{kind, select, own {Sem detalhes.} movie {Este filme não tem sinopse.} series {Esta série não tem sinopse.} other {Este episódio não tem sinopse.}}",
+    "tag": "{kind, select, own {Da órbita} movie {Filme} series {Série} place {Viagem} food {Comida} other {Temporada {season}, episódio {episode}}}",
+    "noOverview": "{kind, select, own {Sem detalhes.} movie {Este filme não tem sinopse.} series {Esta série não tem sinopse.} place {Sem detalhes.} food {Sem detalhes.} other {Este episódio não tem sinopse.}}",
     "original": "Texto original em {language}, ainda sem tradução.",
     "noImage": "Imagem indisponível",
     "progress": "{voted} de {total} votados",
     "private": "Só você vê seus votos e seu progresso no app.",
     "match": {
-      "body": "{kind, select, own {Você e {name} curtiram este item.} movie {Você e {name} querem ver este filme.} series {Você e {name} querem ver esta série.} other {Você e {name} querem ver este episódio.}}",
+      "body": "{kind, select, own {Você e {name} curtiram este item.} movie {Você e {name} querem ver este filme.} series {Você e {name} querem ver esta série.} place {Você e {name} querem conhecer este lugar.} food {Você e {name} toparam esta comida.} other {Você e {name} querem ver este episódio.}}",
       "action": "Continuar",
-      "plan": "Marcar quando ver"
+      "plan": "Combinar quando"
     },
     "kept": "\"{title}\" já é um match, então seu voto anterior foi mantido.",
     "returned": "\"{title}\" voltou para o baralho.",
@@ -872,8 +872,8 @@
       "maybe": "Rever os Talvez",
       "ours": "Ver nossos matches",
       "tag": "{tag}: tudo votado",
-      "tagBody": "Escolha outro gênero ou veja todos.",
-      "allTags": "Ver todos os gêneros"
+      "tagBody": "Escolha outro filtro ou veja tudo.",
+      "allTags": "Ver tudo"
     },
     "back": "Voltar para Descobrir",
     "discover": "Abrir o baralho",
@@ -939,9 +939,9 @@
     "everySeason": "Todas as temporadas",
     "seasonNumber": "Temporada {season}",
     "ownUniverses": "Universos da órbita",
-    "genre": "Gênero",
+    "genre": "{group, select, place {Destino} way {Jeito} other {Gênero}}",
     "allGenres": "Todos",
-    "everyGenre": "Todos os gêneros",
+    "everyGenre": "{group, select, place {Todos os destinos} way {Todas as comidas} other {Todos os gêneros}}",
     "allUniverses": "Todos os universos",
     "tags": {
       "action": "Ação",
@@ -964,7 +964,12 @@
       "soap": "Novela",
       "thriller": "Suspense",
       "war": "Guerra",
-      "western": "Faroeste"
+      "western": "Faroeste",
+      "brazil": "Brasil",
+      "world": "Mundo",
+      "order": "Pedir",
+      "out": "Sair",
+      "cook": "Cozinhar juntos"
     }
   },
   "explore": {
@@ -975,12 +980,12 @@
     "opening": "Abrindo",
     "own": "Não achou o que queria?",
     "create": "Montem um universo de vocês",
-    "count": "{kind, select, episode {{total, plural, one {# episódio} other {# episódios}}} movie {{total, plural, one {# filme} other {# filmes}}} series {{total, plural, one {# série} other {# séries}}} other {{total, plural, one {# item} other {# itens}}}}"
+    "count": "{kind, select, episode {{total, plural, one {# episódio} other {# episódios}}} movie {{total, plural, one {# filme} other {# filmes}}} series {{total, plural, one {# série} other {# séries}}} place {{total, plural, one {# destino} other {# destinos}}} food {{total, plural, one {# comida} other {# comidas}}} other {{total, plural, one {# item} other {# itens}}}}"
   },
   "planning": {
     "page": "Detalhes do match",
     "back": "Voltar para Nossos matches",
-    "title": "Quando vocês vão ver?",
+    "title": "Quando vai ser?",
     "titleOver": "O plano de vocês",
     "states": {
       "PENDING": "Sem data",
@@ -990,12 +995,12 @@
     },
     "none": "Escolham um dia e um horário.",
     "shared": "{name} vê o plano na conversa e também pode mudar.",
-    "past": "O horário marcado já passou. Vocês viram?",
-    "open": "Marcar quando ver",
+    "past": "O horário marcado já passou. Deu certo?",
+    "open": "Combinar quando",
     "change": "Mudar plano",
     "complete": "Marcar como realizado",
     "undo": "Desfazer realizado",
-    "completed": "Vocês já viram.",
+    "completed": "Vocês já realizaram.",
     "form": {
       "date": "Data",
       "dateError": "Escolha uma data.",
@@ -1086,7 +1091,7 @@
     "report": "Denunciar",
     "close": "Fechar",
     "paused": "A atualização automática parou. Suas mensagens continuam sendo salvas.",
-    "suggestion": "A roleta escolheu \"{title}\". Topa ver?",
+    "suggestion": "A roleta escolheu \"{title}\". Topa?",
     "removedItem": "Item apagado"
   },
   "notifications": {
@@ -1116,18 +1121,18 @@
     "about": "Ninguém decide? A roleta decide. Só você vê o resultado.",
     "from": "Sortear entre",
     "fresh": "Ainda sem data",
-    "seen": "Já realizados, para rever",
+    "seen": "Já realizados, para repetir",
     "among": "{count, plural, one {Só um match entra aqui. Nem precisa de sorteio.} other {# matches, todos com a mesma chance.}}",
     "spin": "Girar",
     "again": "Girar de novo",
     "reveal": "Ver qual é",
     "skip": "Pular animação",
     "restarted": "Todos já saíram uma vez, então a volta recomeçou.",
-    "plan": "Marcar quando ver",
+    "plan": "Combinar quando",
     "details": "Ver detalhes",
     "suggest": "Sugerir na conversa",
     "slice": {
-      "season": "{kind, select, own {Item} movie {Filme} series {Série} other {T{season}}}",
+      "season": "{kind, select, own {Item} movie {Filme} series {Série} place {Viagem} food {Comida} other {T{season}}}",
       "episode": "{episode, plural, =0 {} other {E{episode}}}"
     },
     "allPlanned": "Todos os matches já têm data. Para sortear, vocês precisam de mais um.",
@@ -1281,7 +1286,7 @@
       },
       "catalogo": {
         "title": "Catálogo",
-        "body": "Universos do TMDB, sincronização, publicação e categorias."
+        "body": "Universos do TMDB e nossos, sincronização, publicação e categorias."
       },
       "metricas": {
         "title": "Métricas",
@@ -1480,7 +1485,9 @@
         "MOVIE_COLLECTION": "Coleção de filmes",
         "LIST": "Universo de órbita",
         "MOVIE_PICKS": "Lista de filmes",
-        "SERIES_PICKS": "Lista de séries"
+        "SERIES_PICKS": "Lista de séries",
+        "TRIPS": "Lista de viagens",
+        "FOODS": "Lista de comidas"
       },
       "published": "Publicado",
       "hidden": "Oculto",
@@ -1537,10 +1544,12 @@
       "saveCategory": "Salvar categoria",
       "categorySaved": "Categoria salva.",
       "picksTitle": "Listas prontas",
-      "picksBody": "Os títulos mais conhecidos no TMDB, com uma parte brasileira, para votar em filmes ou séries inteiras.",
+      "picksBody": "Filmes e séries: os títulos mais conhecidos no TMDB, com uma parte brasileira. Viagens e comidas: escritas por nós.",
       "addPicks": {
         "MOVIE_PICKS": "Adicionar Filmes",
-        "SERIES_PICKS": "Adicionar Séries para começar"
+        "SERIES_PICKS": "Adicionar Séries para começar",
+        "TRIPS": "Adicionar Viagens",
+        "FOODS": "Adicionar Comidas"
       },
       "picksAdded": "Lista adicionada. Confira a sincronização, escolha a categoria e publique."
     },
