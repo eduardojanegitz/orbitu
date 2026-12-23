@@ -100,7 +100,7 @@
     "start": "Criar minha órbita",
     "signIn": "Entrar",
     "account": "Ver minhas órbitas",
-    "status": "Em construção: já dá para formar órbitas e votar em Friends.",
+    "status": "Em construção: já dá para formar órbitas e votar em Friends, filmes e séries.",
     "meeting": "Símbolo do Orbitu: dois mundos que se encontram",
     "you": {
       "title": "Você vota do seu lado",
@@ -133,9 +133,10 @@
       "body": "Cada universo é um baralho de coisas para vocês votarem.",
       "friends": "Friends",
       "movies": "Filmes",
+      "series": "Séries",
       "trips": "Viagens",
       "soon": "Em breve",
-      "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios.",
+      "notice": "O Orbitu não tem vínculo com a série Friends nem com quem detém os direitos dela, e não exibe episódios nem filmes.",
       "ready": "Disponível"
     },
     "end": "O universo é de vocês",

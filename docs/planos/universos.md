@@ -4,7 +4,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 
 | Entrega | Conteúdo | Estado |
 |---|---|---|
-| 1 | Tela de escolha, Filmes e Séries para começar | Pronta, espera aprovação |
+| 1 | Tela de escolha, Filmes e Séries para começar | No ar desde 23/12/2026 |
 | 2 | Desenhos novos, Viagens e Comidas | A fazer |
 | 3 | Programas e Jogos | A fazer |
 
@@ -14,7 +14,7 @@ Aprovado em 23/12/2026 ([ADR 0049](../adr/0049-universos-prontos.md)). Não faz 
 2. Enviar o código à `main`, com um "sim" próprio.
 3. No painel, em Catálogo, tocar em "Adicionar Filmes" e em "Adicionar Séries para começar". Cada um leva até um minuto.
 4. Em cada universo, escolher a categoria e publicar. Até lá, ninguém vê diferença.
-5. Trocar "Em breve" por "Disponível" em Filmes, na página inicial.
+5. Página inicial com Filmes e Séries como "Disponível". Pronto em 23/12/2026, espera publicação.
 
 ## Para a entrega 2
 
