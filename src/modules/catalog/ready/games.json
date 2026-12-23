@@ -1,0 +1,282 @@
+[
+  {
+    "id": "xadrez",
+    "title": "Xadrez",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Silêncio, estratégia e um peão esquecido."
+  },
+  {
+    "id": "damas",
+    "title": "Damas",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Simples até alguém fazer uma dama."
+  },
+  {
+    "id": "domino",
+    "title": "Dominó",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Bater a peça na mesa faz parte da regra."
+  },
+  {
+    "id": "gamao",
+    "title": "Gamão",
+    "cover": "dice",
+    "tags": ["table"],
+    "phrase": "Sorte nos dados, culpa na estratégia."
+  },
+  {
+    "id": "batalha-naval",
+    "title": "Batalha naval",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Água, água, água e, enfim, um navio."
+  },
+  {
+    "id": "lig-quatro",
+    "title": "Lig quatro",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Uma ficha distraída e acabou."
+  },
+  {
+    "id": "truco",
+    "title": "Truco",
+    "cover": "cards",
+    "tags": ["table"],
+    "phrase": "Blefar olhando nos olhos."
+  },
+  {
+    "id": "buraco",
+    "title": "Buraco",
+    "cover": "cards",
+    "tags": ["table"],
+    "phrase": "Uma partida rápida que atravessa a noite."
+  },
+  {
+    "id": "uno",
+    "title": "Uno",
+    "cover": "cards",
+    "tags": ["table"],
+    "phrase": "Amizades já balançaram por um mais quatro."
+  },
+  {
+    "id": "paciencia-a-dois",
+    "title": "Paciência a dois",
+    "cover": "cards",
+    "tags": ["table"],
+    "phrase": "Cada um com seu baralho, e quem acabar antes ganha."
+  },
+  {
+    "id": "general",
+    "title": "General",
+    "cover": "dice",
+    "tags": ["table"],
+    "phrase": "Cinco dados e a esperança de tirar todos iguais."
+  },
+  {
+    "id": "stop",
+    "title": "Stop",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Papel, caneta e discussão sobre o que é uma cor."
+  },
+  {
+    "id": "quebra-cabeca",
+    "title": "Quebra-cabeça",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Comecem pelas bordas. O céu fica para o fim."
+  },
+  {
+    "id": "jenga",
+    "title": "Jenga",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "A torre cai sempre na vez de quem estava rindo."
+  },
+  {
+    "id": "banco-imobiliario",
+    "title": "Banco Imobiliário",
+    "cover": "dice",
+    "tags": ["table"],
+    "phrase": "Ninguém é bonzinho quando tem hotel."
+  },
+  {
+    "id": "perfil",
+    "title": "Perfil",
+    "cover": "cards",
+    "tags": ["table"],
+    "phrase": "Pista após pista e a resposta na ponta da língua."
+  },
+  {
+    "id": "cara-a-cara",
+    "title": "Cara a Cara",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Tem óculos? Tem chapéu? Tem certeza?"
+  },
+  {
+    "id": "palavras-cruzadas-de-tabuleiro",
+    "title": "Palavras cruzadas de tabuleiro",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Vale consultar o dicionário para brigar melhor."
+  },
+  {
+    "id": "rummikub",
+    "title": "Rummikub",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Números, sequências e aquela jogada que muda tudo."
+  },
+  {
+    "id": "azul",
+    "title": "Azul",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Azulejos bonitos e uma competição nada decorativa."
+  },
+  {
+    "id": "ticket-to-ride",
+    "title": "Ticket to Ride",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Trens, mapas e a rota que o outro acabou de fechar."
+  },
+  {
+    "id": "carcassonne",
+    "title": "Carcassonne",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "O mapa nasce peça por peça, junto com a rivalidade."
+  },
+  {
+    "id": "patchwork",
+    "title": "Patchwork",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Uma colcha de retalhos feita para dois."
+  },
+  {
+    "id": "codenames-dueto",
+    "title": "Codenames Dueto",
+    "cover": "cards",
+    "tags": ["table"],
+    "phrase": "Uma palavra de dica, e o outro que lute."
+  },
+  {
+    "id": "hive",
+    "title": "Hive",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Insetos, encaixes e uma abelha para cercar."
+  },
+  {
+    "id": "pandemic",
+    "title": "Pandemic",
+    "cover": "board",
+    "tags": ["table"],
+    "phrase": "Os dois do mesmo lado, tentando salvar o mundo."
+  },
+  {
+    "id": "mario-kart",
+    "title": "Mario Kart",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "O casco azul não escolhe vítima. Escolhe, sim."
+  },
+  {
+    "id": "overcooked",
+    "title": "Overcooked",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Uma cozinha em chamas e muitos gritos de carinho."
+  },
+  {
+    "id": "it-takes-two",
+    "title": "It Takes Two",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Feito para dois: sozinho, nem começa."
+  },
+  {
+    "id": "unravel-two",
+    "title": "Unravel Two",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Dois bonecos de lã ligados pelo mesmo fio."
+  },
+  {
+    "id": "portal-2",
+    "title": "Portal 2",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Dois robôs, portais e enigmas para pensar juntos."
+  },
+  {
+    "id": "keep-talking-and-nobody-explodes",
+    "title": "Keep Talking and Nobody Explodes",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Um vê a bomba, o outro lê o manual."
+  },
+  {
+    "id": "stardew-valley",
+    "title": "Stardew Valley",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Uma fazenda a dois e a promessa de só mais um dia."
+  },
+  {
+    "id": "minecraft",
+    "title": "Minecraft",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Um constrói a casa, o outro cava sem rumo."
+  },
+  {
+    "id": "cuphead",
+    "title": "Cuphead",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Lindo, difícil e lindo de novo."
+  },
+  {
+    "id": "moving-out",
+    "title": "Moving Out",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Uma mudança em que quebrar a janela é atalho."
+  },
+  {
+    "id": "just-dance",
+    "title": "Just Dance",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Suar rindo ainda conta como exercício."
+  },
+  {
+    "id": "tetris",
+    "title": "Tetris",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "A peça comprida vem quando já não precisa."
+  },
+  {
+    "id": "street-fighter",
+    "title": "Street Fighter",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Apertar todos os botões também é uma técnica."
+  },
+  {
+    "id": "futebol-no-videogame",
+    "title": "Futebol no videogame",
+    "cover": "gamepad",
+    "tags": ["screen"],
+    "phrase": "Quem perde culpa o controle."
+  }
+]

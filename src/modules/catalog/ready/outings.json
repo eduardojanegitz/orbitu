@@ -1,0 +1,422 @@
+[
+  {
+    "id": "maratona-de-serie",
+    "title": "Maratona de série",
+    "cover": "sofa",
+    "tags": ["home"],
+    "phrase": "Combinem o número de episódios. Ninguém vai cumprir."
+  },
+  {
+    "id": "noite-de-filme-com-o-celular-longe",
+    "title": "Noite de filme com o celular longe",
+    "cover": "popcorn",
+    "tags": ["home"],
+    "phrase": "O desafio não é escolher o filme."
+  },
+  {
+    "id": "cabana-de-lencol-na-sala",
+    "title": "Cabana de lençol na sala",
+    "cover": "sofa",
+    "tags": ["home", "free"],
+    "phrase": "Cadeira, lençol e lanterna. Idade não é documento."
+  },
+  {
+    "id": "cozinhar-uma-receita-nova",
+    "title": "Cozinhar uma receita nova",
+    "cover": "plate",
+    "tags": ["home"],
+    "phrase": "Um lê, o outro faz de conta que entendeu."
+  },
+  {
+    "id": "degustacao-as-cegas",
+    "title": "Degustação às cegas",
+    "cover": "plate",
+    "tags": ["home"],
+    "phrase": "Olhos fechados e palpites cheios de confiança."
+  },
+  {
+    "id": "karaoke-em-casa",
+    "title": "Karaokê em casa",
+    "cover": "headphones",
+    "tags": ["home", "free"],
+    "phrase": "Os vizinhos também participam, sem querer."
+  },
+  {
+    "id": "trocar-playlists",
+    "title": "Trocar playlists",
+    "cover": "headphones",
+    "tags": ["home", "free"],
+    "phrase": "Cada um monta uma para o outro ouvir até o fim."
+  },
+  {
+    "id": "ouvir-um-disco-inteiro",
+    "title": "Ouvir um disco inteiro",
+    "cover": "headphones",
+    "tags": ["home", "free"],
+    "phrase": "Sem pular faixa e sem mexer no celular."
+  },
+  {
+    "id": "noite-de-desenho",
+    "title": "Noite de desenho",
+    "cover": "star",
+    "tags": ["home", "free"],
+    "phrase": "Um desenha o outro. Rir faz parte."
+  },
+  {
+    "id": "pintar-um-quadro-juntos",
+    "title": "Pintar um quadro juntos",
+    "cover": "star",
+    "tags": ["home"],
+    "phrase": "Metade da tela para cada um."
+  },
+  {
+    "id": "aprender-uma-danca",
+    "title": "Aprender uma dança",
+    "cover": "headphones",
+    "tags": ["home", "free"],
+    "phrase": "Afastem o sofá e escolham uma música."
+  },
+  {
+    "id": "ler-o-mesmo-livro",
+    "title": "Ler o mesmo livro",
+    "cover": "book",
+    "tags": ["home"],
+    "phrase": "Um capítulo por vez, sem adiantar."
+  },
+  {
+    "id": "ler-em-voz-alta",
+    "title": "Ler em voz alta",
+    "cover": "book",
+    "tags": ["home", "free"],
+    "phrase": "Um conto curto, com vozes e tudo."
+  },
+  {
+    "id": "rever-fotos-antigas",
+    "title": "Rever fotos antigas",
+    "cover": "star",
+    "tags": ["home", "free"],
+    "phrase": "Prepare-se para os cortes de cabelo."
+  },
+  {
+    "id": "arrumar-um-canto-da-casa",
+    "title": "Arrumar um canto da casa",
+    "cover": "sofa",
+    "tags": ["home", "free"],
+    "phrase": "Com música alta passa mais rápido."
+  },
+  {
+    "id": "montar-um-movel",
+    "title": "Montar um móvel",
+    "cover": "sofa",
+    "tags": ["home"],
+    "phrase": "Teste de paciência com parafuso sobrando."
+  },
+  {
+    "id": "cuidar-de-plantas",
+    "title": "Cuidar de plantas",
+    "cover": "star",
+    "tags": ["home"],
+    "phrase": "Mudar de vaso, podar e torcer."
+  },
+  {
+    "id": "noite-de-spa-em-casa",
+    "title": "Noite de spa em casa",
+    "cover": "sofa",
+    "tags": ["home"],
+    "phrase": "Máscara no rosto e nenhum compromisso."
+  },
+  {
+    "id": "planejar-uma-viagem",
+    "title": "Planejar uma viagem",
+    "cover": "suitcase",
+    "tags": ["home", "free"],
+    "phrase": "Mesmo sem data, já é metade da graça."
+  },
+  {
+    "id": "capsula-do-tempo",
+    "title": "Cápsula do tempo",
+    "cover": "suitcase",
+    "tags": ["home", "free"],
+    "phrase": "Guardem bilhetes para abrir daqui a alguns anos."
+  },
+  {
+    "id": "noite-sem-telas",
+    "title": "Noite sem telas",
+    "cover": "star",
+    "tags": ["home", "free"],
+    "phrase": "Conversa, vela e nada para carregar."
+  },
+  {
+    "id": "fazer-pao",
+    "title": "Fazer pão",
+    "cover": "plate",
+    "tags": ["home"],
+    "phrase": "A massa descansa, e vocês também."
+  },
+  {
+    "id": "aula-on-line-de-algo-inutil",
+    "title": "Aula on-line de algo inútil",
+    "cover": "book",
+    "tags": ["home", "free"],
+    "phrase": "Mágica, ioiô ou assobio com os dedos."
+  },
+  {
+    "id": "escrever-uma-historia-a-dois",
+    "title": "Escrever uma história a dois",
+    "cover": "book",
+    "tags": ["home", "free"],
+    "phrase": "Uma frase de cada vez, sem combinar o final."
+  },
+  {
+    "id": "piquenique-no-parque",
+    "title": "Piquenique no parque",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "Toalha, lanche de casa e sombra disputada."
+  },
+  {
+    "id": "ver-o-por-do-sol",
+    "title": "Ver o pôr do sol",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "Escolham um lugar alto e cheguem antes."
+  },
+  {
+    "id": "ver-o-sol-nascer",
+    "title": "Ver o sol nascer",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "O difícil é sair da cama."
+  },
+  {
+    "id": "passeio-de-bicicleta",
+    "title": "Passeio de bicicleta",
+    "cover": "picnic",
+    "tags": ["outside"],
+    "phrase": "Quem cansar primeiro escolhe onde parar."
+  },
+  {
+    "id": "caminhada-num-bairro-novo",
+    "title": "Caminhada num bairro novo",
+    "cover": "map",
+    "tags": ["outside", "free"],
+    "phrase": "Sem destino e sem mapa por uma hora."
+  },
+  {
+    "id": "trilha-leve",
+    "title": "Trilha leve",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "Água, tênis e disposição para subir."
+  },
+  {
+    "id": "banho-de-cachoeira",
+    "title": "Banho de cachoeira",
+    "cover": "waterfall",
+    "tags": ["outside"],
+    "phrase": "Gelado, mas ninguém se arrepende."
+  },
+  {
+    "id": "dia-de-praia",
+    "title": "Dia de praia",
+    "cover": "beach",
+    "tags": ["outside", "free"],
+    "phrase": "Protetor, sombra e nada na agenda."
+  },
+  {
+    "id": "observar-estrelas",
+    "title": "Observar estrelas",
+    "cover": "star",
+    "tags": ["outside", "free"],
+    "phrase": "Longe da cidade o céu aparece de verdade."
+  },
+  {
+    "id": "passear-com-um-cachorro",
+    "title": "Passear com um cachorro",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "Se não tiver um, peçam emprestado a alguém."
+  },
+  {
+    "id": "empinar-pipa",
+    "title": "Empinar pipa",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "Longe dos fios e com vento bom."
+  },
+  {
+    "id": "patins-ou-skate",
+    "title": "Patins ou skate",
+    "cover": "picnic",
+    "tags": ["outside"],
+    "phrase": "Joelheira não é vergonha."
+  },
+  {
+    "id": "feira-de-rua",
+    "title": "Feira de rua",
+    "cover": "picnic",
+    "tags": ["outside", "free"],
+    "phrase": "Andar, olhar tudo e provar o que oferecerem."
+  },
+  {
+    "id": "turista-na-propria-cidade",
+    "title": "Turista na própria cidade",
+    "cover": "city",
+    "tags": ["outside"],
+    "phrase": "Aquele lugar que só quem é de fora visita."
+  },
+  {
+    "id": "igreja-mirante-ou-centro-historico",
+    "title": "Igreja, mirante ou centro histórico",
+    "cover": "historic",
+    "tags": ["outside", "free"],
+    "phrase": "Andar olhando para cima."
+  },
+  {
+    "id": "horto-ou-jardim-botanico",
+    "title": "Horto ou jardim botânico",
+    "cover": "picnic",
+    "tags": ["outside"],
+    "phrase": "Plantas com nomes que ninguém vai decorar."
+  },
+  {
+    "id": "caca-a-grafites",
+    "title": "Caça a grafites",
+    "cover": "city",
+    "tags": ["outside", "free"],
+    "phrase": "Um roteiro de arte pelos muros da cidade."
+  },
+  {
+    "id": "tirar-fotos-com-um-tema",
+    "title": "Tirar fotos com um tema",
+    "cover": "star",
+    "tags": ["outside", "free"],
+    "phrase": "Só portas, só sombras ou só coisas azuis."
+  },
+  {
+    "id": "museu",
+    "title": "Museu",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Escolham a obra que levariam para casa."
+  },
+  {
+    "id": "exposicao-de-arte",
+    "title": "Exposição de arte",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Cada um explica um quadro como se entendesse."
+  },
+  {
+    "id": "show-ao-vivo",
+    "title": "Show ao vivo",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Cantar junto é obrigatório. Afinar, não."
+  },
+  {
+    "id": "show-em-praca-publica",
+    "title": "Show em praça pública",
+    "cover": "ticket",
+    "tags": ["outside", "free"],
+    "phrase": "Cheguem cedo e levem uma canga."
+  },
+  {
+    "id": "teatro",
+    "title": "Teatro",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Celular no silencioso e conversa na saída."
+  },
+  {
+    "id": "comedia-stand-up",
+    "title": "Comédia stand-up",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Sentar na primeira fila é por conta e risco."
+  },
+  {
+    "id": "cinema",
+    "title": "Cinema",
+    "cover": "popcorn",
+    "tags": ["outside"],
+    "phrase": "Quem escolhe o filme não escolhe a pipoca."
+  },
+  {
+    "id": "cinema-ao-ar-livre",
+    "title": "Cinema ao ar livre",
+    "cover": "popcorn",
+    "tags": ["outside"],
+    "phrase": "Levem casaco, mesmo no calor."
+  },
+  {
+    "id": "jogo-no-estadio",
+    "title": "Jogo no estádio",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Vale até para quem não entende de impedimento."
+  },
+  {
+    "id": "festa-junina",
+    "title": "Festa junina",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Quadrilha, milho e correio elegante."
+  },
+  {
+    "id": "parque-de-diversoes",
+    "title": "Parque de diversões",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "A montanha-russa vem antes do lanche."
+  },
+  {
+    "id": "circo",
+    "title": "Circo",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Quem ri do palhaço primeiro perde."
+  },
+  {
+    "id": "planetario",
+    "title": "Planetário",
+    "cover": "star",
+    "tags": ["outside"],
+    "phrase": "Cadeira reclinada e o universo no teto."
+  },
+  {
+    "id": "aquario-ou-zoologico",
+    "title": "Aquário ou zoológico",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Cada um escolhe o bicho que é a cara do outro."
+  },
+  {
+    "id": "boliche",
+    "title": "Boliche",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "Bola na canaleta também é estilo."
+  },
+  {
+    "id": "karaoke-com-sala",
+    "title": "Karaokê com sala",
+    "cover": "headphones",
+    "tags": ["outside"],
+    "phrase": "O microfone vicia. Combinem um rodízio."
+  },
+  {
+    "id": "oficina-de-ceramica",
+    "title": "Oficina de cerâmica",
+    "cover": "ticket",
+    "tags": ["outside"],
+    "phrase": "O vaso sai torto e vira o preferido."
+  },
+  {
+    "id": "sebo-ou-livraria",
+    "title": "Sebo ou livraria",
+    "cover": "book",
+    "tags": ["outside"],
+    "phrase": "Cada um escolhe um livro para o outro."
+  }
+]
