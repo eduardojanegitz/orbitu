@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitu, estudo da tela da órbita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+:root{--font-bricolage:'Bricolage Grotesque';--font-dm-sans:'DM Sans';--ink:#282139;--cream:#f8efdc}
+*{box-sizing:border-box;margin:0}
+body{background:var(--color-bg);color:var(--color-text);font:400 1.0625rem/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+.in{width:min(1240px,100% - 40px);margin:auto}
+header{padding:40px 0 24px}header h1{font-size:clamp(2rem,4.5vw,3.4rem)}header p{max-width:66ch;margin-top:12px}
+.bar{position:sticky;top:0;z-index:9;background:var(--color-bg);border-block:3px solid var(--color-line);padding:10px 0}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+.set{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.set b{margin-right:4px}
+.pill{font-weight:500;min-height:44px;padding:4px 14px;border:3px solid var(--color-line);border-radius:999px;background:var(--color-surface)}
+.pill[aria-pressed=true]{background:var(--color-highlight);color:var(--ink);font-weight:700}
+:focus-visible{outline:4px solid var(--color-line);outline-offset:3px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:48px 40px;padding:40px 0 64px;align-items:start}
+.options>section>h2,.wide>h2{font-size:1.65rem}
+.options>section>p{margin:8px 0 18px;min-height:5lh}
+.phone{border:3px solid var(--color-line);border-radius:30px;max-width:390px;overflow:hidden}
+.screen{padding:16px 20px 28px;display:grid;gap:24px;min-height:640px;align-content:start}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--color-line);padding:14px 20px}
+.navbar{margin:0 12px 12px;display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--color-line);border-radius:22px;background:var(--color-surface);font-size:.8rem;font-weight:700;padding:6px}
+.navbar span{display:grid;justify-items:center;gap:2px;padding:4px 0}
+.navbar svg,.ico{width:24px;height:24px;flex:none}
+.bodies{display:flex}.bodies i{font:800 1rem/1 'Bricolage Grotesque';display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--color-line);background:var(--color-accent);color:var(--ink)}
+.bodies i+i{margin-left:-10px;background:var(--color-companion)}
+.big i{width:64px;height:64px;font-size:1.5rem}.big i+i{margin-left:-16px}
+.who{display:flex;gap:16px;align-items:center}.who h3{font-size:1.9rem}
+small{color:var(--color-text-muted);font-size:.875rem;line-height:1.35;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border:3px solid var(--color-line);border-radius:999px;font-weight:700;background:var(--color-surface);text-decoration:none}
+.main{background:var(--color-accent);color:var(--ink);box-shadow:3px 4px 0 var(--color-shade)}
+.full{width:100%}.stack{display:grid;gap:12px}.pair .btn{padding:8px 10px;white-space:nowrap}.scroll{overflow-x:auto}
+.cover{display:block;border:3px solid var(--color-line);border-radius:14px;overflow:hidden;flex:none;width:64px;aspect-ratio:1}.cover svg{display:block;width:100%;height:100%}
+.go{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:56px}
+.go>span:nth-child(2){flex:1;min-width:0}.go b{display:block}
+.chev{width:20px;height:20px;flex:none}
+.set-row{border-top:2px solid var(--color-under);padding-top:16px}
+.hero{border:3.5px solid var(--color-line);border-radius:26px;overflow:hidden;background:var(--color-surface);box-shadow:6px 7px 0 var(--color-shade)}
+.hero .art{height:150px;display:grid;place-items:center;border-bottom:3px solid var(--color-line)}.hero .art svg{height:140px}
+.hero .txt{padding:16px 18px 20px;display:grid;gap:12px}.hero h4{font-size:1.65rem}
+.meter{height:14px;border:3px solid var(--color-line);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--color-highlight)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border:3px solid var(--color-line);border-radius:20px;background:var(--color-surface);padding:14px;text-decoration:none;display:grid;gap:8px;align-content:start}
+.tile h4{font-size:1.2rem}.wide2{grid-column:1/-1}
+.tile .cover{width:56px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.uni{border:3px solid var(--color-line);border-radius:20px;background:var(--color-surface);overflow:hidden;text-decoration:none}
+.uni .cover{width:100%;aspect-ratio:1.7;border-width:0 0 3px;border-radius:0}.uni div{padding:8px 12px 12px}
+.uni.now{box-shadow:0 0 0 4px var(--color-highlight)}
+.uni.new{border-style:dashed;background:none;display:grid;place-items:center;text-align:center;font-weight:700;padding:12px;min-height:130px}
+.wide{border-top:3px solid var(--color-line);padding:40px 0 56px}.wide>p{margin:8px 0 20px;max-width:66ch}
+.desk{border:3px solid var(--color-line);border-radius:26px;padding:28px;display:grid;grid-template-columns:190px 1fr;gap:36px}
+.side{border:3px solid var(--color-line);border-radius:22px;background:var(--color-surface);padding:8px;align-self:start}.side span{display:flex;gap:14px;align-items:center;padding:12px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+@media(max-width:800px){.desk{grid-template-columns:1fr}.side{display:none}.cols{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;max-width:960px;min-width:620px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:2px solid var(--color-under);vertical-align:middle}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px;margin-bottom:36px}.ba>div{border:3px solid var(--color-line);border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start}
+.ba h3{grid-column:1/-1;font-size:1.25rem}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;text-decoration:none;justify-self:start;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="in"><h1>A tela da órbita</h1>
+<p>Hoje ela tem cinco links grifados iguais. Dois repetem o menu, dois levam a universos, um leva ao treino, e nenhum diz o que há do outro lado. Abaixo, três direções. Nas três, Encerrar, Bloquear e Denunciar vão para "Ajustes da órbita", a um toque. Nomes e números são inventados.</p></header>
+<div class="bar"><div class="in">
+<div class="set" id="state"><b>Órbita</b><button class="pill" data-v="on" aria-pressed="true">Em andamento</button><button class="pill" data-v="new">Começando agora</button></div>
+<div class="set" id="theme"><b>Tema</b><button class="pill" data-v="day">Day</button><button class="pill" data-v="night" aria-pressed="true">Night</button></div>
+</div></div>
+<main class="in options">
+<section><h2>A. Direta</h2><p>Só o que dá para fazer agora: abrir o baralho ou trocar de universo. É a mais limpa e a mais rápida de construir, mas a tela fica com pouca coisa para contar.</p><div class="phone" data-kind="a"></div></section>
+<section><h2>B. Painel</h2><p>Responde "onde paramos?": o universo em que você está, os matches e o próximo plano de vocês. Um botão forte e o resto em cartões que dizem o que mostram. É a que recomendo.</p><div class="phone" data-kind="b"></div></section>
+<section><h2>C. Estante</h2><p>Os universos viram a própria tela, e tocar em um já abre o baralho dele. É a mais visual, mas repete a tela "Todos os universos" e cresce a cada universo novo.</p><div class="phone" data-kind="c"></div></section>
+</main>
+<div class="in wide"><h2>B no computador</h2><p>O mesmo conteúdo em duas colunas, sem o vazio que há hoje à direita.</p><div class="desk" id="desk"></div></div>
+<div class="in wide"><h2>A regra para o site inteiro</h2><p>O grifado diz "isto é um link", mas não diz o que importa. Ele volta a ser usado só onde é útil: no meio de uma frase.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Regra dos links"><table><thead><tr><th>Para</th><th>Usa</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>A ação principal, uma por tela</td><td>Botão cheio</td><td><span class="btn main">Abrir o baralho</span></td></tr>
+<tr><td>Outra ação da mesma tela</td><td>Botão de contorno</td><td><span class="btn">Trocar de universo</span></td></tr>
+<tr><td>Ir para outro lugar</td><td>Linha ou cartão, com ícone, nome, o que há lá e uma seta</td><td id="ex-go"></td></tr>
+<tr><td>Voltar</td><td>Seta e nome, sem grifo, sempre no mesmo lugar</td><td id="ex-back"></td></tr>
+<tr><td>Link no meio de uma frase, e rodapé</td><td>Grifado</td><td>Leia a <a href="#">Política de privacidade</a>.</td></tr>
+<tr><td>O que já está no menu</td><td>Não se repete</td><td>Nossos, Chat</td></tr>
+</tbody></table></div></div>
+<div class="in wide"><h2>Como ficariam outras telas</h2><p>As duas telas com mais links grifados depois da órbita.</p><div id="others"></div></div>
+<script>
+const COVERS={"tv":"<svg style=\"background:var(--color-accent)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><path d=\"M22 8l10 11L43 6\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M18 52l-4 6M46 52l4 6\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"7\" y=\"19\" width=\"50\" height=\"34\" rx=\"7\" fill=\"var(--color-companion)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></rect><rect x=\"13\" y=\"25\" width=\"29\" height=\"22\" rx=\"5\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></rect><path d=\"M27 28Q28.28 34.72 35 36Q28.28 37.28 27 44Q25.72 37.28 19 36Q25.72 34.72 27 28Z\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"49.5\" cy=\"30\" r=\"2.5\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M47 38h5M47 43h5\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>","popcorn":"<svg style=\"background:var(--color-companion)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><circle cx=\"22\" cy=\"25\" r=\"6\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"42\" cy=\"25\" r=\"6\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"32\" cy=\"20\" r=\"7\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M17 28h30l-4 28H21Z\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M26 28l1 28M38 28l-1 28\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"4\"></path><path d=\"M17 28h30l-4 28H21Z\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M52 6Q52.8 10.2 57 11Q52.8 11.8 52 16Q51.2 11.8 47 11Q51.2 10.2 52 6Z\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>","suitcase":"<svg style=\"background:var(--color-companion)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><path d=\"M25 20v-6h14v6\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"10\" y=\"20\" width=\"44\" height=\"32\" rx=\"5\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></rect><path d=\"M20 20v32M44 20v32\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"32\" cy=\"36\" r=\"5\" fill=\"var(--color-accent)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M17 56h0M47 56h0\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>","plate":"<svg style=\"background:var(--color-highlight)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"34\" r=\"16\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"32\" cy=\"34\" r=\"9\" fill=\"var(--color-accent)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M6 12v12M10 12v12M14 12v12M6 24q4 5 8 0M10 28v26\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M56 10c-5 5-5 15 0 18v26\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>","ticket":"<svg style=\"background:var(--color-highlight)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><g transform=\"rotate(-12 32 33)\"><path d=\"M6 19h52v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0-10Z\" fill=\"var(--color-companion)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M43 22v22\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"1 5\"></path><path d=\"M25 23Q26.6 31.4 35 33Q26.6 34.6 25 43Q23.4 34.6 15 33Q23.4 31.4 25 23Z\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><path d=\"M11 6Q11.8 10.2 16 11Q11.8 11.8 11 16Q10.2 11.8 6 11Q10.2 10.2 11 6Z\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>","dice":"<svg style=\"background:var(--color-accent)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><g transform=\"rotate(14 44 24)\"><rect x=\"33\" y=\"11\" width=\"23\" height=\"23\" rx=\"5\" fill=\"var(--color-companion)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></rect><path d=\"M40 18h0M49 27h0\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g transform=\"rotate(-10 25 40)\"><rect x=\"9\" y=\"24\" width=\"31\" height=\"31\" rx=\"6\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></rect><path d=\"M17 32h0M32 32h0M24.5 39.5h0M17 47h0M32 47h0\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>","beach":"<svg style=\"background:var(--color-companion)\" aria-hidden=\"true\" viewBox=\"0 0 64 64\"><path d=\"M8 53q24-15 48 0Z\" fill=\"var(--color-vote-no)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><g transform=\"rotate(-14 30 28)\"><path d=\"M30 27v24\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M12 27a18 18 0 0 1 36 0Z\" fill=\"var(--color-highlight)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M24 27q0-11 6-18 6 7 6 18Z\" fill=\"var(--color-accent)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><circle cx=\"47\" cy=\"43\" r=\"5\" fill=\"var(--color-accent)\" stroke=\"var(--color-on-vivid)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M8 59q4-4 8 0t8 0 8 0 8 0 8 0 8 0\" fill=\"none\" stroke=\"var(--color-on-vivid)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"}
+const svg=(d,x='')=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${x}>${d}</svg>`
+const I={deck:svg('<path d="M8 2.5h13v14H8ZM3 8v13.5h12"/>'),star:svg('<path fill="currentColor" stroke="none" d="M12 1.5Q13.7 10.3 22.500 12Q13.700 13.700 12 22.500Q10.300 13.700 1.500 12Q10.300 10.300 12 1.500Z"/>'),chat:svg('<path d="M4 5h16v11h-9l-5 4v-4H4Z"/>'),you:svg('<circle cx="12" cy="7.5" r="4.500"/><path d="M3 21Q4 15 12 15T21 21"/>'),
+set:svg('<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/>'),plan:svg('<path d="M4 6h16v14H4ZM4 11h16M8 3v4M16 3v4"/>'),key:svg('<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>'),end:svg('<circle cx="12" cy="12" r="9" stroke-dasharray="4 5"/>'),
+maybe:svg('<path d="M7 8C7 2 17 2 17 8C17 13 12 12 12 15.500"/><path d="M12 21h0" stroke-width="4"/>'),heart:svg('<path d="M12 20C3 13 2 9 5 6C8 3 11 5 12 8C13 5 16 3 19 6C22 9 21 13 12 20Z"/>')}
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+const back=t=>`<a class="back" href="#"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${t}</a>`
+const cover=n=>`<span class="cover">${COVERS[n]}</span>`
+const go=(lead,b,s,x='')=>`<a class="go ${x}" href="#">${lead}<span><b>${b}</b><small>${s}</small></span>${chev}</a>`
+const settings=go(I.set,'Ajustes da órbita','Rever o treino, encerrar, bloquear ou denunciar','set-row')
+const bodies=x=>`<span class="bodies ${x}"><i>T</i><i>L</i></span>`
+const who=n=>`<div class="who">${bodies('big')}<div><h3>Você e Lia</h3><small>Casal, desde ${n?'hoje':'18 de dezembro de 2026'}</small></div></div>`
+const hero=n=>`<div class="hero"><div class="art" style="background:var(--color-${n?'companion':'highlight'})">${COVERS[n?'popcorn':'plate']}</div><div class="txt">${n?'<h4>O que vamos descobrir?</h4><p>Filmes, viagens, comidas e mais. Cada pessoa vota no seu tempo.</p><a class="btn main full" href="#">Escolher um universo</a>':'<div><small>Você está em</small><h4>Comidas</h4></div><div class="meter"><i style="width:20%"></i></div><small>Você votou em 12 de 60. Só você vê isto.</small><a class="btn main full" href="#">Continuar votando</a><a class="btn full" href="#">Trocar de universo</a>'}</div></div>`
+const tiles=n=>n?`<div class="tile"><h4>Os matches aparecem aqui</h4><small>Quando vocês dois curtirem a mesma coisa.</small></div>`:`<div class="stack"><a class="tile" href="#">${go(cover('beach'),'Próximo plano','Paraty, sábado às 9h').replace('<a','<span').replace('</a>','</span>')}</a><a class="tile" href="#">${go(cover('popcorn'),'8 matches','3 ainda sem data').replace('<a','<span').replace('</a>','</span>')}</a></div>`
+const UNI=[['tv','Friends','40 votados'],['popcorn','Filmes','25 votados'],['suitcase','Viagens','8 votados'],['plate','Comidas','12 votados'],['ticket','Programas',''],['dice','Jogos','']]
+const K={
+a:n=>who(n)+`<p>${n?'Vocês estão em órbita. Escolha por onde começar.':'Cada pessoa vota no seu tempo.'}</p><div class="stack">${n?'<a class="btn main full" href="#">Escolher um universo</a>':'<a class="btn main full" href="#">Continuar em Comidas</a><a class="btn full" href="#">Trocar de universo</a>'}</div>`+settings,
+b:n=>who(n)+hero(n)+tiles(n)+settings,
+c:n=>who(n)+`<h3 style="font-size:1.4rem">O que vamos descobrir?</h3><div class="grid">${UNI.map(([c,t,v],i)=>`<a class="uni ${!n&&i===3?'now':''}" href="#">${cover(c)}<div><b>${t}</b><small>${n?'':v}&nbsp;</small></div></a>`).join('')}<a class="uni new" href="#">Criar um de vocês</a></div>`+settings}
+const nav=[['deck','Descobrir'],['star','Nossos'],['chat','Chat'],['you','Você']].map(([i,t])=>`<span>${I[i]}${t}</span>`).join('')
+function draw(){const n=document.querySelector('#state [aria-pressed=true]').dataset.v==='new'
+for(const p of document.querySelectorAll('.phone'))p.innerHTML=`<div class="screen">${back('Suas órbitas')}${K[p.dataset.kind](n)}</div><div class="navbar">${nav}</div>`
+document.querySelector('#desk').innerHTML=`<div class="side">${nav}</div><div class="stack" style="gap:24px">${back('Suas órbitas')}${who(n)}<div class="cols">${hero(n)}<div class="stack" style="gap:20px">${tiles(n)}${settings}</div></div></div>`}
+document.querySelector('#ex-go').innerHTML=go(cover('ticket'),'Programas','60 programas')
+document.querySelector('#ex-back').innerHTML=back('Suas órbitas')
+const old=(...l)=>l.map(t=>`<a href="#">${t}</a>`).join('')
+document.querySelector('#others').innerHTML=`<div class="ba"><h3>Descobrir, abaixo do baralho</h3><div><small>Hoje</small><div class="links">${old('Talvez','Meus votos','Todos os universos','Universos da órbita')}</div></div><div><small>Proposta: dois botões. Os universos ficam em "Trocar de universo", no topo, e os de vocês moram dentro dele.</small><div class="pair"><a class="btn" href="#">${I.maybe}&nbsp;Talvez</a><a class="btn" href="#">${I.heart}&nbsp;Meus votos</a></div></div></div>
+<div class="ba"><h3>Suas órbitas, no fim da lista</h3><div><small>Hoje</small><div class="links" style="justify-content:start;align-items:center"><span class="btn main">Criar outra órbita</span>${old('Tenho um código','Órbitas encerradas')}</div></div><div><small>Proposta</small><div class="stack"><a class="btn main full" href="#">Criar outra órbita</a><a class="btn full" href="#">Tenho um código</a>${go(I.end,'Órbitas encerradas','Para rever, denunciar ou bloquear','set-row')}</div></div></div>`
+document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button');if(!b)return
+for(const o of b.parentElement.querySelectorAll('button'))o.setAttribute('aria-pressed',o===b)
+if(b.parentElement.id==='theme')document.documentElement.dataset.theme=b.dataset.v;else draw()}
+document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})
+draw()
+</script>
+</body></html>
