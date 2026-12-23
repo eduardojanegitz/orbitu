@@ -1,0 +1,422 @@
+[
+  {
+    "id": "pizza",
+    "title": "Pizza",
+    "cover": "pizza",
+    "tags": ["order", "out"],
+    "phrase": "Metade de cada um resolve qualquer discussão."
+  },
+  {
+    "id": "pizza-feita-em-casa",
+    "title": "Pizza feita em casa",
+    "cover": "pizza",
+    "tags": ["cook"],
+    "phrase": "Massa no balcão, farinha em todo lugar."
+  },
+  {
+    "id": "esfiha",
+    "title": "Esfiha",
+    "cover": "pizza",
+    "tags": ["order", "out"],
+    "phrase": "Aberta ou fechada, nunca uma só."
+  },
+  {
+    "id": "empanadas",
+    "title": "Empanadas",
+    "cover": "pizza",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Cada uma com um recheio, para provar todas."
+  },
+  {
+    "id": "quiche",
+    "title": "Quiche",
+    "cover": "pizza",
+    "tags": ["out", "cook"],
+    "phrase": "Combina com salada e com preguiça."
+  },
+  {
+    "id": "hamburguer",
+    "title": "Hambúrguer",
+    "cover": "burger",
+    "tags": ["order", "out"],
+    "phrase": "Daqueles que pedem guardanapo extra."
+  },
+  {
+    "id": "hamburguer-caseiro",
+    "title": "Hambúrguer caseiro",
+    "cover": "burger",
+    "tags": ["cook"],
+    "phrase": "Cada um monta o seu, sem julgamento."
+  },
+  {
+    "id": "cachorro-quente",
+    "title": "Cachorro-quente",
+    "cover": "burger",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Com tudo. A discussão é o que cabe em tudo."
+  },
+  {
+    "id": "sanduiche-de-pernil",
+    "title": "Sanduíche de pernil",
+    "cover": "burger",
+    "tags": ["out"],
+    "phrase": "Balcão, molho escorrendo e pão francês."
+  },
+  {
+    "id": "beirute",
+    "title": "Beirute",
+    "cover": "burger",
+    "tags": ["order", "out"],
+    "phrase": "Pão sírio, recheio alto e batata do lado."
+  },
+  {
+    "id": "pastel-de-feira",
+    "title": "Pastel de feira",
+    "cover": "plate",
+    "tags": ["out"],
+    "phrase": "Com caldo de cana, em pé mesmo."
+  },
+  {
+    "id": "lamen",
+    "title": "Lámen",
+    "cover": "noodles",
+    "tags": ["order", "out"],
+    "phrase": "Caldo quente e silêncio até o fim da tigela."
+  },
+  {
+    "id": "yakisoba",
+    "title": "Yakisoba",
+    "cover": "noodles",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Legume, macarrão e molho em uma panela só."
+  },
+  {
+    "id": "macarrao-a-carbonara",
+    "title": "Macarrão à carbonara",
+    "cover": "noodles",
+    "tags": ["out", "cook"],
+    "phrase": "Ovo, queijo e a coragem de não pôr creme de leite."
+  },
+  {
+    "id": "lasanha",
+    "title": "Lasanha",
+    "cover": "noodles",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Camada por camada, até não caber mais."
+  },
+  {
+    "id": "nhoque",
+    "title": "Nhoque",
+    "cover": "noodles",
+    "tags": ["out", "cook"],
+    "phrase": "Enrolar a massa já vale o programa."
+  },
+  {
+    "id": "macarrao-ao-pesto",
+    "title": "Macarrão ao pesto",
+    "cover": "noodles",
+    "tags": ["cook"],
+    "phrase": "Fica pronto antes do episódio começar."
+  },
+  {
+    "id": "pho",
+    "title": "Pho",
+    "cover": "noodles",
+    "tags": ["order", "out"],
+    "phrase": "Sopa vietnamita perfumada, cheia de ervas."
+  },
+  {
+    "id": "pad-thai",
+    "title": "Pad thai",
+    "cover": "noodles",
+    "tags": ["order", "out"],
+    "phrase": "Doce, azedo e salgado no mesmo garfo."
+  },
+  {
+    "id": "caldo-verde",
+    "title": "Caldo verde",
+    "cover": "noodles",
+    "tags": ["out", "cook"],
+    "phrase": "Para noite fria e meia grossa."
+  },
+  {
+    "id": "caldo-de-feijao",
+    "title": "Caldo de feijão",
+    "cover": "noodles",
+    "tags": ["out", "cook"],
+    "phrase": "Com torresmo ou sem, com cheiro-verde sempre."
+  },
+  {
+    "id": "canja",
+    "title": "Canja",
+    "cover": "noodles",
+    "tags": ["cook"],
+    "phrase": "Abraço em forma de tigela."
+  },
+  {
+    "id": "sopa-de-cebola",
+    "title": "Sopa de cebola",
+    "cover": "noodles",
+    "tags": ["out", "cook"],
+    "phrase": "Pão, queijo gratinado e alguma lágrima no preparo."
+  },
+  {
+    "id": "feijoada",
+    "title": "Feijoada",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Pede tempo, laranja e soneca depois."
+  },
+  {
+    "id": "moqueca",
+    "title": "Moqueca",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Capixaba ou baiana: escolham com cuidado."
+  },
+  {
+    "id": "risoto",
+    "title": "Risoto",
+    "cover": "pot",
+    "tags": ["out", "cook"],
+    "phrase": "Um mexe a panela, o outro escolhe a música."
+  },
+  {
+    "id": "fondue-de-queijo",
+    "title": "Fondue de queijo",
+    "cover": "pot",
+    "tags": ["out", "cook"],
+    "phrase": "Quem deixa o pão cair paga uma prenda."
+  },
+  {
+    "id": "frango-com-quiabo",
+    "title": "Frango com quiabo",
+    "cover": "pot",
+    "tags": ["out", "cook"],
+    "phrase": "Com angu, do jeito mineiro."
+  },
+  {
+    "id": "galinhada",
+    "title": "Galinhada",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Arroz, frango e a raspa do fundo da panela."
+  },
+  {
+    "id": "baiao-de-dois",
+    "title": "Baião de dois",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Arroz e feijão juntos, com queijo coalho."
+  },
+  {
+    "id": "strogonoff",
+    "title": "Strogonoff",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Batata palha por cima e ninguém reclama."
+  },
+  {
+    "id": "curry-indiano",
+    "title": "Curry indiano",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Com pão naan para não sobrar molho."
+  },
+  {
+    "id": "chili-com-carne",
+    "title": "Chili com carne",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Feijão, pimenta e nachos do lado."
+  },
+  {
+    "id": "paella",
+    "title": "Paella",
+    "cover": "pot",
+    "tags": ["out", "cook"],
+    "phrase": "Uma panela enorme para duas colheres."
+  },
+  {
+    "id": "escondidinho",
+    "title": "Escondidinho",
+    "cover": "pot",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Purê por cima, surpresa por baixo."
+  },
+  {
+    "id": "carne-de-panela",
+    "title": "Carne de panela",
+    "cover": "pot",
+    "tags": ["out", "cook"],
+    "phrase": "Fogo baixo e a casa toda cheirosa."
+  },
+  {
+    "id": "sushi",
+    "title": "Sushi",
+    "cover": "plate",
+    "tags": ["order", "out"],
+    "phrase": "Combinado grande e disputa pela última peça."
+  },
+  {
+    "id": "temaki",
+    "title": "Temaki",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Alga crocante, então comam rápido."
+  },
+  {
+    "id": "tacos",
+    "title": "Tacos",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Monta, dobra e torce para não abrir."
+  },
+  {
+    "id": "churrasco",
+    "title": "Churrasco",
+    "cover": "plate",
+    "tags": ["out", "cook"],
+    "phrase": "Pão de alho primeiro, como manda a tradição."
+  },
+  {
+    "id": "churrasco-coreano",
+    "title": "Churrasco coreano",
+    "cover": "plate",
+    "tags": ["out"],
+    "phrase": "A grelha fica no meio da mesa."
+  },
+  {
+    "id": "bacalhau",
+    "title": "Bacalhau",
+    "cover": "plate",
+    "tags": ["out", "cook"],
+    "phrase": "Batata, azeite e almoço comprido."
+  },
+  {
+    "id": "peixe-na-brasa",
+    "title": "Peixe na brasa",
+    "cover": "plate",
+    "tags": ["out", "cook"],
+    "phrase": "Limão, farofa e pé na areia, se der."
+  },
+  {
+    "id": "acaraje",
+    "title": "Acarajé",
+    "cover": "plate",
+    "tags": ["out"],
+    "phrase": "Quente ou frio? É da pimenta que estão falando."
+  },
+  {
+    "id": "tapioca",
+    "title": "Tapioca",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Salgada primeiro, doce depois."
+  },
+  {
+    "id": "falafel",
+    "title": "Falafel",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Bolinho de grão-de-bico com molho de gergelim."
+  },
+  {
+    "id": "comida-arabe",
+    "title": "Comida árabe",
+    "cover": "plate",
+    "tags": ["order", "out"],
+    "phrase": "Homus, coalhada e pão para dividir."
+  },
+  {
+    "id": "comida-peruana",
+    "title": "Comida peruana",
+    "cover": "plate",
+    "tags": ["order", "out"],
+    "phrase": "Ceviche para começar."
+  },
+  {
+    "id": "tabua-de-frios",
+    "title": "Tábua de frios",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Jantar sem ligar o fogão."
+  },
+  {
+    "id": "cafe-da-manha-na-padaria",
+    "title": "Café da manhã na padaria",
+    "cover": "plate",
+    "tags": ["out"],
+    "phrase": "Pão na chapa e média no balcão."
+  },
+  {
+    "id": "brunch",
+    "title": "Brunch",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Acordar tarde com uma boa desculpa."
+  },
+  {
+    "id": "pao-de-queijo",
+    "title": "Pão de queijo",
+    "cover": "plate",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Quando o forno abre, a conversa para."
+  },
+  {
+    "id": "pipoca-gourmet",
+    "title": "Pipoca gourmet",
+    "cover": "popcorn",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Doce, salgada ou as duas misturadas."
+  },
+  {
+    "id": "sorvete",
+    "title": "Sorvete",
+    "cover": "icecream",
+    "tags": ["order", "out"],
+    "phrase": "Uma bola de cada e troca no meio."
+  },
+  {
+    "id": "acai",
+    "title": "Açaí",
+    "cover": "icecream",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Com granola, com banana ou só ele."
+  },
+  {
+    "id": "brigadeiro-de-panela",
+    "title": "Brigadeiro de panela",
+    "cover": "icecream",
+    "tags": ["cook"],
+    "phrase": "Duas colheres e nenhuma paciência para esfriar."
+  },
+  {
+    "id": "bolo-de-cenoura",
+    "title": "Bolo de cenoura",
+    "cover": "icecream",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Com cobertura de chocolate que faz casquinha."
+  },
+  {
+    "id": "churros",
+    "title": "Churros",
+    "cover": "icecream",
+    "tags": ["order", "out", "cook"],
+    "phrase": "Doce de leite até a ponta."
+  },
+  {
+    "id": "petit-gateau",
+    "title": "Petit gâteau",
+    "cover": "icecream",
+    "tags": ["order", "out", "cook"],
+    "phrase": "A graça é cortar e ver o chocolate correr."
+  },
+  {
+    "id": "panquecas",
+    "title": "Panquecas",
+    "cover": "icecream",
+    "tags": ["out", "cook"],
+    "phrase": "A primeira sempre sai torta."
+  }
+]

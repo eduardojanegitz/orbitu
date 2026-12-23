@@ -1,0 +1,422 @@
+[
+  {
+    "id": "rio-de-janeiro",
+    "title": "Rio de Janeiro",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Mar de um lado, morro do outro e mate gelado no meio."
+  },
+  {
+    "id": "fernando-de-noronha",
+    "title": "Fernando de Noronha",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Mergulho, golfinhos e o Morro Dois Irmãos no horizonte."
+  },
+  {
+    "id": "jericoacoara",
+    "title": "Jericoacoara",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Rua de areia, duna no fim da tarde e rede dentro da lagoa."
+  },
+  {
+    "id": "porto-de-galinhas",
+    "title": "Porto de Galinhas",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "De jangada até as piscinas naturais."
+  },
+  {
+    "id": "maragogi",
+    "title": "Maragogi",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Mar raso e claro, com peixe passando pelo pé."
+  },
+  {
+    "id": "florianopolis",
+    "title": "Florianópolis",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Uma praia para cada humor, e a lagoa para descansar delas."
+  },
+  {
+    "id": "ilha-grande",
+    "title": "Ilha Grande",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Sem carro: só trilha, barco e praia."
+  },
+  {
+    "id": "buzios",
+    "title": "Búzios",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Praia de dia e passeio pela Rua das Pedras à noite."
+  },
+  {
+    "id": "arraial-do-cabo",
+    "title": "Arraial do Cabo",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Água azul de cartão-postal, e fria de verdade."
+  },
+  {
+    "id": "morro-de-sao-paulo",
+    "title": "Morro de São Paulo",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Ilha baiana em que as praias têm número no lugar do nome."
+  },
+  {
+    "id": "trancoso",
+    "title": "Trancoso",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Casinhas coloridas em volta do Quadrado e praia logo abaixo."
+  },
+  {
+    "id": "natal",
+    "title": "Natal",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Passeio de bugue pelas dunas, com ou sem emoção."
+  },
+  {
+    "id": "praia-da-pipa",
+    "title": "Praia da Pipa",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Falésias, golfinhos e uma vila animada."
+  },
+  {
+    "id": "alter-do-chao",
+    "title": "Alter do Chão",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Praia de rio, areia clara, no meio da Amazônia."
+  },
+  {
+    "id": "lencois-maranhenses",
+    "title": "Lençóis Maranhenses",
+    "cover": "beach",
+    "tags": ["brazil"],
+    "phrase": "Lagoas de chuva entre dunas brancas até perder de vista."
+  },
+  {
+    "id": "sao-paulo",
+    "title": "São Paulo",
+    "cover": "city",
+    "tags": ["brazil"],
+    "phrase": "Comida do mundo inteiro, museu e show na mesma semana."
+  },
+  {
+    "id": "curitiba",
+    "title": "Curitiba",
+    "cover": "city",
+    "tags": ["brazil"],
+    "phrase": "Parques, Jardim Botânico e casaco na mala por garantia."
+  },
+  {
+    "id": "belo-horizonte",
+    "title": "Belo Horizonte",
+    "cover": "city",
+    "tags": ["brazil"],
+    "phrase": "Boteco, Pampulha e pão de queijo a qualquer hora."
+  },
+  {
+    "id": "brasilia",
+    "title": "Brasília",
+    "cover": "city",
+    "tags": ["brazil"],
+    "phrase": "Arquitetura de Niemeyer e um céu que ocupa tudo."
+  },
+  {
+    "id": "recife-e-olinda",
+    "title": "Recife e Olinda",
+    "cover": "historic",
+    "tags": ["brazil"],
+    "phrase": "Ladeira, frevo e bolo de rolo."
+  },
+  {
+    "id": "salvador",
+    "title": "Salvador",
+    "cover": "historic",
+    "tags": ["brazil"],
+    "phrase": "Pelourinho, acarajé e pôr do sol na Baía de Todos-os-Santos."
+  },
+  {
+    "id": "ouro-preto",
+    "title": "Ouro Preto",
+    "cover": "historic",
+    "tags": ["brazil"],
+    "phrase": "Igreja, ladeira, ladeira e mais uma igreja."
+  },
+  {
+    "id": "tiradentes",
+    "title": "Tiradentes",
+    "cover": "historic",
+    "tags": ["brazil"],
+    "phrase": "Rua de pedra, casarão antigo e comida mineira sem pressa."
+  },
+  {
+    "id": "sao-luis",
+    "title": "São Luís",
+    "cover": "historic",
+    "tags": ["brazil"],
+    "phrase": "Casarões de azulejo e bumba meu boi."
+  },
+  {
+    "id": "paraty",
+    "title": "Paraty",
+    "cover": "historic",
+    "tags": ["brazil"],
+    "phrase": "Centro de pedra, passeio de barco e cachaça de alambique."
+  },
+  {
+    "id": "gramado-e-canela",
+    "title": "Gramado e Canela",
+    "cover": "mountain",
+    "tags": ["brazil"],
+    "phrase": "Frio, chocolate e fondue na Serra Gaúcha."
+  },
+  {
+    "id": "campos-do-jordao",
+    "title": "Campos do Jordão",
+    "cover": "mountain",
+    "tags": ["brazil"],
+    "phrase": "Serra, casaco e chocolate quente."
+  },
+  {
+    "id": "aparados-da-serra",
+    "title": "Aparados da Serra",
+    "cover": "mountain",
+    "tags": ["brazil"],
+    "phrase": "Cânions enormes, com a neblina entrando e saindo."
+  },
+  {
+    "id": "chapada-diamantina",
+    "title": "Chapada Diamantina",
+    "cover": "mountain",
+    "tags": ["brazil"],
+    "phrase": "Trilhas, grutas de água azul e a vista do Morro do Pai Inácio."
+  },
+  {
+    "id": "chapada-dos-veadeiros",
+    "title": "Chapada dos Veadeiros",
+    "cover": "waterfall",
+    "tags": ["brazil"],
+    "phrase": "Cachoeira, Vale da Lua e céu cheio de estrelas."
+  },
+  {
+    "id": "foz-do-iguacu",
+    "title": "Foz do Iguaçu",
+    "cover": "waterfall",
+    "tags": ["brazil"],
+    "phrase": "Cataratas de perto. Leve capa de chuva."
+  },
+  {
+    "id": "capitolio",
+    "title": "Capitólio",
+    "cover": "waterfall",
+    "tags": ["brazil"],
+    "phrase": "De barco entre os cânions, na água verde de Furnas."
+  },
+  {
+    "id": "bonito",
+    "title": "Bonito",
+    "cover": "waterfall",
+    "tags": ["brazil"],
+    "phrase": "Flutuar num rio tão transparente que parece aquário."
+  },
+  {
+    "id": "jalapao",
+    "title": "Jalapão",
+    "cover": "waterfall",
+    "tags": ["brazil"],
+    "phrase": "Fervedouros em que o corpo boia sozinho."
+  },
+  {
+    "id": "pantanal",
+    "title": "Pantanal",
+    "cover": "map",
+    "tags": ["brazil"],
+    "phrase": "Acordar cedo para ver jacaré, tuiuiú e, com sorte, onça."
+  },
+  {
+    "id": "manaus-e-a-amazonia",
+    "title": "Manaus e a Amazônia",
+    "cover": "map",
+    "tags": ["brazil"],
+    "phrase": "Teatro Amazonas, floresta e o encontro das águas."
+  },
+  {
+    "id": "buenos-aires",
+    "title": "Buenos Aires",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Livraria, tango e alfajor."
+  },
+  {
+    "id": "bariloche",
+    "title": "Bariloche",
+    "cover": "mountain",
+    "tags": ["world"],
+    "phrase": "Lago, montanha e chocolate na Patagônia argentina."
+  },
+  {
+    "id": "mendoza",
+    "title": "Mendoza",
+    "cover": "mountain",
+    "tags": ["world"],
+    "phrase": "Vinícolas aos pés dos Andes."
+  },
+  {
+    "id": "deserto-do-atacama",
+    "title": "Deserto do Atacama",
+    "cover": "mountain",
+    "tags": ["world"],
+    "phrase": "Gêiseres, lagoas salgadas e um dos melhores céus do mundo."
+  },
+  {
+    "id": "cusco-e-machu-picchu",
+    "title": "Cusco e Machu Picchu",
+    "cover": "mountain",
+    "tags": ["world"],
+    "phrase": "Cidade inca nas nuvens. Vá com calma por causa da altitude."
+  },
+  {
+    "id": "cartagena",
+    "title": "Cartagena",
+    "cover": "historic",
+    "tags": ["world"],
+    "phrase": "Muralha, varandas floridas e calor do Caribe."
+  },
+  {
+    "id": "colonia-do-sacramento",
+    "title": "Colônia do Sacramento",
+    "cover": "historic",
+    "tags": ["world"],
+    "phrase": "Cidadezinha uruguaia de rua torta e carro antigo."
+  },
+  {
+    "id": "cancun",
+    "title": "Cancún",
+    "cover": "beach",
+    "tags": ["world"],
+    "phrase": "Mar do Caribe e ruínas maias por perto."
+  },
+  {
+    "id": "orlando",
+    "title": "Orlando",
+    "cover": "map",
+    "tags": ["world"],
+    "phrase": "Parque de diversão até cansar, e depois mais um."
+  },
+  {
+    "id": "nova-york",
+    "title": "Nova York",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Aquela sensação de já ter visto tudo num filme."
+  },
+  {
+    "id": "londres",
+    "title": "Londres",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Museu, parque e guarda-chuva."
+  },
+  {
+    "id": "paris",
+    "title": "Paris",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Andar sem rumo até a próxima padaria."
+  },
+  {
+    "id": "amsterda",
+    "title": "Amsterdã",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Canais, bicicletas e museus."
+  },
+  {
+    "id": "barcelona",
+    "title": "Barcelona",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Gaudí de manhã, praia à tarde e tapas à noite."
+  },
+  {
+    "id": "lisboa",
+    "title": "Lisboa",
+    "cover": "historic",
+    "tags": ["world"],
+    "phrase": "Bonde, azulejo, ladeira e pastel de nata."
+  },
+  {
+    "id": "porto",
+    "title": "Porto",
+    "cover": "historic",
+    "tags": ["world"],
+    "phrase": "Pontes sobre o Douro e casas coloridas na Ribeira."
+  },
+  {
+    "id": "roma",
+    "title": "Roma",
+    "cover": "historic",
+    "tags": ["world"],
+    "phrase": "Coliseu, fonte e gelato em cada esquina."
+  },
+  {
+    "id": "santorini",
+    "title": "Santorini",
+    "cover": "beach",
+    "tags": ["world"],
+    "phrase": "Casas brancas, cúpulas azuis e pôr do sol disputado."
+  },
+  {
+    "id": "istambul",
+    "title": "Istambul",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Um pé na Europa e outro na Ásia, com chá no caminho."
+  },
+  {
+    "id": "cairo",
+    "title": "Cairo",
+    "cover": "map",
+    "tags": ["world"],
+    "phrase": "As pirâmides de perto."
+  },
+  {
+    "id": "toquio",
+    "title": "Tóquio",
+    "cover": "city",
+    "tags": ["world"],
+    "phrase": "Neon, templo e comida boa até em loja de conveniência."
+  },
+  {
+    "id": "quioto",
+    "title": "Quioto",
+    "cover": "map",
+    "tags": ["world"],
+    "phrase": "Templos, jardins e o caminho de portais vermelhos."
+  },
+  {
+    "id": "cidade-do-cabo",
+    "title": "Cidade do Cabo",
+    "cover": "mountain",
+    "tags": ["world"],
+    "phrase": "Montanha da Mesa, mar e pinguins na praia."
+  },
+  {
+    "id": "islandia",
+    "title": "Islândia",
+    "cover": "waterfall",
+    "tags": ["world"],
+    "phrase": "Cachoeira, vulcão e, no inverno, chance de aurora boreal."
+  }
+]
