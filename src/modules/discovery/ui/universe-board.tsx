@@ -1,11 +1,11 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CurrentUniverse } from '@/modules/catalog/choice'
 import { formOf } from '@/modules/catalog/present'
 import { UniverseTile } from '@/modules/catalog/ui/universe-tile'
 import type { OrbitAccess } from '@/modules/orbits/access'
-import { LinkPending } from '@/ui/link-pending'
 import { getProgress } from '../progress'
+import { GoLink } from '@/ui/links'
+import { UniverseCover } from '@/ui/universe-cover'
 
 type UniverseBoardProps = { access: OrbitAccess; other: string; universe: CurrentUniverse }
 
@@ -51,13 +51,16 @@ export async function UniverseBoard({ access, other, universe }: UniverseBoardPr
           </ul>
         </section>
       ))}
-      <p className="border-t-3 border-line pt-6">
-        {t('own')}{' '}
-        <Link className="py-2" href={`${path}/universos`}>
-          {t('create')}
-          <LinkPending />
-        </Link>
-      </p>
+      <div className="border-t-3 border-line pt-6">
+        <GoLink
+          card
+          href={`${path}/universos`}
+          lead={<UniverseCover name="star" className="universe-tile-cover" />}
+          title={t('create')}
+        >
+          {t('own')}
+        </GoLink>
+      </div>
     </div>
   )
 }

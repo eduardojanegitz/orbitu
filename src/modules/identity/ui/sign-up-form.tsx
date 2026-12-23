@@ -18,6 +18,7 @@ import {
 } from './form-parts'
 import { Step } from '@/ui/step'
 import { useForm } from './use-form'
+import { buttonClass } from '@/ui/button'
 
 type Props = {
   google: boolean
@@ -60,7 +61,7 @@ export function SignUpForm({ google, closed, email: unavailable }: Props) {
     )
 
   const haveAccount = (
-    <Link className="justify-self-start py-3" href="/entrar">
+    <Link className={`${buttonClass('quiet')} justify-self-start`} href="/entrar">
       {t('haveAccount')}
     </Link>
   )

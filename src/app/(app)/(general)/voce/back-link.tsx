@@ -1,11 +1,7 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { BackLink } from '@/ui/links'
 
 export async function BackToYou() {
   const t = await getTranslations('you')
-  return (
-    <Link className="inline-block justify-self-start py-3" href="/voce">
-      {t('back')}
-    </Link>
-  )
+  return <BackLink href="/voce">{t('back')}</BackLink>
 }

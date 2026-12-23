@@ -21,8 +21,11 @@ async function slowPhone(page: Page) {
 }
 
 type Ready = { path?: string; selector: string }
-/** Na mudança de tela, o sinal é o esqueleto ou o giro no link; nas ações, qualquer mudança. */
-const MOVING = '.page-skeleton, .link-pending[data-pending]'
+/**
+ * Na mudança de tela, o sinal é o esqueleto, o giro no link ou o "Abrindo" do card de universo;
+ * nas ações, qualquer mudança.
+ */
+const MOVING = '.page-skeleton, .link-pending[data-pending], .universe-tile[aria-busy="true"]'
 
 /**
  * Mede do toque até o primeiro quadro desenhado com o sinal, e até a tela pronta. O tempo é do
@@ -156,7 +159,11 @@ test('em celular lento, todo toque responde na tela em até 200 ms', async ({ pa
   // Fase 05: universos da órbita e o seletor de universo.
   // O planeta fica fora da órbita: volta a Descobrir sem medir.
   await page.goto(`${at}/descobrir`)
-  await step('abrir os universos', link(page, 'Universos da órbita'), {
+  await step('escolher um universo', link(page, /trocar de universo$/), {
+    path: '/explorar$',
+    selector: '.universe-tile',
+  })
+  await step('abrir os universos', link(page, /^Montem um universo/), {
     path: '/universos$',
     selector: '.universe-tile',
   })
@@ -170,14 +177,11 @@ test('em celular lento, todo toque responde na tela em até 200 ms', async ({ pa
     path: '/descobrir$',
     selector: 'main button',
   })
-  const picker = page.getByLabel('Universo', { exact: true })
-  await step(
-    'trocar de universo',
-    picker,
-    { path: '/descobrir$', selector: 'main .universe-cover' },
-    false,
-    () => picker.selectOption({ label: 'Passeios' }),
-  )
+  await link(page, /trocar de universo$/).click()
+  await step('trocar de universo', button(page, /^Passeios/), {
+    path: '/descobrir$',
+    selector: 'main .universe-cover',
+  })
 
   console.table(Object.fromEntries(results))
   for (const [name, { signal }] of results)

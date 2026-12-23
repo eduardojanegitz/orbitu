@@ -42,12 +42,12 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         <nav aria-label={t('label')} className="flex flex-wrap gap-x-6">
           {entered &&
             sections.map(([href, label]) => (
-              <Link key={href} href={href!} className="py-3 font-bold">
+              <Link key={href} href={href!} className="py-3 font-bold no-underline hover:underline">
                 {label}
                 <LinkPending corner />
               </Link>
             ))}
-          <Link href="/orbitas" className="py-3">
+          <Link href="/orbitas" className="py-3 no-underline hover:underline">
             {t('backToApp')}
           </Link>
         </nav>

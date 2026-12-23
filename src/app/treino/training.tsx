@@ -52,7 +52,7 @@ export function Training({ episodes, hasOrbit }: TrainingProps) {
             <p className="text-muted">
               {t('progress', { step: step + 1, total: episodes.length })}
             </p>
-            <Link className="py-3" href={exit}>
+            <Link className={buttonClass('quiet')} href={exit}>
               {t('skip')}
             </Link>
           </div>
@@ -105,7 +105,7 @@ export function Training({ episodes, hasOrbit }: TrainingProps) {
               <Link className={buttonClass('primary')} href={exit}>
                 {hasOrbit ? t('done') : t('create')}
               </Link>
-              <Link className="py-3" href="/privacidade">
+              <Link className={buttonClass('quiet')} href="/privacidade">
                 {t('secret.more')}
               </Link>
             </div>

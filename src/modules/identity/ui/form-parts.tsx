@@ -66,7 +66,7 @@ export function PasswordField({
       action={
         <button
           type="button"
-          className="-my-3 min-h-12 cursor-pointer px-1 underline underline-offset-4"
+          className="-my-3 min-h-12 cursor-pointer px-1 font-bold"
           aria-pressed={visible}
           aria-label={t('fields.showLabel', { field: t(`fields.${label}`).toLowerCase() })}
           onClick={() => setVisible(!visible)}

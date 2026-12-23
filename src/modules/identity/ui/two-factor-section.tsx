@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
-import { Button } from '@/ui/button'
+import { Button, buttonClass } from '@/ui/button'
 import { useToast } from '@/ui/feedback'
 import { QrCode } from '@/ui/qr-code'
 import { callApi } from '@/ui/client-api'
@@ -125,7 +125,7 @@ function ScanStep(props: { uri: string; onCancel: () => void; onDone: () => void
     <form className="grid w-full max-w-md gap-5" {...formProps}>
       <p>{t('twoFactor.scan')}</p>
       <QrCode value={props.uri} label={t('twoFactor.qr')} />
-      <a className="justify-self-start py-3" href={props.uri}>
+      <a className={`${buttonClass()} justify-self-start`} href={props.uri}>
         {t('twoFactor.open')}
       </a>
       <p>

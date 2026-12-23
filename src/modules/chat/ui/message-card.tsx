@@ -8,6 +8,7 @@ import { PlanTime } from '@/modules/planning/ui/plan-time'
 import { Status, Tag } from '@/ui/content'
 import { cx } from '@/ui/cx'
 import type { ChatMessage } from '../messages'
+import { ForwardIcon } from '@/ui/icons'
 
 type MessageCardProps = {
   message: ChatMessage
@@ -64,11 +65,12 @@ export function MessageCard({ message, other, orbit, hideSpoilers }: MessageCard
           </p>
         ) : (
           <Link
-            className="inline-flex min-h-12 items-center text-(length:--text-lg) font-bold"
+            className="item-link inline-flex min-h-12 items-center text-(length:--text-lg) font-bold"
             href={`${orbit}/nossos/${item.id}`}
             lang={item.titleLanguage ?? undefined}
           >
             {item.title}
+            <ForwardIcon />
           </Link>
         )}
         {isMatch && !item.removed && (

@@ -372,15 +372,34 @@
       "done": "Órbita desfeita."
     },
     "active": {
-      "since": "{type}, desde {date}",
-      "status": "Vocês estão em órbita. Cada pessoa vota no seu tempo.",
-      "manage": "Gerenciar esta órbita",
-      "training": "Ver como a votação funciona",
-      "discover": "Abrir o baralho",
-      "ours": "Nossos matches",
-      "chat": "Abrir a conversa",
-      "universes": "Universos da órbita",
-      "explore": "Escolher um universo"
+      "since": "{type}, desde {date}"
+    },
+    "panel": {
+      "start": "O que vamos descobrir?",
+      "startBody": "Vocês estão em órbita. Escolha por onde começar: cada pessoa vota no seu tempo.",
+      "choose": "Escolher um universo",
+      "at": "Você está em",
+      "progress": "{voted, plural, =0 {Você ainda não votou aqui: são {total} para ver.} other {Você votou em # de {total}. Só você vê isto.}}",
+      "begin": "Começar a votar",
+      "continue": "Continuar votando",
+      "review": "Rever meus votos",
+      "switch": "Trocar de universo",
+      "own": "Montar um universo de vocês",
+      "nextPlan": "Próximo plano",
+      "matches": "{count, plural, one {# match} other {# matches}}",
+      "matchesHere": "{count, plural, =0 {Nenhum em {universe} ainda} other {# em {universe}}}",
+      "noMatches": "Os matches aparecem aqui",
+      "noMatchesBody": "Quando vocês dois curtirem a mesma coisa."
+    },
+    "settings": {
+      "title": "Ajustes da órbita",
+      "summary": "Rever o treino, encerrar, bloquear ou denunciar",
+      "training": "Como a votação funciona",
+      "trainingBody": "Um treino rápido, com cartas inventadas",
+      "safety": "Sair ou se proteger",
+      "end": "Encerrar tira o acesso dos dois na hora. Pedimos confirmação antes.",
+      "block": "Bloquear encerra a órbita e impede novos convites entre vocês. Pedimos confirmação antes.",
+      "report": "Denunciar conta à equipe do Orbitu o que aconteceu."
     },
     "end": {
       "open": "Encerrar órbita",
@@ -435,6 +454,7 @@
     "newMatches": "{count, plural, one {# match novo} other {# matches novos}}",
     "ended": {
       "title": "Órbitas encerradas",
+      "summary": "Para denunciar ou bloquear depois do fim",
       "body": "Por 30 dias depois do fim, ainda dá para denunciar ou bloquear.",
       "none": "Nenhuma órbita encerrada nos últimos 30 dias.",
       "on": "Encerrada em {date}.",
@@ -936,12 +956,11 @@
     },
     "universe": "Universo",
     "otherUniverses": "Outros",
-    "everySeason": "Todas as temporadas",
     "seasonNumber": "Temporada {season}",
     "ownUniverses": "Universos da órbita",
     "genre": "{group, select, place {Destino} way {Jeito} outing {Tipo} game {Tipo} other {Gênero}}",
     "allGenres": "{group, select, way {Todas} other {Todos}}",
-    "allUniverses": "Todos os universos",
+    "switch": "trocar de universo",
     "tags": {
       "action": "Ação",
       "adventure": "Aventura",

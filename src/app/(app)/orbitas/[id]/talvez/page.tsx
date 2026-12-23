@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { currentUniverse } from '@/modules/catalog/choice'
 import { UniversePicker } from '@/modules/catalog/ui/universe-picker'
@@ -6,6 +5,7 @@ import { getOwnVotes } from '@/modules/discovery/own-votes'
 import { MaybeList } from '@/modules/discovery/ui/maybe-list'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('discover'))('maybe.title') }
@@ -19,9 +19,7 @@ export default async function MaybePage({ params }: PageProps<'/orbitas/[id]/tal
   const path = `/orbitas/${orbit.id}/descobrir`
   return (
     <div className="grid gap-4">
-      <Link className="justify-self-start py-1" href={path}>
-        {t('back')}
-      </Link>
+      <BackLink href={path}>{t('back')}</BackLink>
       <h1 className="text-(length:--text-heading)">{t('maybe.title')}</h1>
       <p>{t('maybe.body')}</p>
       {universe && (

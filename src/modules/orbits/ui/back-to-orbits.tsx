@@ -1,11 +1,7 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { BackLink } from '@/ui/links'
 
 export async function BackToOrbits() {
   const t = await getTranslations('orbits')
-  return (
-    <Link className="inline-block justify-self-start py-3" href="/orbitas">
-      {t('back')}
-    </Link>
-  )
+  return <BackLink href="/orbitas">{t('back')}</BackLink>
 }

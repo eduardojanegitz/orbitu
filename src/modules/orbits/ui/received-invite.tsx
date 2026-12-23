@@ -12,6 +12,7 @@ import { Failure } from '@/ui/failure'
 import { Notice, Skeleton } from '@/ui/feedback'
 import { Step } from '@/ui/step'
 import { BlockButton } from './orbit-actions'
+import { ReportLink } from './report-link'
 
 export function UnavailableInvite() {
   const t = useTranslations('inviteReceived')
@@ -22,7 +23,7 @@ export function UnavailableInvite() {
         <Link className={buttonClass('primary')} href="/orbitas/codigo">
           {t('tryCode')}
         </Link>
-        <Link className="py-3" href="/">
+        <Link className={buttonClass('quiet')} href="/">
           {t('home')}
         </Link>
       </div>
@@ -120,9 +121,7 @@ export function InviterSafety({ name }: { name: string }) {
         {!blocked && (
           <BlockButton name={name} path="/invites/block" onDone={() => setBlocked(true)} />
         )}
-        <Link className="py-3" href="/convite/denunciar">
-          {tr('report.open', { name })}
-        </Link>
+        <ReportLink href="/convite/denunciar" name={name} />
       </div>
     </div>
   )

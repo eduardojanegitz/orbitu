@@ -8,6 +8,7 @@ import { eligible } from '@/modules/planning/surprise'
 import { Surprise } from '@/modules/planning/ui/surprise'
 import { buttonClass } from '@/ui/button'
 import { Duo } from '@/ui/poke'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('surprise'))('title') }
@@ -27,9 +28,7 @@ export default async function SurprisePage({ params }: PageProps<'/orbitas/[id]/
   const path = `/orbitas/${access.orbitId}`
   return (
     <div className="grid gap-6">
-      <Link className="justify-self-start py-1" href={`${path}/nossos`}>
-        {tp('back')}
-      </Link>
+      <BackLink href={`${path}/nossos`}>{tp('back')}</BackLink>
       <div className="grid gap-2">
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
         <p className="max-w-[60ch]">{t('about')}</p>

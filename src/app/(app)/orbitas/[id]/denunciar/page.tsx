@@ -24,7 +24,7 @@ export default async function ReportPage({
     <ReportForm
       name={orbit.other}
       path={`/orbits/${orbit.id}`}
-      back={`/orbitas/${orbit.id}${mensagem ? '/chat' : ''}`}
+      back={`/orbitas/${orbit.id}${mensagem ? '/chat' : trecho ? '/universos' : '/ajustes'}`}
       messages={await getReportable(access, chosen)}
       chosen={chosen}
     />

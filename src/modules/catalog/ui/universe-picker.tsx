@@ -13,15 +13,13 @@ type UniversePickerProps = {
   path: string
   current: string
   choices: UniverseChoice[]
-  /** No lugar do título, onde o nome do universo já diz o que se escolhe. */
-  asTitle?: boolean
 }
 
 /**
  * Troca o universo da própria pessoa nesta órbita. Com um universo só, não aparece. Ao trocar,
  * volta para a tela sem filtro: a temporada de um universo não vale no outro.
  */
-export function UniversePicker({ orbitId, path, current, choices, asTitle }: UniversePickerProps) {
+export function UniversePicker({ orbitId, path, current, choices }: UniversePickerProps) {
   const t = useTranslations('discover')
   const router = useRouter()
   const [pending, start] = useTransition()
@@ -33,15 +31,9 @@ export function UniversePicker({ orbitId, path, current, choices, asTitle }: Uni
   )
   return (
     // Um nome comprido de universo não pode alargar a tela: o seletor encolhe com a página.
-    <div
-      className={
-        asTitle ? 'grid max-w-full min-w-0 gap-2 sm:w-64' : 'grid max-w-full min-w-0 gap-2'
-      }
-    >
+    <div className="grid max-w-full min-w-0 gap-2">
       <SelectField
         label={t('universe')}
-        hideLabel={asTitle}
-        className={asTitle ? 'font-bold' : undefined}
         value={shown}
         busy={pending}
         onChange={({ target }) =>

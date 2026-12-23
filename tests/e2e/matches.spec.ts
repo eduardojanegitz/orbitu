@@ -76,7 +76,7 @@ for (const colorScheme of ['light', 'dark'] as const)
 
     // Quem votou primeiro encontra os matches na lista, sem comemoração.
     await page.goto(`/orbitas/${orbit}`)
-    await link(page, 'Nossos matches').click()
+    await link(page, /^2 matches/).click()
     await expect(row(page, ONE)).toBeVisible()
     await expect(row(page, TWO)).toBeVisible()
     await expect(page.getByRole('dialog')).toHaveCount(0)

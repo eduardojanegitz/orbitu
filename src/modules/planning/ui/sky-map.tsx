@@ -10,6 +10,7 @@ import { PLACES, SkyChart, Star, type StarState } from '@/ui/sky'
 import { cue } from '@/ui/sound'
 import { noise, SKY_WIDTH, type Sky } from '../sky'
 import { PlanTime } from './plan-time'
+import { buttonClass } from '@/ui/button'
 
 const STATE = { PENDING: 'pending', PLANNED: 'planned', COMPLETED: 'completed' } as const
 const round = (n: number) => Math.round(n * 10) / 10
@@ -112,7 +113,7 @@ export function SkyMap({ path, season, height, stars, lines, planets }: SkyMapPr
                   </>
                 )}
               </p>
-              <Link className="justify-self-start py-3" href={`${path}/${chosen.id}`}>
+              <Link className={`${buttonClass()} justify-self-start`} href={`${path}/${chosen.id}`}>
                 {t('open')}
               </Link>
             </>

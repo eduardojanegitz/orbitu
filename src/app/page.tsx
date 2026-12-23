@@ -39,7 +39,10 @@ export default async function Landing() {
         <header className="flex min-h-14 items-center justify-between gap-4">
           {/* Com conta, o tema fica em Preferências. */}
           {!user?.registered && <ThemeControl initial={theme} />}
-          <Link className="ml-auto py-3 font-bold" href={user ? '/orbitas' : '/entrar'}>
+          <Link
+            className="ml-auto py-3 font-bold no-underline hover:underline"
+            href={user ? '/orbitas' : '/entrar'}
+          >
             {user ? t('account') : t('signIn')}
           </Link>
         </header>
@@ -91,7 +94,7 @@ export default async function Landing() {
           <div className="grid justify-items-start gap-5">
             <h2>{t('secret.title')}</h2>
             <p className="max-w-[46ch]">{t('secret.body')}</p>
-            <Link className="py-3" href="/privacidade">
+            <Link className={buttonClass()} href="/privacidade">
               {t('secret.link')}
             </Link>
           </div>

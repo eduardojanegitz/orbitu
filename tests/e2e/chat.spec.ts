@@ -251,7 +251,7 @@ test('depois do fim, denunciar e bloquear continuam possíveis', async ({ page, 
   await expect(guest.getByText('algo que ofende')).toHaveCount(0)
 
   await guest.goto('/orbitas')
-  await link(guest, 'Órbitas encerradas').click()
+  await link(guest, /^Órbitas encerradas/).click()
   await expect(heading(guest, 'Você e Téo')).toBeVisible()
   await expectAccessible(guest)
   await link(guest, 'Denunciar Téo').click()
@@ -263,7 +263,7 @@ test('depois do fim, denunciar e bloquear continuam possíveis', async ({ page, 
   await button(guest, 'Bloquear Téo').click()
   await dialog(guest).getByRole('button', { name: 'Bloquear', exact: true }).click()
   await expect(guest).toHaveURL('/orbitas')
-  await link(guest, 'Órbitas encerradas').click()
+  await link(guest, /^Órbitas encerradas/).click()
   await expect(guest.getByText('Bloqueio ativado.', { exact: true }).first()).toBeVisible()
   await expect(button(guest, 'Bloquear Téo')).toHaveCount(0)
 })

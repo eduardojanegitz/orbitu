@@ -11,6 +11,7 @@ import { EmailField, GoogleButton, PasswordField, ResendButton } from './form-pa
 import { Step } from '@/ui/step'
 import { TwoFactorStep } from './two-factor-step'
 import { useForm } from './use-form'
+import { buttonClass } from '@/ui/button'
 
 export function SignInForm({ google, error }: { google: boolean; error?: string }) {
   const t = useTranslations('account.signIn')
@@ -51,11 +52,11 @@ export function SignInForm({ google, error }: { google: boolean; error?: string 
           {busy ? t('busy') : t('submit')}
         </Button>
       </form>
-      <nav className="flex flex-wrap gap-x-6">
-        <Link className="py-3" href="/recuperar-senha">
+      <nav className="flex flex-wrap gap-3">
+        <Link className={buttonClass('quiet')} href="/recuperar-senha">
           {t('forgot')}
         </Link>
-        <Link className="py-3" href="/cadastro">
+        <Link className={buttonClass()} href="/cadastro">
           {t('create')}
         </Link>
       </nav>

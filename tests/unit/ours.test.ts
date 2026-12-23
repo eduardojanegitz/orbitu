@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { arrange, parseView, VIEWS } from '@/modules/planning/ours'
+import { arrange, nextPlan, parseView, VIEWS } from '@/modules/planning/ours'
 
 const make = (
   id: string,
@@ -56,5 +56,15 @@ describe('a lista Nossos', () => {
       undefined,
       undefined,
     ])
+  })
+})
+
+describe('o próximo plano', () => {
+  const at = (day: number) => Date.UTC(2027, 0, day)
+  it('é o primeiro que ainda não passou, de um match ativo', () => {
+    expect(nextPlan(matches, at(1))?.id).toBe('logo')
+    expect(nextPlan(matches, at(3))?.id).toBe('depois')
+    expect(nextPlan(matches, at(20))).toBeUndefined()
+    expect(nextPlan([make('desfeito', 'PLANNED', 5, false)], at(1))).toBeUndefined()
   })
 })

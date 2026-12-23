@@ -12,6 +12,8 @@ import { InstallInvite } from '@/ui/install-guide'
 import { LinkPending } from '@/ui/link-pending'
 import { Duo } from '@/ui/poke'
 import { OrbitChip } from '@/ui/navigation'
+import { GoLink } from '@/ui/links'
+import { EndedIcon, ForwardIcon } from '@/ui/icons'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('orbits'))('title') }
@@ -44,7 +46,7 @@ export default async function OrbitsPage() {
                 href={`/orbitas/${id}`}
                 // O topo da órbita viria adiantado e ficaria velho se o convite fosse aceito.
                 prefetch={false}
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4 no-underline hover:underline"
+                className="flex flex-wrap items-center gap-x-5 gap-y-2 orbit-row py-4 no-underline hover:underline"
               >
                 <OrbitChip
                   label={t('label', { name: other })}
@@ -57,7 +59,8 @@ export default async function OrbitsPage() {
                 {unread.has(id) && (
                   <span className="font-bold">{t('unread', { count: unread.get(id)! })}</span>
                 )}
-                <LinkPending />
+                <ForwardIcon />
+                <LinkPending corner />
               </Link>
             </li>
           ))}
@@ -67,15 +70,17 @@ export default async function OrbitsPage() {
         <Link className={buttonClass('primary')} href="/orbitas/nova">
           {orbits.length === 0 ? t('create') : t('createAnother')}
         </Link>
-        <Link className="py-3" href="/orbitas/codigo">
+        <Link className={buttonClass()} href="/orbitas/codigo">
           {t('haveCode')}
         </Link>
-        {ended.length > 0 && (
-          <Link className="py-3" href="/orbitas/encerradas">
-            {t('ended.title')}
-          </Link>
-        )}
       </div>
+      {ended.length > 0 && (
+        <div className="border-t-2 border-under pt-2">
+          <GoLink href="/orbitas/encerradas" lead={<EndedIcon />} title={t('ended.title')}>
+            {t('ended.summary')}
+          </GoLink>
+        </div>
+      )}
       {/* Só para quem já divide uma órbita: antes disso, instalar não ajuda. */}
       {!dismissed && orbits.some(({ active }) => active) && <InstallInvite />}
     </div>

@@ -12,6 +12,7 @@ import { Step } from '@/ui/step'
 import { useForm } from '@/ui/use-form'
 import { DETAILS_MAX, EXCERPTS_MAX, REPORT_REASONS, reportSchema } from '../rules'
 import { BlockButton } from './orbit-actions'
+import { buttonClass } from '@/ui/button'
 
 type ReportFormProps = {
   name: string
@@ -43,7 +44,7 @@ export function ReportForm({ name, path, back, messages = [], chosen }: ReportFo
     return code
   })
   const leave = (
-    <Link className="py-3" href={back}>
+    <Link className={buttonClass()} href={back}>
       {t('cancel')}
     </Link>
   )

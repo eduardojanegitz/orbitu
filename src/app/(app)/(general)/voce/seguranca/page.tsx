@@ -7,6 +7,7 @@ import { PasswordSection } from '@/modules/identity/ui/password-section'
 import { SessionList } from '@/modules/identity/ui/session-list'
 import { TwoFactorSection } from '@/modules/identity/ui/two-factor-section'
 import { buttonClass } from '@/ui/button'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('security'))('title') }
@@ -40,9 +41,7 @@ export default async function SecurityPage() {
   return (
     <div className="grid gap-10">
       <div>
-        <Link className="inline-block py-3" href="/voce">
-          {t('back')}
-        </Link>
+        <BackLink href="/voce">{t('back')}</BackLink>
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
       </div>
       <Section title={t('password.title')}>
@@ -65,7 +64,7 @@ export default async function SecurityPage() {
       </Section>
       <Section title={t('delete.title')}>
         <p>{t('delete.body')}</p>
-        <Link className="py-3" href="/voce/seguranca/excluir">
+        <Link className={buttonClass()} href="/voce/seguranca/excluir">
           {t('delete.open')}
         </Link>
       </Section>

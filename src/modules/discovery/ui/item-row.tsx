@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { cx } from '@/ui/cx'
 import { EpisodeArt } from './episode-art'
+import { ForwardIcon } from '@/ui/icons'
 
 export type RowItem = {
   id: string
@@ -59,7 +60,14 @@ export function ItemRow({
       </div>
       <div className="min-w-0">
         <Title lang={item.titleLanguage ?? undefined}>
-          {href ? <Link href={href}>{item.title}</Link> : item.title}
+          {href ? (
+            <Link className="item-link" href={href}>
+              {item.title}
+              <ForwardIcon />
+            </Link>
+          ) : (
+            item.title
+          )}
         </Title>
         <p className="text-(length:--text-sm) text-muted">{t('tag', tagOf(item))}</p>
       </div>

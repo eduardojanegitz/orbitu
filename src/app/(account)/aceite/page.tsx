@@ -5,6 +5,7 @@ import { getCurrentUser, pendingStep } from '@/modules/identity/current-user'
 import { TERMS_VERSION } from '@/modules/identity/rules'
 import { AcceptTermsForm } from '@/modules/identity/ui/accept-terms-form'
 import { SignOutButton } from '@/modules/identity/ui/sign-out-button'
+import { buttonClass } from '@/ui/button'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('account.accept'))('title') }
@@ -22,10 +23,10 @@ export default async function AcceptTermsPage() {
       <section className="grid justify-items-start gap-3 border-t-3 border-line pt-6">
         <h2 className="text-(length:--text-title)">{t('refuseTitle')}</h2>
         <p>{t('refuse')}</p>
-        <a className="py-3" href="/api/account/export" download>
+        <a className={buttonClass()} href="/api/account/export" download>
           {t('download')}
         </a>
-        <Link className="py-3" href="/voce/seguranca/excluir">
+        <Link className={buttonClass('quiet')} href="/voce/seguranca/excluir">
           {t('delete')}
         </Link>
         <SignOutButton />

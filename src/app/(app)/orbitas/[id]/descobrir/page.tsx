@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { currentUniverse } from '@/modules/catalog/choice'
-import { UniversePicker } from '@/modules/catalog/ui/universe-picker'
 import { getDeck } from '@/modules/discovery/deck'
 import { isFiltered, readFilter } from '@/modules/discovery/filter'
 import { UniverseBoard } from '@/modules/discovery/ui/universe-board'
@@ -9,6 +8,9 @@ import { Discover } from '@/modules/discovery/ui/discover'
 import { UniverseFilter } from '@/modules/discovery/ui/universe-filter'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
+import { buttonClass } from '@/ui/button'
+import { SwitchIcon } from '@/ui/icons'
+import { LinkPending } from '@/ui/link-pending'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('discover'))('title') }
@@ -38,34 +40,25 @@ export default async function DiscoverPage({
     <div className="-mt-5 grid gap-2 lg:-mt-4">
       <div
         className={`relative z-1 gap-x-4 gap-y-2 ${
-          universe.choices.length > 1 && universe.seasons.length + universe.tags.length
-            ? 'grid grid-cols-2 sm:flex sm:justify-between'
-            : 'flex flex-wrap items-center justify-between'
+          universe.seasons.length + universe.tags.length
+            ? 'grid grid-cols-[1.35fr_1fr] sm:flex sm:justify-between'
+            : 'flex'
         }`}
       >
-        {/* Com mais de um universo, o seletor fica no lugar do título, para o card caber. */}
-        <h1
-          className={
-            universe.choices.length > 1
-              ? 'sr-only'
-              : 'flex-1 basis-[4em] text-(length:--text-title)'
-          }
-        >
-          {universe.name}
-        </h1>
-        <UniversePicker
-          orbitId={orbit.id}
-          path={path}
-          current={universe.id}
-          choices={universe.choices}
-          asTitle
-        />
+        {/* O nome do universo é o botão que troca, para o card caber na primeira tela. */}
+        <h1 className="sr-only">{universe.name}</h1>
+        <Link className={`${buttonClass()} universe-switch`} href={`${orbitPath}/explorar`}>
+          <span>{universe.name}</span>
+          <span className="sr-only">, {t('switch')}</span>
+          <SwitchIcon />
+          <LinkPending corner />
+        </Link>
         <UniverseFilter
           path={path}
           seasons={universe.seasons}
           tags={universe.tags}
           filter={filter}
-          compact={universe.choices.length > 1}
+          compact
         />
       </div>
       <Discover
@@ -76,7 +69,6 @@ export default async function DiscoverPage({
         active={orbit.active}
         hideSpoilers={user.hideSpoilers}
         filter={filter}
-        hasChoice={universe.choices.length > 1}
         initial={await getDeck(access, universe.id, filter)}
       />
       {!orbit.active && (

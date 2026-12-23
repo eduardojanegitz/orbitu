@@ -1,11 +1,10 @@
-import Link from 'next/link'
-import { LinkPending } from '@/ui/link-pending'
 import { getTranslations } from 'next-intl/server'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { SignOutButton } from '@/modules/identity/ui/sign-out-button'
 import { countNewPieces } from '@/modules/planet/planet'
 import { Avatar } from '@/ui/avatar'
 import { Tag } from '@/ui/content'
+import { GoLink } from '@/ui/links'
 
 const AREAS = [
   ['/voce/planeta', 'planet'],
@@ -40,17 +39,21 @@ export default async function YouPage() {
       <ul className="grid list-none border-y-2 border-under p-0">
         {AREAS.map(([href, area]) => (
           <li key={href} className="border-t-2 border-under first:border-t-0">
-            <Link href={href} className="block py-4 no-underline hover:underline">
-              <b>{t(area)}</b>
-              {area === 'planet' && news > 0 && (
-                <span className="ml-3">
-                  <Tag>{t('planetNew', { count: news })}</Tag>
-                </span>
-              )}
-              <br />
-              <span className="text-muted">{t(`${area}Body`)}</span>
-              <LinkPending corner />
-            </Link>
+            <GoLink
+              href={href}
+              title={
+                <>
+                  {t(area)}
+                  {area === 'planet' && news > 0 && (
+                    <span className="ml-3">
+                      <Tag>{t('planetNew', { count: news })}</Tag>
+                    </span>
+                  )}
+                </>
+              }
+            >
+              {t(`${area}Body`)}
+            </GoLink>
           </li>
         ))}
       </ul>

@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { SiteHeader } from '../site-header'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('accountDeleted'))('title') }
@@ -14,9 +14,7 @@ export default async function AccountDeletedPage() {
       <main className="grid max-w-[65ch] justify-items-start gap-4 py-8 lg:py-14">
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
         <p>{t('body')}</p>
-        <Link className="py-3" href="/">
-          {t('home')}
-        </Link>
+        <BackLink href="/">{t('home')}</BackLink>
       </main>
     </div>
   )

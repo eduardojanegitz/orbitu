@@ -53,3 +53,4 @@ Uma decisão aceita não é reescrita: se mudar, um novo registro a substitui.
 | 0047 | [Privacidade, termos e idade](0047-privacidade-termos-e-idade.md) | Aceita |
 | 0048 | [Prova e abertura ao público](0048-prova-e-abertura.md) | Aceita |
 | 0049 | [Universos prontos](0049-universos-prontos.md) | Aceito |
+| 0050 | [Tela da órbita e regra dos links](0050-tela-da-orbita-e-links.md) | Aceita |

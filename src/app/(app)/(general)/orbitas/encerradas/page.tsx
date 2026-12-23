@@ -1,9 +1,9 @@
-import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { listEnded } from '@/modules/orbits/safety'
 import { BackToOrbits } from '@/modules/orbits/ui/back-to-orbits'
 import { BlockButton } from '@/modules/orbits/ui/orbit-actions'
+import { ReportLink } from '@/modules/orbits/ui/report-link'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('orbits.ended'))('title') }
@@ -25,9 +25,7 @@ export default async function EndedPage() {
           <h2 className="text-(length:--text-title)">{t('label', { name })}</h2>
           <p>{t('ended.on', { date: format.dateTime(endedAt, { dateStyle: 'long' }) })}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link className="py-3" href={`/orbitas/encerradas/${id}`}>
-              {t('report.open', { name })}
-            </Link>
+            <ReportLink href={`/orbitas/encerradas/${id}`} name={name} />
             {blocked ? (
               <p>{t('ended.blocked')}</p>
             ) : (

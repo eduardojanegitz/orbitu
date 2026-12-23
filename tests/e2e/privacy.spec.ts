@@ -15,6 +15,7 @@ import {
   otherDevice,
   register,
   skipMoments,
+  switchTo,
 } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
@@ -229,12 +230,11 @@ test('nada do que uma pessoa vota ou favorita chega à outra, em tela, API, cabe
       'troca de universo e volta',
       async () => {
         await teo.goto(`/orbitas/${orbit}/descobrir`)
-        const picker = teo.getByLabel('Universo')
-        await picker.selectOption({ label: COLLECTION })
+        await switchTo(teo, COLLECTION)
         // A ordem do baralho é sorteada: qualquer um dos filmes serve.
         const film = teo.getByRole('heading', { name: new RegExp(FILMS.join('|')) }).first()
         await expect(film).toBeVisible()
-        await picker.selectOption({ label: 'Série de teste' })
+        await switchTo(teo, 'Série de teste')
         await expect(film).toBeHidden()
       },
     ],

@@ -38,7 +38,6 @@ export function ConfirmAction({ texts, path, payload, method, quiet, onDone }: C
       <Button
         variant={quiet ? 'quiet' : 'default'}
         // Sem borda, o texto é que precisa alinhar com a margem.
-        className={quiet ? '-ml-[25px]' : undefined}
         onClick={() => setOpen(true)}
       >
         {texts.open}

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { LinkPending } from '@/ui/link-pending'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { LIST_ITEMS_MAX } from '@/modules/catalog/orbit-rules'
@@ -14,6 +13,8 @@ import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { HttpError } from '@/platform/http'
 import { UniverseCover } from '@/ui/universe-cover'
+import { BackLink } from '@/ui/links'
+import { buttonClass } from '@/ui/button'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('universes'))('one') }
@@ -38,10 +39,7 @@ export default async function UniversePage({
   return (
     <div className="grid gap-8">
       <div className="grid gap-4">
-        <Link className="justify-self-start py-1" href={path}>
-          {t('all')}
-          <LinkPending />
-        </Link>
+        <BackLink href={path}>{t('all')}</BackLink>
         <div className="flex flex-wrap items-center gap-5">
           <UniverseCover name={universe.cover} className="universe-tile-cover" />
           <div className="grid min-w-0 flex-1 basis-[12em] gap-1">
@@ -60,7 +58,7 @@ export default async function UniversePage({
           </div>
         ) : (
           <Link
-            className="justify-self-start py-3"
+            className={`${buttonClass('quiet')} justify-self-start`}
             href={`/orbitas/${orbit.id}/denunciar?trecho=${universe.id}`}
           >
             {t('report')}

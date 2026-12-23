@@ -7,6 +7,7 @@ import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { LinkPending } from '@/ui/link-pending'
 import { UniverseCover } from '@/ui/universe-cover'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('universes'))('title') }
@@ -21,10 +22,7 @@ export default async function UniversesPage({ params }: PageProps<'/orbitas/[id]
   return (
     <div className="grid gap-8">
       <div className="grid gap-4">
-        <Link className="justify-self-start py-1" href={`${path}/descobrir`}>
-          {t('back')}
-          <LinkPending />
-        </Link>
+        <BackLink href={`${path}/descobrir`}>{t('back')}</BackLink>
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
         <p className="max-w-[60ch]">{t('body', { name: orbit.other })}</p>
       </div>

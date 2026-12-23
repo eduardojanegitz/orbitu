@@ -10,6 +10,7 @@ import { callApi } from '@/ui/client-api'
 import { Failure } from '@/ui/failure'
 import { PasswordField } from './form-parts'
 import { useForm } from './use-form'
+import { buttonClass } from '@/ui/button'
 
 export function PasswordSection({ hasPassword }: { hasPassword: boolean }) {
   const t = useTranslations('security.password')
@@ -18,7 +19,7 @@ export function PasswordSection({ hasPassword }: { hasPassword: boolean }) {
     return (
       <>
         <p>{t('none')}</p>
-        <Link className="py-3" href="/recuperar-senha">
+        <Link className={buttonClass()} href="/recuperar-senha">
           {t('create')}
         </Link>
       </>

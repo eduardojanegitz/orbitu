@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { getCatalogUniverse, listCategories } from '@/modules/catalog/admin'
@@ -7,6 +6,7 @@ import { isReady } from '@/modules/catalog/ready'
 import { requireStaffPage } from '@/modules/staff/access'
 import { ActionButton, CategoryPicker } from '@/modules/staff/ui/catalog-forms'
 import { Tag } from '@/ui/content'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('staff'))('catalog.title') }
@@ -26,9 +26,7 @@ export default async function CatalogUniversePage({ params }: PageProps<'/admin/
   const ready = !!universe.syncedAt && universe.items > 0 && !!universe.categoryId
   return (
     <div className="grid gap-8">
-      <Link className="justify-self-start py-1" href="/admin/catalogo">
-        {t('title')}
-      </Link>
+      <BackLink href="/admin/catalogo">{t('title')}</BackLink>
       <div className="grid gap-3">
         <h1 className="min-w-0 wrap-anywhere text-(length:--text-heading)">{universe.name}</h1>
         <div className="flex flex-wrap gap-2">

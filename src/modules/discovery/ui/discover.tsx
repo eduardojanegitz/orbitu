@@ -48,7 +48,6 @@ type DiscoverProps = {
   hideSpoilers: boolean
   filter: Filter
   /** Há mais de um universo: aparece o caminho para a tela com todos. */
-  hasChoice: boolean
   initial: Deck
 }
 
@@ -60,7 +59,6 @@ export function Discover({
   active,
   hideSpoilers,
   filter,
-  hasChoice,
   initial,
 }: DiscoverProps) {
   const t = useTranslations('discover')
@@ -195,24 +193,14 @@ export function Discover({
         <br />
         {t('private')}
       </p>
-      <nav aria-label={t('review')} className="flex flex-wrap justify-center gap-x-6">
-        <Link className="py-2" href={`${path}/talvez`}>
+      <nav aria-label={t('review')} className="flex flex-wrap justify-center gap-3 pt-1">
+        <Link className={buttonClass()} href={`${path}/talvez`}>
           {t('maybe.title')}
-          <LinkPending />
+          <LinkPending corner />
         </Link>
-        <Link className="py-2" href={`${path}/votos`}>
+        <Link className={buttonClass()} href={`${path}/votos`}>
           {t('votes.page')}
-          <LinkPending />
-        </Link>
-        {hasChoice && (
-          <Link className="py-2" href={`${path}/explorar`}>
-            {t('allUniverses')}
-            <LinkPending />
-          </Link>
-        )}
-        <Link className="py-2" href={`${path}/universos`}>
-          {t('ownUniverses')}
-          <LinkPending />
+          <LinkPending corner />
         </Link>
       </nav>
       <Failure code={failure?.code} />

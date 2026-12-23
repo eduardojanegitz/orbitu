@@ -9,6 +9,7 @@ import { useMoments } from '@/modules/planet/ui/moments'
 import { SpoilerVeil, Tag } from '@/ui/content'
 import { MatchCelebration } from '@/ui/match-celebration'
 import { EpisodeArt } from './episode-art'
+import { buttonClass } from '@/ui/button'
 
 type Matched = {
   id: string
@@ -56,7 +57,7 @@ export function useCelebration({ orbitId, other }: CelebrationProps) {
       tag={<Tag>{t('tag', tagOf(now))}</Tag>}
       action={t('match.action')}
       after={
-        <Link className="py-2 font-medium" href={`/orbitas/${orbitId}/nossos/${now.id}`}>
+        <Link className={buttonClass()} href={`/orbitas/${orbitId}/nossos/${now.id}`}>
           {t('match.plan')}
         </Link>
       }

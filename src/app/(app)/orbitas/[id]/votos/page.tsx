@@ -9,6 +9,7 @@ import { VoteList } from '@/modules/discovery/ui/vote-list'
 import { getOrbit } from '@/modules/orbits/orbits'
 import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { buttonClass } from '@/ui/button'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('discover'))('votes.page') }
@@ -27,9 +28,7 @@ export default async function VotesPage({
   const none = !votes.length && !isFiltered(filter)
   return (
     <div className="grid gap-4">
-      <Link className="justify-self-start py-1" href={`${orbitPath}/descobrir`}>
-        {t('back')}
-      </Link>
+      <BackLink href={`${orbitPath}/descobrir`}>{t('back')}</BackLink>
       <h1 className="text-(length:--text-heading)">{t('votes.page')}</h1>
       <p>{t('votes.body')}</p>
       <div className="flex flex-wrap items-end gap-x-4 gap-y-2">

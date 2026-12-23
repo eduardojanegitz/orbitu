@@ -12,6 +12,8 @@ import { requirePageOrbit } from '@/modules/orbits/page-access'
 import { areRemindersOn } from '@/modules/planning/reminders'
 import { PlanPanel } from '@/modules/planning/ui/plan-panel'
 import { serverNow } from '@/platform/clock'
+import { BackLink } from '@/ui/links'
+import { buttonClass } from '@/ui/button'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('planning'))('page') }
@@ -31,9 +33,7 @@ export default async function MatchPage({
   return (
     <div className="grid gap-8">
       <MatchesSeen orbitId={orbit.id} itemId={match.id} count={Number(match.isNew)} />
-      <Link className="justify-self-start py-1" href={`/orbitas/${orbit.id}/nossos`}>
-        {t('back')}
-      </Link>
+      <BackLink href={`/orbitas/${orbit.id}/nossos`}>{t('back')}</BackLink>
       <EpisodeDetail match={match} hideSpoilers={user.hideSpoilers}>
         <FavoriteButton
           orbitId={orbit.id}
@@ -56,7 +56,7 @@ export default async function MatchPage({
         past={!!match.plan && match.plan.startsAt.getTime() <= serverNow()}
       />
       <Link
-        className="justify-self-start py-3"
+        className={`${buttonClass()} justify-self-start`}
         href={`/orbitas/${orbit.id}/chat?match=${match.id}`}
       >
         {t('chat')}

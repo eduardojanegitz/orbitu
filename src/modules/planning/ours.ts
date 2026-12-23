@@ -16,6 +16,12 @@ const KEEP: Record<View, (match: Match, favorite: boolean) => boolean> = {
   favoritos: (_, favorite) => favorite,
   inativos: ({ active }) => !active,
 }
+/** O que vem primeiro no calendário da dupla, de qualquer universo. O que já passou não conta. */
+export const nextPlan = (matches: Match[], now: number) =>
+  matches
+    .filter(({ active, plan }) => active && plan && plan.startsAt.getTime() > now)
+    .toSorted((a, b) => a.plan!.startsAt.getTime() - b.plan!.startsAt.getTime())[0]
+
 const RANK = { PLANNED: 0, PENDING: 1, COMPLETED: 2 }
 
 /** O próximo plano primeiro, depois os que faltam marcar e os realizados. Os desfeitos, por último. */

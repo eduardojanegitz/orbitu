@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { expectAccessible, watchErrors } from './checks'
 import { startIn } from '../support/choice'
-import { button, heading, ip, link, makePair } from './journey'
+import { button, heading, ip, link, makePair, switchTo } from './journey'
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ 'x-forwarded-for': ip() }))
 
@@ -23,7 +23,8 @@ test('a dupla cria um universo, vota nele, e quem criou o item o apaga', async (
 
   // Téo cria pela tela, com capa desenhada.
   await teo.goto(`${at}/descobrir`)
-  await link(teo, 'Universos da órbita').click()
+  await link(teo, /trocar de universo$/).click()
+  await link(teo, /^Montem um universo/).click()
   await expect(heading(teo, 'Universos da órbita')).toBeVisible()
   await teo.getByLabel('Nome', { exact: true }).fill('Restaurantes')
   await teo.getByRole('radio', { name: 'Prato' }).check()
@@ -48,7 +49,7 @@ test('a dupla cria um universo, vota nele, e quem criou o item o apaga', async (
   // No Descobrir, o universo aparece no grupo "Da órbita", na ordem da dupla.
   for (const who of [teo, lia]) {
     await who.goto(`${at}/descobrir`)
-    await who.getByLabel('Universo').selectOption({ label: 'Restaurantes' })
+    await switchTo(who, 'Restaurantes')
     await expect(who.locator('[data-position="0"] h2')).toHaveText('Cantina')
     await expect(who.locator('[data-position="0"]').getByText('Da órbita')).toBeVisible()
   }
@@ -127,7 +128,7 @@ test('quem ainda não escolheu vê todos os universos, abre Filmes e filtra por 
   await teo.unroute('**/votes')
 
   // A tela de todos marca o aberto e o progresso de Téo. Lia continua sem escolha nenhuma.
-  await link(teo, 'Todos os universos').click()
+  await link(teo, /trocar de universo$/).click()
   const tile = teo.getByRole('button', { name: /^Filmes/ })
   await expect(tile).toContainText('Aberto agora')
   await expect(tile).toContainText('Você votou em 5')

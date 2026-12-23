@@ -42,7 +42,7 @@ export function UniverseFilter({ path, seasons, tags, filter, compact }: Univers
       value={String(filter.season ?? '')}
       hideLabel={compact}
       options={[
-        { value: '', label: t(compact ? 'everySeason' : 'allSeasons') },
+        { value: '', label: t('allSeasons') },
         ...seasons.map((number) => ({
           value: String(number),
           label: compact ? t('seasonNumber', { season: number }) : String(number),

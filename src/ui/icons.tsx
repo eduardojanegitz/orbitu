@@ -60,6 +60,19 @@ export const FavoriteIcon = icon(
   />,
 )
 
+export const BackIcon = icon(<path d="M15 5l-7 7 7 7" {...stroke} />)
+export const ForwardIcon = icon(<path d="M9 5l7 7-7 7" {...stroke} />)
+export const SwitchIcon = icon(<path d="M4 8h15l-4-4M20 16H5l4 4" {...stroke} />)
+export const SettingsIcon = icon(
+  <>
+    <path d="M3 7h9M18 7h3M3 17h3M12 17h9" {...stroke} />
+    <circle cx="15" cy="7" r="3" {...stroke} />
+    <circle cx="9" cy="17" r="3" {...stroke} />
+  </>,
+)
+export const EndedIcon = icon(<circle cx="12" cy="12" r="9" {...stroke} strokeDasharray="4 5" />)
+export const LearnIcon = icon(<path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3ZM12 7v14" {...stroke} />)
+
 export const DiscoverIcon = icon(
   <>
     <path d="M8 2.5h13v14H8Z" {...stroke} />

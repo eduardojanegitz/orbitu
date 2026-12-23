@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { TERMS_VERSION } from '@/modules/identity/rules'
 import { readEnv } from '@/platform/env'
 import { SiteHeader } from './site-header'
+import { buttonClass } from '@/ui/button'
 
 type Section = { title: string; body: string[]; list?: string[] }
 
@@ -58,7 +59,7 @@ export async function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
           )}
         </section>
         <Link
-          className="justify-self-start py-3"
+          className={`${buttonClass()} justify-self-start`}
           href={kind === 'terms' ? '/privacidade' : '/termos'}
         >
           {t(kind === 'terms' ? 'toPrivacy' : 'toTerms')}

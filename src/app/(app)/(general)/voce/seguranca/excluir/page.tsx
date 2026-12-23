@@ -1,8 +1,8 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { requirePageUser } from '@/modules/identity/current-user'
 import { signedInRecently } from '@/modules/identity/deletion'
 import { DeleteAccountForm } from '@/modules/identity/ui/delete-account-form'
+import { BackLink } from '@/ui/links'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('deleteAccount'))('title') }
@@ -15,9 +15,7 @@ export default async function DeleteAccountPage() {
   return (
     <div className="grid max-w-xl gap-6">
       <div>
-        <Link className="inline-block py-3" href="/voce/seguranca">
-          {t('back')}
-        </Link>
+        <BackLink href="/voce/seguranca">{t('back')}</BackLink>
         <h1 className="text-(length:--text-heading)">{t('title')}</h1>
       </div>
       <p>{t('body')}</p>

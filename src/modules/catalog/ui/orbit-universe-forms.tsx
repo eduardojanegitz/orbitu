@@ -15,6 +15,7 @@ import { UniverseCover } from '@/ui/universe-cover'
 import { useForm } from '@/ui/use-form'
 import { DESCRIPTION_MAX, NAME_MAX, itemSchema, universeSchema } from '../orbit-rules'
 import type { OrbitItem } from '../orbit-universes'
+import { buttonClass } from '@/ui/button'
 
 const universeFields = {
   name: universeSchema.shape.name,
@@ -259,7 +260,10 @@ export function ItemRow({ orbitId, universeId, item, first, last, other }: ItemR
             />
           </>
         ) : (
-          <Link className="py-3" href={`/orbitas/${orbitId}/denunciar?trecho=${item.id}`}>
+          <Link
+            className={buttonClass('quiet')}
+            href={`/orbitas/${orbitId}/denunciar?trecho=${item.id}`}
+          >
             {t('items.report')}
           </Link>
         )}

@@ -73,7 +73,10 @@ export default async function AccountPage({ params }: PageProps<'/admin/contas/[
           <ul className="grid list-none border-y-2 border-under p-0">
             {reports.map((report) => (
               <li key={report.id} className="border-t-2 border-under first:border-t-0">
-                <Link href={`/admin/denuncias/${report.id}`} className="block py-3">
+                <Link
+                  href={`/admin/denuncias/${report.id}`}
+                  className="block py-3 no-underline hover:underline"
+                >
                   {t(`reasons.${report.reason}`)} ·{' '}
                   {report.reportedId === account.id
                     ? t('accounts.reports.received')

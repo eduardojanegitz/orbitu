@@ -1,7 +1,8 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { searchable } from '@/platform/search'
 import { SiteHeader } from '../site-header'
+import { BackLink } from '@/ui/links'
+import { buttonClass } from '@/ui/button'
 
 export async function generateMetadata() {
   return { title: (await getTranslations('credits'))('title'), ...searchable('/creditos') }
@@ -31,12 +32,10 @@ export default async function CreditsPage() {
         <p lang="en" className="notice bg-halo">
           {t('tmdbNotice')}
         </p>
-        <a className="py-3" href="https://www.themoviedb.org/" rel="noreferrer">
+        <a className={buttonClass()} href="https://www.themoviedb.org/" rel="noreferrer">
           {t('tmdbLink')}
         </a>
-        <Link className="py-3" href="/">
-          {t('home')}
-        </Link>
+        <BackLink href="/">{t('home')}</BackLink>
       </main>
     </div>
   )

@@ -155,7 +155,7 @@ export function Surprise({ orbitId, hideSpoilers, fresh, seen }: SurpriseProps) 
                 >
                   {t(isAgain ? 'details' : 'plan')}
                 </Link>
-                <Link className="py-3" href={`${path}/chat?sugerir=${pick.id}`}>
+                <Link className={buttonClass()} href={`${path}/chat?sugerir=${pick.id}`}>
                   {t('suggest')}
                 </Link>
               </div>

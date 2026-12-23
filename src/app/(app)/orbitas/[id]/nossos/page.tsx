@@ -141,7 +141,7 @@ export default async function OursPage({
             {t('discover')}
           </Link>
           {!orbit.active && (
-            <Link className="py-3" href={path}>
+            <Link className={buttonClass()} href={path}>
               {t('seeInvite')}
             </Link>
           )}

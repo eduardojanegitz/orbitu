@@ -17,6 +17,7 @@ import {
 import { Step } from '@/ui/step'
 import { TwoFactorStep } from './two-factor-step'
 import { useForm } from './use-form'
+import { BackLink } from '@/ui/links'
 
 export function ConfirmEmailForm() {
   const t = useTranslations('account.confirm')
@@ -41,7 +42,7 @@ export function ConfirmEmailForm() {
           {busy ? t('busy') : t('submit')}
         </Button>
       </form>
-      <Link className="justify-self-start py-3" href="/recuperar-senha">
+      <Link className={`${buttonClass('quiet')} justify-self-start`} href="/recuperar-senha">
         {t('notMine')}
       </Link>
     </Step>
@@ -56,11 +57,7 @@ export function RecoverForm({ email: unavailable }: { email: 'off' | 'quota' | n
     if (!code) setSentTo(email)
     return code
   })
-  const back = (
-    <Link className="justify-self-start py-3" href="/entrar">
-      {t('back')}
-    </Link>
-  )
+  const back = <BackLink href="/entrar">{t('back')}</BackLink>
   if (sentTo)
     return (
       <Step key="sent" focus title={t('sentTitle')}>
@@ -122,7 +119,7 @@ export function ResetPasswordForm() {
         </Button>
       </form>
       {failure === 'INVALID_TOKEN' && (
-        <Link className="justify-self-start py-3" href="/recuperar-senha">
+        <Link className={`${buttonClass('quiet')} justify-self-start`} href="/recuperar-senha">
           {t('again')}
         </Link>
       )}

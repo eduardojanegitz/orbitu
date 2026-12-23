@@ -74,6 +74,13 @@ export async function otherDevice(browser: Browser) {
 export const link = (page: Page, name: string | RegExp) =>
   page.getByRole('link', { name, exact: true })
 
+/** Em Descobrir: o nome do universo abre a tela de escolha, e o card escolhido volta ao baralho. */
+export async function switchTo(page: Page, universe: string) {
+  await page.getByRole('link', { name: /trocar de universo$/ }).click()
+  await page.getByRole('button', { name: new RegExp(`^${universe}`) }).click()
+  await expect(page).toHaveURL(/\/descobrir$/)
+}
+
 const orbitOf = (page: Page) => new URL(page.url()).pathname.split('/')[2]!
 
 export async function createOrbit(page: Page, nickname = 'Meu bem') {

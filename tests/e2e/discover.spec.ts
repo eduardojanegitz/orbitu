@@ -143,7 +143,8 @@ test('convite aceito com a tela aberta: o match seguinte é avisado', async ({ p
   await link(guest, 'Criar conta e continuar').waitFor()
   await register(guest, { name: 'Lia', destination: '/convite/aceitar' })
   await acceptInvite(guest, 'Téo')
-  await link(guest, 'Abrir o baralho').click()
+  await guest.reload()
+  await link(guest, 'Começar a votar').click()
   await voted(guest, '0 de 7 votados')
   while (await card(guest).count()) await voteOn(guest, 'Curtir')
 
