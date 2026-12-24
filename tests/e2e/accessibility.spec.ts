@@ -230,8 +230,8 @@ test('o painel cabe em tela estreita, com texto ampliado e espaçado', async ({
 
 /** Anda com Tab até o foco chegar ao elemento, como quem não usa mouse. */
 async function tabTo(page: Page, name: RegExp, role = /^(a|button|input|textarea|select)$/i) {
-  for (let i = 0; i < 60; i++) {
-    const focused = await page.evaluate(() => {
+  const look = () =>
+    page.evaluate(() => {
       const el = document.activeElement as HTMLInputElement
       const { top, bottom, width } = el.getBoundingClientRect()
       const middle = document.elementFromPoint(
@@ -252,6 +252,13 @@ async function tabTo(page: Page, name: RegExp, role = /^(a|button|input|textarea
           getComputedStyle(el).boxShadow !== 'none',
       }
     })
+  for (let i = 0; i < 60; i++) {
+    let focused = await look()
+    // Em máquina lenta, a tela ainda pode estar rolando até o foco. Escondido de verdade continua.
+    for (let wait = 0; focused.hidden && wait < 10; wait++) {
+      await page.waitForTimeout(100)
+      focused = await look()
+    }
     if (focused.tag !== 'BODY') {
       expect(focused.hidden, `foco escondido em "${focused.name.trim().slice(0, 40)}"`).toBe(false)
       expect(focused.ring, `sem marca de foco em "${focused.name.trim().slice(0, 40)}"`).toBe(true)

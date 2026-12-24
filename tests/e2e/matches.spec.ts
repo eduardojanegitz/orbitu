@@ -104,7 +104,8 @@ test('esconder spoilers vale na conta, e cada item pode ser mostrado', async ({ 
   const orbit = orbitOf(page)
   await page.goto(`/orbitas/${orbit}/nossos`)
   await expect(page.getByText(/depois que o convite for aceito/)).toBeVisible()
-  await page.goto(`/orbitas/${orbit}/descobrir`)
+  // Outra temporada: a imagem do card conferido abaixo não pode já estar guardada no navegador.
+  await page.goto(`/orbitas/${orbit}/descobrir?temporada=1`)
   await expect(card(page).getByText(/Sinopse inventada|A synopsis/)).toBeVisible()
   await expect(button(page, 'Mostrar')).toHaveCount(0)
 
