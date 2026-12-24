@@ -24,7 +24,8 @@ function insist(page: Page) {
   const again = async <T>(open: () => Promise<T>, left = 2): Promise<T> =>
     open().catch(async (error: Error) => {
       if (!left || !/interrupted by another|NS_BINDING_ABORTED/.test(error.message)) throw error
-      await page.waitForLoadState('networkidle')
+      // Um teste pode estar segurando os scripts: aí a rede nunca para, e a nova tentativa decide.
+      await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {})
       // A tela interrompida diz que está parada antes de a troca acabar.
       await page.waitForTimeout(500)
       return again(open, left - 1)
