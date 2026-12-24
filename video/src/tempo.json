@@ -1,0 +1,25 @@
+{
+  "fps": 60,
+  "bpm": 120,
+  "cenas": [
+    { "id": "tantofaz", "inicio": 0, "duracao": 480 },
+    { "id": "problema", "inicio": 480, "duracao": 480 },
+    { "id": "marca", "inicio": 960, "duracao": 360 },
+    { "id": "votar", "inicio": 1320, "duracao": 840 },
+    { "id": "segredo", "inicio": 2160, "duracao": 480 },
+    { "id": "universos", "inicio": 2640, "duracao": 720 },
+    { "id": "plano", "inicio": 3360, "duracao": 720 },
+    { "id": "volta", "inicio": 4080, "duracao": 360 },
+    { "id": "fim", "inicio": 4440, "duracao": 360 }
+  ],
+  "total": 4800,
+  "vertical": {
+    "cenas": [
+      { "id": "tantofaz", "inicio": 0, "duracao": 360, "corte": 0 },
+      { "id": "votar", "inicio": 360, "duracao": 600, "corte": 240 },
+      { "id": "universos", "inicio": 960, "duracao": 540, "corte": 0 },
+      { "id": "fim", "inicio": 1500, "duracao": 300, "corte": 0 }
+    ],
+    "total": 1800
+  }
+}

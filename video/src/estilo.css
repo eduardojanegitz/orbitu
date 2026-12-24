@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+.arte svg,
+.icones svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.universe-cover {
+  display: block;
+}
+.universe-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.grito {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}

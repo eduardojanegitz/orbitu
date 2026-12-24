@@ -1,0 +1,112 @@
+[
+  {
+    "id": "t1",
+    "inicio": 14,
+    "vertical": 8,
+    "texto": "O que a gente vê hoje?",
+    "en": "What are we watching tonight?"
+  },
+  { "id": "t2", "inicio": 130, "vertical": 98, "texto": "Tanto faz.", "en": "Whatever." },
+  { "id": "t3", "inicio": 214, "vertical": 162, "texto": "Escolhe você.", "en": "You pick." },
+  {
+    "id": "t4",
+    "inicio": 306,
+    "vertical": 236,
+    "texto": "Não, escolhe você.",
+    "en": "No, you pick."
+  },
+  {
+    "id": "p1",
+    "inicio": 510,
+    "texto": "Quarenta minutos depois... ninguém escolheu nada.",
+    "en": "Forty minutes later... nobody has picked anything."
+  },
+  {
+    "id": "p2",
+    "inicio": 730,
+    "texto": "E o pior: os dois queriam a mesma coisa.",
+    "en": "And the worst part: they both wanted the same thing."
+  },
+  { "id": "m1", "inicio": 1004, "texto": "Esse é o Orbitu.", "en": "This is Orbitu." },
+  {
+    "id": "m2",
+    "inicio": 1096,
+    "texto": "Pra duas pessoas descobrirem o que têm vontade de fazer juntas.",
+    "en": "For two people to find out what they feel like doing together."
+  },
+  {
+    "id": "v1",
+    "inicio": 1345,
+    "texto": "Cada um vota no seu celular, no seu tempo.",
+    "en": "Each one votes on their own phone, in their own time."
+  },
+  { "id": "v2", "inicio": 1562, "vertical": 362, "texto": "Não.", "en": "No." },
+  { "id": "v3", "inicio": 1622, "vertical": 422, "texto": "Talvez.", "en": "Maybe." },
+  { "id": "v4", "inicio": 1682, "vertical": 482, "texto": "Curti!", "en": "Like!" },
+  {
+    "id": "v5",
+    "inicio": 1758,
+    "vertical": 558,
+    "texto": "E quando os dois curtem a mesma coisa...",
+    "en": "And when you both like the same thing..."
+  },
+  {
+    "id": "v6",
+    "inicio": 1930,
+    "vertical": 730,
+    "texto": "Deu match!",
+    "en": "It's a match!",
+    "rate": "+0%",
+    "pitch": "+12Hz"
+  },
+  {
+    "id": "s1",
+    "inicio": 2190,
+    "texto": "E o que só você curtiu? Fica com você.",
+    "en": "And what only you liked? It stays with you."
+  },
+  {
+    "id": "s2",
+    "inicio": 2424,
+    "texto": "O app não conta pra outra pessoa.",
+    "en": "The app doesn't tell the other person."
+  },
+  { "id": "u1", "inicio": 2648, "vertical": 968, "texto": "Filmes.", "en": "Movies." },
+  { "id": "u2", "inicio": 2738, "vertical": 1058, "texto": "Séries.", "en": "Series." },
+  { "id": "u3", "inicio": 2828, "vertical": 1148, "texto": "Viagens.", "en": "Trips." },
+  { "id": "u4", "inicio": 2918, "vertical": 1238, "texto": "Comidas.", "en": "Food." },
+  { "id": "u5", "inicio": 3008, "vertical": 1328, "texto": "Programas.", "en": "Outings." },
+  { "id": "u6", "inicio": 3098, "vertical": 1418, "texto": "Jogos.", "en": "Games." },
+  {
+    "id": "u7",
+    "inicio": 3192,
+    "texto": "E dá pra montar um universo só de vocês.",
+    "en": "And you can build a universe of your own."
+  },
+  { "id": "l1", "inicio": 3376, "texto": "Marquem o dia...", "en": "Set a date..." },
+  {
+    "id": "l2",
+    "inicio": 3548,
+    "texto": "ou deixem a roleta decidir.",
+    "en": "or let the wheel decide."
+  },
+  {
+    "id": "l3",
+    "inicio": 3850,
+    "texto": "Cada match vira uma estrela no céu de vocês.",
+    "en": "Every match becomes a star in your sky."
+  },
+  {
+    "id": "b1",
+    "inicio": 4096,
+    "texto": "O que a gente vê hoje?",
+    "en": "What are we watching tonight?"
+  },
+  {
+    "id": "e1",
+    "inicio": 4486,
+    "vertical": 1540,
+    "texto": "Orbitu. Chama a sua pessoa.",
+    "en": "Orbitu. Call your person."
+  }
+]

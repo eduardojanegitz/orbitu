@@ -1,0 +1,30 @@
+{
+  "name": "orbitu-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo de divulgação do Orbitu, em Remotion. Projeto separado do app.",
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "node scripts/music.mjs",
+    "voz": "python scripts/voz.py",
+    "render": "remotion render Divulgacao out/orbitu.mp4",
+    "render:vertical": "remotion render Vertical out/orbitu-vertical.mp4",
+    "site": "node scripts/site.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.3"
+  }
+}

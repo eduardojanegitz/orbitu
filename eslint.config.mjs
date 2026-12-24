@@ -29,6 +29,7 @@ export default defineConfig([
   globalIgnores([
     '.next/**',
     'docs/**',
+    'video/**',
     'src/generated/**',
     'playwright-report/**',
     'workers/**/.wrangler/**',

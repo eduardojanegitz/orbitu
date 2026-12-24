@@ -1,6 +1,6 @@
 # Vídeo de divulgação do Orbitu
 
-Roteiro à espera de aprovação, de 24/12/2026. Mesmo método do vídeo do DeResenha: Remotion, tudo redesenhado em vetor, narração, trilha e efeitos próprios.
+Roteiro aprovado em 24/12/2026. O projeto está em [video](../../video/README.md), e os arquivos prontos saem em `video/out`, fora do repositório. Mesmo método do vídeo do DeResenha: Remotion, tudo redesenhado em vetor, narração, trilha e efeitos próprios.
 
 1920×1080, 60 quadros por segundo, 80 segundos, em português, com legendas em português e inglês.
 

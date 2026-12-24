@@ -57,6 +57,7 @@ A regra mais importante do produto.
 - Respeite `prefers-reduced-motion`; todo gesto tem botão e teclado. Sem mascote nem humor em segurança, exclusão, bloqueio e denúncia.
 
 - Links ([ADR 0050](docs/adr/0050-tela-da-orbita-e-links.md)): grifado só no meio de frase e no rodapé. Voltar é `BackLink`; ir a outro lugar é `GoLink` (`src/ui/links.tsx`); ação é botão. Não repita o que está no menu.
+- Vídeo de divulgação: `video/`, projeto separado em Remotion ([guia](video/README.md)), fora do `check`. Usa os mascotes, as capas e o letreiro de `src/ui`: ao mudá-los, rode `npm run typecheck` lá.
 - Fonte única do design system: `src/ui`, com tokens em `src/ui/styles/tokens.css`. `docs/design-system` é o registro aprovado na Fase 00 e não muda mais.
 - Textos de interface em `src/i18n/messages/pt-BR.json`. O catálogo interno é exceção.
 

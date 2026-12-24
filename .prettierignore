@@ -1,5 +1,6 @@
 .next
 docs
+video/out
 src/generated
 package-lock.json
 playwright-report
